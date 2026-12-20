@@ -83,6 +83,11 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Na starcie: przeczytaj `STAN-PRAC.md` i `AUDYT-WIZUALNY.md` §8. Po zmianie: dopisz do dziennika, zaktualizuj ten plik, `git commit` + `git push`.
 - Decyzje użytkownika zapisuj tutaj (krótko), żeby oba czaty widziały to samo.
 
+## Protokół przekazania (gdy kończy się miejsce w czacie)
+- Nie trzeba niczego zaczynać od nowa: postęp jest w repo (commity, `models/`, `audit/`, dziennik), nie w pamięci czatu.
+- Zanim skończy się miejsce: (1) dokończ bieżący krok do spójnego stanu (GLB + pomiar + manifest + raporty + commit + push), (2) dopisz wpis do `AUDYT-WIZUALNY.md` §8, (3) zaktualizuj w tym pliku „Następne kroki” i „Ostatnie commity”.
+- Nowy czat zaczyna od: „Kontynuuj Część 5 w repo G:\Lokalne Ai — przeczytaj STAN-PRAC.md” i od razu wie, co robić.
+
 ## Otwarte decyzje (czekają na użytkownika)
 - `auto`: 16 grup dekoracyjnych (listwy, klamki, etykiety, lusterka — cienkie płaszczyzny na blasze) — zostawić jako warstwy dekoracyjne czy łączyć z bryłą?
 
