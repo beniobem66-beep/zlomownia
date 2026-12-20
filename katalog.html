@@ -588,68 +588,218 @@ const M5 = {
   shardGray: new THREE.MeshStandardMaterial({ color: 0x6c7278, roughness: 0.5, metalness: 0.6, flatShading: true }),
 };
 
+/* ── TELEWIZOR CRT (wzorzec jakości) — tekstury rysowane lokalnie ── */
+function tvScreenTex() {
+  // ekran 4:3: kolorowe pasy testowe + analogowe zakłócenia, scanlines, winieta kineskopu i odbicie szkła
+  const W = 640, H = 480, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const bars = ['#c8c8c8', '#c8c800', '#00c8c8', '#00c800', '#c800c8', '#c80000', '#0000c8'];
+  const bw = W / 7;
+  bars.forEach((col, i) => { g.fillStyle = col; g.fillRect(i * bw, 0, bw + 1, H * 0.66); });
+  const mid = ['#0000c8', '#131313', '#c800c8', '#131313', '#00c8c8', '#131313', '#c8c8c8'];
+  mid.forEach((col, i) => { g.fillStyle = col; g.fillRect(i * bw, H * 0.66, bw + 1, H * 0.09); });
+  // dolne pole: -I, biel, +Q, czerń, PLUGE
+  g.fillStyle = '#00214c'; g.fillRect(0, H * 0.75, W * 0.20, H * 0.25);
+  g.fillStyle = '#ffffff'; g.fillRect(W * 0.20, H * 0.75, W * 0.20, H * 0.25);
+  g.fillStyle = '#32006a'; g.fillRect(W * 0.40, H * 0.75, W * 0.20, H * 0.25);
+  g.fillStyle = '#101010'; g.fillRect(W * 0.60, H * 0.75, W * 0.20, H * 0.25);
+  g.fillStyle = '#080808'; g.fillRect(W * 0.80, H * 0.75, W * 0.065, H * 0.25);
+  g.fillStyle = '#1e1e1e'; g.fillRect(W * 0.865, H * 0.75, W * 0.065, H * 0.25);
+  g.fillStyle = '#f2f2f2'; g.fillRect(W * 0.93, H * 0.75, W * 0.07, H * 0.25);
+  // siatka kalibracyjna i okrąg testowy
+  g.strokeStyle = 'rgba(0,0,0,0.20)'; g.lineWidth = 1;
+  for (let x = 0; x <= W; x += bw / 2) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H * 0.75); g.stroke(); }
+  for (let y = 0; y <= H * 0.75; y += H * 0.0825) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 3; g.beginPath(); g.arc(W / 2, H * 0.37, H * 0.24, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 2; g.beginPath(); g.arc(W / 2, H * 0.37, H * 0.24 + 3, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.moveTo(W / 2 - H * 0.27, H * 0.37); g.lineTo(W / 2 + H * 0.27, H * 0.37); g.moveTo(W / 2, H * 0.37 - H * 0.27); g.lineTo(W / 2, H * 0.37 + H * 0.27); g.stroke();
+  // napisy stacji (OSD)
+  g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(18, 20, 236, 40);
+  g.fillStyle = '#f4f1e4'; g.font = 'bold 24px monospace'; g.fillText('AV-1  KANAŁ 03', 28, 48);
+  g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(18, H - 58, 302, 34);
+  g.fillStyle = '#ffe14a'; g.font = 'bold 20px monospace'; g.fillText('ZŁOMOWNIA TV  •  14:32', 28, H - 34);
+  // śnieg analogowy
+  for (let i = 0; i < 2600; i++) { const a = Math.random() * 0.16; g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,' + a + ')' : 'rgba(0,0,0,' + a + ')'; g.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 2, 1); }
+  // pasmo zakłóceń i poziome smugi (słaby sygnał)
+  g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(0, H * 0.30, W, 10);
+  g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(0, H * 0.31 + 4, W, 5);
+  for (let i = 0; i < 40; i++) { const y = Math.random() * H; g.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.08) + ')'; g.fillRect(Math.random() * W, y, 30 + Math.random() * 120, 1); }
+  // scanlines CRT
+  g.fillStyle = 'rgba(0,0,0,0.20)'; for (let y = 0; y < H; y += 3) g.fillRect(0, y, W, 1);
+  // winieta kineskopu
+  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.80);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(0.75, 'rgba(0,0,0,0.14)'); vg.addColorStop(1, 'rgba(0,0,0,0.62)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  // odbicie szkła (delikatna ukośna smuga)
+  g.save(); g.globalAlpha = 0.10; g.fillStyle = '#eaf6ff';
+  g.beginPath(); g.moveTo(W * 0.08, 0); g.lineTo(W * 0.26, 0); g.lineTo(W * 0.08, H * 0.62); g.lineTo(0, H * 0.62); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(W * 0.34, 0); g.lineTo(W * 0.40, 0); g.lineTo(W * 0.20, H * 0.72); g.lineTo(W * 0.16, H * 0.72); g.closePath(); g.fill();
+  g.restore();
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+}
+function tvGlowTex() {
+  // miękka poświata wokół kineskopu (przezroczysty środek, jaśniejszy pierścień przy krawędzi)
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(190,220,255,0.16)'); gr.addColorStop(0.58, 'rgba(190,220,255,0.20)'); gr.addColorStop(0.78, 'rgba(160,205,255,0.42)'); gr.addColorStop(0.91, 'rgba(120,175,255,0.12)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+function tvShellTex(tint) {
+  // stary, używany plastik: zdjęcie zużytego plastiku CC0 × kolor + zabrudzenia, przetarcia i zarysowania
+  return photoTex('lib/tex/plastic-worn.jpg', { size: 512, fallback: tint, filter: 'blur(3px) brightness(1.02) contrast(0.9) saturate(0.22)', after: (g, s) => {
+    g.globalCompositeOperation = 'multiply'; g.fillStyle = tint; g.fillRect(0, 0, s, s);
+    g.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 26; i++) { const x = Math.random() * s, y = Math.random() * s, r = s * (0.03 + Math.random() * 0.10); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(40,30,16,' + (0.10 + Math.random() * 0.14) + ')'); gr.addColorStop(1, 'rgba(40,30,16,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); }
+    for (let i = 0; i < 26; i++) { const x = Math.random() * s, y = Math.random() * s, a = Math.random() * 6.3, L = s * (0.02 + Math.random() * 0.12); g.strokeStyle = 'rgba(235,228,210,' + (0.05 + Math.random() * 0.10) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }
+    for (let i = 0; i < 14; i++) { const x = Math.random() * s, y = Math.random() * s, a = Math.random() * 6.3, L = s * (0.04 + Math.random() * 0.14); g.strokeStyle = 'rgba(25,18,10,' + (0.12 + Math.random() * 0.14) + ')'; g.lineWidth = 1 + Math.random() * 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }
+  } });
+}
+function tvGrilleTex() {
+  // kratka głośnika: ciemna blacha (zdjęcie CC0) + rzędy podłużnych szczelin
+  return photoTex('lib/tex/metal-plate.jpg', { size: 256, fallback: '#3a3936', filter: 'brightness(0.55) contrast(1.05) saturate(0.4)', after: (g, s) => {
+    g.fillStyle = 'rgba(26,25,23,0.62)'; g.fillRect(0, 0, s, s);
+    for (let r = 0; r < 14; r++) for (let cx = 0; cx < 2; cx++) {
+      const y = s * 0.06 + r * s * 0.064, x = s * (0.10 + cx * 0.42), w = s * 0.38, h = s * 0.032;
+      g.fillStyle = '#14120f'; g.beginPath(); g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,240,210,0.10)'; g.fillRect(x + 2, y + h, w - 4, 1.5);
+    }
+  } });
+}
+function tvRearTex() {
+  // tył kineskopu: matowy, przykurzony plastik (miękkie plamy, zabrudzenia, zarysowania) — bez drobnego ziarna (brak mory)
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#787062'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 46; i++) { const x = Math.random() * 256, y = Math.random() * 256, r = 14 + Math.random() * 42; const gr = g.createRadialGradient(x, y, 0, x, y, r); const dark = Math.random() < 0.6; gr.addColorStop(0, dark ? 'rgba(30,24,16,' + (0.06 + Math.random() * 0.10) + ')' : 'rgba(200,190,165,' + (0.05 + Math.random() * 0.07) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); }
+  for (let i = 0; i < 18; i++) { const x = Math.random() * 256, y = Math.random() * 256, a = Math.random() * 6.3, L = 6 + Math.random() * 34; g.strokeStyle = i % 2 ? 'rgba(220,210,190,' + (0.08 + Math.random() * 0.10) + ')' : 'rgba(25,18,10,' + (0.12 + Math.random() * 0.14) + ')'; g.lineWidth = 1 + (i % 2 ? 0.4 : Math.random() * 1.0); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+function tvLabelTex() {
+  // tabliczka z tyłu obudowy (model, napięcie, numer seryjny, ostrzeżenie)
+  const c = document.createElement('canvas'); c.width = 256; c.height = 144; const g = c.getContext('2d');
+  g.fillStyle = '#d9d2bd'; g.fillRect(0, 0, 256, 144);
+  g.strokeStyle = '#3c372c'; g.lineWidth = 3; g.strokeRect(4, 4, 248, 136);
+  g.fillStyle = '#26231c'; g.font = 'bold 22px monospace'; g.fillText('AV-1  •  KINESKOP', 14, 32);
+  g.font = '12px monospace';
+  g.fillText('ZŁOMOWNIA ZAKŁADY ELEKTRONICZNE', 14, 54);
+  g.fillText('220 V ~  50 Hz   55 W', 14, 74);
+  g.fillText('NR SERYJNY 317/04/1987', 14, 94);
+  g.fillText('UWAGA: NIE OTWIERAĆ', 14, 114);
+  g.fillText('WYSOKIE NAPIĘCIE', 14, 130);
+  g.fillStyle = '#b23a2a'; g.beginPath(); g.moveTo(226, 70); g.lineTo(246, 104); g.lineTo(206, 104); g.closePath(); g.fill();
+  g.fillStyle = '#f3eee0'; g.font = 'bold 20px monospace'; g.fillText('!', 222, 100);
+  for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(60,45,25,' + (Math.random() * 0.18) + ')'; g.fillRect(Math.random() * 256, Math.random() * 144, 2 + Math.random() * 10, 1 + Math.random() * 3); }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+
 const NEW_DEFS = {
   tv: { name: 'Telewizor', build(g) {
-      // nóżki
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(0.05, 0.034, 0.12, 12, M2.chrome, sx * 0.42, 0.06, sz * 0.13, g);
-      // drewniany cokół
-      const plinth = extrudeRR(1.06, 0.15, 0.035, 0.30, 0.018, M2.wood);
-      plinth.position.set(0, 0.195, 0); g.add(plinth);
-      // obudowa z zaokrąglonymi krawędziami
-      const cab = new THREE.Group(); cab.position.set(0, 0.69, 0); g.add(cab);
-      cab.add(extrudeRR(1.14, 0.80, 0.09, 0.40, 0.035, M2.shell, 3));
-      // tył kineskopu
-      const rear = extrudeRR(0.72, 0.56, 0.07, 0.12, 0.025, M2.shell);
-      rear.position.set(-0.08, 0.02, -0.27); cab.add(rear);
-      box(0.34, 0.30, 0.06, M2.bezel, -0.08, 0.02, -0.35, cab);
-      // ramka ekranu
-      const frame = extrudeFrame(0.78, 0.60, 0.085, 0.66, 0.48, 0.07, 0.024, 0.012, M2.bezel);
-      frame.position.set(-0.13, 0.015, 0.245); cab.add(frame);
-      // wybrzuszony ekran CRT
-      const scr = curvedPanel(0.665, 0.485, 0.06, 28, 20, M2.crt);
-      scr.position.set(-0.13, 0.015, 0.226); cab.add(scr);
-      // głośnik (siatka)
-      const grPlate = extrudeRR(0.21, 0.27, 0.035, 0.01, 0.006, M2.bezel);
-      grPlate.position.set(0.40, 0.16, 0.243); cab.add(grPlate);
-      const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.23), M2.grille);
-      gr.position.set(0.40, 0.16, 0.256); cab.add(gr);
-      // gałki
-      for (const kx of [0.345, 0.455]) {
-        cyl(0.048, 0.048, 0.02, 20, M2.chrome, kx, -0.09, 0.250, cab, Math.PI / 2, 0);
-        cyl(0.038, 0.042, 0.035, 18, M2.knob, kx, -0.09, 0.266, cab, Math.PI / 2, 0);
-        box(0.008, 0.026, 0.006, M2.strip, kx, -0.09 + 0.018, 0.286, cab);
+      // STARY TELEWIZOR CRT „AV-1” (64 × 48 cm, z anteną ok. 105 cm, głębokość ok. 37 cm) — bez przewodu zasilającego
+      const mShell = new THREE.MeshStandardMaterial({ map: tvShellTex('#a89e88'), roughness: 0.58, metalness: 0.05 });
+      const mRear = new THREE.MeshStandardMaterial({ map: tvRearTex(), roughness: 0.64, metalness: 0.06 });
+      const mBezel = new THREE.MeshStandardMaterial({ map: tvShellTex('#3b3833'), roughness: 0.52, metalness: 0.10 });
+      const mPanel = new THREE.MeshStandardMaterial({ map: tvShellTex('#4a463f'), roughness: 0.55, metalness: 0.08 });
+      const mButton = new THREE.MeshStandardMaterial({ map: tvShellTex('#cfc6ae'), roughness: 0.46, metalness: 0.06 });
+      const mKnob = new THREE.MeshStandardMaterial({ color: 0x1c1b19, roughness: 0.42, metalness: 0.25 });
+      const mChrome = new THREE.MeshStandardMaterial({ color: 0x9a9fa3, roughness: 0.30, metalness: 0.88 });
+      const mBrushed = new THREE.MeshStandardMaterial({ color: 0x84898c, roughness: 0.38, metalness: 0.82 });
+      const mDark = new THREE.MeshStandardMaterial({ color: 0x151412, roughness: 0.85, metalness: 0.10 });
+      const mRubber = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.95, metalness: 0.0 });
+      const scrMap = tvScreenTex();
+      const mScreen = new THREE.MeshStandardMaterial({ map: scrMap, emissive: 0xffffff, emissiveMap: scrMap, emissiveIntensity: 0.62, roughness: 0.14, metalness: 0.12 });
+      const mGlow = new THREE.MeshBasicMaterial({ map: tvGlowTex(), transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+      const mGrille = new THREE.MeshStandardMaterial({ map: tvGrilleTex(), roughness: 0.60, metalness: 0.45 });
+      // nóżki: stożkowe, z gumową stopką i chromowanym pierścieniem
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+        const fx = sx * 0.235, fz = sz * 0.085 - 0.02;
+        cyl(0.022, 0.030, 0.050, 16, mDark, fx, 0.033, fz, g);
+        cyl(0.030, 0.030, 0.008, 16, mChrome, fx, 0.060, fz, g);
+        cyl(0.024, 0.024, 0.010, 16, mRubber, fx, 0.005, fz, g);
       }
-      // przyciski
-      for (let i = 0; i < 4; i++) box(0.046, 0.028, 0.018, M2.btn, 0.322 + i * 0.052, -0.20, 0.240, cab);
-      // dioda i tabliczka
-      cyl(0.012, 0.012, 0.03, 10, M2.led, 0.325, -0.30, 0.24, cab, Math.PI / 2, 0);
-      box(0.12, 0.032, 0.01, M2.strip, 0.435, -0.30, 0.238, cab);
-      // szczeliny wentylacyjne na górze
-      for (let i = 0; i < 5; i++) box(0.44, 0.014, 0.024, M2.bezel, 0.02, 0.432, -0.12 + i * 0.055, cab);
-      // listwa ozdobna na dole przodu
-      box(0.98, 0.018, 0.014, M2.strip, -0.02, -0.385, 0.238, cab);
-      // naklejka
-      const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.062), M2.label);
-      lab.position.set(-0.08, -0.34, 0.238); lab.rotation.z = -0.03; cab.add(lab);
-      // antena (teleskopowa, V)
-      cyl(0.055, 0.07, 0.05, 14, M2.bezel, 0, 1.14, -0.11, g);
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 8), M2.bezel);
-      dome.position.set(0, 1.165, -0.11); g.add(dome);
+      // obudowa: zaokrąglona bryła z pożółkłego plastiku (64 × 48 cm, głębokość 20 cm + tył kineskopu)
+      const cab = extrudeRR(0.64, 0.44, 0.045, 0.16, 0.018, mShell, 4);
+      cab.position.set(0, 0.30, -0.03); g.add(cab);
+      // pionowe żebro na bokach obudowy (nie płaska bryła)
+      for (const sx of [-1, 1]) { const rib = extrudeRR(0.012, 0.24, 0.006, 0.08, 0.005, mRear, 2); rib.position.set(sx * 0.337, 0.255, -0.03); g.add(rib); }
+      // szczeliny wentylacyjne na bokach (nad żebrem)
+      for (const sx of [-1, 1]) for (let i = 0; i < 5; i++) box(0.004, 0.008, 0.075, mDark, sx * 0.339, 0.485 - i * 0.018, -0.035, g);
+      // tył kineskopu: zwężający się kaptur (loft z zaokrąglonych przekrojów)
+      function ringRR(w, h, r, seg) {
+        const pts = [], q = Math.PI / 2, corners = [[w - r, h - r, 0], [-(w - r), h - r, q], [-(w - r), -(h - r), Math.PI], [w - r, -(h - r), 1.5 * Math.PI]];
+        for (const [cx, cy, a0] of corners) for (let i = 0; i <= seg; i++) { const a = a0 + q * i / seg; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+        return pts;
+      }
+      const rst = [ { x: 0.000, w: 0.292, h: 0.196, r: 0.050 }, { x: 0.030, w: 0.282, h: 0.188, r: 0.048 }, { x: 0.060, w: 0.245, h: 0.160, r: 0.042 }, { x: 0.090, w: 0.175, h: 0.118, r: 0.032 }, { x: 0.112, w: 0.120, h: 0.088, r: 0.026 }, { x: 0.125, w: 0.100, h: 0.074, r: 0.022 } ];
+      const rear = loftMesh(rst, st => ringRR(st.w, st.h, st.r, 5), mRear, { caps: true });
+      // UV tyłu: stały obwód bazowy wzdłuż wszystkich przekrojów (brak skręcania/smug tekstury na zwężającym się kapturze)
+      {
+        const M = 24, ring0 = ringRR(rst[0].w, rst[0].h, rst[0].r, 5), v0 = [0];
+        for (let k = 1; k < M; k++) v0.push(v0[k - 1] + Math.hypot(ring0[k][0] - ring0[k - 1][0], ring0[k][1] - ring0[k - 1][1]));
+        const uvA = rear.geometry.attributes.uv, vMax = v0[M - 1] + Math.hypot(ring0[0][0] - ring0[M - 1][0], ring0[0][1] - ring0[M - 1][1]);
+        for (let s = 0; s < rst.length; s++) for (let k = 0; k < M; k++) uvA.setXY(s * M + k, rst[s].x / 0.125, v0[k] / vMax);
+        uvA.needsUpdate = true;
+        // korekta UV czapek (płytka z tyłu): pełny obszar próbki, bez rozciągania do jednej kolumny
+        const cnt = uvA.count;
+        for (let i = rst.length * M; i < cnt; i++) uvA.setXY(i, 0.5, 0.5);
+        uvA.needsUpdate = true;
+      }
+      rear.rotation.y = Math.PI / 2; rear.position.set(0, 0.312, -0.118); g.add(rear);
+      // tabliczka znamionowa i śruby na tyle
+      const rlab = new THREE.Mesh(new THREE.PlaneGeometry(0.085, 0.048), new THREE.MeshStandardMaterial({ map: tvLabelTex(), roughness: 0.72, metalness: 0.0 }));
+      rlab.rotation.y = Math.PI; rlab.position.set(0.010, 0.330, -0.2445); g.add(rlab);
+      for (const sx of [-1, 1]) boltHead(g, sx * 0.062, 0.272, -0.2445, 0.007, 0.006, mChrome, 'z');
+      // szczeliny wentylacyjne na górze obudowy
+      for (let i = 0; i < 11; i++) box(0.010, 0.004, 0.15, mDark, -0.19 + i * 0.040, 0.5375, -0.035, g);
+      // ramka ekranu (ciemny plastik, wystaje przed obudowę) + zagłębienie kineskopu
+      const frame = extrudeFrame(0.52, 0.40, 0.045, 0.465, 0.345, 0.030, 0.028, 0.010, mBezel);
+      frame.position.set(-0.045, 0.325, 0.080); g.add(frame);
+      // wybrzuszony kineskop 4:3 z obrazem (pasy testowe) — krawędzie schowane pod ramką
+      const scr = curvedPanel(0.467, 0.35, 0.030, 32, 24, mScreen);
+      scr.position.set(-0.045, 0.325, 0.076); g.add(scr);
+      // delikatna poświata ekranu (halo wokół kineskopu, additive)
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.43), mGlow);
+      glow.position.set(-0.045, 0.325, 0.112); glow.renderOrder = 6; g.add(glow);
+      // panel sterowania po prawej: ciemniejsza płyta, kratka głośnika, gałki, przyciski, dioda, gniazdo
+      const panel = extrudeRR(0.105, 0.40, 0.020, 0.012, 0.006, mPanel, 2);
+      panel.position.set(0.268, 0.325, 0.070); g.add(panel);
+      const grPlate = extrudeRR(0.088, 0.155, 0.012, 0.010, 0.004, mDark, 2);
+      grPlate.position.set(0.268, 0.415, 0.078); g.add(grPlate);
+      const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.076, 0.138), mGrille); gr.position.set(0.268, 0.415, 0.0878); g.add(gr);
+      // gałki: chromowany pierścień, radełkowana gałka, biały wskaźnik
+      function knob(x, y, angle) {
+        cyl(0.0235, 0.0235, 0.006, 24, mChrome, x, y, 0.086, g, Math.PI / 2, 0);
+        cyl(0.0150, 0.0150, 0.004, 20, mDark, x, y, 0.090, g, Math.PI / 2, 0);
+        cyl(0.0190, 0.0210, 0.026, 24, mKnob, x, y, 0.101, g, Math.PI / 2, 0);
+        for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; const rb = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.006, 0.022), mKnob); rb.position.set(x + Math.cos(a) * 0.0190, y + Math.sin(a) * 0.0190, 0.101); rb.rotation.z = a; g.add(rb); }
+        const ptr = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.013, 0.004), mButton); ptr.position.set(x + Math.sin(angle) * 0.008, y + Math.cos(angle) * 0.008, 0.1152); ptr.rotation.z = -angle; g.add(ptr);
+      }
+      knob(0.2455, 0.305, 0.5);
+      knob(0.2905, 0.305, -1.1);
+      // rząd przycisków pod gałkami (jasny plastik w ciemnym gnieździe)
+      box(0.094, 0.024, 0.004, mDark, 0.268, 0.252, 0.077, g);
+      for (const bx of [0.236, 0.268, 0.300]) { box(0.026, 0.014, 0.010, mButton, bx, 0.252, 0.081, g); box(0.016, 0.003, 0.004, mDark, bx, 0.2455, 0.082, g); }
+      // tabliczka z nazwą, dioda zasilania i gniazdo słuchawkowe
+      const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.020), new THREE.MeshStandardMaterial({ map: signTex('AV-1', 256, 72, '#e8e2d0', '#2b2824'), roughness: 0.5, metalness: 0.35 }));
+      badge.position.set(0.268, 0.212, 0.0825); g.add(badge);
+      cyl(0.0080, 0.0080, 0.005, 16, mChrome, 0.303, 0.180, 0.080, g, Math.PI / 2, 0);
+      cyl(0.0045, 0.0045, 0.005, 12, M2.led, 0.303, 0.180, 0.0825, g, Math.PI / 2, 0);
+      cyl(0.0075, 0.0075, 0.006, 16, mChrome, 0.233, 0.180, 0.080, g, Math.PI / 2, 0);
+      cyl(0.0042, 0.0042, 0.008, 12, mDark, 0.233, 0.180, 0.0805, g, Math.PI / 2, 0);
+      // dolna listwa z metalu szczotkowanego + śruby
+      box(0.60, 0.014, 0.010, mBrushed, 0, 0.100, 0.070, g);
+      for (const sx of [-1, 1]) boltHead(g, sx * 0.285, 0.100, 0.0755, 0.006, 0.006, mChrome, 'z');
+      // antena teleskopowa (V) na dachu: podstawa, przegub, stopnie teleskopu
+      const ax = -0.265, az = -0.045, ay = 0.538;
+      cyl(0.032, 0.038, 0.035, 18, mDark, ax, ay + 0.014, az, g);
+      cyl(0.026, 0.030, 0.010, 18, mChrome, ax, ay + 0.036, az, g);
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 10), mDark); dome.position.set(ax, ay + 0.046, az); g.add(dome);
       for (const s of [-1, 1]) {
-        const rg = new THREE.Group(); rg.position.set(s * 0.04, 1.16, -0.11); rg.rotation.z = -s * 0.42; rg.rotation.x = -0.12; g.add(rg);
-        cyl(0.007, 0.013, 0.95, 8, M2.chrome, 0, 0.475, 0, rg);
-        cyl(0.016, 0.02, 0.28, 10, M2.bezel, 0, 0.14, 0, rg);
-        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), M2.chrome); tip.position.y = 0.955; rg.add(tip);
+        const rg = new THREE.Group(); rg.position.set(ax, ay + 0.050, az); rg.rotation.z = -s * 0.44; rg.rotation.x = -0.10; g.add(rg);
+        cyl(0.010, 0.012, 0.060, 12, mDark, 0, 0.030, 0, rg);
+        cyl(0.0075, 0.0090, 0.165, 12, mChrome, 0, 0.140, 0, rg);
+        cyl(0.0050, 0.0070, 0.150, 10, mChrome, 0, 0.297, 0, rg);
+        cyl(0.0030, 0.0048, 0.140, 10, mChrome, 0, 0.442, 0, rg);
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 10, 8), mChrome); tip.position.y = 0.515; rg.add(tip);
       }
-      // kabel zasilający
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0.34, 0.44, -0.24), new THREE.Vector3(0.42, 0.16, -0.38),
-        new THREE.Vector3(0.2, 0.03, -0.5), new THREE.Vector3(-0.18, 0.026, -0.48),
-        new THREE.Vector3(-0.48, 0.026, -0.28), new THREE.Vector3(-0.62, 0.03, -0.02),
-        new THREE.Vector3(-0.56, 0.03, 0.22)
-      ]);
-      g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 56, 0.018, 8, false), M2.rubber));
-      box(0.07, 0.045, 0.1, M2.rubber, -0.56, 0.035, 0.25, g);
   } },
   pralka: { name: 'Pralka', build(g) {
       // nóżki
@@ -2766,7 +2916,7 @@ const SETS = {
       }, labelY: 3.6 },
   ],
   nowe: [
-    { name: 'Telewizor', dims: 'Wymiary: ok. 59 × 59 cm, z anteną ok. 104 cm, głębokość ok. 35 cm.', build: g => NEW_DEFS.tv.build(g), rot: [0, 0.35, 0], scale: 0.52 },
+    { name: 'Telewizor', dims: 'Wymiary: ok. 64 × 48 cm (z anteną ok. 105 cm), głębokość ok. 37 cm. Stary CRT „AV-1”: wybrzuszony kineskop 4:3 (ok. 44 × 32 cm) z obrazem pasów testowych, osobne materiały obudowy, ramki, szkła i metalu. Bez przewodu zasilającego.', build: g => NEW_DEFS.tv.build(g), rot: [0, 0.35, 0] },
     { name: 'Pralka', dims: 'Wymiary: ok. 60 × 85 cm, głębokość ok. 56 cm (z wężami z tyłu ok. 70 cm).', build: g => NEW_DEFS.pralka.build(g) },
     { name: 'Lodówka', dims: 'Wymiary: ok. 60 × 170 cm, głębokość ok. 65 cm.', build: g => NEW_DEFS.lodowka.build(g) },
     { name: 'Kuchenka', dims: 'Wymiary: ok. 60 × 93 cm (z tylną ścianką ok. 107 cm), głębokość ok. 56 cm.', build: buildKuchenka },
