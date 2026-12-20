@@ -64,7 +64,42 @@
      "AV2_label_brand",
      "AV2_led_red",
      "AV2_metal_brushed"
-    ]
+    ],
+    "sha256": "066737d8a486d271ba3260bdafe87afd5531bb0d0f11582234d6aba45987ac36"
+   },
+   "alias": [
+    "telewizor-av2",
+    "telewizor-av1"
+   ],
+   "zrzuty": {
+    "id": "telewizor",
+    "nazwa": "Telewizor CRT AV-2",
+    "wersja": "AV-2",
+    "sha256": "066737d8a486d271ba3260bdafe87afd5531bb0d0f11582234d6aba45987ac36",
+    "data": "2026-12-20 15:21",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/telewizor/front.png",
+     "rear": "screenshots/telewizor/rear.png",
+     "left": "screenshots/telewizor/left.png",
+     "right": "screenshots/telewizor/right.png",
+     "top": "screenshots/telewizor/top.png",
+     "bottom": "screenshots/telewizor/bottom.png",
+     "front-45": "screenshots/telewizor/front-45.png",
+     "rear-45": "screenshots/telewizor/rear-45.png",
+     "left-45": "screenshots/telewizor/left-45.png",
+     "right-45": "screenshots/telewizor/right-45.png",
+     "details": "screenshots/telewizor/details.png",
+     "wireframe": "screenshots/telewizor/wireframe.png",
+     "normals": "screenshots/telewizor/normals.png",
+     "materials": "screenshots/telewizor/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=telewizor&view=galeria"
    }
   },
   {
@@ -89,7 +124,38 @@
     "tekstur": 5,
     "zewnetrzneTekstury": 0,
     "bajtow": 858960,
-    "materialy": []
+    "materialy": [],
+    "sha256": "e879cb3bb3d2395c30b4e254059061e1f97318c2e43f2e6616a12e18dcd4fe18"
+   },
+   "zrzuty": {
+    "id": "pralka",
+    "nazwa": "Pralka",
+    "wersja": "v1",
+    "sha256": "e879cb3bb3d2395c30b4e254059061e1f97318c2e43f2e6616a12e18dcd4fe18",
+    "data": "2026-12-20 15:21",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/pralka/front.png",
+     "rear": "screenshots/pralka/rear.png",
+     "left": "screenshots/pralka/left.png",
+     "right": "screenshots/pralka/right.png",
+     "top": "screenshots/pralka/top.png",
+     "bottom": "screenshots/pralka/bottom.png",
+     "front-45": "screenshots/pralka/front-45.png",
+     "rear-45": "screenshots/pralka/rear-45.png",
+     "left-45": "screenshots/pralka/left-45.png",
+     "right-45": "screenshots/pralka/right-45.png",
+     "details": "screenshots/pralka/details.png",
+     "wireframe": "screenshots/pralka/wireframe.png",
+     "normals": "screenshots/pralka/normals.png",
+     "materials": "screenshots/pralka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=pralka&view=galeria"
    }
   },
   {
@@ -114,7 +180,38 @@
     "tekstur": 3,
     "zewnetrzneTekstury": 0,
     "bajtow": 696440,
-    "materialy": []
+    "materialy": [],
+    "sha256": "c352d4dd9c399b64933127e775f6a05e82146c133f0fa8c88709ee3598964e53"
+   },
+   "zrzuty": {
+    "id": "lodowka",
+    "nazwa": "Lodówka",
+    "wersja": "v1",
+    "sha256": "c352d4dd9c399b64933127e775f6a05e82146c133f0fa8c88709ee3598964e53",
+    "data": "2026-12-20 15:21",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/lodowka/front.png",
+     "rear": "screenshots/lodowka/rear.png",
+     "left": "screenshots/lodowka/left.png",
+     "right": "screenshots/lodowka/right.png",
+     "top": "screenshots/lodowka/top.png",
+     "bottom": "screenshots/lodowka/bottom.png",
+     "front-45": "screenshots/lodowka/front-45.png",
+     "rear-45": "screenshots/lodowka/rear-45.png",
+     "left-45": "screenshots/lodowka/left-45.png",
+     "right-45": "screenshots/lodowka/right-45.png",
+     "details": "screenshots/lodowka/details.png",
+     "wireframe": "screenshots/lodowka/wireframe.png",
+     "normals": "screenshots/lodowka/normals.png",
+     "materials": "screenshots/lodowka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=lodowka&view=galeria"
    }
   },
   {
@@ -139,7 +236,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 584084,
-    "materialy": []
+    "materialy": [],
+    "sha256": "7a2b7b33932a717e8a55e2eb1ddab97f66105742b4eae700969f2daed4463795"
+   },
+   "zrzuty": {
+    "id": "kuchenka",
+    "nazwa": "Kuchenka",
+    "wersja": "v1",
+    "sha256": "7a2b7b33932a717e8a55e2eb1ddab97f66105742b4eae700969f2daed4463795",
+    "data": "2026-12-20 15:21",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/kuchenka/front.png",
+     "rear": "screenshots/kuchenka/rear.png",
+     "left": "screenshots/kuchenka/left.png",
+     "right": "screenshots/kuchenka/right.png",
+     "top": "screenshots/kuchenka/top.png",
+     "bottom": "screenshots/kuchenka/bottom.png",
+     "front-45": "screenshots/kuchenka/front-45.png",
+     "rear-45": "screenshots/kuchenka/rear-45.png",
+     "left-45": "screenshots/kuchenka/left-45.png",
+     "right-45": "screenshots/kuchenka/right-45.png",
+     "details": "screenshots/kuchenka/details.png",
+     "wireframe": "screenshots/kuchenka/wireframe.png",
+     "normals": "screenshots/kuchenka/normals.png",
+     "materials": "screenshots/kuchenka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=kuchenka&view=galeria"
    }
   },
   {
@@ -164,7 +292,38 @@
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
     "bajtow": 642200,
-    "materialy": []
+    "materialy": [],
+    "sha256": "9af2d993e186fa20cea7beae12f86acdb44616503dbe26a26375e265c9b27e6e"
+   },
+   "zrzuty": {
+    "id": "beczka",
+    "nazwa": "Beczka",
+    "wersja": "v1",
+    "sha256": "9af2d993e186fa20cea7beae12f86acdb44616503dbe26a26375e265c9b27e6e",
+    "data": "2026-12-20 15:21",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/beczka/front.png",
+     "rear": "screenshots/beczka/rear.png",
+     "left": "screenshots/beczka/left.png",
+     "right": "screenshots/beczka/right.png",
+     "top": "screenshots/beczka/top.png",
+     "bottom": "screenshots/beczka/bottom.png",
+     "front-45": "screenshots/beczka/front-45.png",
+     "rear-45": "screenshots/beczka/rear-45.png",
+     "left-45": "screenshots/beczka/left-45.png",
+     "right-45": "screenshots/beczka/right-45.png",
+     "details": "screenshots/beczka/details.png",
+     "wireframe": "screenshots/beczka/wireframe.png",
+     "normals": "screenshots/beczka/normals.png",
+     "materials": "screenshots/beczka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=beczka&view=galeria"
    }
   },
   {
@@ -189,7 +348,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 713848,
-    "materialy": []
+    "materialy": [],
+    "sha256": "76318d5a7d2782ed3e18225d5593527495e245642cefefc11d22a1f560d1b32d"
+   },
+   "zrzuty": {
+    "id": "skrzynia",
+    "nazwa": "Skrzynia",
+    "wersja": "v1",
+    "sha256": "76318d5a7d2782ed3e18225d5593527495e245642cefefc11d22a1f560d1b32d",
+    "data": "2026-12-20 15:35",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/skrzynia/front.png",
+     "rear": "screenshots/skrzynia/rear.png",
+     "left": "screenshots/skrzynia/left.png",
+     "right": "screenshots/skrzynia/right.png",
+     "top": "screenshots/skrzynia/top.png",
+     "bottom": "screenshots/skrzynia/bottom.png",
+     "front-45": "screenshots/skrzynia/front-45.png",
+     "rear-45": "screenshots/skrzynia/rear-45.png",
+     "left-45": "screenshots/skrzynia/left-45.png",
+     "right-45": "screenshots/skrzynia/right-45.png",
+     "details": "screenshots/skrzynia/details.png",
+     "wireframe": "screenshots/skrzynia/wireframe.png",
+     "normals": "screenshots/skrzynia/normals.png",
+     "materials": "screenshots/skrzynia/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=skrzynia&view=galeria"
    }
   },
   {
@@ -218,7 +408,38 @@
     "tekstur": 4,
     "zewnetrzneTekstury": 0,
     "bajtow": 799396,
-    "materialy": []
+    "materialy": [],
+    "sha256": "4c7e191da5b6b5f1444a989fb9aeb235a7b64a8ada3c14a191371ee6d66665c5"
+   },
+   "zrzuty": {
+    "id": "komputer",
+    "nazwa": "Stary komputer",
+    "wersja": "v1",
+    "sha256": "4c7e191da5b6b5f1444a989fb9aeb235a7b64a8ada3c14a191371ee6d66665c5",
+    "data": "2026-12-20 15:21",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/komputer/front.png",
+     "rear": "screenshots/komputer/rear.png",
+     "left": "screenshots/komputer/left.png",
+     "right": "screenshots/komputer/right.png",
+     "top": "screenshots/komputer/top.png",
+     "bottom": "screenshots/komputer/bottom.png",
+     "front-45": "screenshots/komputer/front-45.png",
+     "rear-45": "screenshots/komputer/rear-45.png",
+     "left-45": "screenshots/komputer/left-45.png",
+     "right-45": "screenshots/komputer/right-45.png",
+     "details": "screenshots/komputer/details.png",
+     "wireframe": "screenshots/komputer/wireframe.png",
+     "normals": "screenshots/komputer/normals.png",
+     "materials": "screenshots/komputer/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=komputer&view=galeria"
    }
   },
   {
@@ -243,7 +464,38 @@
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
     "bajtow": 1330908,
-    "materialy": []
+    "materialy": [],
+    "sha256": "29d4809d6fa95fd3476a533205425b638186797defaf1fcaf58a05014467f676"
+   },
+   "zrzuty": {
+    "id": "transformator",
+    "nazwa": "Transformator",
+    "wersja": "v1",
+    "sha256": "29d4809d6fa95fd3476a533205425b638186797defaf1fcaf58a05014467f676",
+    "data": "2026-12-20 15:22",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/transformator/front.png",
+     "rear": "screenshots/transformator/rear.png",
+     "left": "screenshots/transformator/left.png",
+     "right": "screenshots/transformator/right.png",
+     "top": "screenshots/transformator/top.png",
+     "bottom": "screenshots/transformator/bottom.png",
+     "front-45": "screenshots/transformator/front-45.png",
+     "rear-45": "screenshots/transformator/rear-45.png",
+     "left-45": "screenshots/transformator/left-45.png",
+     "right-45": "screenshots/transformator/right-45.png",
+     "details": "screenshots/transformator/details.png",
+     "wireframe": "screenshots/transformator/wireframe.png",
+     "normals": "screenshots/transformator/normals.png",
+     "materials": "screenshots/transformator/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=transformator&view=galeria"
    }
   },
   {
@@ -268,7 +520,38 @@
     "tekstur": 5,
     "zewnetrzneTekstury": 0,
     "bajtow": 1644252,
-    "materialy": []
+    "materialy": [],
+    "sha256": "6e67b4407fc78ca5113c2f6541d6580af14cc33600deb04158133d0a8daada14"
+   },
+   "zrzuty": {
+    "id": "auto",
+    "nazwa": "Wrak auta",
+    "wersja": "v1",
+    "sha256": "6e67b4407fc78ca5113c2f6541d6580af14cc33600deb04158133d0a8daada14",
+    "data": "2026-12-20 15:22",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/auto/front.png",
+     "rear": "screenshots/auto/rear.png",
+     "left": "screenshots/auto/left.png",
+     "right": "screenshots/auto/right.png",
+     "top": "screenshots/auto/top.png",
+     "bottom": "screenshots/auto/bottom.png",
+     "front-45": "screenshots/auto/front-45.png",
+     "rear-45": "screenshots/auto/rear-45.png",
+     "left-45": "screenshots/auto/left-45.png",
+     "right-45": "screenshots/auto/right-45.png",
+     "details": "screenshots/auto/details.png",
+     "wireframe": "screenshots/auto/wireframe.png",
+     "normals": "screenshots/auto/normals.png",
+     "materials": "screenshots/auto/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=auto&view=galeria"
    }
   },
   {
@@ -293,7 +576,38 @@
     "tekstur": 4,
     "zewnetrzneTekstury": 0,
     "bajtow": 3921620,
-    "materialy": []
+    "materialy": [],
+    "sha256": "efc2ab962e0c6481265cb1e21eed25eaca1646456f1e6d192eefdc15fbd027d0"
+   },
+   "zrzuty": {
+    "id": "czolg",
+    "nazwa": "Czołg",
+    "wersja": "v1",
+    "sha256": "efc2ab962e0c6481265cb1e21eed25eaca1646456f1e6d192eefdc15fbd027d0",
+    "data": "2026-12-20 15:22",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/czolg/front.png",
+     "rear": "screenshots/czolg/rear.png",
+     "left": "screenshots/czolg/left.png",
+     "right": "screenshots/czolg/right.png",
+     "top": "screenshots/czolg/top.png",
+     "bottom": "screenshots/czolg/bottom.png",
+     "front-45": "screenshots/czolg/front-45.png",
+     "rear-45": "screenshots/czolg/rear-45.png",
+     "left-45": "screenshots/czolg/left-45.png",
+     "right-45": "screenshots/czolg/right-45.png",
+     "details": "screenshots/czolg/details.png",
+     "wireframe": "screenshots/czolg/wireframe.png",
+     "normals": "screenshots/czolg/normals.png",
+     "materials": "screenshots/czolg/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=czolg&view=galeria"
    }
   },
   {
@@ -318,7 +632,38 @@
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
     "bajtow": 703928,
-    "materialy": []
+    "materialy": [],
+    "sha256": "adbf52c30c4d607c6e0af9192202be88388952e368668ac891fe7d047a5cd957"
+   },
+   "zrzuty": {
+    "id": "kontener-rdzawy",
+    "nazwa": "Kontener — rdzawy",
+    "wersja": "v1",
+    "sha256": "adbf52c30c4d607c6e0af9192202be88388952e368668ac891fe7d047a5cd957",
+    "data": "2026-12-20 15:22",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/kontener-rdzawy/front.png",
+     "rear": "screenshots/kontener-rdzawy/rear.png",
+     "left": "screenshots/kontener-rdzawy/left.png",
+     "right": "screenshots/kontener-rdzawy/right.png",
+     "top": "screenshots/kontener-rdzawy/top.png",
+     "bottom": "screenshots/kontener-rdzawy/bottom.png",
+     "front-45": "screenshots/kontener-rdzawy/front-45.png",
+     "rear-45": "screenshots/kontener-rdzawy/rear-45.png",
+     "left-45": "screenshots/kontener-rdzawy/left-45.png",
+     "right-45": "screenshots/kontener-rdzawy/right-45.png",
+     "details": "screenshots/kontener-rdzawy/details.png",
+     "wireframe": "screenshots/kontener-rdzawy/wireframe.png",
+     "normals": "screenshots/kontener-rdzawy/normals.png",
+     "materials": "screenshots/kontener-rdzawy/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=kontener-rdzawy&view=galeria"
    }
   },
   {
@@ -343,7 +688,38 @@
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
     "bajtow": 707920,
-    "materialy": []
+    "materialy": [],
+    "sha256": "ddf604776e092502d81df203d178a743747e6bd29d78b014929e715c515161d2"
+   },
+   "zrzuty": {
+    "id": "kontener-niebieski",
+    "nazwa": "Kontener — niebieski",
+    "wersja": "v1",
+    "sha256": "ddf604776e092502d81df203d178a743747e6bd29d78b014929e715c515161d2",
+    "data": "2026-12-20 15:22",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/kontener-niebieski/front.png",
+     "rear": "screenshots/kontener-niebieski/rear.png",
+     "left": "screenshots/kontener-niebieski/left.png",
+     "right": "screenshots/kontener-niebieski/right.png",
+     "top": "screenshots/kontener-niebieski/top.png",
+     "bottom": "screenshots/kontener-niebieski/bottom.png",
+     "front-45": "screenshots/kontener-niebieski/front-45.png",
+     "rear-45": "screenshots/kontener-niebieski/rear-45.png",
+     "left-45": "screenshots/kontener-niebieski/left-45.png",
+     "right-45": "screenshots/kontener-niebieski/right-45.png",
+     "details": "screenshots/kontener-niebieski/details.png",
+     "wireframe": "screenshots/kontener-niebieski/wireframe.png",
+     "normals": "screenshots/kontener-niebieski/normals.png",
+     "materials": "screenshots/kontener-niebieski/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=kontener-niebieski&view=galeria"
    }
   },
   {
@@ -368,7 +744,38 @@
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
     "bajtow": 709472,
-    "materialy": []
+    "materialy": [],
+    "sha256": "4655e5441ea7e1c30e670cdf59c41f07de16b6bd62e1677ffe63489321018d74"
+   },
+   "zrzuty": {
+    "id": "kontener-zielony",
+    "nazwa": "Kontener — zielony",
+    "wersja": "v1",
+    "sha256": "4655e5441ea7e1c30e670cdf59c41f07de16b6bd62e1677ffe63489321018d74",
+    "data": "2026-12-20 15:23",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/kontener-zielony/front.png",
+     "rear": "screenshots/kontener-zielony/rear.png",
+     "left": "screenshots/kontener-zielony/left.png",
+     "right": "screenshots/kontener-zielony/right.png",
+     "top": "screenshots/kontener-zielony/top.png",
+     "bottom": "screenshots/kontener-zielony/bottom.png",
+     "front-45": "screenshots/kontener-zielony/front-45.png",
+     "rear-45": "screenshots/kontener-zielony/rear-45.png",
+     "left-45": "screenshots/kontener-zielony/left-45.png",
+     "right-45": "screenshots/kontener-zielony/right-45.png",
+     "details": "screenshots/kontener-zielony/details.png",
+     "wireframe": "screenshots/kontener-zielony/wireframe.png",
+     "normals": "screenshots/kontener-zielony/normals.png",
+     "materials": "screenshots/kontener-zielony/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=kontener-zielony&view=galeria"
    }
   },
   {
@@ -393,7 +800,38 @@
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
     "bajtow": 709720,
-    "materialy": []
+    "materialy": [],
+    "sha256": "a1281ec7b0cabee8f8d339213dfb370db8501378ac19ba182df0c6d1dbc14605"
+   },
+   "zrzuty": {
+    "id": "kontener-zolty",
+    "nazwa": "Kontener — żółty",
+    "wersja": "v1",
+    "sha256": "a1281ec7b0cabee8f8d339213dfb370db8501378ac19ba182df0c6d1dbc14605",
+    "data": "2026-12-20 15:23",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/kontener-zolty/front.png",
+     "rear": "screenshots/kontener-zolty/rear.png",
+     "left": "screenshots/kontener-zolty/left.png",
+     "right": "screenshots/kontener-zolty/right.png",
+     "top": "screenshots/kontener-zolty/top.png",
+     "bottom": "screenshots/kontener-zolty/bottom.png",
+     "front-45": "screenshots/kontener-zolty/front-45.png",
+     "rear-45": "screenshots/kontener-zolty/rear-45.png",
+     "left-45": "screenshots/kontener-zolty/left-45.png",
+     "right-45": "screenshots/kontener-zolty/right-45.png",
+     "details": "screenshots/kontener-zolty/details.png",
+     "wireframe": "screenshots/kontener-zolty/wireframe.png",
+     "normals": "screenshots/kontener-zolty/normals.png",
+     "materials": "screenshots/kontener-zolty/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=kontener-zolty&view=galeria"
    }
   },
   {
@@ -418,7 +856,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 316816,
-    "materialy": []
+    "materialy": [],
+    "sha256": "61ffddb8fc0600d0e89681c89443a9dd71887436bfef4b5fc260442f38288f6e"
+   },
+   "zrzuty": {
+    "id": "reaktor",
+    "nazwa": "Rdzeń reaktora",
+    "wersja": "v1",
+    "sha256": "61ffddb8fc0600d0e89681c89443a9dd71887436bfef4b5fc260442f38288f6e",
+    "data": "2026-12-20 15:35",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/reaktor/front.png",
+     "rear": "screenshots/reaktor/rear.png",
+     "left": "screenshots/reaktor/left.png",
+     "right": "screenshots/reaktor/right.png",
+     "top": "screenshots/reaktor/top.png",
+     "bottom": "screenshots/reaktor/bottom.png",
+     "front-45": "screenshots/reaktor/front-45.png",
+     "rear-45": "screenshots/reaktor/rear-45.png",
+     "left-45": "screenshots/reaktor/left-45.png",
+     "right-45": "screenshots/reaktor/right-45.png",
+     "details": "screenshots/reaktor/details.png",
+     "wireframe": "screenshots/reaktor/wireframe.png",
+     "normals": "screenshots/reaktor/normals.png",
+     "materials": "screenshots/reaktor/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=reaktor&view=galeria"
    }
   },
   {
@@ -446,7 +915,38 @@
     "tekstur": 10,
     "zewnetrzneTekstury": 0,
     "bajtow": 2197908,
-    "materialy": []
+    "materialy": [],
+    "sha256": "3841478f5d6c7827458428bcf8a0e5421cf381609f4f16081a970ba9cf6e147a"
+   },
+   "zrzuty": {
+    "id": "prasa",
+    "nazwa": "Prasa",
+    "wersja": "v1",
+    "sha256": "3841478f5d6c7827458428bcf8a0e5421cf381609f4f16081a970ba9cf6e147a",
+    "data": "2026-12-20 15:23",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/prasa/front.png",
+     "rear": "screenshots/prasa/rear.png",
+     "left": "screenshots/prasa/left.png",
+     "right": "screenshots/prasa/right.png",
+     "top": "screenshots/prasa/top.png",
+     "bottom": "screenshots/prasa/bottom.png",
+     "front-45": "screenshots/prasa/front-45.png",
+     "rear-45": "screenshots/prasa/rear-45.png",
+     "left-45": "screenshots/prasa/left-45.png",
+     "right-45": "screenshots/prasa/right-45.png",
+     "details": "screenshots/prasa/details.png",
+     "wireframe": "screenshots/prasa/wireframe.png",
+     "normals": "screenshots/prasa/normals.png",
+     "materials": "screenshots/prasa/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=prasa&view=galeria"
    }
   },
   {
@@ -471,7 +971,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 885732,
-    "materialy": []
+    "materialy": [],
+    "sha256": "4772d27da199ad90c047ee6f15b50ba4bafc8138ed1d95391f1d0adb88390b5d"
+   },
+   "zrzuty": {
+    "id": "wieza",
+    "nazwa": "Wieża z blokami",
+    "wersja": "v1",
+    "sha256": "4772d27da199ad90c047ee6f15b50ba4bafc8138ed1d95391f1d0adb88390b5d",
+    "data": "2026-12-20 15:24",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/wieza/front.png",
+     "rear": "screenshots/wieza/rear.png",
+     "left": "screenshots/wieza/left.png",
+     "right": "screenshots/wieza/right.png",
+     "top": "screenshots/wieza/top.png",
+     "bottom": "screenshots/wieza/bottom.png",
+     "front-45": "screenshots/wieza/front-45.png",
+     "rear-45": "screenshots/wieza/rear-45.png",
+     "left-45": "screenshots/wieza/left-45.png",
+     "right-45": "screenshots/wieza/right-45.png",
+     "details": "screenshots/wieza/details.png",
+     "wireframe": "screenshots/wieza/wireframe.png",
+     "normals": "screenshots/wieza/normals.png",
+     "materials": "screenshots/wieza/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=wieza&view=galeria"
    }
   },
   {
@@ -499,7 +1030,38 @@
     "tekstur": 8,
     "zewnetrzneTekstury": 0,
     "bajtow": 2155756,
-    "materialy": []
+    "materialy": [],
+    "sha256": "43d2f58beb92fe258dbd90209756ed9e7374985764c7904738bb03a083ed7d82"
+   },
+   "zrzuty": {
+    "id": "terminal",
+    "nazwa": "Terminal ZŁOM OS",
+    "wersja": "v1",
+    "sha256": "43d2f58beb92fe258dbd90209756ed9e7374985764c7904738bb03a083ed7d82",
+    "data": "2026-12-20 15:24",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/terminal/front.png",
+     "rear": "screenshots/terminal/rear.png",
+     "left": "screenshots/terminal/left.png",
+     "right": "screenshots/terminal/right.png",
+     "top": "screenshots/terminal/top.png",
+     "bottom": "screenshots/terminal/bottom.png",
+     "front-45": "screenshots/terminal/front-45.png",
+     "rear-45": "screenshots/terminal/rear-45.png",
+     "left-45": "screenshots/terminal/left-45.png",
+     "right-45": "screenshots/terminal/right-45.png",
+     "details": "screenshots/terminal/details.png",
+     "wireframe": "screenshots/terminal/wireframe.png",
+     "normals": "screenshots/terminal/normals.png",
+     "materials": "screenshots/terminal/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=terminal&view=galeria"
    }
   },
   {
@@ -514,7 +1076,7 @@
    "skalaPodgladu": 1,
    "status": "oczekuje",
    "wPracach": false,
-   "wnetrze": false,
+   "wnetrze": true,
    "interakcje": [],
    "animacje": [
     "ogien"
@@ -526,7 +1088,39 @@
     "tekstur": 14,
     "zewnetrzneTekstury": 0,
     "bajtow": 1494328,
-    "materialy": []
+    "materialy": [],
+    "sha256": "5a40d9dc49a90bcebac782986391feda7145b37f12db59b93dd27dfa217920cb"
+   },
+   "wnetrzeOpis": "wnętrze beczki: popiół, żar i węgliki (normalnie zasłonięte płomieniami i iskrami)",
+   "wnetrzeUkryj": "additive",
+   "zrzuty": {
+    "id": "plonaca-beczka",
+    "nazwa": "Płonąca beczka",
+    "wersja": "v1",
+    "sha256": "5a40d9dc49a90bcebac782986391feda7145b37f12db59b93dd27dfa217920cb",
+    "data": "2026-12-20 15:24",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/plonaca-beczka/front.png",
+     "rear": "screenshots/plonaca-beczka/rear.png",
+     "left": "screenshots/plonaca-beczka/left.png",
+     "right": "screenshots/plonaca-beczka/right.png",
+     "top": "screenshots/plonaca-beczka/top.png",
+     "bottom": "screenshots/plonaca-beczka/bottom.png",
+     "front-45": "screenshots/plonaca-beczka/front-45.png",
+     "rear-45": "screenshots/plonaca-beczka/rear-45.png",
+     "left-45": "screenshots/plonaca-beczka/left-45.png",
+     "right-45": "screenshots/plonaca-beczka/right-45.png",
+     "details": "screenshots/plonaca-beczka/details.png",
+     "wireframe": "screenshots/plonaca-beczka/wireframe.png",
+     "normals": "screenshots/plonaca-beczka/normals.png",
+     "materials": "screenshots/plonaca-beczka/materials.png",
+     "interior": "screenshots/plonaca-beczka/interior.png"
+    },
+    "niedostepne": {},
+    "bledy": [],
+    "galeria": "models-lab.html#id=plonaca-beczka&view=galeria"
    }
   },
   {
@@ -553,7 +1147,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 739980,
-    "materialy": []
+    "materialy": [],
+    "sha256": "b6ea7daf0b448e3142bd8da9bfa8c22971a1162a719d7ffa9ab45799f14b54e0"
+   },
+   "zrzuty": {
+    "id": "dron",
+    "nazwa": "Dron",
+    "wersja": "v1",
+    "sha256": "b6ea7daf0b448e3142bd8da9bfa8c22971a1162a719d7ffa9ab45799f14b54e0",
+    "data": "2026-12-20 15:24",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/dron/front.png",
+     "rear": "screenshots/dron/rear.png",
+     "left": "screenshots/dron/left.png",
+     "right": "screenshots/dron/right.png",
+     "top": "screenshots/dron/top.png",
+     "bottom": "screenshots/dron/bottom.png",
+     "front-45": "screenshots/dron/front-45.png",
+     "rear-45": "screenshots/dron/rear-45.png",
+     "left-45": "screenshots/dron/left-45.png",
+     "right-45": "screenshots/dron/right-45.png",
+     "details": "screenshots/dron/details.png",
+     "wireframe": "screenshots/dron/wireframe.png",
+     "normals": "screenshots/dron/normals.png",
+     "materials": "screenshots/dron/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=dron&view=galeria"
    }
   },
   {
@@ -580,7 +1205,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 296624,
-    "materialy": []
+    "materialy": [],
+    "sha256": "44fa016216889220a3c233d06649f0ef74074fa41ba23220c3b7f9e4fad18202"
+   },
+   "zrzuty": {
+    "id": "ramie-kop3r",
+    "nazwa": "Ramię robota KOP-3R",
+    "wersja": "v1",
+    "sha256": "44fa016216889220a3c233d06649f0ef74074fa41ba23220c3b7f9e4fad18202",
+    "data": "2026-12-20 15:25",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ramie-kop3r/front.png",
+     "rear": "screenshots/ramie-kop3r/rear.png",
+     "left": "screenshots/ramie-kop3r/left.png",
+     "right": "screenshots/ramie-kop3r/right.png",
+     "top": "screenshots/ramie-kop3r/top.png",
+     "bottom": "screenshots/ramie-kop3r/bottom.png",
+     "front-45": "screenshots/ramie-kop3r/front-45.png",
+     "rear-45": "screenshots/ramie-kop3r/rear-45.png",
+     "left-45": "screenshots/ramie-kop3r/left-45.png",
+     "right-45": "screenshots/ramie-kop3r/right-45.png",
+     "details": "screenshots/ramie-kop3r/details.png",
+     "wireframe": "screenshots/ramie-kop3r/wireframe.png",
+     "normals": "screenshots/ramie-kop3r/normals.png",
+     "materials": "screenshots/ramie-kop3r/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ramie-kop3r&view=galeria"
    }
   },
   {
@@ -605,7 +1261,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 625852,
-    "materialy": []
+    "materialy": [],
+    "sha256": "c134bd54e4684046b9c288f4d6d77e5dc5fa13630ca90bf5c692a2b23414fb85"
+   },
+   "zrzuty": {
+    "id": "blok-wiezy",
+    "nazwa": "Blok wieży",
+    "wersja": "v1",
+    "sha256": "c134bd54e4684046b9c288f4d6d77e5dc5fa13630ca90bf5c692a2b23414fb85",
+    "data": "2026-12-20 15:25",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/blok-wiezy/front.png",
+     "rear": "screenshots/blok-wiezy/rear.png",
+     "left": "screenshots/blok-wiezy/left.png",
+     "right": "screenshots/blok-wiezy/right.png",
+     "top": "screenshots/blok-wiezy/top.png",
+     "bottom": "screenshots/blok-wiezy/bottom.png",
+     "front-45": "screenshots/blok-wiezy/front-45.png",
+     "rear-45": "screenshots/blok-wiezy/rear-45.png",
+     "left-45": "screenshots/blok-wiezy/left-45.png",
+     "right-45": "screenshots/blok-wiezy/right-45.png",
+     "details": "screenshots/blok-wiezy/details.png",
+     "wireframe": "screenshots/blok-wiezy/wireframe.png",
+     "normals": "screenshots/blok-wiezy/normals.png",
+     "materials": "screenshots/blok-wiezy/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=blok-wiezy&view=galeria"
    }
   },
   {
@@ -630,7 +1317,38 @@
     "tekstur": 3,
     "zewnetrzneTekstury": 0,
     "bajtow": 1384068,
-    "materialy": []
+    "materialy": [],
+    "sha256": "92cac5c0da7fd4b04a82d888f44d6e7e333bad8f7c0ea75fab1c5e672c448cd0"
+   },
+   "zrzuty": {
+    "id": "zlom",
+    "nazwa": "Kawałek złomu",
+    "wersja": "v1",
+    "sha256": "92cac5c0da7fd4b04a82d888f44d6e7e333bad8f7c0ea75fab1c5e672c448cd0",
+    "data": "2026-12-20 15:25",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/zlom/front.png",
+     "rear": "screenshots/zlom/rear.png",
+     "left": "screenshots/zlom/left.png",
+     "right": "screenshots/zlom/right.png",
+     "top": "screenshots/zlom/top.png",
+     "bottom": "screenshots/zlom/bottom.png",
+     "front-45": "screenshots/zlom/front-45.png",
+     "rear-45": "screenshots/zlom/rear-45.png",
+     "left-45": "screenshots/zlom/left-45.png",
+     "right-45": "screenshots/zlom/right-45.png",
+     "details": "screenshots/zlom/details.png",
+     "wireframe": "screenshots/zlom/wireframe.png",
+     "normals": "screenshots/zlom/normals.png",
+     "materials": "screenshots/zlom/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=zlom&view=galeria"
    }
   },
   {
@@ -655,7 +1373,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 24808,
-    "materialy": []
+    "materialy": [],
+    "sha256": "6d34ac3bc9595ee81ca6b472d79dda0fb790240629b3d3965cb4d55f2c8ed293"
+   },
+   "zrzuty": {
+    "id": "odlamek",
+    "nazwa": "Odłamek",
+    "wersja": "v1",
+    "sha256": "6d34ac3bc9595ee81ca6b472d79dda0fb790240629b3d3965cb4d55f2c8ed293",
+    "data": "2026-12-20 15:25",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/odlamek/front.png",
+     "rear": "screenshots/odlamek/rear.png",
+     "left": "screenshots/odlamek/left.png",
+     "right": "screenshots/odlamek/right.png",
+     "top": "screenshots/odlamek/top.png",
+     "bottom": "screenshots/odlamek/bottom.png",
+     "front-45": "screenshots/odlamek/front-45.png",
+     "rear-45": "screenshots/odlamek/rear-45.png",
+     "left-45": "screenshots/odlamek/left-45.png",
+     "right-45": "screenshots/odlamek/right-45.png",
+     "details": "screenshots/odlamek/details.png",
+     "wireframe": "screenshots/odlamek/wireframe.png",
+     "normals": "screenshots/odlamek/normals.png",
+     "materials": "screenshots/odlamek/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=odlamek&view=galeria"
    }
   },
   {
@@ -680,7 +1429,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 211728,
-    "materialy": []
+    "materialy": [],
+    "sha256": "f48889c86ea6b22bd79a4936c68b57c770dad2f9e30c0e7c393219aafcb2b511"
+   },
+   "zrzuty": {
+    "id": "pendrive",
+    "nazwa": "Pendrive (waluta Ƶ)",
+    "wersja": "v1",
+    "sha256": "f48889c86ea6b22bd79a4936c68b57c770dad2f9e30c0e7c393219aafcb2b511",
+    "data": "2026-12-20 15:26",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/pendrive/front.png",
+     "rear": "screenshots/pendrive/rear.png",
+     "left": "screenshots/pendrive/left.png",
+     "right": "screenshots/pendrive/right.png",
+     "top": "screenshots/pendrive/top.png",
+     "bottom": "screenshots/pendrive/bottom.png",
+     "front-45": "screenshots/pendrive/front-45.png",
+     "rear-45": "screenshots/pendrive/rear-45.png",
+     "left-45": "screenshots/pendrive/left-45.png",
+     "right-45": "screenshots/pendrive/right-45.png",
+     "details": "screenshots/pendrive/details.png",
+     "wireframe": "screenshots/pendrive/wireframe.png",
+     "normals": "screenshots/pendrive/normals.png",
+     "materials": "screenshots/pendrive/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=pendrive&view=galeria"
    }
   },
   {
@@ -705,7 +1485,38 @@
     "tekstur": 13,
     "zewnetrzneTekstury": 0,
     "bajtow": 6913772,
-    "materialy": []
+    "materialy": [],
+    "sha256": "f0d94b65dfe2da028d4d8e6bbc47e41bcb3ce5a176e91060a0a9deda4b303ee1"
+   },
+   "zrzuty": {
+    "id": "stanowisko-komputer",
+    "nazwa": "Stanowisko komputerowe z hubem USB",
+    "wersja": "v1",
+    "sha256": "f0d94b65dfe2da028d4d8e6bbc47e41bcb3ce5a176e91060a0a9deda4b303ee1",
+    "data": "2026-12-20 15:26",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stanowisko-komputer/front.png",
+     "rear": "screenshots/stanowisko-komputer/rear.png",
+     "left": "screenshots/stanowisko-komputer/left.png",
+     "right": "screenshots/stanowisko-komputer/right.png",
+     "top": "screenshots/stanowisko-komputer/top.png",
+     "bottom": "screenshots/stanowisko-komputer/bottom.png",
+     "front-45": "screenshots/stanowisko-komputer/front-45.png",
+     "rear-45": "screenshots/stanowisko-komputer/rear-45.png",
+     "left-45": "screenshots/stanowisko-komputer/left-45.png",
+     "right-45": "screenshots/stanowisko-komputer/right-45.png",
+     "details": "screenshots/stanowisko-komputer/details.png",
+     "wireframe": "screenshots/stanowisko-komputer/wireframe.png",
+     "normals": "screenshots/stanowisko-komputer/normals.png",
+     "materials": "screenshots/stanowisko-komputer/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stanowisko-komputer&view=galeria"
    }
   },
   {
@@ -730,7 +1541,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 11696,
-    "materialy": []
+    "materialy": [],
+    "sha256": "ba3f5ead2f1c6cd1d5915d683d46d0bee49d034d37b87df0331b8e4654b8ed80"
+   },
+   "zrzuty": {
+    "id": "stary-telewizor",
+    "nazwa": "Telewizor (stara wersja)",
+    "wersja": "stara",
+    "sha256": "ba3f5ead2f1c6cd1d5915d683d46d0bee49d034d37b87df0331b8e4654b8ed80",
+    "data": "2026-12-20 15:26",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-telewizor/front.png",
+     "rear": "screenshots/stary-telewizor/rear.png",
+     "left": "screenshots/stary-telewizor/left.png",
+     "right": "screenshots/stary-telewizor/right.png",
+     "top": "screenshots/stary-telewizor/top.png",
+     "bottom": "screenshots/stary-telewizor/bottom.png",
+     "front-45": "screenshots/stary-telewizor/front-45.png",
+     "rear-45": "screenshots/stary-telewizor/rear-45.png",
+     "left-45": "screenshots/stary-telewizor/left-45.png",
+     "right-45": "screenshots/stary-telewizor/right-45.png",
+     "details": "screenshots/stary-telewizor/details.png",
+     "wireframe": "screenshots/stary-telewizor/wireframe.png",
+     "normals": "screenshots/stary-telewizor/normals.png",
+     "materials": "screenshots/stary-telewizor/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-telewizor&view=galeria"
    }
   },
   {
@@ -755,7 +1597,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 18192,
-    "materialy": []
+    "materialy": [],
+    "sha256": "c6ce7ed6b95b8c9c46c1272d2caee3f1db5f0f8598d6b2455f50dcf054314a86"
+   },
+   "zrzuty": {
+    "id": "stary-pralka",
+    "nazwa": "Pralka (stara wersja)",
+    "wersja": "stara",
+    "sha256": "c6ce7ed6b95b8c9c46c1272d2caee3f1db5f0f8598d6b2455f50dcf054314a86",
+    "data": "2026-12-20 15:26",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-pralka/front.png",
+     "rear": "screenshots/stary-pralka/rear.png",
+     "left": "screenshots/stary-pralka/left.png",
+     "right": "screenshots/stary-pralka/right.png",
+     "top": "screenshots/stary-pralka/top.png",
+     "bottom": "screenshots/stary-pralka/bottom.png",
+     "front-45": "screenshots/stary-pralka/front-45.png",
+     "rear-45": "screenshots/stary-pralka/rear-45.png",
+     "left-45": "screenshots/stary-pralka/left-45.png",
+     "right-45": "screenshots/stary-pralka/right-45.png",
+     "details": "screenshots/stary-pralka/details.png",
+     "wireframe": "screenshots/stary-pralka/wireframe.png",
+     "normals": "screenshots/stary-pralka/normals.png",
+     "materials": "screenshots/stary-pralka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-pralka&view=galeria"
    }
   },
   {
@@ -780,7 +1653,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 13412,
-    "materialy": []
+    "materialy": [],
+    "sha256": "9593f03595b2a218e53da566535c1d5bd72a43a3e06a228eeb8cbe2f5e59ef70"
+   },
+   "zrzuty": {
+    "id": "stary-lodowka",
+    "nazwa": "Lodówka (stara wersja)",
+    "wersja": "stara",
+    "sha256": "9593f03595b2a218e53da566535c1d5bd72a43a3e06a228eeb8cbe2f5e59ef70",
+    "data": "2026-12-20 15:27",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-lodowka/front.png",
+     "rear": "screenshots/stary-lodowka/rear.png",
+     "left": "screenshots/stary-lodowka/left.png",
+     "right": "screenshots/stary-lodowka/right.png",
+     "top": "screenshots/stary-lodowka/top.png",
+     "bottom": "screenshots/stary-lodowka/bottom.png",
+     "front-45": "screenshots/stary-lodowka/front-45.png",
+     "rear-45": "screenshots/stary-lodowka/rear-45.png",
+     "left-45": "screenshots/stary-lodowka/left-45.png",
+     "right-45": "screenshots/stary-lodowka/right-45.png",
+     "details": "screenshots/stary-lodowka/details.png",
+     "wireframe": "screenshots/stary-lodowka/wireframe.png",
+     "normals": "screenshots/stary-lodowka/normals.png",
+     "materials": "screenshots/stary-lodowka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-lodowka&view=galeria"
    }
   },
   {
@@ -805,7 +1709,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 19792,
-    "materialy": []
+    "materialy": [],
+    "sha256": "d335d959d1d78741b9b0dc9dc770be59a24943ddc37a269597ff2aaf43f8be7f"
+   },
+   "zrzuty": {
+    "id": "stary-kuchenka",
+    "nazwa": "Kuchenka (stara wersja)",
+    "wersja": "stara",
+    "sha256": "d335d959d1d78741b9b0dc9dc770be59a24943ddc37a269597ff2aaf43f8be7f",
+    "data": "2026-12-20 15:27",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-kuchenka/front.png",
+     "rear": "screenshots/stary-kuchenka/rear.png",
+     "left": "screenshots/stary-kuchenka/left.png",
+     "right": "screenshots/stary-kuchenka/right.png",
+     "top": "screenshots/stary-kuchenka/top.png",
+     "bottom": "screenshots/stary-kuchenka/bottom.png",
+     "front-45": "screenshots/stary-kuchenka/front-45.png",
+     "rear-45": "screenshots/stary-kuchenka/rear-45.png",
+     "left-45": "screenshots/stary-kuchenka/left-45.png",
+     "right-45": "screenshots/stary-kuchenka/right-45.png",
+     "details": "screenshots/stary-kuchenka/details.png",
+     "wireframe": "screenshots/stary-kuchenka/wireframe.png",
+     "normals": "screenshots/stary-kuchenka/normals.png",
+     "materials": "screenshots/stary-kuchenka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-kuchenka&view=galeria"
    }
   },
   {
@@ -830,7 +1765,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 15320,
-    "materialy": []
+    "materialy": [],
+    "sha256": "36e0662e5c5e6441cd14b87590e3e529b3448e3b1202bede2c7162d117e22326"
+   },
+   "zrzuty": {
+    "id": "stary-beczka",
+    "nazwa": "Beczka (stara wersja)",
+    "wersja": "stara",
+    "sha256": "36e0662e5c5e6441cd14b87590e3e529b3448e3b1202bede2c7162d117e22326",
+    "data": "2026-12-20 15:27",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-beczka/front.png",
+     "rear": "screenshots/stary-beczka/rear.png",
+     "left": "screenshots/stary-beczka/left.png",
+     "right": "screenshots/stary-beczka/right.png",
+     "top": "screenshots/stary-beczka/top.png",
+     "bottom": "screenshots/stary-beczka/bottom.png",
+     "front-45": "screenshots/stary-beczka/front-45.png",
+     "rear-45": "screenshots/stary-beczka/rear-45.png",
+     "left-45": "screenshots/stary-beczka/left-45.png",
+     "right-45": "screenshots/stary-beczka/right-45.png",
+     "details": "screenshots/stary-beczka/details.png",
+     "wireframe": "screenshots/stary-beczka/wireframe.png",
+     "normals": "screenshots/stary-beczka/normals.png",
+     "materials": "screenshots/stary-beczka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-beczka&view=galeria"
    }
   },
   {
@@ -855,7 +1821,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 11584,
-    "materialy": []
+    "materialy": [],
+    "sha256": "55faa82aa55c03df42844c0dfd3db022af2396538aa22f0cfc582ac717fb5987"
+   },
+   "zrzuty": {
+    "id": "stary-skrzynia",
+    "nazwa": "Skrzynia (stara wersja)",
+    "wersja": "stara",
+    "sha256": "55faa82aa55c03df42844c0dfd3db022af2396538aa22f0cfc582ac717fb5987",
+    "data": "2026-12-20 15:27",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-skrzynia/front.png",
+     "rear": "screenshots/stary-skrzynia/rear.png",
+     "left": "screenshots/stary-skrzynia/left.png",
+     "right": "screenshots/stary-skrzynia/right.png",
+     "top": "screenshots/stary-skrzynia/top.png",
+     "bottom": "screenshots/stary-skrzynia/bottom.png",
+     "front-45": "screenshots/stary-skrzynia/front-45.png",
+     "rear-45": "screenshots/stary-skrzynia/rear-45.png",
+     "left-45": "screenshots/stary-skrzynia/left-45.png",
+     "right-45": "screenshots/stary-skrzynia/right-45.png",
+     "details": "screenshots/stary-skrzynia/details.png",
+     "wireframe": "screenshots/stary-skrzynia/wireframe.png",
+     "normals": "screenshots/stary-skrzynia/normals.png",
+     "materials": "screenshots/stary-skrzynia/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-skrzynia&view=galeria"
    }
   },
   {
@@ -880,7 +1877,38 @@
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
     "bajtow": 13556,
-    "materialy": []
+    "materialy": [],
+    "sha256": "09d69ef106a6d21c045b49740707781760d80b97a1c9488655e18854eb5608a3"
+   },
+   "zrzuty": {
+    "id": "stary-komputer",
+    "nazwa": "Stary komputer (stara wersja)",
+    "wersja": "stara",
+    "sha256": "09d69ef106a6d21c045b49740707781760d80b97a1c9488655e18854eb5608a3",
+    "data": "2026-12-20 15:28",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-komputer/front.png",
+     "rear": "screenshots/stary-komputer/rear.png",
+     "left": "screenshots/stary-komputer/left.png",
+     "right": "screenshots/stary-komputer/right.png",
+     "top": "screenshots/stary-komputer/top.png",
+     "bottom": "screenshots/stary-komputer/bottom.png",
+     "front-45": "screenshots/stary-komputer/front-45.png",
+     "rear-45": "screenshots/stary-komputer/rear-45.png",
+     "left-45": "screenshots/stary-komputer/left-45.png",
+     "right-45": "screenshots/stary-komputer/right-45.png",
+     "details": "screenshots/stary-komputer/details.png",
+     "wireframe": "screenshots/stary-komputer/wireframe.png",
+     "normals": "screenshots/stary-komputer/normals.png",
+     "materials": "screenshots/stary-komputer/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-komputer&view=galeria"
    }
   },
   {
@@ -905,7 +1933,38 @@
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
     "bajtow": 1174256,
-    "materialy": []
+    "materialy": [],
+    "sha256": "0bd950d7f67af1c0983ff552dfaac7ad49573fbdbf8589a9d9519c328e59869b"
+   },
+   "zrzuty": {
+    "id": "stary-transformator",
+    "nazwa": "Transformator (stara wersja)",
+    "wersja": "stara",
+    "sha256": "0bd950d7f67af1c0983ff552dfaac7ad49573fbdbf8589a9d9519c328e59869b",
+    "data": "2026-12-20 15:28",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-transformator/front.png",
+     "rear": "screenshots/stary-transformator/rear.png",
+     "left": "screenshots/stary-transformator/left.png",
+     "right": "screenshots/stary-transformator/right.png",
+     "top": "screenshots/stary-transformator/top.png",
+     "bottom": "screenshots/stary-transformator/bottom.png",
+     "front-45": "screenshots/stary-transformator/front-45.png",
+     "rear-45": "screenshots/stary-transformator/rear-45.png",
+     "left-45": "screenshots/stary-transformator/left-45.png",
+     "right-45": "screenshots/stary-transformator/right-45.png",
+     "details": "screenshots/stary-transformator/details.png",
+     "wireframe": "screenshots/stary-transformator/wireframe.png",
+     "normals": "screenshots/stary-transformator/normals.png",
+     "materials": "screenshots/stary-transformator/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-transformator&view=galeria"
    }
   },
   {
@@ -930,7 +1989,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 612716,
-    "materialy": []
+    "materialy": [],
+    "sha256": "768a641e1e49e2e9a8830b0eaf9ca4ba3f15838575e02c302d5e1f4a32279112"
+   },
+   "zrzuty": {
+    "id": "stary-auto",
+    "nazwa": "Wrak auta (stara wersja)",
+    "wersja": "stara",
+    "sha256": "768a641e1e49e2e9a8830b0eaf9ca4ba3f15838575e02c302d5e1f4a32279112",
+    "data": "2026-12-20 15:28",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-auto/front.png",
+     "rear": "screenshots/stary-auto/rear.png",
+     "left": "screenshots/stary-auto/left.png",
+     "right": "screenshots/stary-auto/right.png",
+     "top": "screenshots/stary-auto/top.png",
+     "bottom": "screenshots/stary-auto/bottom.png",
+     "front-45": "screenshots/stary-auto/front-45.png",
+     "rear-45": "screenshots/stary-auto/rear-45.png",
+     "left-45": "screenshots/stary-auto/left-45.png",
+     "right-45": "screenshots/stary-auto/right-45.png",
+     "details": "screenshots/stary-auto/details.png",
+     "wireframe": "screenshots/stary-auto/wireframe.png",
+     "normals": "screenshots/stary-auto/normals.png",
+     "materials": "screenshots/stary-auto/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-auto&view=galeria"
    }
   },
   {
@@ -955,7 +2045,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 619348,
-    "materialy": []
+    "materialy": [],
+    "sha256": "70acbe914e3a27e1120b70dc903c5005390628ebe59c34afa8da7b95a8399c65"
+   },
+   "zrzuty": {
+    "id": "stary-czolg",
+    "nazwa": "Czołg (stara wersja)",
+    "wersja": "stara",
+    "sha256": "70acbe914e3a27e1120b70dc903c5005390628ebe59c34afa8da7b95a8399c65",
+    "data": "2026-12-20 15:28",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-czolg/front.png",
+     "rear": "screenshots/stary-czolg/rear.png",
+     "left": "screenshots/stary-czolg/left.png",
+     "right": "screenshots/stary-czolg/right.png",
+     "top": "screenshots/stary-czolg/top.png",
+     "bottom": "screenshots/stary-czolg/bottom.png",
+     "front-45": "screenshots/stary-czolg/front-45.png",
+     "rear-45": "screenshots/stary-czolg/rear-45.png",
+     "left-45": "screenshots/stary-czolg/left-45.png",
+     "right-45": "screenshots/stary-czolg/right-45.png",
+     "details": "screenshots/stary-czolg/details.png",
+     "wireframe": "screenshots/stary-czolg/wireframe.png",
+     "normals": "screenshots/stary-czolg/normals.png",
+     "materials": "screenshots/stary-czolg/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-czolg&view=galeria"
    }
   },
   {
@@ -980,7 +2101,38 @@
     "tekstur": 4,
     "zewnetrzneTekstury": 0,
     "bajtow": 2350644,
-    "materialy": []
+    "materialy": [],
+    "sha256": "a817b4821faa0a8e1c8d6cf4df40361cf285825f5288a314e9dbad9a763028e3"
+   },
+   "zrzuty": {
+    "id": "stary-kontenery",
+    "nazwa": "Kontenery (stara wersja)",
+    "wersja": "stara",
+    "sha256": "a817b4821faa0a8e1c8d6cf4df40361cf285825f5288a314e9dbad9a763028e3",
+    "data": "2026-12-20 15:29",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-kontenery/front.png",
+     "rear": "screenshots/stary-kontenery/rear.png",
+     "left": "screenshots/stary-kontenery/left.png",
+     "right": "screenshots/stary-kontenery/right.png",
+     "top": "screenshots/stary-kontenery/top.png",
+     "bottom": "screenshots/stary-kontenery/bottom.png",
+     "front-45": "screenshots/stary-kontenery/front-45.png",
+     "rear-45": "screenshots/stary-kontenery/rear-45.png",
+     "left-45": "screenshots/stary-kontenery/left-45.png",
+     "right-45": "screenshots/stary-kontenery/right-45.png",
+     "details": "screenshots/stary-kontenery/details.png",
+     "wireframe": "screenshots/stary-kontenery/wireframe.png",
+     "normals": "screenshots/stary-kontenery/normals.png",
+     "materials": "screenshots/stary-kontenery/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-kontenery&view=galeria"
    }
   },
   {
@@ -1005,7 +2157,38 @@
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
     "bajtow": 607556,
-    "materialy": []
+    "materialy": [],
+    "sha256": "be6cc63d080e2db5c66b42a65181c94df76366a783b6c0d0daeb6efbd5500c7a"
+   },
+   "zrzuty": {
+    "id": "stary-reaktor",
+    "nazwa": "Rdzeń reaktora (stara wersja)",
+    "wersja": "stara",
+    "sha256": "be6cc63d080e2db5c66b42a65181c94df76366a783b6c0d0daeb6efbd5500c7a",
+    "data": "2026-12-20 15:29",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-reaktor/front.png",
+     "rear": "screenshots/stary-reaktor/rear.png",
+     "left": "screenshots/stary-reaktor/left.png",
+     "right": "screenshots/stary-reaktor/right.png",
+     "top": "screenshots/stary-reaktor/top.png",
+     "bottom": "screenshots/stary-reaktor/bottom.png",
+     "front-45": "screenshots/stary-reaktor/front-45.png",
+     "rear-45": "screenshots/stary-reaktor/rear-45.png",
+     "left-45": "screenshots/stary-reaktor/left-45.png",
+     "right-45": "screenshots/stary-reaktor/right-45.png",
+     "details": "screenshots/stary-reaktor/details.png",
+     "wireframe": "screenshots/stary-reaktor/wireframe.png",
+     "normals": "screenshots/stary-reaktor/normals.png",
+     "materials": "screenshots/stary-reaktor/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-reaktor&view=galeria"
    }
   }
  ]

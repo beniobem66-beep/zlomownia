@@ -85,6 +85,42 @@
   #loading { position: fixed; left: 50%; top: 54px; transform: translateX(-50%); background: #121417dd; border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; font-size: 12px; display: none; z-index: 30; }
   #lightgizmo-note { display: none; }
 
+  /* galeria zrzutów */
+  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+  .shot { position: relative; border: 1px solid #2f343b; border-radius: 6px; background: #15171a; cursor: pointer; overflow: hidden; }
+  .shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .shot span { display: block; font-size: 11px; padding: 2px 5px; color: #cfd5db; background: #1a1d21; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shot:hover { border-color: var(--acc); }
+  .shot.stale { outline: 2px dashed var(--warn); outline-offset: -2px; }
+  .shot.stale::after { content: 'NIEAKTUALNY'; position: absolute; top: 4px; right: 4px; font-size: 9px; background: #4a3a1f; border: 1px solid var(--warn); color: #ffe3ad; padding: 1px 4px; border-radius: 4px; }
+  .gal-none { grid-column: 1 / -1; font-size: 12px; color: var(--dim); padding: 8px 6px; border: 1px dashed #3a3f46; border-radius: 6px; }
+  .st-zrz-ok { color: #b6e3a6; } .st-zrz-stale { color: #ffd48a; } .st-zrz-brak { color: #9aa3ad; }
+  .copied { position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); background: #263a22; border: 1px solid var(--ok); color: #d8f5cc; padding: 5px 12px; border-radius: 6px; z-index: 60; display: none; }
+
+  /* lightbox */
+  #lb { position: fixed; inset: 0; z-index: 80; background: #0b0c0eef; display: none; align-items: center; justify-content: center; }
+  #lb.open { display: flex; }
+  .lbin { width: min(96vw, 1320px); max-height: 96vh; display: flex; flex-direction: column; gap: 6px; }
+  .lbimg { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: #15171a; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  #lb-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .lbimg button { position: absolute; top: 50%; transform: translateY(-50%); font-size: 20px; padding: 10px 12px; background: #121417cc; }
+  #lb-prev { left: 8px; } #lb-next { right: 8px; }
+  #lb-x { position: absolute; top: 10px; right: 12px; z-index: 2; font-size: 16px; background: #121417cc; }
+  .lbcap { font-size: 12.5px; color: #e6e1d3; padding: 0 4px; }
+  .lbcap b { color: #fff; }
+  .lbcap .dim { color: var(--dim); }
+  .lbbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 4px 4px; }
+  .lbbar a { color: var(--info); font-size: 12px; }
+
+  /* pasek generowania */
+  #genbar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 70; width: min(92vw, 720px); background: #14171af0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px 10px; display: none; }
+  #genbar.on { display: block; }
+  .gtxt { font-size: 12.5px; margin-bottom: 6px; }
+  .gprog { height: 8px; background: #262a30; border-radius: 5px; overflow: hidden; }
+  #gen-fill { height: 100%; width: 0; background: var(--acc); transition: width .15s; }
+  .gerr { font-size: 11.5px; color: #ffc7bd; margin-top: 5px; white-space: pre-wrap; max-height: 70px; overflow: auto; }
+  .gbtns { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+
   @media (max-width: 980px) {
     #library { width: 270px; }
     #panels { width: 290px; }
@@ -124,6 +160,27 @@
 </aside>
 
 <aside id="panels">
+  <section class="sec" data-sec="zdjecia" id="sec-zdjecia"><h3>Zdjęcia kontrolne</h3>
+    <div class="body">
+      <div id="gal-status" class="note">—</div>
+      <div class="row">
+        <button id="g-gen1" class="pri">GENERUJ ZRZUTY KONTROLNE</button>
+        <button id="g-genall">GENERUJ CAŁĄ BIBLIOTEKĘ</button>
+      </div>
+      <div class="row">
+        <button id="g-zip1">Pobierz ZIP modelu</button>
+        <button id="g-zipall">Pobierz ZIP biblioteki</button>
+      </div>
+      <div class="row">
+        <button id="g-lnk-model">Kopiuj link do modelu</button>
+        <button id="g-lnk-gal">Kopiuj link do galerii</button>
+        <button id="g-lnk-view">Kopiuj link do widoku</button>
+      </div>
+      <div id="gal-grid" class="gal"></div>
+      <div class="note">Pliki: <code>screenshots/&lt;id&gt;/&lt;widok&gt;.png</code> · 1280×960 · PNG. Kliknij zrzut, aby powiększyć.</div>
+    </div>
+  </section>
+
   <section class="sec" data-sec="kamera"><h3>Kamera i widoki</h3>
     <div class="body">
       <div class="row">
@@ -204,6 +261,30 @@
   </section>
 </aside>
 
+<div id="lb">
+  <div class="lbin">
+    <div class="lbimg">
+      <button id="lb-x" title="Zamknij">✕</button>
+      <button id="lb-prev" title="Poprzedni widok">◀</button>
+      <img id="lb-img" alt="zrzut kontrolny">
+      <button id="lb-next" title="Następny widok">▶</button>
+    </div>
+    <div class="lbcap" id="lb-cap"></div>
+    <div class="lbbar">
+      <button id="lb-copy">Kopiuj adres obrazu</button>
+      <button id="lb-viewlink">Kopiuj link do widoku</button>
+      <a id="lb-open" target="_blank" rel="noopener">Otwórz PNG w nowej karcie</a>
+      <button id="lb-close2">Zamknij</button>
+    </div>
+  </div>
+</div>
+<div id="genbar">
+  <div class="gtxt" id="gen-txt">—</div>
+  <div class="gprog"><div id="gen-fill"></div></div>
+  <div class="gerr" id="gen-err"></div>
+  <div class="gbtns"><button id="gen-cancel" style="display:none">Przerwij</button></div>
+</div>
+<div class="copied" id="copied">Skopiowano</div>
 <div id="hint">Plik: <a id="h-glb" href="#" target="_blank">—</a> • <a href="tv-zrzuty.html">zrzuty AV-2</a> • <a href="katalog.html?set=nowe">katalog</a> • <a href="./">gra</a></div>
 <div id="err"></div>
 <div id="loading"></div>
@@ -211,6 +292,7 @@
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
 <script src="lib/GLTFLoader.js"></script>
+<script src="lib/lab-zrzuty.js"></script>
 <script>
 (function () {
   'use strict';
@@ -586,7 +668,9 @@
   // ── ładowanie modelu ──
   var loader = new THREE.GLTFLoader();
   function updateHash(id) {
-    var h = '#id=' + encodeURIComponent(id);
+    // zachowaj parametr view z adresu (np. #id=telewizor-av2&view=front-45) — inaczej lightbox by się nie otworzył
+    var vm = /[#&]view=([^&]+)/.exec(location.hash);
+    var h = '#id=' + encodeURIComponent(id) + (vm ? '&view=' + vm[1] : '');
     if (location.hash !== h) history.replaceState(null, '', h);
   }
   function loadModel(meta) {
@@ -652,6 +736,7 @@
       });
       applyModes();
       hideLoading();
+      window.dispatchEvent(new CustomEvent('lab:modelloaded', { detail: { meta: meta } }));
     }, undefined, function (e) {
       if (token !== S.token) return;
       hideLoading();
@@ -699,7 +784,7 @@
       var p = $('#panels'); p.classList.toggle('hidden');
       $('#btn-panels').textContent = p.classList.contains('hidden') ? 'Panele ◂' : 'Panele ▸';
     });
-    document.querySelectorAll('.sec > h3').forEach(function (h) { h.addEventListener('click', function () { h.parentNode.classList.toggle('closed'); }); });
+    document.querySelectorAll('.sec > h3').forEach(function (h) { h.addEventListener('click', function () { if (h.parentNode.id === 'sec-zdjecia') return; h.parentNode.classList.toggle('closed'); }); });
     document.querySelectorAll('button[data-view]').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
     $('#c-reset').addEventListener('click', function () { S.modes.auto = false; applyModes(); fitCamera(); });
     $('#c-auto').addEventListener('click', function () { S.modes.auto = !S.modes.auto; applyModes(); });
@@ -727,16 +812,40 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
     window.addEventListener('hashchange', function () {
-      var id = idFromHash();
-      if (id && S.manifest && (!S.meta || S.meta.id !== id)) {
-        var m = S.manifest.modele.filter(function (x) { return x.id === id; })[0];
-        if (m) loadModel(m);
-      }
+      if (!S.manifest) return;
+      var raw = rawIdFromHash();
+      if (!raw) return;
+      var m = resolveId(raw);
+      if (!m) { showBadId(raw); return; }
+      if (!S.meta || S.meta.id !== m.id) loadModel(m);
     });
   }
-  function idFromHash() {
+  function rawIdFromHash() {
     var m = /[#&]id=([^&]+)/.exec(location.hash);
     return m ? decodeURIComponent(m[1]) : null;
+  }
+  function resolveId(raw) {
+    if (!raw || !S.manifest) return null;
+    var r = String(raw).toLowerCase();
+    var arr = S.manifest.modele;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].id.toLowerCase() === r) return arr[i];
+      var al = arr[i].alias || [];
+      for (var j = 0; j < al.length; j++) if (String(al[j]).toLowerCase() === r) return arr[i];
+    }
+    return null;
+  }
+  function idFromHash() {
+    var raw = rawIdFromHash();
+    if (!raw) return null;
+    var m = resolveId(raw);
+    return m ? m.id : null;
+  }
+  function showBadId(raw) {
+    var ids = S.manifest.modele.map(function (m) { return '<li><a href="#id=' + encodeURIComponent(m.id) + '">' + ESC(m.id) + '</a> — ' + ESC(m.nazwa) + '</li>'; }).join('');
+    showErr('Nie znaleziono modelu o ID „' + raw + '”. Wybierz właściwy model z listy poniżej lub z biblioteki po lewej.');
+    errEl.innerHTML = '<b>Nie znaleziono modelu o ID „' + ESC(raw) + '”.</b><div style="margin:6px 0;font-size:12px">Wybierz model z listy (linki otwierają laboratorium):</div>' +
+      '<div style="max-height:240px;overflow:auto;font-size:12px"><ul style="margin:0;padding-left:18px">' + ids + '</ul></div><br><button onclick="this.parentNode.style.display=\'none\'">Zamknij</button>';
   }
 
   // ── pętla ──
@@ -755,9 +864,16 @@
     bindUI();
     updateLight();
     renderList();
-    var id = idFromHash() || (man.modele.filter(function (m) { return m.id === 'telewizor'; })[0] || man.modele[0]).id;
-    var m = man.modele.filter(function (x) { return x.id === id; })[0] || man.modele[0];
-    loadModel(m);
+    var raw = rawIdFromHash();
+    if (raw) {
+      var resolved = resolveId(raw);
+      if (!resolved) { showBadId(raw); window.dispatchEvent(new CustomEvent('lab:manifest')); return; }
+      loadModel(resolved);
+    } else {
+      var m = man.modele.filter(function (x) { return x.id === 'telewizor'; })[0] || man.modele[0];
+      loadModel(m);
+    }
+    window.dispatchEvent(new CustomEvent('lab:manifest'));
   }
   fetch('models/biblioteka.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -768,8 +884,10 @@
   window.__lab = {
     get state() { return S; },
     get model() { return S.model; },
-    load: function (id) { var m = S.manifest.modele.filter(function (x) { return x.id === id; })[0]; if (m) loadModel(m); return !!m; },
-    setView: setView, updateLight: updateLight, applyModes: applyModes
+    load: function (id) { var m = resolveId(id); if (m) loadModel(m); return !!m; },
+    resolveId: resolveId, rawIdFromHash: rawIdFromHash,
+    setView: setView, updateLight: updateLight, applyModes: applyModes,
+    refreshList: renderList
   };
 })();
 </script>
