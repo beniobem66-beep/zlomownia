@@ -453,7 +453,7 @@ Nie może wystąpić sytuacja, w której nowy model jest już wykorzystywany prz
 
 ## D. Zawsze aktualna wersja modelu
 
-> **Status: 🟡 CZĘŚCIOWO** — laboratorium czyta GLB z manifestu, zrzuty mają wersjonowanie `?v=`, zmiana GLB (sha256) oznacza zrzuty jako nieaktualne (`update-manifest.mjs`). Miniatury odświeżone 2026-12-20 z aktualnych zrzutów `front-45` (`tools/mini-odswiez.mjs`, 26 modeli bieżących). Brakuje definicji w grze (gra używa starych modeli JUNK_DEFS).
+> **Status: ✅ ZROBIONE (2026-12-20)** — laboratorium czyta GLB z manifestu, zrzuty mają wersjonowanie `?v=`, zmiana GLB (sha256) oznacza zrzuty jako nieaktualne (`update-manifest.mjs`). Miniatury odświeżone z aktualnych zrzutów `front-45` (`tools/mini-odswiez.mjs`, 26 modeli bieżących). Gra (`index.html`) ładuje te same GLB co katalog i laboratorium (Część 9I).
 
 Laboratorium ma korzystać z aktualnego zatwierdzonego pliku GLB.
 
@@ -621,7 +621,9 @@ Nie dodawaj bezsensownych interakcji tam, gdzie nie mają zastosowania.
 
 ## I. Zgodność interakcji z grą
 
-> **Status: 🟡 CZĘŚCIOWO** — laboratorium używa tych samych GLB i manifestu co katalog; gra używa jeszcze starych modeli. Funkcje testowe w labie muszą być oznaczone jako demonstracja, jeśli nie ma ich w grze.
+> **Status: ✅ ZROBIONE w zakresie modeli (2026-12-20)** — laboratorium, katalog i gra używają tych samych GLB z `models/`. Gra (`index.html`) ładuje 15 plików GLB (`telewizor-av2`, `pralka-v1`, `lodowka-v1`, `kuchenka-v1`, `beczka-v1`, `skrzynia-v1`, `komputer-v1`, `transformator-v1`, `auto-v1`, `czolg-v1`, 4 warianty kontenera, `reaktor-v1`) i buduje z nich cały złom (65 obiektów w 4 strefach). Logika gry (hp, złom, XP, promień, ciosek, prasa, wieża, handel) zostaje bez zmian w `JUNK_DEFS`; przy błędzie wczytania GLB gra awaryjnie używa starego modelu proceduralnego (`def.build`). Sprawdzone headless: 65/65 obiektów z GLB, 0 błędów, rozbicie skrzyni daje odpady. Test: 15/15 modeli wczytanych, 2821 siatek, ~750 wywołań rysowania, ~205 tys. trójkątów w widoku startowym.
+>
+> Uwaga: bazowe modele prasy i terminala w grze są nadal proceduralne (lab ma nowe `prasa` i `terminal`); funkcje interaktywne w labie (ZŁOM OS, pendrive, tłok prasy) są demonstracją laboratoryjną — gra ma własną, prostszą logikę prasy/terminala.
 
 Laboratorium nie może być wyłącznie atrakcyjną demonstracją, która nie ma związku z faktycznym działaniem przedmiotów w grze.
 

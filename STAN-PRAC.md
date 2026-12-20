@@ -33,6 +33,7 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - **Zrzuty kontrolne**: wygenerowano od nowa całą bibliotekę (533 pliki, 38 modeli) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; wszystkie zgodne z GLB (sha256).
 - **Część 9H (interakcje w labie, 2026-12-20)**: `komputer` (ZŁOM OS 3.1, zakładki, pendrive), `terminal` (ZŁOM OS MENU/SKAN/LOG), `stanowisko-komputer` (ZŁOM OS 4.2, pendrive/hub), `prasa` (tłok `prasa_tlok`, start/stop, prędkość, ekran), `skrzynia` (uchylne **łukowe** wieko `skrzynia_wieko`, puste wnętrze), `pendrive` (rozpad na cząstki Ƶ). Sekcja Interakcje automatycznie się otwiera i przewija po wyborze modelu.
 - **Część 9D/K/L (2026-12-20)**: miniatury biblioteki odświeżone z aktualnych zrzutów (`tools/mini-odswiez.mjs`, 26 modeli); `window.__lab.memory`; `tools/test-labu.mjs` — 38/38 modeli OK, 0 błędów, brak wycieku pamięci (po powtórce 144/12); wynik `audit/test-labu.json`.
+- **Część 9I (modele w grze, 2026-12-20)**: `index.html` ładuje `lib/GLTFLoader.js` i 15 GLB z `models/` (12 typów złomu + 4 warianty kontenera); wszystkie 65 obiektów złomu w 4 strefach zbudowane z nowych modeli, logika `JUNK_DEFS` bez zmian, awaryjny powrót do modelu proceduralnego przy błędzie wczytania. Test headless: 65/65 obiektów z GLB, 15/15 plików wczytanych, 0 błędów, rozbicie skrzyni daje odpady; 2821 siatek, ~750 wywołań rysowania, ~205 tys. trójkątów w widoku startowym.
 
 ## Pomysły (rozmowy 20.12.2026 — do ustalenia, NIE realizować bez polecenia)
 - **`WIZJA-SWIATA.md`** — pełna wizja świata użytkownika (15 rozdziałów): stylizowany realizm, 4 strefy z własną tożsamością, baza jako osada przemysłowa, sterty z warstwami, krajobraz za mapą w 3 planach, cykl dnia i nocy, pogoda, oczyszczanie stref 0–100% z zapisem, spójność modeli, wydajność r128, etapami bez przebudowy od zera. Status: pomysł; nic nie realizowane; bez „pracuj” nie ruszać `index.html`.
@@ -41,11 +42,11 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - FPS do zmierzenia na zwykłym sprzęcie przed decyzją o liczbie obiektów w tle.
 
 ## Następne kroki (kolejność)
-1. **Część 9I / Część 7** — podłączenie nowych modeli do gry (gra używa starych JUNK_DEFS) i pełny cykl publikacji: definicja w grze + podgląd + katalog + zrzuty. To większy temat — do decyzji, kiedy zaczynamy.
-2. **Część 10 — końcowy raport laboratorium** — na koniec projektu (decyzja użytkownika).
-3. **Płomienie `plonaca-beczka`** — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie, materiał płomieni).
-4. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli, miniatury odświeżone).
-- 9H zamknięta (tylko 6 modeli interaktywnych), 9G pominięta (bez pralki/lodówki), 9D/K/L zrobione.
+1. **Część 10 — końcowy raport laboratorium** — na koniec projektu (decyzja użytkownika).
+2. **Płomienie `plonaca-beczka`** — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie, materiał płomieni).
+3. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli, miniatury odświeżone).
+4. Opcjonalnie (do decyzji): zamiana bazowej prasy i terminala w grze na nowe modele `prasa`/`terminal` oraz zmniejszenie liczby siatek złomu (obecnie 2821 — głównie telewizor 141 siatek); gra działa bez błędów.
+- 9H zamknięta (tylko 6 modeli interaktywnych), 9G pominięta (bez pralki/lodówki), 9D/K/L i 9I zrobione.
 - Część 5 zamknięta: celowe otwarte powierzchnie (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży `pralka`, końce rur haków/koszyka `czolg` i `stanowisko-komputer`, otwarty wierzch beczki ognia) są opisane w `AUDYT-WIZUALNY.md` §8 i `AUDYT-CZESC2.md`.
 
 ## Laboratorium i zrzuty kontrolne (jak obsługiwać)

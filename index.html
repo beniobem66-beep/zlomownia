@@ -238,6 +238,7 @@
 </div>
 
 <script src="./lib/three.min.js"></script>
+<script src="./lib/GLTFLoader.js"></script>
 <script>
 'use strict';
 if (typeof THREE === 'undefined') {
@@ -875,11 +876,70 @@ for (const fd of FENCES_DEF) {
   world.dust = dust;
 })();
 
+/* ════════════════════════ MODELE GLB Z BIBLIOTEKI (Część 9I) ════════════════════════ */
+// Gra używa tych samych plików GLB co katalog i laboratorium (models/biblioteka.json).
+// Logika gry (hp, złom, XP, promień) zostaje w JUNK_DEFS; GLB zastępuje tylko wygląd.
+const GAME_MODELS = {
+  tv: ['telewizor-av2'],
+  pralka: ['pralka-v1'], lodowka: ['lodowka-v1'], kuchenka: ['kuchenka-v1'],
+  beczka: ['beczka-v1'], skrzynia: ['skrzynia-v1'], komputer: ['komputer-v1'],
+  transformator: ['transformator-v1'], auto: ['auto-v1'], czolg: ['czolg-v1'],
+  kontener: ['kontener-rdzawy-v1', 'kontener-niebieski-v1', 'kontener-zielony-v1', 'kontener-zolty-v1'],
+  reaktor: ['reaktor-v1'],
+};
+const MODEL_PROTOS = {}; // nazwa pliku (bez .glb) → scena GLB
+const junkModelInfo = { gotowe: false, wczytane: 0, wszystkie: 0, brak: [] };
+function modelPlikiDla(typeId) { return GAME_MODELS[typeId] || null; }
+function losujModel(typeId) {
+  const list = modelPlikiDla(typeId);
+  if (!list) return null;
+  for (let i = 0; i < list.length; i++) {
+    const f = list[(Math.random() * list.length) | 0];
+    if (MODEL_PROTOS[f]) return f;
+  }
+  return null;
+}
+function wczytajModeleGry() {
+  return new Promise(resolve => {
+    if (typeof THREE === 'undefined' || !THREE.GLTFLoader) { resolve(); return; }
+    const pliki = [];
+    for (const k in GAME_MODELS) for (const f of GAME_MODELS[k]) if (!pliki.includes(f)) pliki.push(f);
+    junkModelInfo.wszystkie = pliki.length;
+    let zostalo = pliki.length;
+    let koniec = false;
+    const finish = () => { if (!koniec) { koniec = true; clearTimeout(limit); resolve(); } };
+    const limit = setTimeout(() => {
+      for (const f of pliki) if (!MODEL_PROTOS[f] && !junkModelInfo.brak.includes(f)) junkModelInfo.brak.push(f);
+      junkModelInfo.gotowe = true;
+      finish();
+    }, 12000);
+    if (!pliki.length) { clearTimeout(limit); finish(); return; }
+    const loader = new THREE.GLTFLoader();
+    pliki.forEach(f => loader.load('models/' + f + '.glb?v=1', gltf => {
+      MODEL_PROTOS[f] = gltf.scene;
+      junkModelInfo.wczytane++;
+      if (--zostalo === 0) { junkModelInfo.gotowe = true; clearTimeout(limit); finish(); }
+    }, undefined, err => {
+      console.warn('Nie wczytano modelu GLB:', f, err);
+      junkModelInfo.brak.push(f);
+      if (--zostalo === 0) { junkModelInfo.gotowe = true; clearTimeout(limit); finish(); }
+    }));
+  });
+}
+
 /* ════════════════════════ ROZMIESZCZENIE ZŁOMU W STREFACH ════════════════════════ */
 function addJunk(typeId, x, z, isSpecial) {
   const def = JUNK_DEFS[typeId];
   const g = new THREE.Group();
-  def.build(g);
+  const plikModelu = losujModel(typeId);
+  if (plikModelu) {
+    const m = MODEL_PROTOS[plikModelu].clone(true);
+    m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    g.add(m);
+    g.userData.modelGlb = 'models/' + plikModelu + '.glb';
+  } else {
+    def.build(g); // awaryjnie: stary model proceduralny
+  }
   g.position.set(x, 0, z);
   g.rotation.y = Math.random() * Math.PI * 2;
   junkGroup.add(g);
@@ -926,27 +986,37 @@ function scatter(count, rMin, rMax, types) {
     placed++;
   }
 }
-// Strefa 1 — Płytkie złomowisko (start)
-scatter(20, 8.5, 30, ['tv', 'tv', 'pralka', 'kuchenka', 'beczka', 'skrzynia', 'lodowka', 'pralka', 'auto']);
-// Strefa 2 — Stare osiedle (Lv 3)
-scatter(17, 34, 50, ['pralka', 'lodowka', 'auto', 'auto', 'komputer', 'transformator', 'beczka', 'skrzynia', 'transformator']);
-// Strefa 3 — Strefa wojskowa (Lv 5)
-scatter(15, 54, 70, ['auto', 'czolg', 'czolg', 'transformator', 'komputer', 'kontener', 'reaktor', 'auto', 'czolg']);
-// Strefa 4 — Głębiny (Lv 7)
-scatter(12, 74, 88, ['kontener', 'kontener', 'reaktor', 'reaktor', 'czolg', 'transformator']);
-// Specjalny komputer z pendrive'em — w Strefie wojskowej, ze złotym słupem
-(() => {
-  let tries = 0;
-  while (tries++ < 900) {
-    const a = Math.random() * Math.PI * 2, r = 57 + Math.random() * 11;
-    const x = Math.cos(a) * r, z = Math.sin(a) * r;
-    let ok = true;
-    for (const j of world.junk) if (Math.hypot(x - j.x, z - j.z) < 0.75 + j.r + 1.4) { ok = false; break; }
-    if (!ok) continue;
-    addJunk('komputer', x, z, true);
-    break;
-  }
-})();
+function buildJunkWorld() {
+  if (world.junk.length) return;
+  // Strefa 1 — Płytkie złomowisko (start)
+  scatter(20, 8.5, 30, ['tv', 'tv', 'pralka', 'kuchenka', 'beczka', 'skrzynia', 'lodowka', 'pralka', 'auto']);
+  // Strefa 2 — Stare osiedle (Lv 3)
+  scatter(17, 34, 50, ['pralka', 'lodowka', 'auto', 'auto', 'komputer', 'transformator', 'beczka', 'skrzynia', 'transformator']);
+  // Strefa 3 — Strefa wojskowa (Lv 5)
+  scatter(15, 54, 70, ['auto', 'czolg', 'czolg', 'transformator', 'komputer', 'kontener', 'reaktor', 'auto', 'czolg']);
+  // Strefa 4 — Głębiny (Lv 7)
+  scatter(12, 74, 88, ['kontener', 'kontener', 'reaktor', 'reaktor', 'czolg', 'transformator']);
+  // Specjalny komputer z pendrive'em — w Strefie wojskowej, ze złotym słupem
+  (() => {
+    let tries = 0;
+    while (tries++ < 900) {
+      const a = Math.random() * Math.PI * 2, r = 57 + Math.random() * 11;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      let ok = true;
+      for (const j of world.junk) if (Math.hypot(x - j.x, z - j.z) < 0.75 + j.r + 1.4) { ok = false; break; }
+      if (!ok) continue;
+      addJunk('komputer', x, z, true);
+      break;
+    }
+  })();
+}
+const modelStatusEl = document.getElementById('startBtn');
+if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = '⏳ Wczytywanie modeli…'; }
+wczytajModeleGry().then(() => {
+  buildJunkWorld();
+  if (modelStatusEl) { modelStatusEl.disabled = false; modelStatusEl.textContent = '▶ ZAGRAJ'; }
+  if (typeof drawMinimap === 'function' && typeof mmT !== 'undefined') { mmT = 0; drawMinimap(); }
+});
 
 /* ════════════════════════ GRACZ / STEROWANIE ════════════════════════ */
 const player = {
@@ -1969,6 +2039,7 @@ window.__game = {
   damageJunk, breakJunk, addDrone, winGame, getAimedJunk, nearestMachine, addXp, unlockFence,
   lvl, punchDmg, bagCap, magnetR, pressCost, blockCoins, upCost, addJunk, spawnChunk, addTowerCube, dirtyHud,
   levelFromXp, xpMult, scrapMult, moveSpeed, punchReach, critChance,
+  GAME_MODELS, MODEL_PROTOS, junkModelInfo, buildJunkWorld,
   camera, scene, renderer, drawMinimap,
   step(dt) { stepGame(dt || 0.016); renderer.render(scene, camera); },
 };
