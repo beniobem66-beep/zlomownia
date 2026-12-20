@@ -287,13 +287,13 @@
    "animacje": [],
    "statystyki": {
     "siatek": 8,
-    "trojkatow": 2274,
+    "trojkatow": 2292,
     "materialow": 0,
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 642200,
+    "bajtow": 644520,
     "materialy": [],
-    "sha256": "9af2d993e186fa20cea7beae12f86acdb44616503dbe26a26375e265c9b27e6e"
+    "sha256": "0b57d511a8f916ce9c1fbbc5159ad48dbc85ff45eb50b77d0a566b04b2183f42"
    },
    "zrzuty": {
     "id": "beczka",
@@ -302,7 +302,7 @@
     "sha256": "9af2d993e186fa20cea7beae12f86acdb44616503dbe26a26375e265c9b27e6e",
     "data": "2026-12-20 15:21",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/beczka/front.png",
      "rear": "screenshots/beczka/rear.png",
@@ -349,7 +349,7 @@
     "zewnetrzneTekstury": 0,
     "bajtow": 713848,
     "materialy": [],
-    "sha256": "76318d5a7d2782ed3e18225d5593527495e245642cefefc11d22a1f560d1b32d"
+    "sha256": "ab5a950735dab94a19bde71e6eba9508939c3078fc590345c7bbc224b5417853"
    },
    "zrzuty": {
     "id": "skrzynia",
@@ -358,7 +358,7 @@
     "sha256": "76318d5a7d2782ed3e18225d5593527495e245642cefefc11d22a1f560d1b32d",
     "data": "2026-12-20 15:35",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/skrzynia/front.png",
      "rear": "screenshots/skrzynia/rear.png",
@@ -463,9 +463,9 @@
     "materialow": 0,
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1330908,
+    "bajtow": 1332812,
     "materialy": [],
-    "sha256": "29d4809d6fa95fd3476a533205425b638186797defaf1fcaf58a05014467f676"
+    "sha256": "db6250c944ab031af0dfce9d4ed44bc6e8f14f79e45597fac56563753d80b1a3"
    },
    "zrzuty": {
     "id": "transformator",
@@ -474,7 +474,7 @@
     "sha256": "29d4809d6fa95fd3476a533205425b638186797defaf1fcaf58a05014467f676",
     "data": "2026-12-20 15:22",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/transformator/front.png",
      "rear": "screenshots/transformator/rear.png",
@@ -1146,9 +1146,9 @@
     "materialow": 0,
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
-    "bajtow": 739980,
+    "bajtow": 737872,
     "materialy": [],
-    "sha256": "b6ea7daf0b448e3142bd8da9bfa8c22971a1162a719d7ffa9ab45799f14b54e0"
+    "sha256": "aeb5c30d83769139f1afd4ec40820c292a7def2edcc8c6507122aed4112257f3"
    },
    "zrzuty": {
     "id": "dron",
@@ -1157,7 +1157,7 @@
     "sha256": "b6ea7daf0b448e3142bd8da9bfa8c22971a1162a719d7ffa9ab45799f14b54e0",
     "data": "2026-12-20 15:24",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/dron/front.png",
      "rear": "screenshots/dron/rear.png",
@@ -1316,9 +1316,9 @@
     "materialow": 0,
     "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1384068,
+    "bajtow": 1385312,
     "materialy": [],
-    "sha256": "92cac5c0da7fd4b04a82d888f44d6e7e333bad8f7c0ea75fab1c5e672c448cd0"
+    "sha256": "5d49705c40a648fe9bc46cb3fd1babe544b7f692b21643760224a4491cac5650"
    },
    "zrzuty": {
     "id": "zlom",
@@ -1327,7 +1327,7 @@
     "sha256": "92cac5c0da7fd4b04a82d888f44d6e7e333bad8f7c0ea75fab1c5e672c448cd0",
     "data": "2026-12-20 15:25",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/zlom/front.png",
      "rear": "screenshots/zlom/rear.png",

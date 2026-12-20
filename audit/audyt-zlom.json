@@ -1,6 +1,6 @@
 {
  "plik": "zlom-v1.glb",
- "bajtow": 1384068,
+ "bajtow": 1385312,
  "obiekty": 15,
  "materialy": 7,
  "obrazy": 3,
@@ -68,6 +68,13 @@
   },
   {
    "a": "Mesh_0",
+   "b": "Mesh_12",
+   "par_trojkatow": 18,
+   "mat_a": "Material_0",
+   "mat_b": "Material_6"
+  },
+  {
+   "a": "Mesh_0",
    "b": "Mesh_9",
    "par_trojkatow": 16,
    "mat_a": "Material_0",
@@ -79,32 +86,12 @@
    "par_trojkatow": 15,
    "mat_a": "Material_5",
    "mat_b": "Material_3"
-  },
-  {
-   "a": "Mesh_0",
-   "b": "Mesh_12",
-   "par_trojkatow": 14,
-   "mat_a": "Material_0",
-   "mat_b": "Material_6"
   }
  ],
  "D_uv_outliers": [],
  "D_bez_uv": 0,
- "wiszace": [
-  {
-   "nazwa": "Mesh_13",
-   "trojkaty": 4,
-   "min_z_mm": 6.6,
-   "mat": "Material_6"
-  },
-  {
-   "nazwa": "Mesh_14",
-   "trojkaty": 4,
-   "min_z_mm": 8.9,
-   "mat": "Material_6"
-  }
- ],
- "grupy_wiszace": 2,
+ "wiszace": [],
+ "grupy_wiszace": 0,
  "wymiary": [
   0.295,
   0.3,

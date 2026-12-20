@@ -22,6 +22,17 @@ Data: 2026-12-20. Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`a
 
 Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0 brył z ujemną objętością. Niespójne zwroty ścianek: 0 (w `auto` naprawione 2026-12-20: było 64 — kapsle `loftMesh`). Zdublowane trójkąty: tylko `czolg` (96). Otwarte krawędzie: 14 modeli (głównie płaszczyzny 2-tri + radiatory, węże, koła, gąsienice, beczka).
 
+### Postęp prac (Część 5, 2026-12-20)
+
+- **G1** (nazwy materiałów) — odłożone przez użytkownika na sam koniec.
+- `auto` — zwroty ścianek: 64 → 0 (kapsle `loftMesh`); nowy GLB; zostały koła/UV/światła.
+- `beczka` — etykieta wygięta po płaszczu (przylega), grupy luźne 2 → 0; otwory beczki zakryte dennikami/wiekiem (osobne dyski) — bez zmian.
+- `skrzynia` — stopy podwyższone 50 → 70 mm (szczelina 15–18 mm usunięta), grupy luźne 1 → 0.
+- `transformator` — podstawa 80 → 120 mm (styka się z korpusem), śruby i izolatory osadzone w płycie, radiatory dosunięte do korpusu; grupy luźne 6 → 0.
+- `dron` — 4 diody (kule) osadzone w oprawach silników; grupy luźne 7 → 3 (zostały 3 drobne).
+- `zlom` — 3 odłamki osadzone na podłożu; grupy luźne 2 → 0.
+- Do zrobienia: `pralka`, `czolg`, `stanowisko-komputer`, `komputer`, `terminal`, `ramie-kop3r`, `wieza` (Etap 1–2), potem Etapy 3–6 dla wszystkich.
+
 ## Tabela raportu (Część 4) — modele bieżące
 
 | Model | Geometria | Normalne i prześwity | Materiały | Ogólna ocena | Status |

@@ -1,11 +1,11 @@
 {
  "plik": "beczka-v1.glb",
- "bajtow": 642200,
+ "bajtow": 644520,
  "obiekty": 8,
  "materialy": 5,
  "obrazy": 2,
- "trojkaty": 2274,
- "A_otwarte_krawedzie": 60,
+ "trojkaty": 2292,
+ "A_otwarte_krawedzie": 78,
  "A_krawedzie_ponad_2": 0,
  "A_zdegenerowane": 0,
  "A_otwarte_bryly": [
@@ -19,8 +19,8 @@
   },
   {
    "nazwa": "Mesh_7",
-   "otwarte": 4,
-   "trojkaty": 2,
+   "otwarte": 22,
+   "trojkaty": 20,
    "materialy": [
     "Material_4"
    ]
@@ -84,15 +84,9 @@
    "trojkaty": 48,
    "min_z_mm": 872.5,
    "mat": "Material_2"
-  },
-  {
-   "nazwa": "Mesh_7",
-   "trojkaty": 2,
-   "min_z_mm": 350.0,
-   "mat": "Material_4"
   }
  ],
- "grupy_wiszace": 2,
+ "grupy_wiszace": 1,
  "wymiary": [
   0.62,
   0.62,
