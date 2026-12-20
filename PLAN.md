@@ -195,3 +195,15 @@ Uwagi techniczne:
 - Wynik: 16 ZATWIERDZONY, 10 DROBNE POPRAWKI, 0 DO PRZEBUDOWY, 12 STARA WERSJA (archiwum); statusy zapisane w `models/biblioteka.json`.
 - Następny krok: poprawki wg kolejności z raportu (G1 nazwy materiałów w GLB → plonaca-beczka → beczka → pralka → auto → czolg/stanowisko-komputer → dron → komputer → terminal → transformator), po każdej: kod → GLB → Blender → manifest → zrzuty → wpis w raporcie.
 - Odłożone przez użytkownika: płomienie `plonaca-beczka` i animacja ognia, rozpadanie `pendrive` — do zrobienia później w laboratorium (włączanie w podglądzie).
+
+## POMYSŁ (rozmowa 20.12.2026, do decyzji) — 10 mln złomu w grze
+
+Status: **pomysł, nic nie realizowane**. Gra ma wyjść na PC / Steam.
+
+- **Cel:** w grze ma być około 10 mln sztuk złomu, widocznych stale na mapie.
+- **Wartość wg wielkości modelu:** odłamek 1, kawałek złomu 2, komputer 3, dron 3, skrzynia 3, beczka 4, telewizor 4–5, kuchenka 4–5, pralka 5–6, lodówka 5–6, ramię KOP-3R 5, transformator 7, terminal 8, rdzeń reaktora 10, kontener 15, stanowisko-komputer 15, prasa 20, wieża z blokami 25, auto 40, czołg 50.
+- **Drobny złom w tle (10 mln sztuk):** generowany z ziarna, rysowany jako instancje prostych kształtów (1 kształt × tysiące pozycji = jedno polecenie dla karty), cały czas widoczny; licznik zbiera go, ale bez szczegółów. Gra waży mało, bo pozycje liczy kod, a nie plik.
+- **Duże modele (26 naszych GLB):** tylko blisko gracza, jako prawdziwe modele (komputer, pralka, auto, czołg); rozbite dają punkty wg wielkości.
+- **Licznik:** suma sztuk × wartość, bez mnożników stref (do ustalenia, czy bez).
+- **Do decyzji:** czy świat jest strumieniowany kawałkami, czy wszystko widoczne stale; wartości progowe; kiedy robić (teraz idzie Część 9H w labie, potem modele do gry czekają na „pracuj”).
+- Dotyczy `index.html` — bez „pracuj” nie ruszać.
