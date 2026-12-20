@@ -222,4 +222,13 @@ Status: **początkowy zamysł, nic nie realizowane**. Standard gry PC na Steam. 
 - **Język:** odrzucone — bez wyboru języka, gra po polsku; angielski ewentualnie przed wydaniem na Steam, bez zmiany menu.
 - **Zapis gry:** autozapis co jakiś czas i po ważnych wydarzeniach + 3 sloty ręczne + kopia zapasowa; w folderze użytkownika (Windows: Dokumenty/ZŁOMOWNIA lub AppData), nie w localStorage. Teraz zapisu w grze nie ma.
 - **Do ustalenia:** nazwy jakości, dokładne wartości suwaków, czy trudność wchodzi, kiedy robić (teraz idzie Część 9H w labie, potem modele do gry czekają na „pracuj”).
+
+## POMYSŁ (rozmowa 20.12.2026, do ustalenia) — WIZJA ŚWIATA I ŚRODOWISKA GRY
+
+Pełny tekst użytkownika: **`WIZJA-SWIATA.md`** (15 rozdziałów: wizja, układ świata, centralna baza, 4 strefy, sterty i ukryte znaleziska, krajobraz za mapą, cykl dnia i nocy, pogoda, oczyszczanie i powrót przyrody, spójność modeli, wydajność, zasady realizacji).
+
+- Status: **pomysł, nic nie realizowane**. Nie ruszać `index.html` bez „pracuj”.
+- Główne zasady: stylizowany realizm; inspiracje Scrap Scrap i Lost Bitcoin; 4 pierścieniowe strefy z własną tożsamością (nie tylko kolor ziemi); centralna baza = przyjazna osada przemysłowa od początku; oczyszczanie każdej strefy osobno 0–100% i zapisywane; noc z prawdziwymi światłami; pogoda tania (bez ciężkiego postprocessingu); krajobraz za mapą w 3 planach głębi; Three.js r128, instancing, LOD, mało świateł; praca etapami, bez przebudowy od zera.
+- **Pytania otwarte:** licznik 10 mln złomu (osobna rozmowa); FPS zmierzyć na zwykłym komputerze; czy styl zostaje przy teksturach zdjęciowych CC0; kolejność prac do ustalenia (propozycja: analiza `index.html` → krajobraz + cykl dnia → oczyszczanie z zapisem → strefy i baza → sterty → pogoda).
+- Docelowo aplikacja na komputer (Electron już jest: `electron/main.cjs`, `package.json`, `npm start` / `dist/win-unpacked/ZŁOMOWNIA.exe`), nie tylko przeglądarka.
 - Dotyczy `index.html` — bez „pracuj” nie ruszać.

@@ -34,6 +34,12 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - **Część 9H (interakcje w labie, 2026-12-20)**: `komputer` (ZŁOM OS 3.1, zakładki, pendrive), `terminal` (ZŁOM OS MENU/SKAN/LOG), `stanowisko-komputer` (ZŁOM OS 4.2, pendrive/hub), `prasa` (tłok `prasa_tlok`, start/stop, prędkość, ekran), `skrzynia` (uchylne **łukowe** wieko `skrzynia_wieko`, puste wnętrze), `pendrive` (rozpad na cząstki Ƶ). Sekcja Interakcje automatycznie się otwiera i przewija po wyborze modelu.
 - **Część 9D/K/L (2026-12-20)**: miniatury biblioteki odświeżone z aktualnych zrzutów (`tools/mini-odswiez.mjs`, 26 modeli); `window.__lab.memory`; `tools/test-labu.mjs` — 38/38 modeli OK, 0 błędów, brak wycieku pamięci (po powtórce 144/12); wynik `audit/test-labu.json`.
 
+## Pomysły (rozmowy 20.12.2026 — do ustalenia, NIE realizować bez polecenia)
+- **`WIZJA-SWIATA.md`** — pełna wizja świata użytkownika (15 rozdziałów): stylizowany realizm, 4 strefy z własną tożsamością, baza jako osada przemysłowa, sterty z warstwami, krajobraz za mapą w 3 planach, cykl dnia i nocy, pogoda, oczyszczanie stref 0–100% z zapisem, spójność modeli, wydajność r128, etapami bez przebudowy od zera. Status: pomysł; nic nie realizowane; bez „pracuj” nie ruszać `index.html`.
+- **`PLAN.md`** — „10 mln złomu” (osobna rozmowa, do decyzji) oraz „menu, ustawienia, zapis” (standard gry PC, każde ustawienie musi działać; bez wyboru języka — gra po polsku).
+- Aplikacja na komputer: Electron zrobiony (`package.json`, `electron/main.cjs`, skrót na pulpicie `ZLOMOWNIA.lnk`, `tools/skrot-pulpit.ps1`). Uruchomienie: `npm start` albo `dist/win-unpacked/ZŁOMOWNIA.exe` (`npm run build` — portable exe wymaga uprawnień administratora).
+- FPS do zmierzenia na zwykłym sprzęcie przed decyzją o liczbie obiektów w tle.
+
 ## Następne kroki (kolejność)
 1. **Część 9I / Część 7** — podłączenie nowych modeli do gry (gra używa starych JUNK_DEFS) i pełny cykl publikacji: definicja w grze + podgląd + katalog + zrzuty. To większy temat — do decyzji, kiedy zaczynamy.
 2. **Część 10 — końcowy raport laboratorium** — na koniec projektu (decyzja użytkownika).
