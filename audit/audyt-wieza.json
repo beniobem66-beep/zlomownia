@@ -1,6 +1,6 @@
 {
  "plik": "wieza-v1.glb",
- "bajtow": 883792,
+ "bajtow": 883664,
  "obiekty": 17,
  "materialy": 9,
  "obrazy": 1,
@@ -101,7 +101,7 @@
  "grupy_wiszace": 1,
  "wymiary": [
   1.5,
-  1.541,
+  1.53,
   3.89
  ],
  "min_z": -0.0
