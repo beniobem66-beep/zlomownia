@@ -182,7 +182,13 @@ Uwagi techniczne:
 - Blender (5.3.1, `G:\blender\blender.exe`, tryb `--background`): niezależna kontrola geometrii/normalnych/materiałów/UV/wnętrza i dodatkowe zrzuty; naprawy tylko w kodzie źródłowym (`katalog.html`, `NEW_DEFS`), jedno źródło prawdy: gra/katalog/laboratorium = ten sam GLB.
 - Status: ZREALIZOWANE (commit `574342e`): zrzuty 533 PNG dla 38 modeli, galeria, linki, ZIP, manifest, publiczne adresy sprawdzone; helper lokalny `tools/lab-save.mjs`, wykrywanie zmian `tools/update-manifest.mjs`, kontrola `tools/blender-check.py`.
 
-## Część 2 — audyt wszystkich 38 modeli (ZREALIZOWANE)
+## Pełne zadanie (Części 1–13) — ZAPISANE, statusy częściowe
+
+- **Pełna treść polecenia użytkownika (Części 1–13) z oznaczeniami ✅ ZROBIONE / 🟡 CZĘŚCIOWO / ⬜ DO ZROBIENIA: `ZADANIE-AUDYT-LAB.md`.**
+- Audyt wg punktów Części 2 (A geometria, B normalne i prześwity, C kolizje, D materiały, E wygląd) jest zrobiony tylko częściowo: A/D/E wstępnie w `AUDYT-CZESC2.md`, brak pełnego B, C i pełnej oceny E. Nowe pomiary: `audit/audyt-<id>.json`, `audit/glb-<id>.json`, skrypt `tools/blender-audyt.py`.
+- Do zrobienia m.in.: dokończenie inwentaryzacji (użycie w grze), pełny audyt A–E i raport wg Części 4, poprawki modeli wg kolejności, interakcje urządzeń w laboratorium (Część 9 H), raport końcowy laboratorium (Część 10).
+
+## Część 2 — audyt wszystkich 38 modeli (ZREALIZOWANE CZĘŚCIOWO)
 
 - Raport: `AUDYT-CZESC2.md` (tabela 38 modeli, statusy ZATWIERDZONY / DROBNE POPRAWKI / DO PRZEBUDOWY / STARA WERSJA, ustalenia zbiorcze, kolejność poprawek).
 - Dane Blendera: `audit/blender-<id>.json` (38 plików, skrypt `tools/blender-check.py`, generator raportu `tools/raport-audytu.mjs`).

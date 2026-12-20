@@ -1,0 +1,131 @@
+{
+ "plik": "komputer-v1.glb",
+ "bajtow": 799396,
+ "obiekty": 28,
+ "materialy": 8,
+ "obrazy": 4,
+ "trojkaty": 3934,
+ "A_otwarte_krawedzie": 84,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [
+  {
+   "nazwa": "Mesh_16",
+   "otwarte": 80,
+   "trojkaty": 768,
+   "materialy": [
+    "Material_5"
+   ]
+  },
+  {
+   "nazwa": "Mesh_22",
+   "otwarte": 4,
+   "trojkaty": 2,
+   "materialy": [
+    "Material_7"
+   ]
+  }
+ ],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 21,
+ "C_przeciecia_top": [
+  {
+   "a": "Mesh_15",
+   "b": "Mesh_16",
+   "par_trojkatow": 210,
+   "mat_a": "Material_3",
+   "mat_b": "Material_5"
+  },
+  {
+   "a": "Mesh_13",
+   "b": "Mesh_15",
+   "par_trojkatow": 130,
+   "mat_a": "Material_1",
+   "mat_b": "Material_3"
+  },
+  {
+   "a": "Mesh_13",
+   "b": "Mesh_16",
+   "par_trojkatow": 64,
+   "mat_a": "Material_1",
+   "mat_b": "Material_5"
+  },
+  {
+   "a": "Mesh_13",
+   "b": "Mesh_14",
+   "par_trojkatow": 62,
+   "mat_a": "Material_1",
+   "mat_b": "Material_1"
+  },
+  {
+   "a": "Mesh_26",
+   "b": "Mesh_27",
+   "par_trojkatow": 48,
+   "mat_a": "Material_2",
+   "mat_b": "Material_0"
+  },
+  {
+   "a": "Mesh_13",
+   "b": "Mesh_19",
+   "par_trojkatow": 34,
+   "mat_a": "Material_1",
+   "mat_b": "Material_6"
+  },
+  {
+   "a": "Mesh_4",
+   "b": "Mesh_13",
+   "par_trojkatow": 30,
+   "mat_a": "Material_1",
+   "mat_b": "Material_1"
+  },
+  {
+   "a": "Mesh_23",
+   "b": "Mesh_25",
+   "par_trojkatow": 30,
+   "mat_a": "Material_1",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_13",
+   "b": "Mesh_20",
+   "par_trojkatow": 22,
+   "mat_a": "Material_1",
+   "mat_b": "Material_4"
+  },
+  {
+   "a": "Mesh_4",
+   "b": "Mesh_8",
+   "par_trojkatow": 20,
+   "mat_a": "Material_1",
+   "mat_b": "Material_4"
+  }
+ ],
+ "D_uv_outliers": [],
+ "D_bez_uv": 0,
+ "wiszace": [
+  {
+   "nazwa": "Mesh_21",
+   "trojkaty": 332,
+   "min_z_mm": 6.0,
+   "mat": "Material_1"
+  },
+  {
+   "nazwa": "Mesh_22",
+   "trojkaty": 2,
+   "min_z_mm": 41.0,
+   "mat": "Material_7"
+  }
+ ],
+ "grupy_wiszace": 1,
+ "wymiary": [
+  0.566,
+  0.668,
+  0.545
+ ],
+ "min_z": -0.005
+}

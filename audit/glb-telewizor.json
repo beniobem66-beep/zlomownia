@@ -1,0 +1,15 @@
+{
+ "materialy": 16,
+ "bez_nazwy": 0,
+ "blend": 1,
+ "mask": 0,
+ "doubleSided": 0,
+ "unlit": 1,
+ "alpha_polprzezroczyste_opaque": 0,
+ "tekstury_zewn": 0,
+ "atlas_bez_tekstur_material": 0,
+ "braki_tekstur_materialow": 5,
+ "blend_nazwy": [
+  "AV2_emissive_glow"
+ ]
+}

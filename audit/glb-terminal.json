@@ -1,0 +1,15 @@
+{
+ "materialy": 18,
+ "bez_nazwy": 18,
+ "blend": 1,
+ "mask": 0,
+ "doubleSided": 0,
+ "unlit": 2,
+ "alpha_polprzezroczyste_opaque": 0,
+ "tekstury_zewn": 0,
+ "atlas_bez_tekstur_material": 0,
+ "braki_tekstur_materialow": 10,
+ "blend_nazwy": [
+  "(bez nazwy)"
+ ]
+}

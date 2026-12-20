@@ -1,0 +1,180 @@
+{
+ "plik": "skrzynia-v1.glb",
+ "bajtow": 713848,
+ "obiekty": 23,
+ "materialy": 5,
+ "obrazy": 1,
+ "trojkaty": 1372,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 30,
+ "C_przeciecia_top": [
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_3",
+   "par_trojkatow": 88,
+   "mat_a": "Material_1",
+   "mat_b": "Material_1"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_19",
+   "par_trojkatow": 76,
+   "mat_a": "Material_1",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_21",
+   "par_trojkatow": 76,
+   "mat_a": "Material_1",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_10",
+   "par_trojkatow": 48,
+   "mat_a": "Material_1",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_4",
+   "par_trojkatow": 45,
+   "mat_a": "Material_1",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_19",
+   "b": "Mesh_20",
+   "par_trojkatow": 45,
+   "mat_a": "Material_2",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_21",
+   "b": "Mesh_22",
+   "par_trojkatow": 45,
+   "mat_a": "Material_2",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_8",
+   "par_trojkatow": 44,
+   "mat_a": "Material_1",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_6",
+   "par_trojkatow": 43,
+   "mat_a": "Material_1",
+   "mat_b": "Material_2"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_7",
+   "par_trojkatow": 42,
+   "mat_a": "Material_1",
+   "mat_b": "Material_2"
+  }
+ ],
+ "D_uv_outliers": [
+  {
+   "nazwa": "Mesh_2",
+   "powyzej_25x_mediany": 8,
+   "trojkaty": 444
+  }
+ ],
+ "D_bez_uv": 0,
+ "wiszace": [
+  {
+   "nazwa": "Mesh_2",
+   "trojkaty": 444,
+   "min_z_mm": 65.0,
+   "mat": "Material_1"
+  },
+  {
+   "nazwa": "Mesh_3",
+   "trojkaty": 96,
+   "min_z_mm": 390.8,
+   "mat": "Material_1"
+  },
+  {
+   "nazwa": "Mesh_4",
+   "trojkaty": 12,
+   "min_z_mm": 65.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_5",
+   "trojkaty": 12,
+   "min_z_mm": 435.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_6",
+   "trojkaty": 12,
+   "min_z_mm": 65.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_7",
+   "trojkaty": 12,
+   "min_z_mm": 435.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_8",
+   "trojkaty": 12,
+   "min_z_mm": 65.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_9",
+   "trojkaty": 12,
+   "min_z_mm": 435.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_10",
+   "trojkaty": 12,
+   "min_z_mm": 65.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_11",
+   "trojkaty": 12,
+   "min_z_mm": 435.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_12",
+   "trojkaty": 12,
+   "min_z_mm": 75.0,
+   "mat": "Material_2"
+  },
+  {
+   "nazwa": "Mesh_13",
+   "trojkaty": 12,
+   "min_z_mm": 75.0,
+   "mat": "Material_2"
+  }
+ ],
+ "grupy_wiszace": 1,
+ "wymiary": [
+  0.824,
+  0.537,
+  0.609
+ ],
+ "min_z": 0.0
+}
