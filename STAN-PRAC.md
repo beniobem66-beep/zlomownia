@@ -83,6 +83,14 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Na starcie: przeczytaj `STAN-PRAC.md` i `AUDYT-WIZUALNY.md` §8. Po zmianie: dopisz do dziennika, zaktualizuj ten plik, `git commit` + `git push`.
 - Decyzje użytkownika zapisuj tutaj (krótko), żeby oba czaty widziały to samo.
 
+## Plan małych partii (żeby zmieścić się w kilku czatach)
+Zamiast osobnego art-passa dla każdego z 25 modeli — partie zbiorcze, każda to 1 czat z commitem na końcu:
+1. Dokończyć 4 modele: `stanowisko-komputer` (tekstury, scalenie, 1 grupa), `dron` (3 grupy), `czolg` (luźne ogniwa, scalanie siatek), `auto` (decyzja o 16 grupach).
+2. Jedna partia materiałów: zamienić płaskie `mat(0x...)` na wspólne teksturowane (`rustTex`/`plasticTex`) w builderach P2–P3 (kuchnia, lodówka, komputer, pralka, transformator, terminal, wieża, reaktor, prasa, kontenery, blok, odłamek, pendrive, złom, skrzynia, beczka) — najpierw dopisać brakujące materiały do `TEXMAT`, potem podmiany hurtem.
+3. Jedna partia eksportu i pomiaru: skrypt do eksportu wielu modeli w jednej sesji przeglądarki + pętla `blender-audyt.py` + `update-manifest` + `raport-audytu` + `md-do-html`.
+4. Zrzuty kontrolne w laboratorium (cała biblioteka, na polecenie) + audyt końcowy + **G1** na koniec.
+- Nie każdy model wymaga tyle samo: część (np. kontenery, `zlom`, `pendrive`) to krótka podmiana materiałów. Kluczowe: po każdej partii commit + wpis w dzienniku i w tym pliku.
+
 ## Protokół przekazania (gdy kończy się miejsce w czacie)
 - Nie trzeba niczego zaczynać od nowa: postęp jest w repo (commity, `models/`, `audit/`, dziennik), nie w pamięci czatu.
 - Zanim skończy się miejsce: (1) dokończ bieżący krok do spójnego stanu (GLB + pomiar + manifest + raporty + commit + push), (2) dopisz wpis do `AUDYT-WIZUALNY.md` §8, (3) zaktualizuj w tym pliku „Następne kroki” i „Ostatnie commity”.
