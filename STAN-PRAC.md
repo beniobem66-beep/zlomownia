@@ -33,7 +33,7 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - **Zrzuty kontrolne**: wygenerowano od nowa całą bibliotekę (533 pliki, 38 modeli) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; wszystkie zgodne z GLB (sha256).
 
 ## Następne kroki (kolejność)
-1. `plonaca-beczka`: płomienie — odłożone przez użytkownika (animacja ognia w labie) — nie ruszane.
+1. `plonaca-beczka`: płomienie — **na sam koniec projektu** (decyzja użytkownika: animacja ognia w labie, materiał płomieni) — nie ruszane do tego czasu.
 2. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli).
 3. Ewentualne domknięcie pozostałych otwartych krawędzi (ekrany/dekale 2-trójkątne są celowe; zostają też końce rur haków/koszyka `czolg` i `stanowisko-komputer`, węże `pralka`, otwarty wierzch beczki ognia, taśmy szyb/ozdób `auto`).
 
@@ -107,7 +107,7 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Nowy czat zaczyna od: „Kontynuuj Część 5 w repo G:\Lokalne Ai — przeczytaj STAN-PRAC.md” i od razu wie, co robić.
 
 ## Otwarte decyzje (czekają na użytkownika)
-- `plonaca-beczka`: płomienie odłożone (animacja ognia w labie) — nie ruszane poza wspólnymi materiałami i G1.
+- `plonaca-beczka`: płomienie **na sam koniec projektu** (decyzja użytkownika: animacja ognia w labie) — nie ruszane poza wspólnymi materiałami i G1.
 
 ## Ostatnie commity
 - `9197f50` — Część 5 domknięcie: `auto` scalone (1 grupa), domknięte otwarte bryły (transformator, beczka, czolg, plonaca-beczka), zrzuty kontrolne 533 plików, `tools/lab-zrzuty.mjs`
