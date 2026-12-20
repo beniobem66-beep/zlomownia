@@ -162,3 +162,8 @@ Uwagi techniczne:
 - Przyczyna: w `loftMesh` kapsel końcowy kaptura (płaska ścianka tylna) miał odwrócone normalne (średnie nx ≈ −0,002 zamiast +x). Przy `side=FrontSide` od tyłu był niewidoczny — widać było wnętrze i teksturę ekranu pod płytką.
 - Poprawka w `NEW_DEFS.tv` (nie w współdzielonym `loftMesh`): po zbudowaniu kaptura ścianki trójkątów kapsla tylnego są odwracane, potem `computeVertexNormals()`. Powierzchnia boczna kaptura bez zmian (648/648 trójkątów na zewnątrz). Kapsel tylny: nx = +0,0021 (na zewnątrz, do tyłu).
 - Ponowny eksport `models/telewizor-av2.glb` (1 293 736 B, 136 siatek, 9690 trójkątów) i nowe zrzuty: `tv-v5-tyl.png`, `tv-v5-tyl45.png`, `tv-v5-tyl-tabliczka.png`, `tv-v5-siatka-tyl.png` oraz dwa nowe widoki od dołu: `tv-v5-tyl-spod.png`, `tv-v5-tyl-spod2.png` (dodane do `tv-zrzuty.html`).
+
+## Laboratorium 3D (etap: audyt wszystkich modeli)
+- Powstało stałe laboratorium `models-lab.html` + manifest `models/biblioteka.json` (38 pozycji: 26 modeli nowych + 12 starych wersji). Wyeksportowano GLB i miniatury wszystkich modeli z katalogu (polecenia przez przeglądarkę, `GLTFExporter` r128).
+- TV AV-2: pierwszy model z panelem interakcji (zasilanie, kanały 1-3, jasność) działającym na materiale ekranu w GLB. Pozostałe modele: status „OCZEKUJE NA AUDYT”, interakcje tylko jako lista zaplanowana (bez atrap).
+- Następnie: inwentaryzacja, audyt po kolei (8 widoków, światło, normalne, siatka), poprawki i aktualizacja biblioteki po każdym modelu.

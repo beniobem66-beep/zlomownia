@@ -83,3 +83,17 @@ przód/tył/boki/góra/dół, wyłączanie oświetlenia i materiałów (tryb geo
   i dalsze zmiany są opisane w `PLAN.md` (czekają na hasło „pracuj”).
 - Planowane wydanie na Steam: opakowanie w Electron/Tauri + Steamworks SDK
   (szczegóły w `PLAN.md`).
+
+## Laboratorium 3D (stałe, wszystkie modele)
+
+- **Publiczny adres:** <https://beniobem66-beep.github.io/zlomownia/models-lab.html>
+- lokalnie: <http://127.0.0.1:8137/models-lab.html>
+- **Centralny manifest:** `models/biblioteka.json` — jedyne miejsce rejestracji modeli (id, nazwa, kategoria, opis, ścieżka GLB, wersja, plik zapasowy, miniatura, statystyki, interakcje, wnętrze, status, w pracach).
+- **Pliki modeli:** `models/<id>-v<N>.glb` (aktualny), `models/mini/<id>.png` (miniatury), `models/stare/` (stare wersje JUNK_DEFS do porównania).
+- Laboratorium: biblioteka z wyszukiwarką, kategoriami, statusami, miniaturami i sortowaniem; scena 3D z obrotem 360°, zoomem i przesuwaniem wokół środka bryły (bounding box); widoki przód/tył/boki/góra/dół/3-4; światło: pozycja X/Y/Z, odległość, intensywność, barwa, rodzaj (kierunkowe/reflektor/punktowe), otoczenie, drugie światło, cienie, wskaźnik światła, 9 gotowych ustawień; części: ukrywanie grup po materiale, siatka, podgląd normalnych, podłoga, pivot; interakcje: TV AV-2 (zasilanie, 3 kanały, jasność); informacje techniczne.
+
+### Dodanie / aktualizacja modelu (stała zasada)
+
+1. Wyeksportuj model z `katalog.html` (`NEW_DEFS`) do `models/<id>-v<N>.glb` i miniaturę do `models/mini/`.
+2. Zmień wpis w `models/biblioteka.json` (ścieżka GLB, wersja, zapasowy, statystyki, status, interakcje).
+3. Sprawdź model w `models-lab.html` i publiczny link; dopiero potem commit.
