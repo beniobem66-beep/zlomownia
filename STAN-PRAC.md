@@ -92,4 +92,6 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - `auto`: 16 grup dekoracyjnych (listwy, klamki, etykiety, lusterka — cienkie płaszczyzny na blasze) — zostawić jako warstwy dekoracyjne czy łączyć z bryłą?
 
 ## Ostatnie commity
-`51dd1d4` (stanowisko E1-2), `f4a696a` (dron tekstury), `5bcbbc2` (wieża + dziennik), `9913825` (ramię tekstura), `8a0f7d6` (przycisk Raporty w labie).
+`6efb88c` (protokół przekazania), `1060d16` (pełny przewodnik), `9d89c78` (instrukcja labu), `dfe1695` (dwa czaty + decyzja), `167bcd3` (STAN-PRAC), `51dd1d4` (stanowisko E1-2), `f4a696a` (dron tekstury), `5bcbbc2` (wieża + dziennik), `9913825` (ramię tekstura), `8a0f7d6` (przycisk Raporty w labie).
+
+Po każdej zmianie modelu aktualizowane są automatycznie: `audit/audyt-<id>.json`, `models/biblioteka.json`, `AUDYT-CZESC2.md`, strony HTML. Ręcznie: `AUDYT-WIZUALNY.md` §8 i — na końcu każdej tury — ten plik („Następne kroki”, „Ostatnie commity”).
