@@ -107,7 +107,7 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - `plonaca-beczka`: płomienie odłożone (animacja ognia w labie) — nie ruszane poza wspólnymi materiałami i G1.
 
 ## Ostatnie commity
-- `Część 5: stanowisko-komputer + dron + czolg + komputer (tekstury, scalenie, 0 luźnych), partia materiałów TXM, G1 (nazwy materiałów), narzędzia export-glb/glb-audyt` (najnowszy)
+- `1a88c7f` — Część 5: stanowisko-komputer + dron + czolg + komputer (tekstury, scalenie, 0 luźnych), partia materiałów TXM, G1 (nazwy materiałów), narzędzia export-glb/glb-audyt
 - `8cdb46c` (STAN-PRAC: plan małych partii), `208ada9` (KOMUNIKAT), `648a4c8`, `6efb88c` (protokół przekazania), `1060d16` (pełny przewodnik), `9d89c78` (instrukcja labu), `dfe1695` (dwa czaty + decyzja), `167bcd3` (STAN-PRAC), `51dd1d4` (stanowisko E1-2), `f4a696a` (dron tekstury), `5bcbbc2` (wieża + dziennik), `9913825` (ramię tekstura), `8a0f7d6` (przycisk Raporty w labie).
 
 Po każdej zmianie modelu aktualizowane są automatycznie: `audit/audyt-<id>.json`, `models/biblioteka.json`, `AUDYT-CZESC2.md`, strony HTML. Ręcznie: `AUDYT-WIZUALNY.md` §8 i — na końcu każdej tury — ten plik („Następne kroki”, „Ostatnie commity”).
