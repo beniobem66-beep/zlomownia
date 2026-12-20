@@ -210,10 +210,14 @@ Status techniczny bez zmian: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOW
 - `stanowisko-komputer` (dokończenie) — scalenie siatek wg materiału (`mergeByMaterial`): 267 → 36 siatek; tekstury blatu, ramy, narzędzi i drobnicy; diody huba i dekal PBR; dekal waluty osadzony na obudowie huba (był 8 mm w głębi); grupy luźne 4 → 0 (1 grupa).
 - `dron` (dokończenie) — diody i soczewka kamery jako PBR z emisją, diody osadzone w oprawach silników, scalenie wg materiału (14 siatek); grupy luźne 3 → 0 (1 grupa), 0 otwartych krawędzi.
 - `czolg` (Etap 3–4) — scalenie siatek wg materiału (604 → 14 siatek), tekstury kamuflażu/gąsienic/plandeki/bębnów/stali; grupy luźne 38 → 0 (1 grupa), z-fighting 0.
-- `auto` (Etap 3) — tekstury chromu/listew/gumy/wnęk/zawieszenia (wspólna biblioteka TXM). Scalanie i 16 grup dekoracyjnych: decyzja użytkownika otwarta (STAN-PRAC) — nie ruszane.
+- `auto` (dokończenie) — tekstury chromu/listew/gumy/wnęk/zawieszenia; scalenie wg materiału (35 siatek), tablice rejestracyjne jako płyty osadzone w zderzaku/tylnej ściance, tylna poświata osadzona; 16 grup dekoracyjnych (listwy, klamki, etykiety, lusterka) połączonych z bryłą: grupy luźne 16 → 0 (1 grupa).
 - `komputer` — mysz osadzona przy klawiaturze i na podłożu; grupy luźne 1 → 0.
-- `plonaca-beczka` — pominięta: płomienie odłożone przez użytkownika (STAN-PRAC); zmienione tylko wspólne materiały biblioteki (M5/M6).
+- `plonaca-beczka` — dno beczki i podszewka domknięte; płomienie bez zmian (odłożone przez użytkownika); wspólne materiały biblioteki (M5/M6) i G1.
+- `beczka` — domknięte dno, wieko i etykieta (otwarte 78 → 6: szew etykiety).
+- `transformator` — domknięte izolatory ceramiczne (otwarte 108 → 0).
+- `czolg` (domknięcie) — otwory w felgach jako zamknięte krążki, obręcze opon domknięte (otwarte 1324 → 64: końce haków/koszyka reflektora i tablica).
+- **Zrzuty kontrolne** — wygenerowano od nowa całą bibliotekę (38 modeli, wszystkie widoki) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; zrzuty zgodne z sumą sha256 GLB.
 - `wieza` — 4 bloki z teksturami (rdza, stal, farba, kamuflaż) zamiast płaskich kolorów.
 - `pralka`, `lodowka`, `kuchenka`, `beczka`, `skrzynia`, `transformator`, `kontener-*` (×4), `reaktor`, `prasa`, `terminal`, `ramie-kop3r`, `blok-wiezy`, `zlom`, `odlamek`, `pendrive` — tekstury materiałów pokryw, ram, okuć, ekranów i gum (wspólna biblioteka); bez zmian geometrii.
 - **G1 (koniec)** — nazwy materiałów w GLB (`nazwijMaterialy()`, ponowny eksport 25 modeli; telewizor nietknięty): `bez nazwy` 0 dla wszystkich modeli bieżących.
-- Do zrobienia: otwarte krawędzie brył (koła/gąsienice/węże/radiatory), zrzuty kontrolne po zmianach.
+- Pozostałe otwarte krawędzie (akceptowane): ekrany i dekal 2-trójkątne, taśmy szyb/ozdób `auto` i `seam`, łuki wnęk kół, końce węży `pralka` (zakryte kulami), końce rur haków/koszyka `czolg` i `stanowisko-komputer`, otwarty wierzch beczki ognia, płomienie-dekale.

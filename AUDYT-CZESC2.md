@@ -42,9 +42,12 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 - `stanowisko-komputer` — scalono siatki wg materiału (267 → 36 siatek), blat/rama/narzędzia z teksturami, diody i ekran jako PBR, dekal waluty osadzony na obudowie huba; grupy luźne 4 → 0 (1 grupa).
 - `dron` — diody i soczewka kamery jako PBR z emisją, diody osadzone w silnikach, scalenie wg materiału; grupy luźne 3 → 0, tekstury 1 → 2 obrazy (wspólne mapy).
 - `czolg` — scalenie siatek wg materiału (604 → 14 siatek), tekstury farby/kamuflażu, gąsienic, plandeki, bębnów i stali; grupy luźne 38 → 0 (1 grupa), z-fighting 0.
-- `auto` — tekstury grilla/listew/gumy/chromu/wnęk (wspólna biblioteka TXM); scalanie i 16 grup dekoracyjnych czekają na decyzję użytkownika (nie ruszane).
+- `auto` — tekstury grilla/listew/gumy/chromu/wnęk, scalenie wg materiału (35 siatek), tablice i poświata osadzone; 16 grup dekoracyjnych połączonych z bryłą: grupy luźne 16 → 0 (1 grupa).
 - `komputer` — mysz osadzona przy klawiaturze i na podłożu; grupy luźne 1 → 0.
-- `plonaca-beczka` — pominięta: płomienie odłożone przez użytkownika (decyzja w STAN-PRAC); zmienione tylko wspólne materiały biblioteki.
+- `beczka` — domknięte dno, wieko i etykieta (otwarte 78 → 6: szew etykiety).
+- `transformator` — domknięte izolatory ceramiczne (otwarte 108 → 0).
+- `czolg` — domknięte otwory felg i obręcze opon (otwarte 1324 → 64: końce haków/koszyka reflektora i tablica).
+- `plonaca-beczka` — dno beczki i podszewka domknięte; płomienie bez zmian (odłożone przez użytkownika).
 - `wieza` — 4 bloki z teksturami (rdza, stal, farba, kamuflaż) zamiast płaskich kolorów.
 - **G1 (2026-12-20, koniec):** nazwy materiałów w GLB — `nazwijMaterialy()` w `katalog.html`, ponowny eksport 25 modeli (telewizor nietknięty); `bez nazwy` 0 we wszystkich modelach bieżących.
 - Do zrobienia: otwarte krawędzie brył (koła/gąsienice/węże/radiatory), zrzuty kontrolne po zmianach.

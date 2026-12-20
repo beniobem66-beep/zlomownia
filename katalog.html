@@ -1073,6 +1073,7 @@ function buildKuchenka(g) {
 function buildBeczka(g) {
   const pts = [];
   for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push([0.275 + 0.02 * Math.sin(t * Math.PI), t * 0.88]); }
+  pts.unshift([0, 0]); pts.push([0, 0.88]);
   g.add(latheMesh(pts, 28, TEXMAT.rust));
   cyl(0.278, 0.278, 0.025, 28, M2.bezel, 0, 0.012, 0, g);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.276, 0.014, 8, 28), M2.strip);
@@ -1084,7 +1085,7 @@ function buildBeczka(g) {
     hoop.rotation.x = Math.PI / 2; hoop.position.y = hy; g.add(hoop);
   }
   // etykieta wygięta po płaszczu (wycinek walca) — przylega na całej szerokości
-  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.2955, 0.2955, 0.20, 10, 1, true, -0.07, 0.54), M2.label);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.2955, 0.2955, 0.20, 10, 1, false, -0.07, 0.54), M2.label);
   st.position.set(0, 0.45, 0); g.add(st);
 }
 
@@ -1172,7 +1173,7 @@ function buildTransformator(g) {
     box(0.24, 0.06, 0.62, TEXMAT.gray, sx * 0.665, 0.28, 0, g);
   }
   for (const ix of [-0.30, 0, 0.30]) {
-    const ins = latheMesh([[0.035, 0], [0.07, 0.02], [0.105, 0.045], [0.06, 0.075], [0.10, 0.10], [0.06, 0.13], [0.095, 0.155], [0.05, 0.185], [0.035, 0.22]], 18, M5.ceramic);
+    const ins = latheMesh([[0, 0], [0.035, 0], [0.07, 0.02], [0.105, 0.045], [0.06, 0.075], [0.10, 0.10], [0.06, 0.13], [0.095, 0.155], [0.05, 0.185], [0.035, 0.22], [0, 0.22]], 18, M5.ceramic);
     ins.position.set(ix, 1.40, 0); g.add(ins);
     cyl(0.03, 0.03, 0.07, 10, M.brown, ix, 1.655, 0, g);
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), M2.chrome); cap.position.set(ix, 1.70, 0); g.add(cap);
@@ -2549,7 +2550,8 @@ function buildAutoS(g) {
   box(0.03, 0.13, 0.50, M7.mirrorHousing, 2.148, 0.695, 0, g);
   for (let i = 0; i < 4; i++) box(0.014, 0.012, 0.46, chrome, 2.170, 0.650 + i * 0.03, 0, g);
   box(0.02, 0.045, 0.07, chrome, 2.173, 0.695, 0, g);
-  const fp = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.085), new THREE.MeshStandardMaterial({ map: signTex('ZŁ 317K', 256, 76, '#1a1a1a', '#e8e4d8'), roughness: 0.65 })); fp.rotation.y = Math.PI / 2; fp.position.set(2.228, 0.475, 0); g.add(fp);
+  const fpMat = new THREE.MeshStandardMaterial({ map: signTex('ZŁ 317K', 256, 76, '#1a1a1a', '#e8e4d8'), roughness: 0.65 });
+  box(0.004, 0.085, 0.30, fpMat, 2.212, 0.475, 0, g);
   // tył: światła, tablica
   for (const s of [-1, 1]) {
     box(0.06, 0.18, 0.34, M7.mirrorHousing, -2.135, 0.72, s * 0.52, g);
@@ -2557,7 +2559,8 @@ function buildAutoS(g) {
     box(0.016, 0.05, 0.13, M7.amberLamp, -2.166, 0.675, s * 0.60, g);
     box(0.016, 0.05, 0.10, M7.reverseLamp, -2.166, 0.675, s * 0.44, g);
   }
-  const rp = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.085), new THREE.MeshStandardMaterial({ map: signTex('ZŁ 317K', 256, 76, '#1a1a1a', '#e8e4d8'), roughness: 0.65 })); rp.rotation.y = -Math.PI / 2; rp.position.set(-2.162, 0.625, 0); g.add(rp);
+  const rpMat = new THREE.MeshStandardMaterial({ map: signTex('ZŁ 317K', 256, 76, '#1a1a1a', '#e8e4d8'), roughness: 0.65 });
+  box(0.004, 0.085, 0.30, rpMat, -2.152, 0.625, 0, g);
   // delikatna poświata świateł: reflektory, kierunkowskazy, światła tylne i stopu
   function glowPlane(w, h, color, opacity, x, y, z, face) {
     // materiał PBR z emisją zamiast unlit/additive — poprawnie zapisuje się w GLB (r128 nie odtwarza KHR_materials_unlit)
@@ -2567,7 +2570,7 @@ function buildAutoS(g) {
   for (const s of [-1, 1]) {
     glowPlane(0.52, 0.30, 0xfff0c0, 0.36, 2.176, 0.695, s * 0.455, Math.PI / 2);
     glowPlane(0.20, 0.13, 0xff9a2a, 0.30, 2.164, 0.575, s * 0.455, Math.PI / 2);
-    glowPlane(0.48, 0.28, 0xff3a24, 0.32, -2.176, 0.745, s * 0.52, -Math.PI / 2);
+    glowPlane(0.36, 0.22, 0xff3a24, 0.32, -2.148, 0.745, s * 0.52, -Math.PI / 2);
     glowPlane(0.18, 0.13, 0xff7a20, 0.26, -2.176, 0.675, s * 0.60, -Math.PI / 2);
   }
   // wydech: tłumik pod podłogą i rura wychodząca spod tyłu
@@ -2629,6 +2632,7 @@ function buildAutoS(g) {
     if (sz < 0) wg.rotation.y = Math.PI;
     g.add(wg);
   }
+  mergeByMaterial(g);
 }
 
 function buildCzolgS(g) {
@@ -2672,11 +2676,11 @@ function buildCzolgS(g) {
     // koła jezdne (5)
     for (const wx of wheelX) {
       const wg = new THREE.Group(); wg.position.set(wx, 0.305, s * 0.97); if (s < 0) wg.rotation.y = Math.PI; g.add(wg);
-      const tp = [[0.18, -0.078], [0.22, -0.084], [0.252, -0.072], [0.268, -0.04], [0.272, 0], [0.268, 0.04], [0.252, 0.072], [0.22, 0.084], [0.18, 0.078]];
+      const tp = [[0.18, -0.078], [0.22, -0.084], [0.252, -0.072], [0.268, -0.04], [0.272, 0], [0.268, 0.04], [0.252, 0.072], [0.22, 0.084], [0.18, 0.078], [0.18, -0.078]];
       const tire = new THREE.Mesh(new THREE.LatheGeometry(tp.map(p => new THREE.Vector2(p[0], p[1])), 28), M7.trackTire); tire.rotation.x = Math.PI / 2; wg.add(tire);
       cyl(0.184, 0.184, 0.10, 26, cp, 0, 0, 0.02, wg, Math.PI / 2, 0);
       cyl(0.192, 0.192, 0.026, 26, cp, 0, 0, 0.072, wg, Math.PI / 2, 0);
-      for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + 0.3; const h = new THREE.Mesh(new THREE.CircleGeometry(0.042, 14), M7.darkWell); h.position.set(Math.cos(a) * 0.112, Math.sin(a) * 0.112, 0.0865); wg.add(h); }
+      for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + 0.3; const h = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.004, 14), M7.darkWell); h.rotation.x = Math.PI / 2; h.position.set(Math.cos(a) * 0.112, Math.sin(a) * 0.112, 0.0865); wg.add(h); }
       cyl(0.068, 0.075, 0.045, 18, cp, 0, 0, 0.094, wg, Math.PI / 2, 0);
       for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; boltHead(wg, Math.cos(a) * 0.045, Math.sin(a) * 0.045, 0.118, 0.011, 0.016, gm, 'z'); }
     }
@@ -2811,9 +2815,10 @@ function buildPlonacaBeczkaS(g) {
   // beczka (59 × 88 cm) — beczkowata, przerdzewiała, okopcona u góry
   const pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16; pts.push([0.280 + 0.016 * Math.sin(t * Math.PI), t * 0.88]); }
   const barrelMat = M6.fireBarrel.clone(); barrelMat.side = THREE.DoubleSide;
+  pts.unshift([0, 0]);
   g.add(latheMesh(pts, 36, barrelMat));
   // ciemna wewnętrzna ścianka pod kołnierzem (żeby nie było widać na wskroś)
-  const liner = new THREE.Mesh(new THREE.CylinderGeometry(0.262, 0.262, 0.075, 28, 1, true), new THREE.MeshStandardMaterial({ color: 0x120d0a, roughness: 0.95, metalness: 0.1, side: THREE.DoubleSide }));
+  const liner = new THREE.Mesh(new THREE.CylinderGeometry(0.262, 0.262, 0.075, 28, 1, false), new THREE.MeshStandardMaterial({ color: 0x120d0a, roughness: 0.95, metalness: 0.1, side: THREE.DoubleSide }));
   liner.position.y = 0.842; g.add(liner);
   const rimB = new THREE.Mesh(new THREE.TorusGeometry(0.286, 0.014, 8, 36), M6.rustDark); rimB.rotation.x = Math.PI / 2; rimB.position.y = 0.02; g.add(rimB);
   for (const hy of [0.30, 0.60]) { const hp = new THREE.Mesh(new THREE.TorusGeometry(0.296, 0.014, 8, 36), M6.rustDark); hp.rotation.x = Math.PI / 2; hp.position.y = hy; g.add(hp); }

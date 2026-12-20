@@ -25,14 +25,17 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Wspólna biblioteka tekstur `TXM` + `tmat()` (stal, farba, rdza, guma, drewno, tkanina, kamuflaż) dla M/M2/M3/M4/M5/M6/M7/TEXMAT — tekstury w pozostałych modelach (P2–P3) i mniej obrazów w GLB.
 - `wieza`: 4 bloki z teksturami zamiast płaskich kolorów.
 - **G1 zrobione**: `nazwijMaterialy()` + ponowny eksport 25 modeli (telewizor nietknięty); `bez nazwy` 0.
-- `auto`: tylko tekstury (wspólna biblioteka); scalanie i 16 grup dekoracyjnych **nie ruszane** (otwarta decyzja).
-- `plonaca-beczka`: **nie ruszana** (płomienie odłożone); zmienione tylko wspólne materiały biblioteki, G1 nadane.
+- `auto`: scalenie wg materiału (35 siatek), tablice i poświata osadzone, **16 grup dekoracyjnych połączonych z bryłą** (decyzja: łączyć) → 1 grupa, 0 luźnych.
+- `beczka`: dno, wieko i etykieta domknięte (otwarte 78 → 6).
+- `transformator`: izolatory ceramiczne domknięte (otwarte 108 → 0).
+- `czolg`: otwory felg i obręcze opon domknięte (otwarte 1324 → 64: końce haków/koszyka reflektora i tablica).
+- `plonaca-beczka`: dno beczki i podszewka domknięte; płomienie **nie ruszane** (odłożone); wspólne materiały biblioteki, G1.
+- **Zrzuty kontrolne**: wygenerowano od nowa całą bibliotekę (533 pliki, 38 modeli) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; wszystkie zgodne z GLB (sha256).
 
 ## Następne kroki (kolejność)
-1. `auto`: decyzja użytkownika — 16 grup dekoracyjnych (zostawić/łączyć); po decyzji ewentualne scalenie.
-2. Zrzuty kontrolne w laboratorium (cała biblioteka, na polecenie użytkownika); obecnie nieaktualne.
-3. Otwarte krawędzie brył (koła/gąsienice/węże/radiatory) — do decyzji, czy zamykać.
-4. Ewentualne dalsze dopracowanie tekstur/detali per model wg `AUDYT-WIZUALNY.md` §3–4 (po zrzutach).
+1. `plonaca-beczka`: płomienie — odłożone przez użytkownika (animacja ognia w labie) — nie ruszane.
+2. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli).
+3. Ewentualne domknięcie pozostałych otwartych krawędzi (ekrany/dekale 2-trójkątne są celowe; zostają też końce rur haków/koszyka `czolg` i `stanowisko-komputer`, węże `pralka`, otwarty wierzch beczki ognia, taśmy szyb/ozdób `auto`).
 
 ## Laboratorium i zrzuty kontrolne (jak obsługiwać)
 - Pliki: `models-lab.html` (lab), `lib/lab-zrzuty.js`, `lib/GLTFLoader.js`, `lib/three.min.js`, `models/biblioteka.json` (manifest), `screenshots/<id>/<widok>.png`.
@@ -95,7 +98,8 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 1. ✅ 4 modele: `stanowisko-komputer` (tekstury, scalenie, 0 luźnych), `dron` (0 luźnych), `czolg` (scalanie, 0 luźnych), `komputer` (mysz); `auto` — tylko tekstury, 16 grup czeka na decyzję.
 2. ✅ Partia materiałów: wspólna biblioteka `TXM` + `tmat()` w `katalog.html`, płaskie materiały zamienione hurtem (M/M2/M3/M4/M5/M6/M7/TEXMAT) we wszystkich modelach P2–P3.
 3. ✅ Partia eksportu i pomiaru: `tools/export-glb.mjs` (headless Edge, wiele modeli w jednej sesji) + `tools/glb-audyt.mjs` + pętla `blender-audyt.py`/`blender-grupy.py` + `update-manifest` + `raport-audytu` + `md-do-html`.
-4. ⬜ Zrzuty kontrolne w laboratorium (cała biblioteka, na polecenie). ✅ **G1** zrobione (nazwy materiałów w 25 modelach).
+4. ✅ Zrzuty kontrolne w laboratorium (533 pliki, 38 modeli, wszystkie aktualne). ✅ **G1** zrobione (nazwy materiałów w 25 modelach).
+5. ✅ Domknięcie otwartych brył (izolatory, beczka, koła czołgu, dno beczki ognia) i `auto` (scalenie + 16 grup).
 
 ## Protokół przekazania (gdy kończy się miejsce w czacie)
 - Nie trzeba niczego zaczynać od nowa: postęp jest w repo (commity, `models/`, `audit/`, dziennik), nie w pamięci czatu.
@@ -103,10 +107,10 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Nowy czat zaczyna od: „Kontynuuj Część 5 w repo G:\Lokalne Ai — przeczytaj STAN-PRAC.md” i od razu wie, co robić.
 
 ## Otwarte decyzje (czekają na użytkownika)
-- `auto`: 16 grup dekoracyjnych (listwy, klamki, etykiety, lusterka — cienkie płaszczyzny na blasze) — zostawić jako warstwy dekoracyjne czy łączyć z bryłą? (stan: 17 grup, 16 luźnych — nie ruszane).
 - `plonaca-beczka`: płomienie odłożone (animacja ognia w labie) — nie ruszane poza wspólnymi materiałami i G1.
 
 ## Ostatnie commity
+- Część 5 — domknięcie: `auto` scalone (1 grupa), domknięte otwarte bryły (transformator, beczka, czolg, plonaca-beczka), zrzuty kontrolne 533 plików, `tools/lab-zrzuty.mjs` (najnowszy — `git log -1`)
 - `1a88c7f` — Część 5: stanowisko-komputer + dron + czolg + komputer (tekstury, scalenie, 0 luźnych), partia materiałów TXM, G1 (nazwy materiałów), narzędzia export-glb/glb-audyt
 - `8cdb46c` (STAN-PRAC: plan małych partii), `208ada9` (KOMUNIKAT), `648a4c8`, `6efb88c` (protokół przekazania), `1060d16` (pełny przewodnik), `9d89c78` (instrukcja labu), `dfe1695` (dwa czaty + decyzja), `167bcd3` (STAN-PRAC), `51dd1d4` (stanowisko E1-2), `f4a696a` (dron tekstury), `5bcbbc2` (wieża + dziennik), `9913825` (ramię tekstura), `8a0f7d6` (przycisk Raporty w labie).
 

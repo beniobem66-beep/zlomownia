@@ -1,26 +1,18 @@
 {
  "plik": "beczka-v1.glb",
- "bajtow": 1183168,
+ "bajtow": 1185716,
  "obiekty": 8,
  "materialy": 5,
  "obrazy": 3,
- "trojkaty": 2292,
- "A_otwarte_krawedzie": 78,
+ "trojkaty": 2424,
+ "A_otwarte_krawedzie": 6,
  "A_krawedzie_ponad_2": 0,
  "A_zdegenerowane": 0,
  "A_otwarte_bryly": [
   {
-   "nazwa": "Mesh_0",
-   "otwarte": 56,
-   "trojkaty": 672,
-   "materialy": [
-    "TEXMAT_rust"
-   ]
-  },
-  {
    "nazwa": "Mesh_7",
-   "otwarte": 22,
-   "trojkaty": 20,
+   "otwarte": 6,
+   "trojkaty": 40,
    "materialy": [
     "M2_label"
    ]
@@ -32,7 +24,7 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 7,
+ "C_przeciecia_par": 9,
  "C_przeciecia_top": [
   {
    "a": "Mesh_0",
@@ -47,6 +39,13 @@
    "par_trojkatow": 212,
    "mat_a": "TEXMAT_rust",
    "mat_b": "M3_trim"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_2",
+   "par_trojkatow": 183,
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M2_strip"
   },
   {
    "a": "Mesh_2",
@@ -64,17 +63,24 @@
   },
   {
    "a": "Mesh_0",
-   "b": "Mesh_2",
-   "par_trojkatow": 102,
+   "b": "Mesh_1",
+   "par_trojkatow": 76,
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M2_bezel"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_4",
+   "par_trojkatow": 30,
    "mat_a": "TEXMAT_rust",
    "mat_b": "M2_strip"
   },
   {
    "a": "Mesh_0",
-   "b": "Mesh_1",
-   "par_trojkatow": 76,
+   "b": "Mesh_7",
+   "par_trojkatow": 30,
    "mat_a": "TEXMAT_rust",
-   "mat_b": "M2_bezel"
+   "mat_b": "M2_label"
   },
   {
    "a": "Mesh_3",
