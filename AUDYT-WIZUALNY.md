@@ -204,4 +204,5 @@ Status techniczny bez zmian: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOW
 - `terminal` — szczeliny monitora na powierzchni, tabliczki przy cokole; grupy luźne 7 → 0.
 - `czolg` — zdublowane trójkąty koszyka reflektora 96 → 0 (z-fighting); zostały luźne elementy i 604 siatki.
 - `wieza` — tabliczka osadzona w podstawie (z 774 → 752 mm); grupy luźne 1 → 0.
-- Do zrobienia: `stanowisko-komputer` (całość), `dron` (3 grupy + tekstury), `czolg` (luźne elementy, siatki, tekstury), `auto` (16 grup dekoracyjnych), tekstury i Etapy 3–6 dla pozostałych modeli, G1 na koniec.
+- `dron` (Etap 3) — karbon, śmigła i pomarańczowe akcenty dostały tekstury (plasticTex); tekstury w GLB 1 → 4.
+- Do zrobienia: `stanowisko-komputer` (całość), `dron` (3 grupy), `czolg` (luźne elementy, siatki, tekstury), `czolg` (luźne elementy, siatki, tekstury), `auto` (16 grup dekoracyjnych), tekstury i Etapy 3–6 dla pozostałych modeli, G1 na koniec.

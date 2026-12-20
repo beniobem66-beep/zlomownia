@@ -1144,11 +1144,11 @@
     "siatek": 73,
     "trojkatow": 7784,
     "materialow": 0,
-    "tekstur": 1,
+    "tekstur": 4,
     "zewnetrzneTekstury": 0,
-    "bajtow": 737872,
+    "bajtow": 1118860,
     "materialy": [],
-    "sha256": "aeb5c30d83769139f1afd4ec40820c292a7def2edcc8c6507122aed4112257f3"
+    "sha256": "edb96e5021ab02325af98d28944824f3986e74abe731bd4c70cceb02cd26bd6e"
    },
    "zrzuty": {
     "id": "dron",
