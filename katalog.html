@@ -1096,9 +1096,16 @@ function buildSkrzynia(g) {
   for (const sz of [-1, 1]) box(0.79, 0.355, 0.045, M5.plank, 0, 0.3025, sz * 0.2225, g);
   for (const sx of [-1, 1]) box(0.045, 0.355, 0.40, M5.plank, sx * 0.3725, 0.3025, 0, g);
   // wieko na zawiasach z tyłu — grupa skrzynia_wieko (obrót wokół X w labie)
-  const lidG = new THREE.Group(); lidG.name = 'skrzynia_wieko'; lidG.position.set(0, 0.50, -0.25); g.add(lidG);
-  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.80, 24), M5.plank);
-  lid.scale.set(0.42, 1, 1); lid.rotation.z = Math.PI / 2; lid.position.set(0, 0, 0.25); lidG.add(lid);
+  const lidG = new THREE.Group(); lidG.name = 'skrzynia_wieko'; lidG.position.set(0, 0.48, -0.245); g.add(lidG);
+  // wieko łukowe (wycinek walca na całą szerokość skrzyni — nie owalne)
+  const lidShape = new THREE.Shape();
+  lidShape.moveTo(-0.245, 0); lidShape.lineTo(0.245, 0);
+  lidShape.quadraticCurveTo(0.245, 0.135, 0, 0.155);
+  lidShape.quadraticCurveTo(-0.245, 0.135, -0.245, 0);
+  const lidGeo = new THREE.ExtrudeGeometry(lidShape, { depth: 0.80, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2, curveSegments: 18 });
+  lidGeo.translate(0, 0, -0.40);
+  const lid = new THREE.Mesh(lidGeo, M5.plank);
+  lid.rotation.y = Math.PI / 2; lid.position.set(0, 0, 0.245); lidG.add(lid);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     box(0.07, 0.07, 0.07, M2.strip, sx * 0.365, 0.10, sz * 0.22, g);
     box(0.07, 0.07, 0.07, M2.strip, sx * 0.365, 0.47, sz * 0.22, g);
@@ -1107,9 +1114,9 @@ function buildSkrzynia(g) {
     box(0.06, 0.42, 0.012, M2.strip, sx * 0.24, 0.285, 0.247, g);
     box(0.06, 0.42, 0.012, M2.strip, sx * 0.24, 0.285, -0.247, g);
   }
-  box(0.11, 0.13, 0.012, M2.chrome, 0, 0.46, 0.262, g);
-  cyl(0.013, 0.013, 0.014, 10, M2.bezel, 0, 0.455, 0.270, g, Math.PI / 2, 0);
-  const hasp = box(0.045, 0.10, 0.012, M2.chrome, 0, 0.02, 0.47, lidG); hasp.rotation.x = -0.5;
+  box(0.11, 0.13, 0.012, M2.chrome, 0, 0.46, 0.252, g);
+  cyl(0.013, 0.013, 0.014, 10, M2.bezel, 0, 0.455, 0.262, g, Math.PI / 2, 0);
+  const hasp = box(0.045, 0.10, 0.012, M2.chrome, 0, 0.015, 0.495, lidG); hasp.rotation.x = -0.5;
   for (const sx of [-1, 1]) {
     const h = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 8, 18), M2.strip);
     h.position.set(sx * 0.40, 0.30, 0); h.rotation.y = Math.PI / 2; g.add(h);

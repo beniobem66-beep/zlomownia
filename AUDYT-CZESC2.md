@@ -50,7 +50,8 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 - `plonaca-beczka` — dno beczki i podszewka domknięte; płomienie bez zmian (odłożone przez użytkownika).
 - `wieza` — 4 bloki z teksturami (rdza, stal, farba, kamuflaż) zamiast płaskich kolorów.
 - **G1 (2026-12-20, koniec):** nazwy materiałów w GLB — `nazwijMaterialy()` w `katalog.html`, ponowny eksport 25 modeli (telewizor nietknięty); `bez nazwy` 0 we wszystkich modelach bieżących.
-- **Część 9H (interakcje w labie, 2026-12-20):** komputer (zasilanie, ZŁOM OS 3.1, zakładki, pendrive), terminal (zasilanie, ekrany MENU/SKAN/LOG), stanowisko-komputer (ZŁOM OS 4.2, pendrive/hub), prasa (start/stop, prędkość, ruchomy tłok `prasa_tlok`, ekran), skrzynia (uchylne wieko `skrzynia_wieko`, puste wnętrze), pendrive (rozpad na cząstki Ƶ). Dron, ramię i płomienie bez zmian.
+- **Część 9H (interakcje w labie, 2026-12-20):** komputer (zasilanie, ZŁOM OS 3.1, zakładki, pendrive), terminal (zasilanie, ekrany MENU/SKAN/LOG), stanowisko-komputer (ZŁOM OS 4.2, pendrive/hub), prasa (start/stop, prędkość, ruchomy tłok `prasa_tlok`, ekran), skrzynia (uchylne łukowe wieko `skrzynia_wieko`, puste wnętrze), pendrive (rozpad na cząstki Ƶ). To jedyne modele interaktywne (decyzja użytkownika; dron i ramię bez interakcji). 9G pominięta (bez otwierania pralki/lodówki).
+- **Część 9D/K/L (2026-12-20):** miniatury biblioteki odświeżone (`tools/mini-odswiez.mjs`, 26 modeli), test całej biblioteki `tools/test-labu.mjs`: 38/38 modeli OK, 0 błędów, brak wycieku pamięci; `audit/test-labu.json`.
 - **Część 5 zamknięta (2026-12-20)**: otwarte bryły domknięte tam, gdzie były wadą; pozostałe otwarte powierzchnie są celowe (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży i rur, otwarty wierzch beczki ognia). Zrzuty kontrolne: 533 pliki, 38 modeli, wszystkie aktualne. Poza Częścią 5: płomienie `plonaca-beczka` — na sam koniec projektu (decyzja użytkownika).
 
 ## Tabela raportu (Część 4) — modele bieżące

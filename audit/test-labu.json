@@ -1,0 +1,945 @@
+{
+ "data": "2026-12-20 20:08",
+ "serwer": "http://127.0.0.1:8138/models-lab.html",
+ "modele": [
+  {
+   "id": "telewizor",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 830,
+   "meshes": 141,
+   "size": [
+    0.837,
+    1.061,
+    0.395
+   ],
+   "R": 0.53,
+   "btns": [
+    "Zasilanie: WŁ",
+    "1 — pasy testowe",
+    "2 — plansza",
+    "3 — śnieg"
+   ],
+   "mem": {
+    "geometries": 144,
+    "textures": 12,
+    "calls": 143,
+    "triangles": 9762
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "pralka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 677,
+   "meshes": 41,
+   "size": [
+    0.719,
+    1.011,
+    0.998
+   ],
+   "R": 0.505,
+   "btns": [],
+   "mem": {
+    "geometries": 44,
+    "textures": 7,
+    "calls": 42,
+    "triangles": 8470
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "lodowka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 704,
+   "meshes": 34,
+   "size": [
+    0.605,
+    1.715,
+    0.726
+   ],
+   "R": 0.857,
+   "btns": [],
+   "mem": {
+    "geometries": 37,
+    "textures": 5,
+    "calls": 36,
+    "triangles": 2852
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "kuchenka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 674,
+   "meshes": 43,
+   "size": [
+    0.6,
+    1.072,
+    0.628
+   ],
+   "R": 0.536,
+   "btns": [],
+   "mem": {
+    "geometries": 46,
+    "textures": 4,
+    "calls": 45,
+    "triangles": 4896
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "beczka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 682,
+   "meshes": 8,
+   "size": [
+    0.62,
+    0.898,
+    0.62
+   ],
+   "R": 0.449,
+   "btns": [],
+   "mem": {
+    "geometries": 11,
+    "textures": 4,
+    "calls": 10,
+    "triangles": 2496
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "skrzynia",
+   "ok": true,
+   "interaktywne": true,
+   "czas_ms": 642,
+   "meshes": 27,
+   "size": [
+    0.824,
+    0.647,
+    0.537
+   ],
+   "R": 0.412,
+   "btns": [
+    "Otwórz wieko",
+    "Zamknij wieko"
+   ],
+   "mem": {
+    "geometries": 30,
+    "textures": 4,
+    "calls": 29,
+    "triangles": 1404
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "komputer",
+   "ok": true,
+   "interaktywne": true,
+   "czas_ms": 777,
+   "meshes": 28,
+   "size": [
+    0.509,
+    0.54,
+    0.668
+   ],
+   "R": 0.334,
+   "btns": [
+    "Zasilanie: WŁ",
+    "PRZEGLĄD",
+    "ZŁOM",
+    "OSIĄGNIĘCIA",
+    "NOŚNIKI",
+    "MAPA",
+    "FINANSE",
+    "Pendrive: odłączony"
+   ],
+   "mem": {
+    "geometries": 31,
+    "textures": 6,
+    "calls": 26,
+    "triangles": 3906
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "transformator",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 693,
+   "meshes": 37,
+   "size": [
+    1.57,
+    1.735,
+    0.74
+   ],
+   "R": 0.867,
+   "btns": [],
+   "mem": {
+    "geometries": 40,
+    "textures": 6,
+    "calls": 39,
+    "triangles": 2940
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "auto",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 778,
+   "meshes": 35,
+   "size": [
+    4.467,
+    1.631,
+    1.834
+   ],
+   "R": 2.234,
+   "btns": [],
+   "mem": {
+    "geometries": 38,
+    "textures": 10,
+    "calls": 37,
+    "triangles": 32388
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "czolg",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 583,
+   "meshes": 14,
+   "size": [
+    5.799,
+    2.448,
+    2.426
+   ],
+   "R": 2.899,
+   "btns": [],
+   "mem": {
+    "geometries": 17,
+    "textures": 11,
+    "calls": 16,
+    "triangles": 29240
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "kontener-rdzawy",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 723,
+   "meshes": 71,
+   "size": [
+    6.13,
+    2.605,
+    2.46
+   ],
+   "R": 3.065,
+   "btns": [],
+   "mem": {
+    "geometries": 74,
+    "textures": 4,
+    "calls": 73,
+    "triangles": 1026
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "kontener-niebieski",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 696,
+   "meshes": 71,
+   "size": [
+    6.13,
+    2.605,
+    2.46
+   ],
+   "R": 3.065,
+   "btns": [],
+   "mem": {
+    "geometries": 74,
+    "textures": 4,
+    "calls": 73,
+    "triangles": 1026
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "kontener-zielony",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 702,
+   "meshes": 71,
+   "size": [
+    6.13,
+    2.605,
+    2.46
+   ],
+   "R": 3.065,
+   "btns": [],
+   "mem": {
+    "geometries": 74,
+    "textures": 4,
+    "calls": 73,
+    "triangles": 1026
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "kontener-zolty",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 706,
+   "meshes": 71,
+   "size": [
+    6.13,
+    2.605,
+    2.46
+   ],
+   "R": 3.065,
+   "btns": [],
+   "mem": {
+    "geometries": 74,
+    "textures": 4,
+    "calls": 73,
+    "triangles": 1026
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "reaktor",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 702,
+   "meshes": 25,
+   "size": [
+    1.56,
+    2.31,
+    1.56
+   ],
+   "R": 1.155,
+   "btns": [],
+   "mem": {
+    "geometries": 28,
+    "textures": 4,
+    "calls": 27,
+    "triangles": 5562
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "prasa",
+   "ok": true,
+   "interaktywne": true,
+   "czas_ms": 715,
+   "meshes": 70,
+   "size": [
+    1.74,
+    3.295,
+    1.076
+   ],
+   "R": 1.648,
+   "btns": [
+    "Cykl pracy: START"
+   ],
+   "mem": {
+    "geometries": 73,
+    "textures": 14,
+    "calls": 72,
+    "triangles": 5458
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "wieza",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 698,
+   "meshes": 17,
+   "size": [
+    1.5,
+    3.89,
+    1.508
+   ],
+   "R": 1.945,
+   "btns": [],
+   "mem": {
+    "geometries": 20,
+    "textures": 7,
+    "calls": 19,
+    "triangles": 3800
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "terminal",
+   "ok": true,
+   "interaktywne": true,
+   "czas_ms": 667,
+   "meshes": 55,
+   "size": [
+    0.92,
+    1.456,
+    0.848
+   ],
+   "R": 0.728,
+   "btns": [
+    "Zasilanie: WŁ",
+    "MENU",
+    "SKAN NOŚNIKA",
+    "LOG"
+   ],
+   "mem": {
+    "geometries": 58,
+    "textures": 11,
+    "calls": 57,
+    "triangles": 6006
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "plonaca-beczka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 767,
+   "meshes": 44,
+   "size": [
+    0.62,
+    1.908,
+    0.648
+   ],
+   "R": 0.954,
+   "btns": [],
+   "mem": {
+    "geometries": 48,
+    "textures": 17,
+    "calls": 47,
+    "triangles": 5320
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "dron",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 664,
+   "meshes": 14,
+   "size": [
+    1.368,
+    0.662,
+    1.421
+   ],
+   "R": 0.71,
+   "btns": [],
+   "mem": {
+    "geometries": 17,
+    "textures": 3,
+    "calls": 16,
+    "triangles": 7856
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ramie-kop3r",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 654,
+   "meshes": 25,
+   "size": [
+    1.966,
+    1.879,
+    1.053
+   ],
+   "R": 0.983,
+   "btns": [],
+   "mem": {
+    "geometries": 28,
+    "textures": 3,
+    "calls": 27,
+    "triangles": 3748
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "blok-wiezy",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 634,
+   "meshes": 8,
+   "size": [
+    0.7,
+    0.636,
+    0.715
+   ],
+   "R": 0.357,
+   "btns": [],
+   "mem": {
+    "geometries": 11,
+    "textures": 4,
+    "calls": 10,
+    "triangles": 600
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "zlom",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 697,
+   "meshes": 15,
+   "size": [
+    0.782,
+    0.313,
+    0.767
+   ],
+   "R": 0.391,
+   "btns": [],
+   "mem": {
+    "geometries": 18,
+    "textures": 6,
+    "calls": 17,
+    "triangles": 596
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "odlamek",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 626,
+   "meshes": 8,
+   "size": [
+    0.792,
+    0.182,
+    0.815
+   ],
+   "R": 0.408,
+   "btns": [],
+   "mem": {
+    "geometries": 11,
+    "textures": 3,
+    "calls": 10,
+    "triangles": 232
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "pendrive",
+   "ok": true,
+   "interaktywne": true,
+   "czas_ms": 646,
+   "meshes": 16,
+   "size": [
+    0.164,
+    0.083,
+    0.54
+   ],
+   "R": 0.27,
+   "btns": [
+    "✦ Rozpad na cząstki"
+   ],
+   "mem": {
+    "geometries": 18,
+    "textures": 4,
+    "calls": 18,
+    "triangles": 2284
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stanowisko-komputer",
+   "ok": true,
+   "interaktywne": true,
+   "czas_ms": 735,
+   "meshes": 36,
+   "size": [
+    1.995,
+    1.328,
+    0.839
+   ],
+   "R": 0.998,
+   "btns": [
+    "Zasilanie: WŁ",
+    "PRZEGLĄD",
+    "ZŁOM",
+    "OSIĄGNIĘCIA",
+    "NOŚNIKI",
+    "MAPA",
+    "FINANSE",
+    "Pendrive: odłączony"
+   ],
+   "mem": {
+    "geometries": 39,
+    "textures": 13,
+    "calls": 38,
+    "triangles": 27516
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-telewizor",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 460,
+   "meshes": 6,
+   "size": [
+    1.05,
+    1.137,
+    0.55
+   ],
+   "R": 0.568,
+   "btns": [],
+   "mem": {
+    "geometries": 9,
+    "textures": 1,
+    "calls": 8,
+    "triangles": 144
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-pralka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 460,
+   "meshes": 7,
+   "size": [
+    0.85,
+    0.97,
+    0.83
+   ],
+   "R": 0.485,
+   "btns": [],
+   "mem": {
+    "geometries": 10,
+    "textures": 1,
+    "calls": 9,
+    "triangles": 244
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-lodowka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 465,
+   "meshes": 7,
+   "size": [
+    0.85,
+    1.81,
+    0.805
+   ],
+   "R": 0.905,
+   "btns": [],
+   "mem": {
+    "geometries": 10,
+    "textures": 1,
+    "calls": 9,
+    "triangles": 156
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-kuchenka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 462,
+   "meshes": 8,
+   "size": [
+    0.8,
+    0.97,
+    0.755
+   ],
+   "R": 0.485,
+   "btns": [],
+   "mem": {
+    "geometries": 11,
+    "textures": 1,
+    "calls": 10,
+    "triangles": 252
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-beczka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 460,
+   "meshes": 4,
+   "size": [
+    0.86,
+    0.975,
+    0.86
+   ],
+   "R": 0.487,
+   "btns": [],
+   "mem": {
+    "geometries": 7,
+    "textures": 1,
+    "calls": 6,
+    "triangles": 264
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-skrzynia",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 463,
+   "meshes": 6,
+   "size": [
+    1.04,
+    0.9,
+    1.03
+   ],
+   "R": 0.52,
+   "btns": [],
+   "mem": {
+    "geometries": 9,
+    "textures": 1,
+    "calls": 8,
+    "triangles": 144
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-komputer",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 467,
+   "meshes": 7,
+   "size": [
+    1.455,
+    1.22,
+    1.075
+   ],
+   "R": 0.727,
+   "btns": [],
+   "mem": {
+    "geometries": 10,
+    "textures": 1,
+    "calls": 9,
+    "triangles": 156
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-transformator",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 621,
+   "meshes": 13,
+   "size": [
+    1.26,
+    1.925,
+    1.52
+   ],
+   "R": 0.963,
+   "btns": [],
+   "mem": {
+    "geometries": 16,
+    "textures": 3,
+    "calls": 15,
+    "triangles": 348
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-auto",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 673,
+   "meshes": 16,
+   "size": [
+    2.5,
+    1.62,
+    1.62
+   ],
+   "R": 1.25,
+   "btns": [],
+   "mem": {
+    "geometries": 19,
+    "textures": 2,
+    "calls": 18,
+    "triangles": 520
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-czolg",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 645,
+   "meshes": 17,
+   "size": [
+    3.775,
+    2.3,
+    2.24
+   ],
+   "R": 1.887,
+   "btns": [],
+   "mem": {
+    "geometries": 20,
+    "textures": 2,
+    "calls": 19,
+    "triangles": 528
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-kontenery",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 669,
+   "meshes": 32,
+   "size": [
+    2.598,
+    0.748,
+    1.626
+   ],
+   "R": 1.299,
+   "btns": [],
+   "mem": {
+    "geometries": 35,
+    "textures": 5,
+    "calls": 34,
+    "triangles": 456
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "stary-reaktor",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 644,
+   "meshes": 11,
+   "size": [
+    2.632,
+    2.64,
+    2.7
+   ],
+   "R": 1.35,
+   "btns": [],
+   "mem": {
+    "geometries": 14,
+    "textures": 2,
+    "calls": 13,
+    "triangles": 540
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  }
+ ],
+ "bledy": [],
+ "podsumowanie": {
+  "modeli": 38,
+  "ok": 38,
+  "bledy": 0,
+  "interaktywne": [
+   "skrzynia",
+   "komputer",
+   "prasa",
+   "terminal",
+   "pendrive",
+   "stanowisko-komputer"
+  ],
+  "pamiec_test": {
+   "model": "telewizor",
+   "przed_powtorka": {
+    "geometries": 144,
+    "textures": 12,
+    "calls": 143,
+    "triangles": 9762
+   },
+   "po_powtorce": {
+    "geometries": 144,
+    "textures": 12,
+    "calls": 143,
+    "triangles": 9762
+   },
+   "wyciek": false
+  }
+ }
+}

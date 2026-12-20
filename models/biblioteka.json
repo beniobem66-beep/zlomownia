@@ -394,11 +394,11 @@
    ],
    "statystyki": {
     "siatek": 27,
-    "trojkatow": 988,
+    "trojkatow": 1332,
     "materialow": 5,
     "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1825352,
+    "bajtow": 1862228,
     "materialy": [
      "M5_woodDark",
      "M5_plank",
@@ -406,14 +406,14 @@
      "M2_strip",
      "M2_bezel"
     ],
-    "sha256": "98394cc7790ae0cf19e798da7cf57bcd1de4f0afa527a91d39b4e40c932d32ee"
+    "sha256": "6fbf4e0dba2f44e0e893cfef86f7a436280bec210131d7ec802de03e651a1869"
    },
    "zrzuty": {
     "id": "skrzynia",
     "nazwa": "Skrzynia",
     "wersja": "v1",
-    "sha256": "98394cc7790ae0cf19e798da7cf57bcd1de4f0afa527a91d39b4e40c932d32ee",
-    "data": "2026-12-20 19:49",
+    "sha256": "6fbf4e0dba2f44e0e893cfef86f7a436280bec210131d7ec802de03e651a1869",
+    "data": "2026-12-20 20:05",
     "status": "ok",
     "aktualne": true,
     "widoki": {

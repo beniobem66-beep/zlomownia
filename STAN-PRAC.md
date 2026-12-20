@@ -1,6 +1,6 @@
 # STAN PRAC — ZŁOMOWNIA — krótki przekaźnik dla nowego czatu (2026-12-20)
 
-Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/). **Część 5 — stały standard realizacji modeli — ZAMKNIĘTA (2026-12-20)**; poza nią: płomienie `plonaca-beczka` — na sam koniec projektu, raport końcowy (Część 10) — na koniec projektu. Następne: Część 9 (interakcje urządzeń, wnętrza, wydajność, testy labu) wg `ZADANIE-AUDYT-LAB.md`.
+Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/). **Część 5 — ZAMKNIĘTA (2026-12-20)**. **Część 9H — ZAMKNIĘTA (2026-12-20)**: modele interaktywne to tylko `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive` — żadnych więcej (dron i ramię bez interakcji). **Część 9G — pominięta decyzją użytkownika** (bez otwierania pralki ani lodówki). Zrobione 9D (miniatury), 9K (pamięć GPU), 9L (test 38/38). Na sam koniec projektu: raport końcowy (Część 10) i płomienie `plonaca-beczka`.
 Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, po każdej zmianie uzupełniać `AUDYT-WIZUALNY.md` (sekcja 8 — dziennik), potem generować strony HTML i dopiero na końcu zrzuty kontrolne.
 
 ## Gdzie patrzeć
@@ -31,15 +31,15 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - `czolg`: otwory felg i obręcze opon domknięte (otwarte 1324 → 64: końce haków/koszyka reflektora i tablica).
 - `plonaca-beczka`: dno beczki i podszewka domknięte; płomienie **nie ruszane** (odłożone); wspólne materiały biblioteki, G1.
 - **Zrzuty kontrolne**: wygenerowano od nowa całą bibliotekę (533 pliki, 38 modeli) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; wszystkie zgodne z GLB (sha256).
-- **Część 9H (interakcje w labie, 2026-12-20)**: `komputer` (ZŁOM OS 3.1, zakładki, pendrive), `terminal` (ZŁOM OS MENU/SKAN/LOG), `stanowisko-komputer` (ZŁOM OS 4.2, pendrive/hub), `prasa` (tłok `prasa_tlok`, start/stop, prędkość, ekran), `skrzynia` (wieko `skrzynia_wieko`, puste wnętrze), `pendrive` (rozpad na cząstki Ƶ).
+- **Część 9H (interakcje w labie, 2026-12-20)**: `komputer` (ZŁOM OS 3.1, zakładki, pendrive), `terminal` (ZŁOM OS MENU/SKAN/LOG), `stanowisko-komputer` (ZŁOM OS 4.2, pendrive/hub), `prasa` (tłok `prasa_tlok`, start/stop, prędkość, ekran), `skrzynia` (uchylne **łukowe** wieko `skrzynia_wieko`, puste wnętrze), `pendrive` (rozpad na cząstki Ƶ). Sekcja Interakcje automatycznie się otwiera i przewija po wyborze modelu.
+- **Część 9D/K/L (2026-12-20)**: miniatury biblioteki odświeżone z aktualnych zrzutów (`tools/mini-odswiez.mjs`, 26 modeli); `window.__lab.memory`; `tools/test-labu.mjs` — 38/38 modeli OK, 0 błędów, brak wycieku pamięci (po powtórce 144/12); wynik `audit/test-labu.json`.
 
 ## Następne kroki (kolejność)
-1. **Część 9H — reszta:** dron (śmigła — wymaga rozdzielenia śmigieł w GLB), ramię KOP-3R (ruch ramienia — wymaga rozdzielenia ogniw), ewentualnie inne modele z tabeli interakcji. Zrobione: komputer, terminal, stanowisko-komputer, prasa, skrzynia, pendrive.
-2. **Część 9G** — wnętrza i konstrukcja: otwierane pokrywy (skrzynia już działa), widok rozłożony, ukrywanie pojedynczych części; wnętrze na razie ma tylko `plonaca-beczka`.
-3. **Część 9D/K/L** — odświeżanie miniatury i definicji w grze, sprawdzenie zwalniania GPU (dispose), pełny test każdego modelu w labie.
-4. **Część 10 — końcowy raport laboratorium** — na koniec projektu (decyzja użytkownika).
-5. **Płomienie `plonaca-beczka`** — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie, materiał płomieni).
-6. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli).
+1. **Część 9I / Część 7** — podłączenie nowych modeli do gry (gra używa starych JUNK_DEFS) i pełny cykl publikacji: definicja w grze + podgląd + katalog + zrzuty. To większy temat — do decyzji, kiedy zaczynamy.
+2. **Część 10 — końcowy raport laboratorium** — na koniec projektu (decyzja użytkownika).
+3. **Płomienie `plonaca-beczka`** — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie, materiał płomieni).
+4. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli, miniatury odświeżone).
+- 9H zamknięta (tylko 6 modeli interaktywnych), 9G pominięta (bez pralki/lodówki), 9D/K/L zrobione.
 - Część 5 zamknięta: celowe otwarte powierzchnie (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży `pralka`, końce rur haków/koszyka `czolg` i `stanowisko-komputer`, otwarty wierzch beczki ognia) są opisane w `AUDYT-WIZUALNY.md` §8 i `AUDYT-CZESC2.md`.
 
 ## Laboratorium i zrzuty kontrolne (jak obsługiwać)
@@ -112,8 +112,11 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Zanim skończy się miejsce: (1) dokończ bieżący krok do spójnego stanu (GLB + pomiar + manifest + raporty + commit + push), (2) dopisz wpis do `AUDYT-WIZUALNY.md` §8, (3) zaktualizuj w tym pliku „Następne kroki” i „Ostatnie commity”.
 - Nowy czat zaczyna od: „Kontynuuj Część 5 w repo G:\Lokalne Ai — przeczytaj STAN-PRAC.md” i od razu wie, co robić.
 
-## Otwarte decyzje (czekają na użytkownika)
+## Otwarte decyzje / ustalenia użytkownika (2026-12-20)
+- Modele interaktywne w labie: **tylko** `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive`. Dron i ramię KOP-3R — bez interakcji.
+- Część 9G pominięta; **nie robić** otwierania pralki ani lodówki.
 - `plonaca-beczka`: płomienie **na sam koniec projektu** (decyzja użytkownika: animacja ognia w labie) — nie ruszane poza wspólnymi materiałami i G1.
+- Część 10 (raport końcowy) — na koniec projektu.
 
 ## Ostatnie commity
 - `805339b` / `0c62474` — Część 9H: interakcje w labie (komputer, terminal, stanowisko-komputer, prasa, skrzynia, pendrive); tłok `prasa_tlok` i wieko `skrzynia_wieko` w GLB; zrzuty prasa/skrzynia odświeżone

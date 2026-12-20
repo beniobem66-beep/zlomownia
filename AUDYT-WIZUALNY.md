@@ -226,6 +226,9 @@ Status techniczny bez zmian: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOW
   - `terminal` — zasilanie, ekrany ZŁOM OS: MENU / SKAN NOŚNIKA / LOG; ekran `M6_termScreen`.
   - `stanowisko-komputer` — ZŁOM OS 4.2 (jak komputer + hub USB x5), pendrive zmienia odczyt w NOŚNIKI; ekran `M7_zlomScreen`.
   - `prasa` — tłok w osobnym węźle `prasa_tlok` (śruba dłuższa 1,32 → 1,80 m, schowana w siłowniku; skok 0,45 m), start/stop, prędkość 30–150%, ekran `prasa_screen` (status GOTOWA/CYKL PRACY, licznik cykli).
-  - `skrzynia` — korpus z desek z pustym wnętrzem, wieko w węźle `skrzynia_wieko` (zawiasy z tyłu, otwarcie do 100°), przycisk i suwak uchylenia; klamra przeniesiona na wieko (przytwierdzona, grupy 1, luzy 0, otwarte 0).
+  - `skrzynia` — korpus z desek z pustym wnętrzem, **łukowe** wieko (wycinek walca na całą szerokość, nie owalne) w węźle `skrzynia_wieko` (zawiasy z tyłu, otwarcie do 100°), przycisk i suwak uchylenia; klamra przeniesiona na wieko (przytwierdzona, grupy 1, luzy 0, otwarte 0, 1332 trójkąty).
   - `pendrive` — rozpad na cząstki Ƶ (płaszczyzny obcinające + 1400 punktów, ~5,2 s), powrót do stanu wyjściowego.
   - Manifest: `interakcje`/`animacje` dla `skrzynia`, `pendrive`, `stanowisko-komputer`; zrzuty `prasa` i `skrzynia` odświeżone (aktualne).
+- **Część 9H — zamknięta decyzją użytkownika (2026-12-20):** modele interaktywne to tylko `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive`; dron i ramię KOP-3R bez interakcji.
+- **Część 9G — pominięta decyzją użytkownika (2026-12-20):** bez otwierania pralki ani lodówki; skrzynia ma uchylne wieko i wnętrze.
+- **Część 9D/K/L (2026-12-20):** miniatury odświeżone z aktualnych zrzutów `front-45` (`tools/mini-odswiez.mjs`, 26 modeli bieżących); `window.__lab.memory`; `tools/test-labu.mjs` — 38/38 modeli OK, 0 błędów strony/sieci, brak wycieku pamięci (po powtórce 144 geometrie / 12 tekstur, bez przyrostu); `audit/test-labu.json`.

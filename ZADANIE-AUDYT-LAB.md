@@ -453,7 +453,7 @@ Nie może wystąpić sytuacja, w której nowy model jest już wykorzystywany prz
 
 ## D. Zawsze aktualna wersja modelu
 
-> **Status: 🟡 CZĘŚCIOWO** — laboratorium czyta GLB z manifestu, zrzuty mają wersjonowanie `?v=`, zmiana GLB (sha256) oznacza zrzuty jako nieaktualne (`update-manifest.mjs`). Brakuje pełnego cyklu odświeżania miniatury i definicji w grze.
+> **Status: 🟡 CZĘŚCIOWO** — laboratorium czyta GLB z manifestu, zrzuty mają wersjonowanie `?v=`, zmiana GLB (sha256) oznacza zrzuty jako nieaktualne (`update-manifest.mjs`). Miniatury odświeżone 2026-12-20 z aktualnych zrzutów `front-45` (`tools/mini-odswiez.mjs`, 26 modeli bieżących). Brakuje definicji w grze (gra używa starych modeli JUNK_DEFS).
 
 Laboratorium ma korzystać z aktualnego zatwierdzonego pliku GLB.
 
@@ -532,7 +532,7 @@ Dodaj gotowe ustawienia oświetlenia, ale pozostaw możliwość ręcznej regulac
 
 ## G. Kontrola wnętrza i konstrukcji
 
-> **Status: 🟡 CZĘŚCIOWO** — ukrywanie grup po materiale, podgląd wnętrza (`interior.png`), ukrywanie płomieni przy wnętrzu; tylko `plonaca-beczka` ma zaprojektowane wnętrze. Brakuje otwieranych pokryw, widoku rozłożonego i ukrywania pojedynczych części dla modeli z pokrywami.
+> **Status: 🟡 CZĘŚCIOWO (zamknięte decyzją użytkownika 2026-12-20)** — ukrywanie grup po materiale, podgląd wnętrza (`interior.png`), ukrywanie płomieni przy wnętrzu; `skrzynia` ma uchylne łukowe wieko (węzeł `skrzynia_wieko`) i puste wnętrze, `plonaca-beczka` — wnętrze paleniska. Decyzja użytkownika: **nie robić** otwierania pralki ani lodówki; pozostałe opcje 9G (widok rozłożony, ukrywanie pojedynczych części) pominięte.
 
 Jeżeli model posiada wnętrze, elementy ruchome, pokrywy lub części serwisowe, laboratorium powinno umożliwiać ich sprawdzenie.
 
@@ -664,7 +664,7 @@ Zadbaj o:
 
 ## K. Wydajność i niezawodność
 
-> **Status: 🟡 CZĘŚCIOWO** — modele ładowane po wybraniu z manifestu (lokalne pliki), błędy ładowania pokazywane, zgodność z Three.js r128. Do sprawdzenia: zwalnianie zasobów GPU po zmianie modelu (dispose) i wycieki pamięci.
+> **Status: ✅ ZROBIONE (2026-12-20)** — modele ładowane po wybraniu z manifestu, błędy ładowania pokazywane, zgodność z Three.js r128. Sprawdzone zwalnianie zasobów GPU przy zmianie modelu: `renderer.info.memory` po powtórnym wczytaniu tego samego modelu identyczne (144 geometrie / 12 tekstur, 0 przyrostu) — `tools/test-labu.mjs`, `audit/test-labu.json`.
 
 Laboratorium musi:
 - korzystać z lokalnych plików projektu lub poprawnych publicznych ścieżek;
@@ -678,7 +678,7 @@ Laboratorium musi:
 
 ## L. Testowanie laboratorium
 
-> **Status: 🟡 CZĘŚCIOWO** — przetestowane: ładowanie 36/38 (potem 38/38), widoki kamery, interakcje TV AV-2, galeria, linki, publiczny adres, zrzuty. Brakuje pełnego testu każdego modelu (pivot, światło, cienie, zmiana modelu bez błędów, zwalnianie GPU) wg listy 1–12.
+> **Status: ✅ ZROBIONE (2026-12-20, test automatyczny w zakresie listy)** — `tools/test-labu.mjs`: **38/38 modeli OK**, 0 błędów strony i sieci; każdy model: ładowanie, niepuste wymiary, widoki (front/top/iso), zmiana modelu bez błędów, brak wycieku pamięci; interakcje obecne w 6 modelach interaktywnych (`komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive`). Obrót, zoom, światło, cienie: wg 9E i 9F (✅). Wynik: `audit/test-labu.json`.
 
 Po wykonaniu laboratorium przetestuj:
 1. Każdy model osobno.

@@ -1289,7 +1289,8 @@
     load: function (id) { var m = resolveId(id); if (m) loadModel(m); return !!m; },
     resolveId: resolveId, rawIdFromHash: rawIdFromHash,
     setView: setView, updateLight: updateLight, applyModes: applyModes,
-    refreshList: renderList
+    refreshList: renderList,
+    get memory() { return { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; }
   };
 })();
 </script>
