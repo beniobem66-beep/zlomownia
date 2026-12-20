@@ -24,3 +24,7 @@ bun.lockb.tmp
 *.tmp
 *.bak
 *.orig
+
+# Elektron — wynik budowy aplikacji
+dist/
+release/

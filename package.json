@@ -1,0 +1,28 @@
+{
+  "name": "zlomownia",
+  "productName": "ZŁOMOWNIA",
+  "version": "0.1.0",
+  "description": "ZŁOMOWNIA — gra 3D (Three.js) w oknie aplikacji na komputer",
+  "main": "electron/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "pl.zlomownia.gra",
+    "productName": "ZŁOMOWNIA",
+    "files": [
+      "electron/main.cjs",
+      "index.html",
+      "lib/three.min.js"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
