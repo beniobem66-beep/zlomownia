@@ -2147,10 +2147,14 @@ function loftMesh(stations, ringFn, material, opts) {
     idx.push(a, c, b, b, c, d);
   }
   if (opts.caps) {
-    [0, S - 1].forEach(s => {
+    [0, S - 1].forEach((s, ci) => {
       let cy = 0, cz = 0; rings[s].forEach(p => { cz += p[0]; cy += p[1]; }); cy /= M; cz /= M;
       const c = pos.length / 3; pos.push(stations[s].x, cy, cz); uv.push(stations[s].x, 0);
-      for (let k = 0; k < M; k++) idx.push(c, s * M + k, s * M + (k + 1) % M);
+      // kapsel z przodu (s = 0) i z tyłu (s = S-1) mają przeciwne zwroty ścianek — spójnie z powierzchnią boczną
+      for (let k = 0; k < M; k++) {
+        const a = s * M + k, b = s * M + (k + 1) % M;
+        if (ci === 0) idx.push(c, a, b); else idx.push(c, b, a);
+      }
     });
   }
   const geo = new THREE.BufferGeometry();

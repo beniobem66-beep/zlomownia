@@ -519,9 +519,9 @@
     "materialow": 0,
     "tekstur": 5,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1644252,
+    "bajtow": 1632864,
     "materialy": [],
-    "sha256": "6e67b4407fc78ca5113c2f6541d6580af14cc33600deb04158133d0a8daada14"
+    "sha256": "d43d18dde49162f929f97776a7bf36c7e005707c28406d2d83595709a289dbca"
    },
    "zrzuty": {
     "id": "auto",
@@ -530,7 +530,7 @@
     "sha256": "6e67b4407fc78ca5113c2f6541d6580af14cc33600deb04158133d0a8daada14",
     "data": "2026-12-20 15:22",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/auto/front.png",
      "rear": "screenshots/auto/rear.png",

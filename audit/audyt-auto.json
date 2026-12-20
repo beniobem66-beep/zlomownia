@@ -1,6 +1,6 @@
 {
  "plik": "auto-v1.glb",
- "bajtow": 1644252,
+ "bajtow": 1632864,
  "obiekty": 198,
  "materialy": 35,
  "obrazy": 5,
@@ -123,7 +123,7 @@
   }
  ],
  "A_plaszczyzny": 0,
- "B_niespojne_zwroty": 64,
+ "B_niespojne_zwroty": 0,
  "B_odwrocone_sciankowe": [],
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,

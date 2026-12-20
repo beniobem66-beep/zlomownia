@@ -95,12 +95,12 @@ const OCENA = {
   auto: {
     st: 'D', prio: 2,
     geo: 'Otwarte 1512 (m.in. koła/błotniki Mesh_130/147/164/181 po 72/648); 0 zdegenerowanych; 16 grup nieprzytwierdzonych ≥ 9,5 mm (m.in. Mesh_122/123/124/81… po 216 tri — koła/światła?, płaszczyzny 2-tri).',
-    norm: '64 niespójne zwroty ścianek — część siatek ma odwrócone/nieregularne zwroty (do ustalenia i poprawy).',
+    norm: '✅ naprawione 2026-12-20: 64 → 0 niespójnych zwrotów (błąd kapsli w `loftMesh`: tylny kapsel nadwozia i kabiny miał odwrócone ścianki; oba kapsle spójne z powierzchnią boczną; audyt nowego GLB: 0).',
     mat: '35 materiałów bez nazw (G1); 5 tekstur w GLB; 8 BLEND unlit (światła: reflektory/pozycyjne — additive zapisany jako alpha-blend), 7 DoubleSide (szyby, czarne elementy); 16 siatek bez UV; 7 z rozciągnięciem UV.',
     e: 'Wygląda dobrze: wrak auta z szybami, kołami, lusterkami, tablicą; proporcje zgodne z opisem (450×168, z lusterkami 199, wys. 143/164).',
-    prob: '64 niespójne zwroty ścianek; 1512 otwartych krawędzi w kołach/nadwoziu; 16 siatek bez UV; 16 grup nieprzytwierdzonych; 8 BLEND unlit (światła ciemniejsze niż w oryginale)',
+    prob: '1512 otwartych krawędzi w kołach/nadwoziu; 16 siatek bez UV; 16 grup nieprzytwierdzonych; 8 BLEND unlit (światła ciemniejsze niż w oryginale); [zrobione: zwroty ścianek 64 → 0]',
     przyczyna: 'eksport r128 traci blending addytywny (światła); część siatek otwarta lub z odwróconymi ściankami; szyby bez UV',
-    naprawa: 'naprawić zwroty (normals — sprawdzić w Blenderze, potem poprawka w kodzie), domknąć koła/nadwozie, dodać UV szybom, osadzić luźne elementy, poprawić światła (materiał/tekstura)',
+    naprawa: '✅ zwroty (2026-12-20); do zrobienia: domknąć koła/nadwozie, UV szybom, osadzić luźne elementy, światła (materiał/tekstura)',
     zakres: 'średni (kilka miejsc w `buildAuto` + eksport)'
   },
   czolg: {
@@ -287,7 +287,7 @@ md += '- **C. Kolizje i przenikanie:** pary obiektów o przecinających się tr�
 md += '- **D. Materiały i tekstury:** nazwy materiałów w GLB, alphaMode (BLEND/MASK), DoubleSide, unlit, obecność UV, rozciągnięcie UV (>25× mediany), tekstury osadzone w GLB vs zewnętrzne. depthWrite i side w r128 nie są zapisane w GLB — sprawdzane w laboratorium przy testach.\n';
 md += '- **E. Wygląd:** przegląd zrzutów kontrolnych (front-45 wszystkich modeli + widoki dodatkowe: bottom beczki, front/top dronu, rear-45 auta, rear-45 pralki i komputera, details czołgu, left-45 transformatora, interior płonącej beczki).\n\n';
 md += '## Podsumowanie\n\n| Status | Liczba |\n|---|---:|\n| ZATWIERDZONY | ' + cnt.Z + ' |\n| DROBNE POPRAWKI | ' + cnt.D + ' |\n| DO PRZEBUDOWY | ' + cnt.P + ' |\n| STARA WERSJA (archiwum) | ' + cnt.S + ' |\n| **Razem** | **' + rows.length + '** |\n\n';
-md += 'Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0 brył z ujemną objętością. Niespójne zwroty ścianek: tylko `auto` (64). Zdublowane trójkąty: tylko `czolg` (96). Otwarte krawędzie: 14 modeli (głównie płaszczyzny 2-tri + radiatory, węże, koła, gąsienice, beczka).\n\n';
+md += 'Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0 brył z ujemną objętością. Niespójne zwroty ścianek: 0 (w `auto` naprawione 2026-12-20: było 64 — kapsle `loftMesh`). Zdublowane trójkąty: tylko `czolg` (96). Otwarte krawędzie: 14 modeli (głównie płaszczyzny 2-tri + radiatory, węże, koła, gąsienice, beczka).\n\n';
 md += '## Tabela raportu (Część 4) — modele bieżące\n\n';
 md += '| Model | Geometria | Normalne i prześwity | Materiały | Ogólna ocena | Status |\n|---|---|---|---|---|---|\n';
 for (const r of rows.filter(x => !x.isOld)) {
@@ -305,7 +305,7 @@ md += '\n**G1 (globalny, priorytet 0):** nazwy materiałów w GLB — 37 modeli 
 md += '## Kolejność poprawek (proponowana — do zatwierdzenia)\n\n';
 md += '0. **G1** — nazwy materiałów w GLB (37 modeli).\n';
 for (const r of dRows) md += r.oc.prio + '. **`' + r.m.id + '`** — ' + r.oc.naprawa + '.\n';
-md += '\nKolejność wg priorytetów z Części 6: najpierw widoczność/normalne (`auto` — 64 niespójne zwroty, `plonaca-beczka` — płomienie), potem z-fighting (`czolg`), potem otwarte bryły i szczeliny (`beczka`, `pralka`, `skrzynia`, `transformator`), potem wydajność (`stanowisko-komputer`, `czolg`), na końcu drobne osadzenia elementów.\n';
+md += '\nKolejność wg priorytetów z Części 6: najpierw widoczność/normalne (`auto` — zwroty naprawione, zostają koła/UV/światła; `plonaca-beczka` — płomienie), potem z-fighting (`czolg`), potem otwarte bryły i szczeliny (`beczka`, `pralka`, `skrzynia`, `transformator`), potem wydajność (`stanowisko-komputer`, `czolg`), na końcu drobne osadzenia elementów.\n';
 md += '\n## Modele, których nie trzeba poprawiać (' + cnt.Z + ')\n\n';
 md += rows.filter(r => r.oc.st === 'Z').map(r => '`' + r.m.id + '`').join(', ') + '.\n';
 md += 'Pozostałe 12 modeli to archiwalne `stare-wersje` (nie poprawiamy).\n\n';
