@@ -1,9 +1,9 @@
 {
  "plik": "transformator-v1.glb",
- "bajtow": 1332812,
+ "bajtow": 2662436,
  "obiekty": 37,
  "materialy": 8,
- "obrazy": 2,
+ "obrazy": 5,
  "trojkaty": 2652,
  "A_otwarte_krawedzie": 108,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 36,
    "trojkaty": 288,
    "materialy": [
-    "Material_4"
+    "M5_ceramic"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 36,
    "trojkaty": 288,
    "materialy": [
-    "Material_4"
+    "M5_ceramic"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "otwarte": 36,
    "trojkaty": 288,
    "materialy": [
-    "Material_4"
+    "M5_ceramic"
    ]
   }
  ],
@@ -46,71 +46,71 @@
    "a": "Mesh_2",
    "b": "Mesh_3",
    "par_trojkatow": 46,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "TEXMAT_rust"
   },
   {
    "a": "Mesh_25",
    "b": "Mesh_26",
    "par_trojkatow": 40,
-   "mat_a": "Material_5",
-   "mat_b": "Material_6"
+   "mat_a": "M_brown",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_28",
    "b": "Mesh_29",
    "par_trojkatow": 40,
-   "mat_a": "Material_5",
-   "mat_b": "Material_6"
+   "mat_a": "M_brown",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_31",
    "b": "Mesh_32",
    "par_trojkatow": 40,
-   "mat_a": "Material_5",
-   "mat_b": "Material_6"
+   "mat_a": "M_brown",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_3",
    "b": "Mesh_27",
    "par_trojkatow": 38,
-   "mat_a": "Material_2",
-   "mat_b": "Material_4"
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M5_ceramic"
   },
   {
    "a": "Mesh_3",
    "b": "Mesh_24",
    "par_trojkatow": 36,
-   "mat_a": "Material_2",
-   "mat_b": "Material_4"
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M5_ceramic"
   },
   {
    "a": "Mesh_3",
    "b": "Mesh_30",
    "par_trojkatow": 36,
-   "mat_a": "Material_2",
-   "mat_b": "Material_4"
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M5_ceramic"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_2",
    "par_trojkatow": 20,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "M2_bezel",
+   "mat_b": "TEXMAT_gray"
   },
   {
    "a": "Mesh_1",
    "b": "Mesh_2",
    "par_trojkatow": 20,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "M2_bezel",
+   "mat_b": "TEXMAT_gray"
   },
   {
    "a": "Mesh_2",
    "b": "Mesh_14",
    "par_trojkatow": 16,
-   "mat_a": "Material_1",
-   "mat_b": "Material_1"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "TEXMAT_gray"
   }
  ],
  "D_uv_outliers": [

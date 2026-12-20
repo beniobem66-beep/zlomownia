@@ -1,9 +1,9 @@
 {
  "plik": "pendrive-v1.glb",
- "bajtow": 211728,
+ "bajtow": 930444,
  "obiekty": 16,
  "materialy": 4,
- "obrazy": 1,
+ "obrazy": 3,
  "trojkaty": 2212,
  "A_otwarte_krawedzie": 8,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_2"
+    "M7_currencyDecal"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_2"
+    "M7_currencyDecal"
    ]
   }
  ],
@@ -38,71 +38,71 @@
    "a": "Mesh_0",
    "b": "Mesh_7",
    "par_trojkatow": 116,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "M7_pendriveBody",
+   "mat_b": "M6_gold"
   },
   {
    "a": "Mesh_7",
    "b": "Mesh_8",
    "par_trojkatow": 116,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M6_gold",
+   "mat_b": "M7_currencyDecal"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_1",
    "par_trojkatow": 112,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "M7_pendriveBody",
+   "mat_b": "M6_gold"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_2",
    "par_trojkatow": 112,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "M7_pendriveBody",
+   "mat_b": "M6_gold"
   },
   {
    "a": "Mesh_3",
    "b": "Mesh_7",
    "par_trojkatow": 98,
-   "mat_a": "Material_1",
-   "mat_b": "Material_1"
+   "mat_a": "M6_gold",
+   "mat_b": "M6_gold"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_7",
    "par_trojkatow": 98,
-   "mat_a": "Material_1",
-   "mat_b": "Material_1"
+   "mat_a": "M6_gold",
+   "mat_b": "M6_gold"
   },
   {
    "a": "Mesh_2",
    "b": "Mesh_14",
    "par_trojkatow": 22,
-   "mat_a": "Material_1",
-   "mat_b": "Material_1"
+   "mat_a": "M6_gold",
+   "mat_b": "M6_gold"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_13",
    "par_trojkatow": 15,
-   "mat_a": "Material_3",
-   "mat_b": "Material_1"
+   "mat_a": "M6_glossBlack",
+   "mat_b": "M6_gold"
   },
   {
    "a": "Mesh_12",
    "b": "Mesh_13",
    "par_trojkatow": 13,
-   "mat_a": "Material_3",
-   "mat_b": "Material_1"
+   "mat_a": "M6_glossBlack",
+   "mat_b": "M6_gold"
   },
   {
    "a": "Mesh_1",
    "b": "Mesh_9",
    "par_trojkatow": 12,
-   "mat_a": "Material_1",
-   "mat_b": "Material_1"
+   "mat_a": "M6_gold",
+   "mat_b": "M6_gold"
   }
  ],
  "D_uv_outliers": [

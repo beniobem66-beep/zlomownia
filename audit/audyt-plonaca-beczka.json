@@ -1,9 +1,9 @@
 {
  "plik": "plonaca-beczka-v1.glb",
- "bajtow": 1494328,
+ "bajtow": 2386260,
  "obiekty": 45,
  "materialy": 20,
- "obrazy": 14,
+ "obrazy": 16,
  "trojkaty": 5120,
  "A_otwarte_krawedzie": 416,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 72,
    "trojkaty": 1152,
    "materialy": [
-    "Material_0"
+    "M6_fireBarrel"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 56,
    "trojkaty": 56,
    "materialy": [
-    "Material_1"
+    "plonaca-beczka_mat_0"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_7"
+    "plonaca-beczka_mat_1"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_8"
+    "plonaca-beczka_mat_2"
    ]
   },
   {
@@ -46,7 +46,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_9"
+    "plonaca-beczka_mat_3"
    ]
   },
   {
@@ -54,7 +54,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_10"
+    "plonaca-beczka_mat_4"
    ]
   },
   {
@@ -62,7 +62,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_11"
+    "plonaca-beczka_mat_5"
    ]
   },
   {
@@ -70,7 +70,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_12"
+    "plonaca-beczka_mat_6"
    ]
   },
   {
@@ -78,7 +78,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_13"
+    "plonaca-beczka_mat_7"
    ]
   },
   {
@@ -86,7 +86,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_14"
+    "plonaca-beczka_mat_8"
    ]
   },
   {
@@ -94,7 +94,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_15"
+    "plonaca-beczka_mat_9"
    ]
   },
   {
@@ -102,7 +102,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_16"
+    "plonaca-beczka_mat_10"
    ]
   },
   {
@@ -110,7 +110,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_17"
+    "plonaca-beczka_mat_11"
    ]
   },
   {
@@ -118,7 +118,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "Material_18"
+    "plonaca-beczka_mat_12"
    ]
   }
  ],
@@ -128,77 +128,77 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 117,
+ "C_przeciecia_par": 113,
  "C_przeciecia_top": [
   {
    "a": "Mesh_0",
    "b": "Mesh_2",
    "par_trojkatow": 284,
-   "mat_a": "Material_0",
-   "mat_b": "Material_2"
+   "mat_a": "M6_fireBarrel",
+   "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_3",
    "par_trojkatow": 283,
-   "mat_a": "Material_0",
-   "mat_b": "Material_2"
+   "mat_a": "M6_fireBarrel",
+   "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_4",
    "par_trojkatow": 281,
-   "mat_a": "Material_0",
-   "mat_b": "Material_2"
+   "mat_a": "M6_fireBarrel",
+   "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_5",
    "par_trojkatow": 133,
-   "mat_a": "Material_0",
-   "mat_b": "Material_2"
+   "mat_a": "M6_fireBarrel",
+   "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_1",
    "b": "Mesh_5",
    "par_trojkatow": 128,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "plonaca-beczka_mat_0",
+   "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_7",
    "par_trojkatow": 72,
-   "mat_a": "Material_3",
-   "mat_b": "Material_4"
+   "mat_a": "M6_charred",
+   "mat_b": "M6_ember"
   },
   {
    "a": "Mesh_7",
    "b": "Mesh_16",
    "par_trojkatow": 52,
-   "mat_a": "Material_4",
-   "mat_b": "Material_3"
+   "mat_a": "M6_ember",
+   "mat_b": "M6_charred"
   },
   {
    "a": "Mesh_7",
    "b": "Mesh_13",
    "par_trojkatow": 40,
-   "mat_a": "Material_4",
-   "mat_b": "Material_3"
+   "mat_a": "M6_ember",
+   "mat_b": "M6_charred"
   },
   {
    "a": "Mesh_7",
    "b": "Mesh_10",
    "par_trojkatow": 38,
-   "mat_a": "Material_4",
-   "mat_b": "Material_3"
+   "mat_a": "M6_ember",
+   "mat_b": "M6_charred"
   },
   {
    "a": "Mesh_7",
    "b": "Mesh_19",
    "par_trojkatow": 36,
-   "mat_a": "Material_4",
-   "mat_b": "Material_3"
+   "mat_a": "M6_ember",
+   "mat_b": "M6_charred"
   }
  ],
  "D_uv_outliers": [],
@@ -206,9 +206,9 @@
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [
-  0.646,
-  0.62,
-  1.902
+  0.655,
+  0.625,
+  1.9
  ],
  "min_z": 0.0
 }

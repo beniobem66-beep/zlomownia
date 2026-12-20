@@ -1,9 +1,9 @@
 {
  "plik": "zlom-v1.glb",
- "bajtow": 1385312,
+ "bajtow": 2608484,
  "obiekty": 15,
  "materialy": 7,
- "obrazy": 3,
+ "obrazy": 5,
  "trojkaty": 524,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
@@ -21,71 +21,71 @@
    "a": "Mesh_0",
    "b": "Mesh_1",
    "par_trojkatow": 77,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "M6_carRust",
+   "mat_b": "M6_carPaint"
   },
   {
    "a": "Mesh_2",
    "b": "Mesh_3",
    "par_trojkatow": 40,
-   "mat_a": "Material_2",
-   "mat_b": "Material_3"
+   "mat_a": "M6_gunMetal",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_7",
    "par_trojkatow": 22,
-   "mat_a": "Material_5",
-   "mat_b": "Material_3"
+   "mat_a": "M6_machineYellow",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_8",
    "par_trojkatow": 22,
-   "mat_a": "Material_5",
-   "mat_b": "Material_3"
+   "mat_a": "M6_machineYellow",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_3",
    "par_trojkatow": 18,
-   "mat_a": "Material_0",
-   "mat_b": "Material_3"
+   "mat_a": "M6_carRust",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_10",
    "par_trojkatow": 18,
-   "mat_a": "Material_0",
-   "mat_b": "Material_3"
+   "mat_a": "M6_carRust",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_11",
    "par_trojkatow": 18,
-   "mat_a": "Material_0",
-   "mat_b": "Material_3"
+   "mat_a": "M6_carRust",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_12",
    "par_trojkatow": 18,
-   "mat_a": "Material_0",
-   "mat_b": "Material_6"
+   "mat_a": "M6_carRust",
+   "mat_b": "M5_shardGray"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_9",
    "par_trojkatow": 16,
-   "mat_a": "Material_0",
-   "mat_b": "Material_3"
+   "mat_a": "M6_carRust",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_11",
    "par_trojkatow": 15,
-   "mat_a": "Material_5",
-   "mat_b": "Material_3"
+   "mat_a": "M6_machineYellow",
+   "mat_b": "M2_chrome"
   }
  ],
  "D_uv_outliers": [],

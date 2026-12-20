@@ -1,6 +1,6 @@
 {
  "materialy": 15,
- "bez_nazwy": 15,
+ "bez_nazwy": 0,
  "blend": 0,
  "mask": 0,
  "doubleSided": 0,
@@ -8,6 +8,24 @@
  "alpha_polprzezroczyste_opaque": 0,
  "tekstury_zewn": 0,
  "atlas_bez_tekstur_material": 0,
- "braki_tekstur_materialow": 10,
- "blend_nazwy": []
+ "braki_tekstur_materialow": 0,
+ "blend_nazwy": [],
+ "tekstury_w_glb": 6,
+ "nazwy_materialow": [
+  "M2_rubber",
+  "M3_body",
+  "M3_trim",
+  "M3_panel",
+  "M2_chrome",
+  "M2_knob",
+  "M3_ivory",
+  "M2_bezel",
+  "pralka_mat_0",
+  "M3_gasket",
+  "M3_glassDoor",
+  "M2_label",
+  "M3_back",
+  "M3_hose",
+  "M3_hoseLight"
+ ]
 }

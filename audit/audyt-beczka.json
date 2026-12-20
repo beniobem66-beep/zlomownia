@@ -1,9 +1,9 @@
 {
  "plik": "beczka-v1.glb",
- "bajtow": 646756,
+ "bajtow": 1183168,
  "obiekty": 8,
  "materialy": 5,
- "obrazy": 2,
+ "obrazy": 3,
  "trojkaty": 2292,
  "A_otwarte_krawedzie": 78,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 56,
    "trojkaty": 672,
    "materialy": [
-    "Material_0"
+    "TEXMAT_rust"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 22,
    "trojkaty": 20,
    "materialy": [
-    "Material_4"
+    "M2_label"
    ]
   }
  ],
@@ -38,50 +38,50 @@
    "a": "Mesh_0",
    "b": "Mesh_5",
    "par_trojkatow": 214,
-   "mat_a": "Material_0",
-   "mat_b": "Material_3"
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M3_trim"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_6",
    "par_trojkatow": 212,
-   "mat_a": "Material_0",
-   "mat_b": "Material_3"
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M3_trim"
   },
   {
    "a": "Mesh_2",
    "b": "Mesh_3",
    "par_trojkatow": 176,
-   "mat_a": "Material_2",
-   "mat_b": "Material_1"
+   "mat_a": "M2_strip",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_3",
    "par_trojkatow": 152,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_2",
    "par_trojkatow": 102,
-   "mat_a": "Material_0",
-   "mat_b": "Material_2"
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M2_strip"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_1",
    "par_trojkatow": 76,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "TEXMAT_rust",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_3",
    "b": "Mesh_4",
    "par_trojkatow": 28,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M2_bezel",
+   "mat_b": "M2_strip"
   }
  ],
  "D_uv_outliers": [],

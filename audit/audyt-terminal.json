@@ -1,9 +1,9 @@
 {
  "plik": "terminal-v1.glb",
- "bajtow": 2153980,
+ "bajtow": 2877480,
  "obiekty": 55,
  "materialy": 18,
- "obrazy": 8,
+ "obrazy": 10,
  "trojkaty": 5934,
  "A_otwarte_krawedzie": 92,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 80,
    "trojkaty": 768,
    "materialy": [
-    "Material_15"
+    "M6_termScreen"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_6"
+    "M6_currency"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_7"
+    "terminal_mat_0"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_12"
+    "terminal_mat_3"
    ]
   }
  ],
@@ -54,71 +54,71 @@
    "a": "Mesh_39",
    "b": "Mesh_40",
    "par_trojkatow": 206,
-   "mat_a": "Material_3",
-   "mat_b": "Material_15"
+   "mat_a": "M2_bezel",
+   "mat_b": "M6_termScreen"
   },
   {
    "a": "Mesh_37",
    "b": "Mesh_39",
    "par_trojkatow": 124,
-   "mat_a": "Material_2",
-   "mat_b": "Material_3"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_37",
    "par_trojkatow": 102,
-   "mat_a": "Material_2",
-   "mat_b": "Material_2"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "TEXMAT_gray"
   },
   {
    "a": "Mesh_33",
    "b": "Mesh_34",
    "par_trojkatow": 96,
-   "mat_a": "Material_13",
-   "mat_b": "Material_14"
+   "mat_a": "M6_glossBlack",
+   "mat_b": "M2_strip"
   },
   {
    "a": "Mesh_31",
    "b": "Mesh_39",
    "par_trojkatow": 92,
-   "mat_a": "Material_3",
-   "mat_b": "Material_3"
+   "mat_a": "M2_bezel",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_39",
    "par_trojkatow": 88,
-   "mat_a": "Material_2",
-   "mat_b": "Material_3"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_19",
    "par_trojkatow": 87,
-   "mat_a": "Material_2",
-   "mat_b": "Material_4"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "M6_machineYellow"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_22",
    "par_trojkatow": 85,
-   "mat_a": "Material_2",
-   "mat_b": "Material_4"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "M6_machineYellow"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_31",
    "par_trojkatow": 77,
-   "mat_a": "Material_2",
-   "mat_b": "Material_3"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_38",
    "par_trojkatow": 75,
-   "mat_a": "Material_2",
-   "mat_b": "Material_2"
+   "mat_a": "TEXMAT_gray",
+   "mat_b": "TEXMAT_gray"
   }
  ],
  "D_uv_outliers": [

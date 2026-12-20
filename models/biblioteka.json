@@ -120,12 +120,28 @@
    "statystyki": {
     "siatek": 41,
     "trojkatow": 8446,
-    "materialow": 0,
-    "tekstur": 5,
+    "materialow": 15,
+    "tekstur": 6,
     "zewnetrzneTekstury": 0,
-    "bajtow": 895960,
-    "materialy": [],
-    "sha256": "0c6f02f1ebefc921abede8abd7f0913e570abb58fa980e58d647c65279556736"
+    "bajtow": 1273888,
+    "materialy": [
+     "M2_rubber",
+     "M3_body",
+     "M3_trim",
+     "M3_panel",
+     "M2_chrome",
+     "M2_knob",
+     "M3_ivory",
+     "M2_bezel",
+     "pralka_mat_0",
+     "M3_gasket",
+     "M3_glassDoor",
+     "M2_label",
+     "M3_back",
+     "M3_hose",
+     "M3_hoseLight"
+    ],
+    "sha256": "9610095680c8e1a457f188cc85db03f6bdcd204d63bfce1b66e5efc2d47b814b"
    },
    "zrzuty": {
     "id": "pralka",
@@ -176,12 +192,25 @@
    "statystyki": {
     "siatek": 34,
     "trojkatow": 2780,
-    "materialow": 0,
-    "tekstur": 3,
+    "materialow": 12,
+    "tekstur": 4,
     "zewnetrzneTekstury": 0,
-    "bajtow": 696440,
-    "materialy": [],
-    "sha256": "c352d4dd9c399b64933127e775f6a05e82146c133f0fa8c88709ee3598964e53"
+    "bajtow": 1055344,
+    "materialy": [
+     "M2_rubber",
+     "M4_shell",
+     "lodowka_mat_0",
+     "M4_door",
+     "M2_chrome",
+     "M2_bezel",
+     "M3_trim",
+     "M2_label",
+     "M4_magRed",
+     "M4_magYellow",
+     "M4_magTeal",
+     "M3_back"
+    ],
+    "sha256": "94461b7d74d638fdd062e617be5b2c6e0f884c2b4ca38a946a20493cf3e36f9e"
    },
    "zrzuty": {
     "id": "lodowka",
@@ -190,7 +219,7 @@
     "sha256": "c352d4dd9c399b64933127e775f6a05e82146c133f0fa8c88709ee3598964e53",
     "data": "2026-12-20 15:21",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/lodowka/front.png",
      "rear": "screenshots/lodowka/rear.png",
@@ -232,12 +261,24 @@
    "statystyki": {
     "siatek": 43,
     "trojkatow": 4824,
-    "materialow": 0,
-    "tekstur": 1,
+    "materialow": 11,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 584084,
-    "materialy": [],
-    "sha256": "7a2b7b33932a717e8a55e2eb1ddab97f66105742b4eae700969f2daed4463795"
+    "bajtow": 1151944,
+    "materialy": [
+     "M2_rubber",
+     "M4_door",
+     "M5_hob",
+     "M5_burner",
+     "M2_bezel",
+     "M5_ovenGlass",
+     "M2_chrome",
+     "M2_knob",
+     "M3_ivory",
+     "M2_led",
+     "M2_strip"
+    ],
+    "sha256": "a805d08161eaa9fb563879f4f1ba95e3772891b927b9a618e6d93147efd05c5b"
    },
    "zrzuty": {
     "id": "kuchenka",
@@ -246,7 +287,7 @@
     "sha256": "7a2b7b33932a717e8a55e2eb1ddab97f66105742b4eae700969f2daed4463795",
     "data": "2026-12-20 15:21",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/kuchenka/front.png",
      "rear": "screenshots/kuchenka/rear.png",
@@ -288,12 +329,18 @@
    "statystyki": {
     "siatek": 8,
     "trojkatow": 2292,
-    "materialow": 0,
-    "tekstur": 2,
+    "materialow": 5,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 646756,
-    "materialy": [],
-    "sha256": "1420acdf8742e542c1d5b527470928acc422bad623e5068764a0717ff4e1689c"
+    "bajtow": 1183168,
+    "materialy": [
+     "TEXMAT_rust",
+     "M2_bezel",
+     "M2_strip",
+     "M3_trim",
+     "M2_label"
+    ],
+    "sha256": "4f38339f6d2fe801be93f1cfad0c200ffbeb0b09c24f0163aab5981819833097"
    },
    "zrzuty": {
     "id": "beczka",
@@ -344,12 +391,18 @@
    "statystyki": {
     "siatek": 23,
     "trojkatow": 1372,
-    "materialow": 0,
-    "tekstur": 1,
+    "materialow": 5,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 713848,
-    "materialy": [],
-    "sha256": "ab5a950735dab94a19bde71e6eba9508939c3078fc590345c7bbc224b5417853"
+    "bajtow": 1859788,
+    "materialy": [
+     "M5_woodDark",
+     "M5_plank",
+     "M2_strip",
+     "M2_chrome",
+     "M2_bezel"
+    ],
+    "sha256": "5f93f906bd24c10d51182b66241d5f1be61fcea1fdaf5d13a6614c330eb47cc9"
    },
    "zrzuty": {
     "id": "skrzynia",
@@ -404,12 +457,21 @@
    "statystyki": {
     "siatek": 28,
     "trojkatow": 3934,
-    "materialow": 0,
-    "tekstur": 4,
+    "materialow": 8,
+    "tekstur": 5,
     "zewnetrzneTekstury": 0,
-    "bajtow": 799396,
-    "materialy": [],
-    "sha256": "4c7e191da5b6b5f1444a989fb9aeb235a7b64a8ada3c14a191371ee6d66665c5"
+    "bajtow": 1186944,
+    "materialy": [
+     "M2_rubber",
+     "M5_beige",
+     "M2_bezel",
+     "M5_beigeDark",
+     "M2_led",
+     "M5_screenOld",
+     "M2_knob",
+     "komputer_mat_0"
+    ],
+    "sha256": "0bbcbbc16826b68a8dcd50acbc4a34adf39478c5232df291df513710a8668ab4"
    },
    "zrzuty": {
     "id": "komputer",
@@ -418,7 +480,7 @@
     "sha256": "4c7e191da5b6b5f1444a989fb9aeb235a7b64a8ada3c14a191371ee6d66665c5",
     "data": "2026-12-20 15:21",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/komputer/front.png",
      "rear": "screenshots/komputer/rear.png",
@@ -460,12 +522,21 @@
    "statystyki": {
     "siatek": 37,
     "trojkatow": 2652,
-    "materialow": 0,
-    "tekstur": 2,
+    "materialow": 8,
+    "tekstur": 5,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1332812,
-    "materialy": [],
-    "sha256": "db6250c944ab031af0dfce9d4ed44bc6e8f14f79e45597fac56563753d80b1a3"
+    "bajtow": 2662436,
+    "materialy": [
+     "M2_bezel",
+     "TEXMAT_gray",
+     "TEXMAT_rust",
+     "M2_strip",
+     "M5_ceramic",
+     "M_brown",
+     "M2_chrome",
+     "M_yellow"
+    ],
+    "sha256": "f16cdb0975c90f76b12f86ea5b15fb604e11d04306f459f54b773baf25513255"
    },
    "zrzuty": {
     "id": "transformator",
@@ -516,12 +587,48 @@
    "statystyki": {
     "siatek": 198,
     "trojkatow": 32296,
-    "materialow": 0,
-    "tekstur": 5,
+    "materialow": 35,
+    "tekstur": 8,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1661264,
-    "materialy": [],
-    "sha256": "837e71951a10e6673d4746257b05c9823cf3fd7c351a2a6be2bf762750d90d1a"
+    "bajtow": 3116128,
+    "materialy": [
+     "M7_carPaint",
+     "M7_paintDS",
+     "M7_glass",
+     "M7_bezelDS",
+     "M7_trim",
+     "M7_seam",
+     "M7_mirrorHousing",
+     "M7_mirrorGlass",
+     "M7_bumper",
+     "M7_lamp",
+     "M7_amberLamp",
+     "M2_chrome",
+     "auto_mat_0",
+     "M7_tailLamp",
+     "M7_reverseLamp",
+     "auto_mat_1",
+     "auto_mat_2",
+     "auto_mat_3",
+     "auto_mat_4",
+     "auto_mat_5",
+     "auto_mat_6",
+     "auto_mat_7",
+     "auto_mat_8",
+     "auto_mat_9",
+     "M7_exhaust",
+     "M2_bezel",
+     "M7_wheelWell",
+     "M7_susp",
+     "M7_suspSpring",
+     "M7_disc",
+     "M7_caliper",
+     "M7_tire",
+     "M7_rimDark",
+     "M7_rim",
+     "M7_darkWell"
+    ],
+    "sha256": "07c4a150cddbd5b07444d52fc3a92de8fae90d683ab47b8cd51b4169cff043fb"
    },
    "zrzuty": {
     "id": "auto",
@@ -570,14 +677,29 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 604,
+    "siatek": 14,
     "trojkatow": 26508,
-    "materialow": 0,
-    "tekstur": 4,
+    "materialow": 14,
+    "tekstur": 10,
     "zewnetrzneTekstury": 0,
-    "bajtow": 3935936,
-    "materialy": [],
-    "sha256": "eff55a177c7bbd2b8545266867a5a05934326dea7a7e31ffd1d44cbd99e3ac84"
+    "bajtow": 7160632,
+    "materialy": [
+     "M7_camo",
+     "M7_camoPlain",
+     "M7_track",
+     "M2_grille",
+     "M6_gunMetal",
+     "M7_lensBlue",
+     "M7_trackTire",
+     "M7_darkWell",
+     "M6_charred",
+     "M7_tarp",
+     "M2_bezel",
+     "M6_number",
+     "M7_drum",
+     "M6_steel"
+    ],
+    "sha256": "dcc33eac5d30d88fd68ec865f416efdc96b4ba85a49bbb014ba8c25df03c9493"
    },
    "zrzuty": {
     "id": "czolg",
@@ -628,12 +750,17 @@
    "statystyki": {
     "siatek": 71,
     "trojkatow": 954,
-    "materialow": 0,
-    "tekstur": 2,
+    "materialow": 4,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 703928,
-    "materialy": [],
-    "sha256": "adbf52c30c4d607c6e0af9192202be88388952e368668ac891fe7d047a5cd957"
+    "bajtow": 1244068,
+    "materialy": [
+     "M5_steel",
+     "TEXMAT_rust",
+     "M2_chrome",
+     "M2_label"
+    ],
+    "sha256": "cdd047b56ca8577cc68e8a5ee5373ac2d56e13c687d8c26f5f56f03729b19f7b"
    },
    "zrzuty": {
     "id": "kontener-rdzawy",
@@ -642,7 +769,7 @@
     "sha256": "adbf52c30c4d607c6e0af9192202be88388952e368668ac891fe7d047a5cd957",
     "data": "2026-12-20 15:22",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/kontener-rdzawy/front.png",
      "rear": "screenshots/kontener-rdzawy/rear.png",
@@ -684,12 +811,17 @@
    "statystyki": {
     "siatek": 71,
     "trojkatow": 954,
-    "materialow": 0,
-    "tekstur": 2,
+    "materialow": 4,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 707920,
-    "materialy": [],
-    "sha256": "ddf604776e092502d81df203d178a743747e6bd29d78b014929e715c515161d2"
+    "bajtow": 1243732,
+    "materialy": [
+     "M5_steel",
+     "TEXMAT_blue",
+     "M2_chrome",
+     "M2_label"
+    ],
+    "sha256": "9ce62489c1a7f65b24c0429feaa0837f29d063dfc1e38f93bb314d4b80ce8937"
    },
    "zrzuty": {
     "id": "kontener-niebieski",
@@ -698,7 +830,7 @@
     "sha256": "ddf604776e092502d81df203d178a743747e6bd29d78b014929e715c515161d2",
     "data": "2026-12-20 15:22",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/kontener-niebieski/front.png",
      "rear": "screenshots/kontener-niebieski/rear.png",
@@ -740,12 +872,17 @@
    "statystyki": {
     "siatek": 71,
     "trojkatow": 954,
-    "materialow": 0,
-    "tekstur": 2,
+    "materialow": 4,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 709472,
-    "materialy": [],
-    "sha256": "4655e5441ea7e1c30e670cdf59c41f07de16b6bd62e1677ffe63489321018d74"
+    "bajtow": 1242280,
+    "materialy": [
+     "M5_steel",
+     "TEXMAT_green",
+     "M2_chrome",
+     "M2_label"
+    ],
+    "sha256": "51f6c84abd51d1f72a666380aafae4fc2ea94f2660dfaaf0edaefd483445b63a"
    },
    "zrzuty": {
     "id": "kontener-zielony",
@@ -754,7 +891,7 @@
     "sha256": "4655e5441ea7e1c30e670cdf59c41f07de16b6bd62e1677ffe63489321018d74",
     "data": "2026-12-20 15:23",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/kontener-zielony/front.png",
      "rear": "screenshots/kontener-zielony/rear.png",
@@ -796,12 +933,17 @@
    "statystyki": {
     "siatek": 71,
     "trojkatow": 954,
-    "materialow": 0,
-    "tekstur": 2,
+    "materialow": 4,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 709720,
-    "materialy": [],
-    "sha256": "a1281ec7b0cabee8f8d339213dfb370db8501378ac19ba182df0c6d1dbc14605"
+    "bajtow": 1245488,
+    "materialy": [
+     "M5_steel",
+     "TEXMAT_yellow",
+     "M2_chrome",
+     "M2_label"
+    ],
+    "sha256": "cd5aa4aa18aea1c848a52985e7e48382f1c662ffea0449e8ae136dee8b379da7"
    },
    "zrzuty": {
     "id": "kontener-zolty",
@@ -810,7 +952,7 @@
     "sha256": "a1281ec7b0cabee8f8d339213dfb370db8501378ac19ba182df0c6d1dbc14605",
     "data": "2026-12-20 15:23",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/kontener-zolty/front.png",
      "rear": "screenshots/kontener-zolty/rear.png",
@@ -852,12 +994,18 @@
    "statystyki": {
     "siatek": 25,
     "trojkatow": 5490,
-    "materialow": 0,
-    "tekstur": 1,
+    "materialow": 5,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 316816,
-    "materialy": [],
-    "sha256": "61ffddb8fc0600d0e89681c89443a9dd71887436bfef4b5fc260442f38288f6e"
+    "bajtow": 1034888,
+    "materialy": [
+     "M2_bezel",
+     "M2_strip",
+     "M5_glow",
+     "M_teal",
+     "reaktor_mat_0"
+    ],
+    "sha256": "3395a80ba74992e85faa1a780e924b4140ba2d1c0c2df6890b5cf5273c274bb5"
    },
    "zrzuty": {
     "id": "reaktor",
@@ -866,7 +1014,7 @@
     "sha256": "61ffddb8fc0600d0e89681c89443a9dd71887436bfef4b5fc260442f38288f6e",
     "data": "2026-12-20 15:35",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/reaktor/front.png",
      "rear": "screenshots/reaktor/rear.png",
@@ -911,12 +1059,31 @@
    "statystyki": {
     "siatek": 70,
     "trojkatow": 5386,
-    "materialow": 0,
-    "tekstur": 10,
+    "materialow": 18,
+    "tekstur": 13,
     "zewnetrzneTekstury": 0,
-    "bajtow": 2197908,
-    "materialy": [],
-    "sha256": "3841478f5d6c7827458428bcf8a0e5421cf381609f4f16081a970ba9cf6e147a"
+    "bajtow": 3343368,
+    "materialy": [
+     "M6_steel",
+     "M2_bezel",
+     "M2_chrome",
+     "M6_hazard",
+     "M6_charred",
+     "M6_bale",
+     "prasa_mat_0",
+     "M6_machineYellow",
+     "M6_gunMetal",
+     "M2_grille",
+     "prasa_mat_1",
+     "M_yellow",
+     "M_red",
+     "M_green",
+     "M2_btn",
+     "prasa_mat_2",
+     "prasa_mat_3",
+     "prasa_mat_4"
+    ],
+    "sha256": "f5e9a393a0417f00e0708ed96b6cb2f1fc916b6087470200d0ba3c2811b869dd"
    },
    "zrzuty": {
     "id": "prasa",
@@ -925,7 +1092,7 @@
     "sha256": "3841478f5d6c7827458428bcf8a0e5421cf381609f4f16081a970ba9cf6e147a",
     "data": "2026-12-20 15:23",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/prasa/front.png",
      "rear": "screenshots/prasa/rear.png",
@@ -967,12 +1134,21 @@
    "statystyki": {
     "siatek": 17,
     "trojkatow": 3728,
-    "materialow": 0,
-    "tekstur": 1,
+    "materialow": 8,
+    "tekstur": 6,
     "zewnetrzneTekstury": 0,
-    "bajtow": 883760,
-    "materialy": [],
-    "sha256": "a6635bef13462886beb2617f152f5ca601a7a37d6a5bf3ec63b25e7e1200f1d9"
+    "bajtow": 3322952,
+    "materialy": [
+     "TEXMAT_gray",
+     "M_yellow",
+     "M2_strip",
+     "TEXMAT_rust",
+     "TEXMAT_orange",
+     "TEXMAT_green",
+     "M2_bezel",
+     "wieza_mat_0"
+    ],
+    "sha256": "8fabc5f08da56af6178e033a608727456c169e2fa6e1a8c9e8569dbfeee19b37"
    },
    "zrzuty": {
     "id": "wieza",
@@ -1026,12 +1202,31 @@
    "statystyki": {
     "siatek": 55,
     "trojkatow": 5934,
-    "materialow": 0,
-    "tekstur": 8,
+    "materialow": 18,
+    "tekstur": 10,
     "zewnetrzneTekstury": 0,
-    "bajtow": 2153980,
-    "materialy": [],
-    "sha256": "bc017237cb03de28505272dbf152b0d374c51aadb9915cb0b09ad24659ab9765"
+    "bajtow": 2877480,
+    "materialy": [
+     "M6_steel",
+     "M2_chrome",
+     "TEXMAT_gray",
+     "M2_bezel",
+     "M6_machineYellow",
+     "M2_grille",
+     "M6_currency",
+     "terminal_mat_0",
+     "terminal_mat_1",
+     "M6_ledGreen",
+     "terminal_mat_2",
+     "M_white",
+     "terminal_mat_3",
+     "M6_glossBlack",
+     "M2_strip",
+     "M6_termScreen",
+     "M2_knob",
+     "terminal_mat_4"
+    ],
+    "sha256": "efac7c7301da421342b1718346dea3fc6521f77ce20a05329c7cd943a7a1e535"
    },
    "zrzuty": {
     "id": "terminal",
@@ -1084,12 +1279,33 @@
    "statystyki": {
     "siatek": 45,
     "trojkatow": 5143,
-    "materialow": 0,
-    "tekstur": 14,
+    "materialow": 20,
+    "tekstur": 16,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1494328,
-    "materialy": [],
-    "sha256": "5a40d9dc49a90bcebac782986391feda7145b37f12db59b93dd27dfa217920cb"
+    "bajtow": 2386260,
+    "materialy": [
+     "M6_fireBarrel",
+     "plonaca-beczka_mat_0",
+     "M6_rustDark",
+     "M6_charred",
+     "M6_ember",
+     "M5_glowYellow",
+     "M5_glowOrange",
+     "plonaca-beczka_mat_1",
+     "plonaca-beczka_mat_2",
+     "plonaca-beczka_mat_3",
+     "plonaca-beczka_mat_4",
+     "plonaca-beczka_mat_5",
+     "plonaca-beczka_mat_6",
+     "plonaca-beczka_mat_7",
+     "plonaca-beczka_mat_8",
+     "plonaca-beczka_mat_9",
+     "plonaca-beczka_mat_10",
+     "plonaca-beczka_mat_11",
+     "plonaca-beczka_mat_12",
+     "plonaca-beczka_mat_13"
+    ],
+    "sha256": "ee79a020388d8a9f82159d38c5b26e4abbdb611bb84781960c4b6da04ab6bddd"
    },
    "wnetrzeOpis": "wnętrze beczki: popiół, żar i węgliki (normalnie zasłonięte płomieniami i iskrami)",
    "wnetrzeUkryj": "additive",
@@ -1100,7 +1316,7 @@
     "sha256": "5a40d9dc49a90bcebac782986391feda7145b37f12db59b93dd27dfa217920cb",
     "data": "2026-12-20 15:24",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/plonaca-beczka/front.png",
      "rear": "screenshots/plonaca-beczka/rear.png",
@@ -1141,14 +1357,29 @@
    ],
    "animacje": [],
    "statystyki": {
-    "siatek": 73,
+    "siatek": 14,
     "trojkatow": 7784,
-    "materialow": 0,
-    "tekstur": 4,
+    "materialow": 14,
+    "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1118860,
-    "materialy": [],
-    "sha256": "edb96e5021ab02325af98d28944824f3986e74abe731bd4c70cceb02cd26bd6e"
+    "bajtow": 1479232,
+    "materialy": [
+     "M6_droneShell",
+     "M6_orangeAccent",
+     "M2_knob",
+     "M2_strip",
+     "M2_led",
+     "M2_btn",
+     "M2_bezel",
+     "M6_lensGlass",
+     "M6_carbon",
+     "M6_rim",
+     "M6_ledCyan",
+     "M6_prop",
+     "M2_chrome",
+     "M6_ledRed"
+    ],
+    "sha256": "cc23237ee5c9edea711cea646812c866e08c124e2a1c8b323b81dd45f6315aea"
    },
    "zrzuty": {
     "id": "dron",
@@ -1201,12 +1432,17 @@
    "statystyki": {
     "siatek": 25,
     "trojkatow": 3676,
-    "materialow": 0,
-    "tekstur": 1,
+    "materialow": 4,
+    "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 869076,
-    "materialy": [],
-    "sha256": "a496dfd315dbc540f0e7167d44adef1e3856a8c8d08c495dad9fc0bd00960777"
+    "bajtow": 1407692,
+    "materialy": [
+     "M2_bezel",
+     "M2_strip",
+     "M2_chrome",
+     "TEXMAT_orange"
+    ],
+    "sha256": "1e9a02ae658017af462bf846643b9d1afcb67272a7e22fe4df451ea914ef4ad9"
    },
    "zrzuty": {
     "id": "ramie-kop3r",
@@ -1257,12 +1493,16 @@
    "statystyki": {
     "siatek": 8,
     "trojkatow": 528,
-    "materialow": 0,
-    "tekstur": 1,
+    "materialow": 3,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 625852,
-    "materialy": [],
-    "sha256": "c134bd54e4684046b9c288f4d6d77e5dc5fa13630ca90bf5c692a2b23414fb85"
+    "bajtow": 1348236,
+    "materialy": [
+     "TEXMAT_rust",
+     "M2_strip",
+     "M_yellow"
+    ],
+    "sha256": "9aaca1291bdaf1678d1d7a6efda40b0d9728692319f79cfbdf4993ce3b600c9b"
    },
    "zrzuty": {
     "id": "blok-wiezy",
@@ -1271,7 +1511,7 @@
     "sha256": "c134bd54e4684046b9c288f4d6d77e5dc5fa13630ca90bf5c692a2b23414fb85",
     "data": "2026-12-20 15:25",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/blok-wiezy/front.png",
      "rear": "screenshots/blok-wiezy/rear.png",
@@ -1313,12 +1553,20 @@
    "statystyki": {
     "siatek": 15,
     "trojkatow": 524,
-    "materialow": 0,
-    "tekstur": 3,
+    "materialow": 7,
+    "tekstur": 5,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1385312,
-    "materialy": [],
-    "sha256": "5d49705c40a648fe9bc46cb3fd1babe544b7f692b21643760224a4491cac5650"
+    "bajtow": 2608484,
+    "materialy": [
+     "M6_carRust",
+     "M6_carPaint",
+     "M6_gunMetal",
+     "M2_chrome",
+     "M6_rustDark",
+     "M6_machineYellow",
+     "M5_shardGray"
+    ],
+    "sha256": "506ac56f5817d0f99249115c74755d4c14b9cb90f1bfafc49f69558b686a1492"
    },
    "zrzuty": {
     "id": "zlom",
@@ -1369,12 +1617,16 @@
    "statystyki": {
     "siatek": 8,
     "trojkatow": 160,
-    "materialow": 0,
-    "tekstur": 0,
+    "materialow": 3,
+    "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 24808,
-    "materialy": [],
-    "sha256": "6d34ac3bc9595ee81ca6b472d79dda0fb790240629b3d3965cb4d55f2c8ed293"
+    "bajtow": 742792,
+    "materialy": [
+     "M6_glassGreen",
+     "M5_shardYellow",
+     "M5_shardGray"
+    ],
+    "sha256": "543f8b20ee59223f453622f0d17551e6bcf96c48b96ac3b6d560111b3a560f7f"
    },
    "zrzuty": {
     "id": "odlamek",
@@ -1383,7 +1635,7 @@
     "sha256": "6d34ac3bc9595ee81ca6b472d79dda0fb790240629b3d3965cb4d55f2c8ed293",
     "data": "2026-12-20 15:25",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/odlamek/front.png",
      "rear": "screenshots/odlamek/rear.png",
@@ -1425,12 +1677,17 @@
    "statystyki": {
     "siatek": 15,
     "trojkatow": 2210,
-    "materialow": 0,
-    "tekstur": 1,
+    "materialow": 4,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 211728,
-    "materialy": [],
-    "sha256": "f48889c86ea6b22bd79a4936c68b57c770dad2f9e30c0e7c393219aafcb2b511"
+    "bajtow": 930444,
+    "materialy": [
+     "M7_pendriveBody",
+     "M6_gold",
+     "M7_currencyDecal",
+     "M6_glossBlack"
+    ],
+    "sha256": "98ee221f16163a141bdc4131e6de3f2fdfc3188aaaffe57d02302004766c1c33"
    },
    "zrzuty": {
     "id": "pendrive",
@@ -1439,7 +1696,7 @@
     "sha256": "f48889c86ea6b22bd79a4936c68b57c770dad2f9e30c0e7c393219aafcb2b511",
     "data": "2026-12-20 15:26",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/pendrive/front.png",
      "rear": "screenshots/pendrive/rear.png",
@@ -1479,14 +1736,51 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 260,
-    "trojkatow": 27430,
-    "materialow": 0,
-    "tekstur": 13,
+    "siatek": 36,
+    "trojkatow": 27444,
+    "materialow": 36,
+    "tekstur": 12,
     "zewnetrzneTekstury": 0,
-    "bajtow": 6923284,
-    "materialy": [],
-    "sha256": "128c465c5030a30f352ad0093bb5f5c7437ebea155582fdc587dcbf2e847b6a5"
+    "bajtow": 6220284,
+    "materialy": [
+     "M7_deskTop",
+     "stanowisko-komputer_mat_0",
+     "stanowisko-komputer_mat_1",
+     "stanowisko-komputer_mat_2",
+     "M7_deskFrame",
+     "M2_rubber",
+     "M2_chrome",
+     "M7_deskPanel",
+     "stanowisko-komputer_mat_3",
+     "M7_fabric",
+     "M5_beige",
+     "M2_bezel",
+     "M5_beigeDark",
+     "M2_led",
+     "M7_zlomScreen",
+     "M2_knob",
+     "stanowisko-komputer_mat_4",
+     "M7_pendriveBody",
+     "M6_gold",
+     "M7_currencyDecal",
+     "M6_glossBlack",
+     "stanowisko-komputer_mat_5",
+     "M6_blackPlastic",
+     "M6_gunMetal",
+     "M6_ledGreen",
+     "stanowisko-komputer_mat_6",
+     "M7_toolSteel",
+     "stanowisko-komputer_mat_7",
+     "stanowisko-komputer_mat_8",
+     "M7_exhaust",
+     "M7_toolRed",
+     "M6_steel",
+     "M6_rustDark",
+     "M7_suspSpring",
+     "stanowisko-komputer_mat_9",
+     "M7_tire"
+    ],
+    "sha256": "335df9700dd9dd4907a425324a5b0d72e0e5ac75d20d898092505f91b2e61521"
    },
    "zrzuty": {
     "id": "stanowisko-komputer",

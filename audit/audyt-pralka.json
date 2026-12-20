@@ -1,9 +1,9 @@
 {
  "plik": "pralka-v1.glb",
- "bajtow": 895960,
+ "bajtow": 1273888,
  "obiekty": 41,
  "materialy": 15,
- "obrazy": 5,
+ "obrazy": 6,
  "trojkaty": 8446,
  "A_otwarte_krawedzie": 60,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 16,
    "trojkaty": 960,
    "materialy": [
-    "Material_13"
+    "M3_hose"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 16,
    "trojkaty": 800,
    "materialy": [
-    "Material_14"
+    "M3_hoseLight"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "otwarte": 16,
    "trojkaty": 800,
    "materialy": [
-    "Material_0"
+    "M2_rubber"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_8"
+    "pralka_mat_0"
    ]
   },
   {
@@ -46,7 +46,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_11"
+    "M2_label"
    ]
   },
   {
@@ -54,7 +54,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_11"
+    "M2_label"
    ]
   }
  ],
@@ -70,71 +70,71 @@
    "a": "Mesh_18",
    "b": "Mesh_19",
    "par_trojkatow": 296,
-   "mat_a": "Material_4",
-   "mat_b": "Material_9"
+   "mat_a": "M2_chrome",
+   "mat_b": "M3_gasket"
   },
   {
    "a": "Mesh_17",
    "b": "Mesh_18",
    "par_trojkatow": 269,
-   "mat_a": "Material_3",
-   "mat_b": "Material_4"
+   "mat_a": "M3_panel",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_17",
    "b": "Mesh_19",
    "par_trojkatow": 112,
-   "mat_a": "Material_3",
-   "mat_b": "Material_9"
+   "mat_a": "M3_panel",
+   "mat_b": "M3_gasket"
   },
   {
    "a": "Mesh_4",
    "b": "Mesh_17",
    "par_trojkatow": 100,
-   "mat_a": "Material_1",
-   "mat_b": "Material_3"
+   "mat_a": "M3_body",
+   "mat_b": "M3_panel"
   },
   {
    "a": "Mesh_4",
    "b": "Mesh_20",
    "par_trojkatow": 94,
-   "mat_a": "Material_1",
-   "mat_b": "Material_10"
+   "mat_a": "M3_body",
+   "mat_b": "M3_glassDoor"
   },
   {
    "a": "Mesh_17",
    "b": "Mesh_21",
    "par_trojkatow": 70,
-   "mat_a": "Material_3",
-   "mat_b": "Material_7"
+   "mat_a": "M3_panel",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_9",
    "b": "Mesh_10",
    "par_trojkatow": 66,
-   "mat_a": "Material_4",
-   "mat_b": "Material_5"
+   "mat_a": "M2_chrome",
+   "mat_b": "M2_knob"
   },
   {
    "a": "Mesh_26",
    "b": "Mesh_36",
    "par_trojkatow": 64,
-   "mat_a": "Material_12",
-   "mat_b": "Material_14"
+   "mat_a": "M3_back",
+   "mat_b": "M3_hoseLight"
   },
   {
    "a": "Mesh_32",
    "b": "Mesh_34",
    "par_trojkatow": 63,
-   "mat_a": "Material_13",
-   "mat_b": "Material_13"
+   "mat_a": "M3_hose",
+   "mat_b": "M3_hose"
   },
   {
    "a": "Mesh_35",
    "b": "Mesh_36",
    "par_trojkatow": 62,
-   "mat_a": "Material_14",
-   "mat_b": "Material_14"
+   "mat_a": "M3_hoseLight",
+   "mat_b": "M3_hoseLight"
   }
  ],
  "D_uv_outliers": [

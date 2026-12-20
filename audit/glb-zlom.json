@@ -1,13 +1,25 @@
 {
  "materialy": 7,
- "bez_nazwy": 7,
- "blend": 0,
+ "bez_nazwy": 0,
+ "blend": 1,
  "mask": 0,
  "doubleSided": 0,
  "unlit": 0,
  "alpha_polprzezroczyste_opaque": 0,
  "tekstury_zewn": 0,
  "atlas_bez_tekstur_material": 0,
- "braki_tekstur_materialow": 4,
- "blend_nazwy": []
+ "braki_tekstur_materialow": 0,
+ "blend_nazwy": [
+  "M5_shardGray"
+ ],
+ "tekstury_w_glb": 5,
+ "nazwy_materialow": [
+  "M6_carRust",
+  "M6_carPaint",
+  "M6_gunMetal",
+  "M2_chrome",
+  "M6_rustDark",
+  "M6_machineYellow",
+  "M5_shardGray"
+ ]
 }

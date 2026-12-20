@@ -1,9 +1,9 @@
 {
  "plik": "komputer-v1.glb",
- "bajtow": 799396,
+ "bajtow": 1186944,
  "obiekty": 28,
  "materialy": 8,
- "obrazy": 4,
+ "obrazy": 5,
  "trojkaty": 3934,
  "A_otwarte_krawedzie": 84,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 80,
    "trojkaty": 768,
    "materialy": [
-    "Material_5"
+    "M5_screenOld"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_7"
+    "komputer_mat_0"
    ]
   }
  ],
@@ -32,100 +32,87 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 21,
+ "C_przeciecia_par": 23,
  "C_przeciecia_top": [
   {
    "a": "Mesh_15",
    "b": "Mesh_16",
    "par_trojkatow": 210,
-   "mat_a": "Material_3",
-   "mat_b": "Material_5"
+   "mat_a": "M5_beigeDark",
+   "mat_b": "M5_screenOld"
   },
   {
    "a": "Mesh_13",
    "b": "Mesh_15",
    "par_trojkatow": 130,
-   "mat_a": "Material_1",
-   "mat_b": "Material_3"
+   "mat_a": "M5_beige",
+   "mat_b": "M5_beigeDark"
+  },
+  {
+   "a": "Mesh_21",
+   "b": "Mesh_23",
+   "par_trojkatow": 87,
+   "mat_a": "M5_beige",
+   "mat_b": "M5_beige"
   },
   {
    "a": "Mesh_13",
    "b": "Mesh_16",
    "par_trojkatow": 64,
-   "mat_a": "Material_1",
-   "mat_b": "Material_5"
+   "mat_a": "M5_beige",
+   "mat_b": "M5_screenOld"
   },
   {
    "a": "Mesh_13",
    "b": "Mesh_14",
    "par_trojkatow": 62,
-   "mat_a": "Material_1",
-   "mat_b": "Material_1"
+   "mat_a": "M5_beige",
+   "mat_b": "M5_beige"
   },
   {
    "a": "Mesh_26",
    "b": "Mesh_27",
    "par_trojkatow": 48,
-   "mat_a": "Material_2",
-   "mat_b": "Material_0"
+   "mat_a": "M2_bezel",
+   "mat_b": "M2_rubber"
   },
   {
    "a": "Mesh_13",
    "b": "Mesh_19",
    "par_trojkatow": 34,
-   "mat_a": "Material_1",
-   "mat_b": "Material_6"
+   "mat_a": "M5_beige",
+   "mat_b": "M2_knob"
   },
   {
    "a": "Mesh_4",
    "b": "Mesh_13",
    "par_trojkatow": 30,
-   "mat_a": "Material_1",
-   "mat_b": "Material_1"
+   "mat_a": "M5_beige",
+   "mat_b": "M5_beige"
   },
   {
    "a": "Mesh_23",
    "b": "Mesh_25",
    "par_trojkatow": 30,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M5_beige",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_13",
    "b": "Mesh_20",
    "par_trojkatow": 22,
-   "mat_a": "Material_1",
-   "mat_b": "Material_4"
-  },
-  {
-   "a": "Mesh_4",
-   "b": "Mesh_8",
-   "par_trojkatow": 20,
-   "mat_a": "Material_1",
-   "mat_b": "Material_4"
+   "mat_a": "M5_beige",
+   "mat_b": "M2_led"
   }
  ],
  "D_uv_outliers": [],
  "D_bez_uv": 0,
- "wiszace": [
-  {
-   "nazwa": "Mesh_21",
-   "trojkaty": 332,
-   "min_z_mm": 6.0,
-   "mat": "Material_1"
-  },
-  {
-   "nazwa": "Mesh_22",
-   "trojkaty": 2,
-   "min_z_mm": 41.0,
-   "mat": "Material_7"
-  }
- ],
- "grupy_wiszace": 1,
+ "wiszace": [],
+ "grupy_wiszace": 0,
  "wymiary": [
-  0.566,
+  0.506,
   0.668,
-  0.545
+  0.54
  ],
- "min_z": -0.005
+ "min_z": -0.0
 }

@@ -1,9 +1,9 @@
 {
  "plik": "auto-v1.glb",
- "bajtow": 1661264,
+ "bajtow": 3116128,
  "obiekty": 198,
  "materialy": 35,
- "obrazy": 5,
+ "obrazy": 8,
  "trojkaty": 32296,
  "A_otwarte_krawedzie": 1224,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 68,
    "trojkaty": 66,
    "materialy": [
-    "Material_4"
+    "M7_trim"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 68,
    "trojkaty": 66,
    "materialy": [
-    "Material_4"
+    "M7_trim"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "otwarte": 62,
    "trojkaty": 60,
    "materialy": [
-    "Material_4"
+    "M7_trim"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "otwarte": 62,
    "trojkaty": 60,
    "materialy": [
-    "Material_4"
+    "M7_trim"
    ]
   },
   {
@@ -46,7 +46,7 @@
    "otwarte": 48,
    "trojkaty": 256,
    "materialy": [
-    "Material_2"
+    "M7_glass"
    ]
   },
   {
@@ -54,7 +54,7 @@
    "otwarte": 42,
    "trojkaty": 40,
    "materialy": [
-    "Material_26"
+    "M7_wheelWell"
    ]
   },
   {
@@ -62,7 +62,7 @@
    "otwarte": 42,
    "trojkaty": 40,
    "materialy": [
-    "Material_26"
+    "M7_wheelWell"
    ]
   },
   {
@@ -70,7 +70,7 @@
    "otwarte": 42,
    "trojkaty": 40,
    "materialy": [
-    "Material_26"
+    "M7_wheelWell"
    ]
   },
   {
@@ -78,7 +78,7 @@
    "otwarte": 42,
    "trojkaty": 40,
    "materialy": [
-    "Material_26"
+    "M7_wheelWell"
    ]
   },
   {
@@ -86,7 +86,7 @@
    "otwarte": 40,
    "trojkaty": 192,
    "materialy": [
-    "Material_2"
+    "M7_glass"
    ]
   },
   {
@@ -94,7 +94,7 @@
    "otwarte": 38,
    "trojkaty": 120,
    "materialy": [
-    "Material_2"
+    "M7_glass"
    ]
   },
   {
@@ -102,7 +102,7 @@
    "otwarte": 38,
    "trojkaty": 120,
    "materialy": [
-    "Material_2"
+    "M7_glass"
    ]
   },
   {
@@ -110,7 +110,7 @@
    "otwarte": 38,
    "trojkaty": 120,
    "materialy": [
-    "Material_2"
+    "M7_glass"
    ]
   },
   {
@@ -118,7 +118,7 @@
    "otwarte": 38,
    "trojkaty": 120,
    "materialy": [
-    "Material_2"
+    "M7_glass"
    ]
   }
  ],
@@ -134,71 +134,71 @@
    "a": "Mesh_0",
    "b": "Mesh_1",
    "par_trojkatow": 605,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "M7_carPaint",
+   "mat_b": "M7_paintDS"
   },
   {
    "a": "Mesh_130",
    "b": "Mesh_133",
    "par_trojkatow": 264,
-   "mat_a": "Material_31",
-   "mat_b": "Material_33"
+   "mat_a": "M7_tire",
+   "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_147",
    "b": "Mesh_150",
    "par_trojkatow": 264,
-   "mat_a": "Material_31",
-   "mat_b": "Material_33"
+   "mat_a": "M7_tire",
+   "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_164",
    "b": "Mesh_167",
    "par_trojkatow": 264,
-   "mat_a": "Material_31",
-   "mat_b": "Material_33"
+   "mat_a": "M7_tire",
+   "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_181",
    "b": "Mesh_184",
    "par_trojkatow": 264,
-   "mat_a": "Material_31",
-   "mat_b": "Material_33"
+   "mat_a": "M7_tire",
+   "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_131",
    "b": "Mesh_133",
    "par_trojkatow": 252,
-   "mat_a": "Material_32",
-   "mat_b": "Material_33"
+   "mat_a": "M7_rimDark",
+   "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_148",
    "b": "Mesh_150",
    "par_trojkatow": 252,
-   "mat_a": "Material_32",
-   "mat_b": "Material_33"
+   "mat_a": "M7_rimDark",
+   "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_165",
    "b": "Mesh_167",
    "par_trojkatow": 252,
-   "mat_a": "Material_32",
-   "mat_b": "Material_33"
+   "mat_a": "M7_rimDark",
+   "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_182",
    "b": "Mesh_184",
    "par_trojkatow": 252,
-   "mat_a": "Material_32",
-   "mat_b": "Material_33"
+   "mat_a": "M7_rimDark",
+   "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_30",
    "par_trojkatow": 242,
-   "mat_a": "Material_0",
-   "mat_b": "Material_8"
+   "mat_a": "M7_carPaint",
+   "mat_b": "M7_bumper"
   }
  ],
  "D_uv_outliers": [
@@ -244,73 +244,73 @@
    "nazwa": "Mesh_20",
    "trojkaty": 4,
    "min_z_mm": 876.0,
-   "mat": "Material_5"
+   "mat": "M7_seam"
   },
   {
    "nazwa": "Mesh_21",
    "trojkaty": 4,
    "min_z_mm": 876.0,
-   "mat": "Material_5"
+   "mat": "M7_seam"
   },
   {
    "nazwa": "Mesh_22",
    "trojkaty": 4,
    "min_z_mm": 876.0,
-   "mat": "Material_5"
+   "mat": "M7_seam"
   },
   {
    "nazwa": "Mesh_23",
    "trojkaty": 4,
    "min_z_mm": 876.0,
-   "mat": "Material_5"
+   "mat": "M7_seam"
   },
   {
    "nazwa": "Mesh_44",
    "trojkaty": 2,
    "min_z_mm": 432.5,
-   "mat": "Material_12"
+   "mat": "auto_mat_0"
   },
   {
    "nazwa": "Mesh_53",
    "trojkaty": 2,
    "min_z_mm": 582.5,
-   "mat": "Material_15"
+   "mat": "auto_mat_1"
   },
   {
    "nazwa": "Mesh_56",
    "trojkaty": 2,
    "min_z_mm": 605.0,
-   "mat": "Material_18"
+   "mat": "auto_mat_4"
   },
   {
    "nazwa": "Mesh_60",
    "trojkaty": 2,
    "min_z_mm": 605.0,
-   "mat": "Material_22"
+   "mat": "auto_mat_8"
   },
   {
    "nazwa": "Mesh_69",
    "trojkaty": 32,
    "min_z_mm": 929.7,
-   "mat": "Material_25"
+   "mat": "M2_bezel"
   },
   {
    "nazwa": "Mesh_81",
    "trojkaty": 216,
    "min_z_mm": 662.0,
-   "mat": "Material_28"
+   "mat": "M7_suspSpring"
   },
   {
    "nazwa": "Mesh_96",
    "trojkaty": 216,
    "min_z_mm": 662.0,
-   "mat": "Material_28"
+   "mat": "M7_suspSpring"
   },
   {
    "nazwa": "Mesh_111",
    "trojkaty": 216,
    "min_z_mm": 662.0,
-   "mat": "Material_28"
+   "mat": "M7_suspSpring"
   }
  ],
  "grupy_wiszace": 16,

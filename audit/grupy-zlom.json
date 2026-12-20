@@ -2,29 +2,6 @@
  "plik": "zlom-v1.glb",
  "min_z_mm": -3.7,
  "grupy": 3,
- "grupy_nie_przytwierdzone": [
-  {
-   "obj": [
-    "Mesh_13"
-   ],
-   "n": 1,
-   "tris": 4,
-   "minz_mm": 6.6,
-   "maxz_mm": 22.3,
-   "grounded": false,
-   "dist_to_ground_mm": 17.7
-  },
-  {
-   "obj": [
-    "Mesh_14"
-   ],
-   "n": 1,
-   "tris": 4,
-   "minz_mm": 8.9,
-   "maxz_mm": 18.5,
-   "grounded": false,
-   "dist_to_ground_mm": 12.1
-  }
- ],
- "grupy_przytwierdzone": 1
+ "grupy_nie_przytwierdzone": [],
+ "grupy_przytwierdzone": 3
 }

@@ -38,9 +38,20 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 - `czolg` — z-fighting: zdublowane trójkąty 96 → 0 (dwa pręty koszyka reflektora rozsunięte o 12 mm); zostały luźne elementy i 604 siatki.
 - `wieza` — tabliczka z przodu podstawy osadzona w podstawie (z 785 → 752 mm); grupy luźne 1 → 0.
 - `ramie-kop3r` (Etap 3) — pomarańczowa powłoka dostała teksturę (nowy materiał TEXMAT.orange: farba z rysami i rdzą); tekstury w GLB 0 → 1.
-- Do zrobienia: `stanowisko-komputer` (Mesh_45/254, grupy luźne, waga 6,59 MB), `dron` (3 grupy), `auto` (16 grup), `wieza` (Mesh_16), `czolg` (luźne elementy, siatki); potem Etapy 3–6 dla wszystkich (m.in. G1 na koniec).
+- **Etap 3–4 (wspólna biblioteka tekstur, 2026-12-20):** mapa `TXM` (stal, farba, rdza, guma, drewno, tkanina, kamuflaż) + `tmat()` — wszystkie płaskie materiały M/M2/M3/M4/M5/M6/M7/TEXMAT dostały tekstury i wspólne obrazki (mniej obrazów w GLB).
+- `stanowisko-komputer` — scalono siatki wg materiału (267 → 36 siatek), blat/rama/narzędzia z teksturami, diody i ekran jako PBR, dekal waluty osadzony na obudowie huba; grupy luźne 4 → 0 (1 grupa).
+- `dron` — diody i soczewka kamery jako PBR z emisją, diody osadzone w silnikach, scalenie wg materiału; grupy luźne 3 → 0, tekstury 1 → 2 obrazy (wspólne mapy).
+- `czolg` — scalenie siatek wg materiału (604 → 14 siatek), tekstury farby/kamuflażu, gąsienic, plandeki, bębnów i stali; grupy luźne 38 → 0 (1 grupa), z-fighting 0.
+- `auto` — tekstury grilla/listew/gumy/chromu/wnęk (wspólna biblioteka TXM); scalanie i 16 grup dekoracyjnych czekają na decyzję użytkownika (nie ruszane).
+- `komputer` — mysz osadzona przy klawiaturze i na podłożu; grupy luźne 1 → 0.
+- `plonaca-beczka` — pominięta: płomienie odłożone przez użytkownika (decyzja w STAN-PRAC); zmienione tylko wspólne materiały biblioteki.
+- `wieza` — 4 bloki z teksturami (rdza, stal, farba, kamuflaż) zamiast płaskich kolorów.
+- **G1 (2026-12-20, koniec):** nazwy materiałów w GLB — `nazwijMaterialy()` w `katalog.html`, ponowny eksport 25 modeli (telewizor nietknięty); `bez nazwy` 0 we wszystkich modelach bieżących.
+- Do zrobienia: otwarte krawędzie brył (koła/gąsienice/węże/radiatory), zrzuty kontrolne po zmianach.
 
 ## Tabela raportu (Część 4) — modele bieżące
+
+Uwaga: opisy w kolumnach tabeli pochodzą z audytu Części 2 (stan przed pracami Części 5); aktualne statystyki i nazwy materiałów są w `models/biblioteka.json` i `audit/glb-*.json`. Dziennik zmian: `AUDYT-WIZUALNY.md` §8.
 
 | Model | Geometria | Normalne i prześwity | Materiały | Ogólna ocena | Status |
 |---|---|---|---|---|---|
@@ -90,7 +101,7 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 | 13 | `zlom` | 2 ścinki 4-tri wiszą 7–9 mm nad podłożem (Mesh_13/14) | elementy zbudowane nad poziomem 0 | opuścić ścinki na podłoże | mały |
 | 14 | `wieza` | Mesh_16 (12 tri) nieprzytwierdzone — 29 mm od bryły (blaszka/etykieta?) | element zbudowany poza obudową bloku | osadzić lub usunąć Mesh_16 | mały |
 
-**G1 (globalny, priorytet 0):** nazwy materiałów w GLB — 37 modeli (wszystkie poza `telewizor`). Przyczyna: eksporter r128 nie zapisuje nazw materiałów bez `.name`. Skutek: `statystyki.materialow: 0` i pusta lista materiałów w labie. Naprawa: nazwy w builderach `katalog.html` + ponowny eksport + `update-manifest.mjs` + regeneracja zrzutów. Zakres: średni (systemowy, jeden raz).
+**G1 (globalny, priorytet 0) — ✅ ZROBIONE 2026-12-20:** nazwy materiałów w GLB dla wszystkich modeli bieżących poza `telewizor` (AV2 ma własne nazwy). Nazwy nadaje `nazwijMaterialy()` w `katalog.html` (słowniki M/TEXMAT/M2–M7 + nazwy zastępcze dla materiałów tworzonych w builderach); modele wyeksportowane ponownie (`tools/export-glb.mjs`). `audit/glb-*.json`: `bez_nazwy: 0`.
 
 ## Kolejność poprawek (proponowana — do zatwierdzenia)
 

@@ -1,9 +1,9 @@
 {
  "plik": "prasa-v1.glb",
- "bajtow": 2197908,
+ "bajtow": 3343368,
  "obiekty": 70,
  "materialy": 18,
- "obrazy": 10,
+ "obrazy": 13,
  "trojkaty": 5386,
  "A_otwarte_krawedzie": 20,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_6"
+    "prasa_mat_0"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_10"
+    "prasa_mat_1"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_15"
+    "prasa_mat_2"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_16"
+    "prasa_mat_3"
    ]
   },
   {
@@ -46,7 +46,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_17"
+    "prasa_mat_4"
    ]
   }
  ],
@@ -62,71 +62,71 @@
    "a": "Mesh_11",
    "b": "Mesh_13",
    "par_trojkatow": 110,
-   "mat_a": "Material_0",
-   "mat_b": "Material_5"
+   "mat_a": "M6_steel",
+   "mat_b": "M6_bale"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_29",
    "par_trojkatow": 102,
-   "mat_a": "Material_0",
-   "mat_b": "Material_7"
+   "mat_a": "M6_steel",
+   "mat_b": "M6_machineYellow"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_18",
    "par_trojkatow": 97,
-   "mat_a": "Material_0",
-   "mat_b": "Material_7"
+   "mat_a": "M6_steel",
+   "mat_b": "M6_machineYellow"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_31",
    "par_trojkatow": 96,
-   "mat_a": "Material_0",
-   "mat_b": "Material_2"
+   "mat_a": "M6_steel",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_20",
    "par_trojkatow": 90,
-   "mat_a": "Material_0",
-   "mat_b": "Material_2"
+   "mat_a": "M6_steel",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_30",
    "par_trojkatow": 89,
-   "mat_a": "Material_0",
-   "mat_b": "Material_8"
+   "mat_a": "M6_steel",
+   "mat_b": "M6_gunMetal"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_19",
    "par_trojkatow": 85,
-   "mat_a": "Material_0",
-   "mat_b": "Material_8"
+   "mat_a": "M6_steel",
+   "mat_b": "M6_gunMetal"
   },
   {
    "a": "Mesh_12",
    "b": "Mesh_13",
    "par_trojkatow": 84,
-   "mat_a": "Material_4",
-   "mat_b": "Material_5"
+   "mat_a": "M6_charred",
+   "mat_b": "M6_bale"
   },
   {
    "a": "Mesh_48",
    "b": "Mesh_49",
    "par_trojkatow": 76,
-   "mat_a": "Material_8",
-   "mat_b": "Material_1"
+   "mat_a": "M6_gunMetal",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_47",
    "b": "Mesh_48",
    "par_trojkatow": 74,
-   "mat_a": "Material_1",
-   "mat_b": "Material_8"
+   "mat_a": "M2_bezel",
+   "mat_b": "M6_gunMetal"
   }
  ],
  "D_uv_outliers": [

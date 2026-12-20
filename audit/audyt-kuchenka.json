@@ -1,9 +1,9 @@
 {
  "plik": "kuchenka-v1.glb",
- "bajtow": 584084,
+ "bajtow": 1151944,
  "obiekty": 43,
  "materialy": 11,
- "obrazy": 1,
+ "obrazy": 3,
  "trojkaty": 4824,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
@@ -21,71 +21,71 @@
    "a": "Mesh_27",
    "b": "Mesh_28",
    "par_trojkatow": 112,
-   "mat_a": "Material_1",
-   "mat_b": "Material_5"
+   "mat_a": "M4_door",
+   "mat_b": "M5_ovenGlass"
   },
   {
    "a": "Mesh_4",
    "b": "Mesh_5",
    "par_trojkatow": 99,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M4_door",
+   "mat_b": "M5_hob"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_12",
    "par_trojkatow": 95,
-   "mat_a": "Material_3",
-   "mat_b": "Material_4"
+   "mat_a": "M5_burner",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_7",
    "par_trojkatow": 94,
-   "mat_a": "Material_3",
-   "mat_b": "Material_4"
+   "mat_a": "M5_burner",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_21",
    "b": "Mesh_22",
    "par_trojkatow": 94,
-   "mat_a": "Material_3",
-   "mat_b": "Material_4"
+   "mat_a": "M5_burner",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_16",
    "b": "Mesh_17",
    "par_trojkatow": 93,
-   "mat_a": "Material_3",
-   "mat_b": "Material_4"
+   "mat_a": "M5_burner",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_5",
    "b": "Mesh_26",
    "par_trojkatow": 79,
-   "mat_a": "Material_2",
-   "mat_b": "Material_1"
+   "mat_a": "M5_hob",
+   "mat_b": "M4_door"
   },
   {
    "a": "Mesh_27",
    "b": "Mesh_29",
    "par_trojkatow": 66,
-   "mat_a": "Material_1",
-   "mat_b": "Material_6"
+   "mat_a": "M4_door",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_4",
    "b": "Mesh_27",
    "par_trojkatow": 60,
-   "mat_a": "Material_1",
-   "mat_b": "Material_1"
+   "mat_a": "M4_door",
+   "mat_b": "M4_door"
   },
   {
    "a": "Mesh_7",
    "b": "Mesh_9",
    "par_trojkatow": 44,
-   "mat_a": "Material_4",
-   "mat_b": "Material_3"
+   "mat_a": "M2_bezel",
+   "mat_b": "M5_burner"
   }
  ],
  "D_uv_outliers": [

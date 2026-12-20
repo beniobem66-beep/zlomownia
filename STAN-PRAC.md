@@ -12,19 +12,27 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 ## Narzędzia
 - Eksport GLB: otwórz `http://127.0.0.1:8139/katalog.html?set=nowe` (serwer: prosty Bun serwer statyczny z POST `/__glb/<nazwa>` zapisującym do `models/`), w konsoli: wczytaj `lib/GLTFExporter.js` r128 (unpkg), zbuduj `new THREE.Group()`, wywołaj builder (np. `buildKomputerS(g)`, `buildDronR(g)`, `buildCzolgS(g)`), `ex.parse(g, cb, {binary:true,onlyVisible:false})`, wyślij `fetch('/__glb/plik.glb',{method:'POST',body:buf})`. Uwaga: `ex.parse(input, onDone, options)` — tylko 3 argumenty.
 - Pomiar: `"/g/blender/blender.exe" --background --factory-startup --python tools/blender-audyt.py -- models/<plik>.glb audit/audyt-<id>.json`.
-- Po eksporcie: `bun tools/update-manifest.mjs`, `bun tools/raport-audytu.mjs`, `bun tools/md-do-html.mjs`.
+- Eksport hurtowy (zalecany): `bun tools/export-glb.mjs [id ...]` — headless Edge + CDP, wszystkie modele w jednej sesji; nazwy materiałów nadaje `nazwijMaterialy()` w `katalog.html`, scalanie — `mergeByMaterial()`.
+- Po eksporcie: `bun tools/update-manifest.mjs`, `bun tools/raport-audytu.mjs`, `bun tools/md-do-html.mjs`; `bun tools/glb-audyt.mjs [id ...]` odświeża `audit/glb-<id>.json`.
 - Zrzuty kontrolne: `bun tools/lab-save.mjs` (8138) + `models-lab.html` (generowanie zrzutów w przeglądarce) — nie uruchamiane od zmian; zrzuty są nieaktualne.
 - Budżet: `"$FREEBUFF_BUN"` to Bun.
 
 ## Zrobione (szczegóły w `AUDYT-WIZUALNY.md` §8)
-`auto` (zwroty 64→0, opony, światła PBR), `beczka`, `skrzynia`, `transformator`, `dron` (4 diody + tekstury: obrazy 1→4), `zlom`, `pralka`, `ramie-kop3r` (+tekstura TEXMAT.orange), `terminal`, `czolg` (z-fighting 96→0), `wieza` (tabliczka osadzona, grupy 0), `stanowisko-komputer` (elementy półki obniżone, grupy 5→4).
+- `stanowisko-komputer`: tekstury (TXM), scalenie siatek wg materiału (267 → 36), grupy luźne 4 → 0 (1 grupa), 5,93 MB.
+- `dron`: tekstury, diody/soczewka PBR, scalenie (14 siatek), grupy luźne 3 → 0 (1 grupa), 0 otwartych krawędzi.
+- `czolg`: tekstury, scalenie (604 → 14 siatek), grupy luźne 38 → 0 (1 grupa), z-fighting 0.
+- `komputer`: mysz osadzona (grupy luźne 1 → 0).
+- Wspólna biblioteka tekstur `TXM` + `tmat()` (stal, farba, rdza, guma, drewno, tkanina, kamuflaż) dla M/M2/M3/M4/M5/M6/M7/TEXMAT — tekstury w pozostałych modelach (P2–P3) i mniej obrazów w GLB.
+- `wieza`: 4 bloki z teksturami zamiast płaskich kolorów.
+- **G1 zrobione**: `nazwijMaterialy()` + ponowny eksport 25 modeli (telewizor nietknięty); `bez nazwy` 0.
+- `auto`: tylko tekstury (wspólna biblioteka); scalanie i 16 grup dekoracyjnych **nie ruszane** (otwarta decyzja).
+- `plonaca-beczka`: **nie ruszana** (płomienie odłożone); zmienione tylko wspólne materiały biblioteki, G1 nadane.
 
 ## Następne kroki (kolejność)
-1. `stanowisko-komputer`: tekstury (27/40 materiałów bez tekstury: blat, rama, narzędzia, drobnica), scalenie drobnicy (267 siatek, 6,92 MB), 1 pozostała grupa luźna, Mesh_45 = ekran (powierzchnia, OK).
-2. `dron`: 3 grupy luźne (`tools/blender-grupy.py` na `models/dron-v1.glb`).
-3. `czolg`: luźne ogniwa gąsienic, 604 siatki (scalanie), tekstury (10/14 bez tekstury).
-4. `auto`: 16 grup dekoracyjnych (decyzja: zostawić/łączyć).
-5. Tekstury i Etapy 3–6 dla reszty wg `AUDYT-WIZUALNY.md` (P1→P3), zrzuty kontrolne, audyt końcowy, **G1 na koniec**.
+1. `auto`: decyzja użytkownika — 16 grup dekoracyjnych (zostawić/łączyć); po decyzji ewentualne scalenie.
+2. Zrzuty kontrolne w laboratorium (cała biblioteka, na polecenie użytkownika); obecnie nieaktualne.
+3. Otwarte krawędzie brył (koła/gąsienice/węże/radiatory) — do decyzji, czy zamykać.
+4. Ewentualne dalsze dopracowanie tekstur/detali per model wg `AUDYT-WIZUALNY.md` §3–4 (po zrzutach).
 
 ## Laboratorium i zrzuty kontrolne (jak obsługiwać)
 - Pliki: `models-lab.html` (lab), `lib/lab-zrzuty.js`, `lib/GLTFLoader.js`, `lib/three.min.js`, `models/biblioteka.json` (manifest), `screenshots/<id>/<widok>.png`.
@@ -84,12 +92,10 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Decyzje użytkownika zapisuj tutaj (krótko), żeby oba czaty widziały to samo.
 
 ## Plan małych partii (żeby zmieścić się w kilku czatach)
-Zamiast osobnego art-passa dla każdego z 25 modeli — partie zbiorcze, każda to 1 czat z commitem na końcu:
-1. Dokończyć 4 modele: `stanowisko-komputer` (tekstury, scalenie, 1 grupa), `dron` (3 grupy), `czolg` (luźne ogniwa, scalanie siatek), `auto` (decyzja o 16 grupach).
-2. Jedna partia materiałów: zamienić płaskie `mat(0x...)` na wspólne teksturowane (`rustTex`/`plasticTex`) w builderach P2–P3 (kuchnia, lodówka, komputer, pralka, transformator, terminal, wieża, reaktor, prasa, kontenery, blok, odłamek, pendrive, złom, skrzynia, beczka) — najpierw dopisać brakujące materiały do `TEXMAT`, potem podmiany hurtem.
-3. Jedna partia eksportu i pomiaru: skrypt do eksportu wielu modeli w jednej sesji przeglądarki + pętla `blender-audyt.py` + `update-manifest` + `raport-audytu` + `md-do-html`.
-4. Zrzuty kontrolne w laboratorium (cała biblioteka, na polecenie) + audyt końcowy + **G1** na koniec.
-- Nie każdy model wymaga tyle samo: część (np. kontenery, `zlom`, `pendrive`) to krótka podmiana materiałów. Kluczowe: po każdej partii commit + wpis w dzienniku i w tym pliku.
+1. ✅ 4 modele: `stanowisko-komputer` (tekstury, scalenie, 0 luźnych), `dron` (0 luźnych), `czolg` (scalanie, 0 luźnych), `komputer` (mysz); `auto` — tylko tekstury, 16 grup czeka na decyzję.
+2. ✅ Partia materiałów: wspólna biblioteka `TXM` + `tmat()` w `katalog.html`, płaskie materiały zamienione hurtem (M/M2/M3/M4/M5/M6/M7/TEXMAT) we wszystkich modelach P2–P3.
+3. ✅ Partia eksportu i pomiaru: `tools/export-glb.mjs` (headless Edge, wiele modeli w jednej sesji) + `tools/glb-audyt.mjs` + pętla `blender-audyt.py`/`blender-grupy.py` + `update-manifest` + `raport-audytu` + `md-do-html`.
+4. ⬜ Zrzuty kontrolne w laboratorium (cała biblioteka, na polecenie). ✅ **G1** zrobione (nazwy materiałów w 25 modelach).
 
 ## Protokół przekazania (gdy kończy się miejsce w czacie)
 - Nie trzeba niczego zaczynać od nowa: postęp jest w repo (commity, `models/`, `audit/`, dziennik), nie w pamięci czatu.
@@ -97,9 +103,11 @@ Zamiast osobnego art-passa dla każdego z 25 modeli — partie zbiorcze, każda 
 - Nowy czat zaczyna od: „Kontynuuj Część 5 w repo G:\Lokalne Ai — przeczytaj STAN-PRAC.md” i od razu wie, co robić.
 
 ## Otwarte decyzje (czekają na użytkownika)
-- `auto`: 16 grup dekoracyjnych (listwy, klamki, etykiety, lusterka — cienkie płaszczyzny na blasze) — zostawić jako warstwy dekoracyjne czy łączyć z bryłą?
+- `auto`: 16 grup dekoracyjnych (listwy, klamki, etykiety, lusterka — cienkie płaszczyzny na blasze) — zostawić jako warstwy dekoracyjne czy łączyć z bryłą? (stan: 17 grup, 16 luźnych — nie ruszane).
+- `plonaca-beczka`: płomienie odłożone (animacja ognia w labie) — nie ruszane poza wspólnymi materiałami i G1.
 
 ## Ostatnie commity
-`6efb88c` (protokół przekazania), `1060d16` (pełny przewodnik), `9d89c78` (instrukcja labu), `dfe1695` (dwa czaty + decyzja), `167bcd3` (STAN-PRAC), `51dd1d4` (stanowisko E1-2), `f4a696a` (dron tekstury), `5bcbbc2` (wieża + dziennik), `9913825` (ramię tekstura), `8a0f7d6` (przycisk Raporty w labie).
+- `Część 5: stanowisko-komputer + dron + czolg + komputer (tekstury, scalenie, 0 luźnych), partia materiałów TXM, G1 (nazwy materiałów), narzędzia export-glb/glb-audyt` (najnowszy)
+- `8cdb46c` (STAN-PRAC: plan małych partii), `208ada9` (KOMUNIKAT), `648a4c8`, `6efb88c` (protokół przekazania), `1060d16` (pełny przewodnik), `9d89c78` (instrukcja labu), `dfe1695` (dwa czaty + decyzja), `167bcd3` (STAN-PRAC), `51dd1d4` (stanowisko E1-2), `f4a696a` (dron tekstury), `5bcbbc2` (wieża + dziennik), `9913825` (ramię tekstura), `8a0f7d6` (przycisk Raporty w labie).
 
 Po każdej zmianie modelu aktualizowane są automatycznie: `audit/audyt-<id>.json`, `models/biblioteka.json`, `AUDYT-CZESC2.md`, strony HTML. Ręcznie: `AUDYT-WIZUALNY.md` §8 i — na końcu każdej tury — ten plik („Następne kroki”, „Ostatnie commity”).

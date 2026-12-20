@@ -1,13 +1,30 @@
 {
- "materialy": 16,
- "bez_nazwy": 16,
+ "materialy": 14,
+ "bez_nazwy": 0,
  "blend": 0,
  "mask": 0,
  "doubleSided": 0,
- "unlit": 5,
+ "unlit": 0,
  "alpha_polprzezroczyste_opaque": 0,
  "tekstury_zewn": 0,
  "atlas_bez_tekstur_material": 0,
- "braki_tekstur_materialow": 15,
- "blend_nazwy": []
+ "braki_tekstur_materialow": 4,
+ "blend_nazwy": [],
+ "tekstury_w_glb": 2,
+ "nazwy_materialow": [
+  "M6_droneShell",
+  "M6_orangeAccent",
+  "M2_knob",
+  "M2_strip",
+  "M2_led",
+  "M2_btn",
+  "M2_bezel",
+  "M6_lensGlass",
+  "M6_carbon",
+  "M6_rim",
+  "M6_ledCyan",
+  "M6_prop",
+  "M2_chrome",
+  "M6_ledRed"
+ ]
 }

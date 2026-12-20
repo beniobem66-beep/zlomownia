@@ -206,4 +206,14 @@ Status techniczny bez zmian: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOW
 - `wieza` — tabliczka osadzona w podstawie (z 774 → 752 mm); grupy luźne 1 → 0.
 - `dron` (Etap 3) — karbon, śmigła i pomarańczowe akcenty dostały tekstury (plasticTex); tekstury w GLB 1 → 4.
 - `stanowisko-komputer` (Etap 1–2, częściowo) — elementy na półce obniżone do blatu półki (wygięta rura, sprężyna, felga, tabliczka, blaszka, bryłka); grupy luźne 5 → 4. Do zrobienia: tekstury (27/40 materiałów bez tekstury), scalenie drobnicy (267 siatek, 6,92 MB), reszta grup.
-- Do zrobienia: `dron` (3 grupy), `czolg` (luźne elementy, siatki, tekstury), `czolg` (luźne elementy, siatki, tekstury), `auto` (16 grup dekoracyjnych), tekstury i Etapy 3–6 dla pozostałych modeli, G1 na koniec.
+- **Etap 3–4 (wspólna biblioteka tekstur)** — dodano `TXM` (stal, farba, rdza, guma, drewno, tkanina, kamuflaż) i `tmat()` w `katalog.html`; płaskie materiały M/M2/M3/M4/M5/M6/M7/TEXMAT dostały tekstury (jeden obraz na rodzinę → mniej obrazów w GLB). Materiały ekranów/diód zamienione z unlit na PBR z emisją.
+- `stanowisko-komputer` (dokończenie) — scalenie siatek wg materiału (`mergeByMaterial`): 267 → 36 siatek; tekstury blatu, ramy, narzędzi i drobnicy; diody huba i dekal PBR; dekal waluty osadzony na obudowie huba (był 8 mm w głębi); grupy luźne 4 → 0 (1 grupa).
+- `dron` (dokończenie) — diody i soczewka kamery jako PBR z emisją, diody osadzone w oprawach silników, scalenie wg materiału (14 siatek); grupy luźne 3 → 0 (1 grupa), 0 otwartych krawędzi.
+- `czolg` (Etap 3–4) — scalenie siatek wg materiału (604 → 14 siatek), tekstury kamuflażu/gąsienic/plandeki/bębnów/stali; grupy luźne 38 → 0 (1 grupa), z-fighting 0.
+- `auto` (Etap 3) — tekstury chromu/listew/gumy/wnęk/zawieszenia (wspólna biblioteka TXM). Scalanie i 16 grup dekoracyjnych: decyzja użytkownika otwarta (STAN-PRAC) — nie ruszane.
+- `komputer` — mysz osadzona przy klawiaturze i na podłożu; grupy luźne 1 → 0.
+- `plonaca-beczka` — pominięta: płomienie odłożone przez użytkownika (STAN-PRAC); zmienione tylko wspólne materiały biblioteki (M5/M6).
+- `wieza` — 4 bloki z teksturami (rdza, stal, farba, kamuflaż) zamiast płaskich kolorów.
+- `pralka`, `lodowka`, `kuchenka`, `beczka`, `skrzynia`, `transformator`, `kontener-*` (×4), `reaktor`, `prasa`, `terminal`, `ramie-kop3r`, `blok-wiezy`, `zlom`, `odlamek`, `pendrive` — tekstury materiałów pokryw, ram, okuć, ekranów i gum (wspólna biblioteka); bez zmian geometrii.
+- **G1 (koniec)** — nazwy materiałów w GLB (`nazwijMaterialy()`, ponowny eksport 25 modeli; telewizor nietknięty): `bez nazwy` 0 dla wszystkich modeli bieżących.
+- Do zrobienia: otwarte krawędzie brył (koła/gąsienice/węże/radiatory), zrzuty kontrolne po zmianach.

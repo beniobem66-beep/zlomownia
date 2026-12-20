@@ -1,6 +1,6 @@
 {
  "materialy": 8,
- "bez_nazwy": 8,
+ "bez_nazwy": 0,
  "blend": 0,
  "mask": 0,
  "doubleSided": 0,
@@ -8,6 +8,17 @@
  "alpha_polprzezroczyste_opaque": 0,
  "tekstury_zewn": 0,
  "atlas_bez_tekstur_material": 0,
- "braki_tekstur_materialow": 4,
- "blend_nazwy": []
+ "braki_tekstur_materialow": 1,
+ "blend_nazwy": [],
+ "tekstury_w_glb": 5,
+ "nazwy_materialow": [
+  "M2_rubber",
+  "M5_beige",
+  "M2_bezel",
+  "M5_beigeDark",
+  "M2_led",
+  "M5_screenOld",
+  "M2_knob",
+  "komputer_mat_0"
+ ]
 }

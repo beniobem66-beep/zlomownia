@@ -1,9 +1,9 @@
 {
  "plik": "lodowka-v1.glb",
- "bajtow": 696440,
+ "bajtow": 1055344,
  "obiekty": 34,
  "materialy": 12,
- "obrazy": 3,
+ "obrazy": 4,
  "trojkaty": 2780,
  "A_otwarte_krawedzie": 16,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_7"
+    "M2_label"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_7"
+    "M2_label"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_7"
+    "M2_label"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_7"
+    "M2_label"
    ]
   }
  ],
@@ -54,71 +54,71 @@
    "a": "Mesh_4",
    "b": "Mesh_6",
    "par_trojkatow": 82,
-   "mat_a": "Material_1",
-   "mat_b": "Material_3"
+   "mat_a": "M4_shell",
+   "mat_b": "M4_door"
   },
   {
    "a": "Mesh_4",
    "b": "Mesh_7",
    "par_trojkatow": 80,
-   "mat_a": "Material_1",
-   "mat_b": "Material_3"
+   "mat_a": "M4_shell",
+   "mat_b": "M4_door"
   },
   {
    "a": "Mesh_4",
    "b": "Mesh_17",
    "par_trojkatow": 46,
-   "mat_a": "Material_1",
-   "mat_b": "Material_5"
+   "mat_a": "M4_shell",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_15",
    "par_trojkatow": 31,
-   "mat_a": "Material_3",
-   "mat_b": "Material_5"
+   "mat_a": "M4_door",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_7",
    "b": "Mesh_16",
    "par_trojkatow": 31,
-   "mat_a": "Material_3",
-   "mat_b": "Material_5"
+   "mat_a": "M4_door",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_26",
    "par_trojkatow": 28,
-   "mat_a": "Material_3",
-   "mat_b": "Material_10"
+   "mat_a": "M4_door",
+   "mat_b": "M4_magTeal"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_27",
    "par_trojkatow": 28,
-   "mat_a": "Material_3",
-   "mat_b": "Material_8"
+   "mat_a": "M4_door",
+   "mat_b": "M4_magRed"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_28",
    "par_trojkatow": 28,
-   "mat_a": "Material_3",
-   "mat_b": "Material_9"
+   "mat_a": "M4_door",
+   "mat_b": "M4_magYellow"
   },
   {
    "a": "Mesh_4",
    "b": "Mesh_5",
    "par_trojkatow": 26,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M4_shell",
+   "mat_b": "lodowka_mat_0"
   },
   {
    "a": "Mesh_8",
    "b": "Mesh_10",
    "par_trojkatow": 24,
-   "mat_a": "Material_4",
-   "mat_b": "Material_4"
+   "mat_a": "M2_chrome",
+   "mat_b": "M2_chrome"
   }
  ],
  "D_uv_outliers": [

@@ -1,6 +1,6 @@
 {
  "materialy": 18,
- "bez_nazwy": 18,
+ "bez_nazwy": 0,
  "blend": 0,
  "mask": 0,
  "doubleSided": 0,
@@ -8,6 +8,27 @@
  "alpha_polprzezroczyste_opaque": 0,
  "tekstury_zewn": 0,
  "atlas_bez_tekstur_material": 0,
- "braki_tekstur_materialow": 8,
- "blend_nazwy": []
+ "braki_tekstur_materialow": 0,
+ "blend_nazwy": [],
+ "tekstury_w_glb": 13,
+ "nazwy_materialow": [
+  "M6_steel",
+  "M2_bezel",
+  "M2_chrome",
+  "M6_hazard",
+  "M6_charred",
+  "M6_bale",
+  "prasa_mat_0",
+  "M6_machineYellow",
+  "M6_gunMetal",
+  "M2_grille",
+  "prasa_mat_1",
+  "M_yellow",
+  "M_red",
+  "M_green",
+  "M2_btn",
+  "prasa_mat_2",
+  "prasa_mat_3",
+  "prasa_mat_4"
+ ]
 }

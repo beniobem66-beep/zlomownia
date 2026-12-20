@@ -1,9 +1,9 @@
 {
  "plik": "reaktor-v1.glb",
- "bajtow": 316816,
+ "bajtow": 1034888,
  "obiekty": 25,
  "materialy": 5,
- "obrazy": 1,
+ "obrazy": 3,
  "trojkaty": 5490,
  "A_otwarte_krawedzie": 4,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_4"
+    "reaktor_mat_0"
    ]
   }
  ],
@@ -30,71 +30,71 @@
    "a": "Mesh_10",
    "b": "Mesh_12",
    "par_trojkatow": 215,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M2_strip",
+   "mat_b": "M5_glow"
   },
   {
    "a": "Mesh_10",
    "b": "Mesh_11",
    "par_trojkatow": 213,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M2_strip",
+   "mat_b": "M5_glow"
   },
   {
    "a": "Mesh_10",
    "b": "Mesh_13",
    "par_trojkatow": 213,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M2_strip",
+   "mat_b": "M5_glow"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_1",
    "par_trojkatow": 203,
-   "mat_a": "Material_0",
-   "mat_b": "Material_1"
+   "mat_a": "M2_bezel",
+   "mat_b": "M2_strip"
   },
   {
    "a": "Mesh_18",
    "b": "Mesh_19",
    "par_trojkatow": 148,
-   "mat_a": "Material_0",
-   "mat_b": "Material_3"
+   "mat_a": "M2_bezel",
+   "mat_b": "M_teal"
   },
   {
    "a": "Mesh_20",
    "b": "Mesh_21",
    "par_trojkatow": 145,
-   "mat_a": "Material_1",
-   "mat_b": "Material_2"
+   "mat_a": "M2_strip",
+   "mat_b": "M5_glow"
   },
   {
    "a": "Mesh_19",
    "b": "Mesh_20",
    "par_trojkatow": 76,
-   "mat_a": "Material_3",
-   "mat_b": "Material_1"
+   "mat_a": "M_teal",
+   "mat_b": "M2_strip"
   },
   {
    "a": "Mesh_10",
    "b": "Mesh_18",
    "par_trojkatow": 68,
-   "mat_a": "Material_1",
-   "mat_b": "Material_0"
+   "mat_a": "M2_strip",
+   "mat_b": "M2_bezel"
   },
   {
    "a": "Mesh_10",
    "b": "Mesh_19",
    "par_trojkatow": 64,
-   "mat_a": "Material_1",
-   "mat_b": "Material_3"
+   "mat_a": "M2_strip",
+   "mat_b": "M_teal"
   },
   {
    "a": "Mesh_11",
    "b": "Mesh_14",
    "par_trojkatow": 60,
-   "mat_a": "Material_2",
-   "mat_b": "Material_0"
+   "mat_a": "M5_glow",
+   "mat_b": "M2_bezel"
   }
  ],
  "D_uv_outliers": [],

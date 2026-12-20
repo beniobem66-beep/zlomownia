@@ -92,6 +92,8 @@ function photoTex(url, opts) {
     fallbackSurface(g, S, opts.fallback || '#6b5a48', opts.seed || 7);
     t.userData.fallback = true; t.needsUpdate = true;
   };
+  window.__texLoads = window.__texLoads || [];
+  window.__texLoads.push(new Promise(res => { img.addEventListener('load', res); img.addEventListener('error', res); }));
   img.src = url;
   return t;
 }
@@ -132,16 +134,79 @@ function screenTex() {
 function mat(color, rough, metal) {
   return new THREE.MeshStandardMaterial({ color, roughness: rough === undefined ? 0.8 : rough, metalness: metal === undefined ? 0.2 : metal });
 }
+/* ── wspólna biblioteka map (jeden obraz = jedna rodzina, kolor przez material.color) ── */
+const TXM = {
+  steel: photoTex('lib/tex/metal-plate.jpg', { size: 512, fallback: '#6a7078', filter: 'brightness(1.12) contrast(1.08) saturate(0.4)' }),
+  paint: photoTex('lib/tex/plastic-worn.jpg', { size: 512, fallback: '#8a8a80', filter: 'blur(2.5px) brightness(1.08) contrast(0.9) saturate(0.2)' }),
+  rust: photoTex('lib/tex/rust-metal.jpg', { size: 512, fallback: '#8a4a2a', filter: 'brightness(1.05) contrast(1.08) saturate(1.0)' }),
+  rubber: photoTex('lib/tex/rubber.jpg', { size: 256, fallback: '#2a2c2e', filter: 'grayscale(1) brightness(0.85) contrast(1.25)' }),
+  wood: photoTex('lib/tex/wood-planks.jpg', { size: 512, fallback: '#6b4528', filter: 'brightness(0.85) saturate(0.85)' }),
+  desk: photoTex('lib/tex/desk-wood.jpg', { size: 512, fallback: '#5a3a22', filter: 'brightness(0.9) saturate(0.9)', rotate: Math.PI / 2 }),
+  fabric: photoTex('lib/tex/fabric-canvas.jpg', { size: 512, fallback: '#6b5a48', filter: 'brightness(0.9) saturate(0.7)' }),
+  camo: photoTex('lib/tex/tank-camo.jpg', { size: 512, fallback: '#3d4534', filter: 'brightness(0.95) contrast(1.05)' }),
+};
+function tmat(map, color, rough, metal, extra) {
+  return new THREE.MeshStandardMaterial(Object.assign({ map, color: color === undefined ? 0xffffff : color, roughness: rough === undefined ? 0.75 : rough, metalness: metal === undefined ? 0.2 : metal }, extra || {}));
+}
+/* ── łączenie siatek wg materiału (mniej obiektów w GLB) ── */
+function mergeByMaterial(root) {
+  root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+  const buckets = new Map();
+  const old = [];
+  root.traverse(o => { if (o.isMesh && o.geometry && !Array.isArray(o.material)) old.push(o); });
+  if (old.length < 2) return root;
+  const m4 = new THREE.Matrix4();
+  for (const o of old) {
+    m4.multiplyMatrices(inv, o.matrixWorld);
+    const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    geo.applyMatrix4(m4);
+    if (!geo.attributes.normal) geo.computeVertexNormals();
+    const cnt = geo.attributes.position.count;
+    const pos = geo.attributes.position.array, nor = geo.attributes.normal.array;
+    const uv = geo.attributes.uv ? geo.attributes.uv.array : new Float32Array(cnt * 2);
+    let b = buckets.get(o.material);
+    if (!b) { b = { pos: [], nor: [], uv: [] }; buckets.set(o.material, b); }
+    for (let i = 0; i < pos.length; i++) b.pos.push(pos[i]);
+    for (let i = 0; i < nor.length; i++) b.nor.push(nor[i]);
+    for (let i = 0; i < uv.length; i++) b.uv.push(uv[i]);
+    geo.dispose();
+  }
+  for (const o of old) if (o.parent) o.parent.remove(o);
+  const empty = [];
+  root.traverse(o => { if (o !== root && o.isGroup && o.children.length === 0) empty.push(o); });
+  for (const o of empty) if (o.parent) o.parent.remove(o);
+  for (const [m, b] of buckets) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(b.nor, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
+    geo.computeBoundingSphere();
+    root.add(new THREE.Mesh(geo, m));
+  }
+  return root;
+}
+/* ── G1: nazwy materiałów (słowniki + materiały tworzone w builderze) ── */
+function nazwijMaterialy(root, id) {
+  const dicts = { M, TEXMAT, M2, M3, M4, M5, M6, M7 };
+  for (const p in dicts) for (const k in dicts[p]) { const m = dicts[p][k]; if (m && m.isMaterial && !m.name) m.name = p + '_' + k; }
+  let n = 0;
+  root.traverse(o => {
+    if (!o.material) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) if (m && m.isMaterial && !m.name) m.name = (id || 'model') + '_mat_' + (n++);
+  });
+}
 const M = {
-  dark: mat(0x2c323b, 0.7, 0.5), metal: mat(0x6a7480, 0.55, 0.7), rust: mat(0x8a4a2a, 0.9, 0.3),
-  yellow: mat(0xffc22e, 0.55, 0.35), orange: mat(0xd96a22, 0.75, 0.3), white: mat(0xd9dde0, 0.6, 0.2),
-  cream: mat(0xcfd2b8, 0.75, 0.15), screen: mat(0x11303c, 0.25, 0.6),
+  dark: tmat(TXM.steel, 0x5a6068, 0.7, 0.5), metal: tmat(TXM.steel, 0xa0a8b0, 0.55, 0.7), rust: tmat(TXM.rust, 0xb07a56, 0.9, 0.3),
+  yellow: tmat(TXM.paint, 0xffb62e, 0.55, 0.35), orange: tmat(TXM.paint, 0xd96a22, 0.65, 0.3), white: tmat(TXM.paint, 0xe6e8e4, 0.55, 0.18),
+  cream: tmat(TXM.paint, 0xd8d2b8, 0.65, 0.12), screen: mat(0x11303c, 0.25, 0.6),
   screenGlow: new THREE.MeshStandardMaterial({ color: 0x1c3b44, roughness: 0.3, metalness: 0.4, emissive: 0x2ad4c0, emissiveIntensity: 0.55 }),
   screenLit: new THREE.MeshBasicMaterial({ color: 0x39e0c8 }),
-  black: mat(0x16181b, 0.9, 0.1), red: mat(0xa8322a, 0.7, 0.3), green: mat(0x4c5b36, 0.85, 0.25),
-  brown: mat(0x7a5633, 0.95, 0.05), tire: mat(0x1b1d20, 0.95, 0.05), blue: mat(0x3a5f8a, 0.6, 0.4),
-  glass: mat(0x6fa8c9, 0.15, 0.7), gold: new THREE.MeshStandardMaterial({ color: 0xffc531, roughness: 0.3, metalness: 0.8, emissive: 0x6a4a00, emissiveIntensity: 0.8 }),
-  teal: new THREE.MeshStandardMaterial({ color: 0x2a8f92, roughness: 0.35, metalness: 0.5, emissive: 0x0a5a5e, emissiveIntensity: 0.5 }),
+  black: tmat(TXM.paint, 0x2a2c2e, 0.85, 0.12), red: tmat(TXM.paint, 0xb63a30, 0.65, 0.3), green: tmat(TXM.camo, 0x9aa682, 0.85, 0.25),
+  brown: tmat(TXM.wood, 0xb08050, 0.92, 0.05), tire: tmat(TXM.rubber, 0x55585a, 0.95, 0.04), blue: tmat(TXM.paint, 0x4a6f9a, 0.58, 0.35),
+  glass: mat(0x6fa8c9, 0.15, 0.7), gold: tmat(TXM.steel, 0xffc531, 0.3, 0.82, { emissive: 0x6a4a00, emissiveIntensity: 0.6 }),
+  teal: tmat(TXM.paint, 0x2a8f92, 0.35, 0.5, { emissive: 0x0a5a5e, emissiveIntensity: 0.5 }),
 };
 const TEXMAT = {
   rust: new THREE.MeshStandardMaterial({ map: rustTex('#8a4a2a', 'rgba(40,16,6,0.55)', true), roughness: 0.9, metalness: 0.3 }),
@@ -435,18 +500,18 @@ function labelTex() {
   return new THREE.CanvasTexture(c);
 }
 const M2 = {
-  shell: new THREE.MeshStandardMaterial({ map: plasticTex('#3c434c'), roughness: 0.62, metalness: 0.35 }),
-  bezel: mat(0x1b1e22, 0.55, 0.45),
-  chrome: mat(0xb8c1cc, 0.22, 0.92),
-  wood: new THREE.MeshStandardMaterial({ map: woodTex(), roughness: 0.8, metalness: 0.05 }),
-  rubber: mat(0x131416, 0.95, 0.05),
-  knob: mat(0x282b31, 0.45, 0.55),
-  btn: mat(0xb9b3a0, 0.55, 0.25),
+  shell: tmat(TXM.paint, 0x3c434c, 0.62, 0.35),
+  bezel: tmat(TXM.steel, 0x3a3f45, 0.55, 0.5),
+  chrome: tmat(TXM.steel, 0xe4eaf0, 0.22, 0.92),
+  wood: tmat(TXM.wood, 0xb08050, 0.8, 0.05),
+  rubber: tmat(TXM.rubber, 0x3a3d40, 0.95, 0.04),
+  knob: tmat(TXM.paint, 0x33373c, 0.45, 0.55),
+  btn: tmat(TXM.paint, 0xc9c3ae, 0.55, 0.25),
   crt: new THREE.MeshStandardMaterial({ map: crtTex(), roughness: 0.12, metalness: 0.55, emissive: 0x0d3333, emissiveIntensity: 0.35 }),
   grille: new THREE.MeshStandardMaterial({ map: grilleTex(), roughness: 0.5, metalness: 0.5 }),
-  led: new THREE.MeshStandardMaterial({ color: 0x551111, emissive: 0xff3a24, emissiveIntensity: 1.4, roughness: 0.3 }),
+  led: new THREE.MeshStandardMaterial({ color: 0x3a0a08, emissive: 0xff3a24, emissiveIntensity: 1.2, roughness: 0.3 }),
   label: new THREE.MeshStandardMaterial({ map: labelTex(), roughness: 0.85, metalness: 0.0 }),
-  strip: mat(0x8f98a3, 0.35, 0.8),
+  strip: tmat(TXM.steel, 0xc0c8d0, 0.35, 0.8),
 };
 
 function rrectShape(w, h, r) {
@@ -506,23 +571,23 @@ function digitTex() {
   return new THREE.CanvasTexture(c);
 }
 const M3 = {
-  body: new THREE.MeshStandardMaterial({ map: plasticTex('#d6d9d4'), roughness: 0.42, metalness: 0.3 }),
-  panel: new THREE.MeshStandardMaterial({ map: plasticTex('#c7cac4'), roughness: 0.45, metalness: 0.3 }),
-  trim: mat(0x8d9399, 0.5, 0.5),
-  ivory: mat(0xf0ead8, 0.5, 0.1),
-  gasket: mat(0x3a3d40, 0.85, 0.1),
-  back: mat(0x9fa4a6, 0.7, 0.35),
+  body: tmat(TXM.paint, 0xd6d9d4, 0.42, 0.3),
+  panel: tmat(TXM.paint, 0xc7cac4, 0.45, 0.3),
+  trim: tmat(TXM.steel, 0xa8afb6, 0.5, 0.5),
+  ivory: tmat(TXM.paint, 0xf0ead8, 0.5, 0.1),
+  gasket: tmat(TXM.rubber, 0x55585b, 0.85, 0.1),
+  back: tmat(TXM.steel, 0xb4b9bc, 0.7, 0.35),
   glassDoor: new THREE.MeshStandardMaterial({ map: drumTex(), roughness: 0.1, metalness: 0.55, emissive: 0x0a1c24, emissiveIntensity: 0.35 }),
-  hose: mat(0x5a6066, 0.75, 0.2),
-  hoseLight: mat(0xa9aeae, 0.7, 0.2),
+  hose: tmat(TXM.rubber, 0x7a8086, 0.75, 0.2),
+  hoseLight: tmat(TXM.rubber, 0xc0c4c4, 0.7, 0.2),
 };
 
 const M4 = {
-  shell: new THREE.MeshStandardMaterial({ map: plasticTex('#d9dad2'), roughness: 0.45, metalness: 0.25 }),
-  door: new THREE.MeshStandardMaterial({ map: plasticTex('#e2e3dc'), roughness: 0.35, metalness: 0.3 }),
-  magRed: mat(0xc23b30, 0.5, 0.15),
-  magYellow: mat(0xf2c230, 0.5, 0.15),
-  magTeal: mat(0x2aa8a0, 0.5, 0.15),
+  shell: tmat(TXM.paint, 0xd9dad2, 0.45, 0.25),
+  door: tmat(TXM.paint, 0xe2e3dc, 0.35, 0.3),
+  magRed: tmat(TXM.paint, 0xc23b30, 0.5, 0.15),
+  magYellow: tmat(TXM.paint, 0xf2c230, 0.5, 0.15),
+  magTeal: tmat(TXM.paint, 0x2aa8a0, 0.5, 0.15),
 };
 
 /* ── faktury i materiały do pozostałych nowych modeli ── */
@@ -569,24 +634,24 @@ function keyboardTex() {
   return new THREE.CanvasTexture(c);
 }
 const M5 = {
-  hob: mat(0x1d1f22, 0.45, 0.6),
+  hob: tmat(TXM.steel, 0x3a3e44, 0.45, 0.6),
   ovenGlass: new THREE.MeshStandardMaterial({ color: 0x14181c, roughness: 0.15, metalness: 0.6, emissive: 0x0c1a1e, emissiveIntensity: 0.3 }),
-  burner: mat(0x2f3237, 0.55, 0.6),
-  beige: new THREE.MeshStandardMaterial({ map: plasticTex('#d8cfb4'), roughness: 0.55, metalness: 0.15 }),
-  beigeDark: new THREE.MeshStandardMaterial({ map: plasticTex('#c2b798'), roughness: 0.55, metalness: 0.15 }),
+  burner: tmat(TXM.steel, 0x555a60, 0.55, 0.6),
+  beige: tmat(TXM.paint, 0xd8cfb4, 0.55, 0.15),
+  beigeDark: tmat(TXM.paint, 0xc2b798, 0.55, 0.15),
   screenOld: new THREE.MeshStandardMaterial({ map: oldScreenTex(), roughness: 0.15, metalness: 0.5, emissive: 0x0c2a14, emissiveIntensity: 0.4 }),
   plank: new THREE.MeshStandardMaterial({ map: plankTex(), roughness: 0.85, metalness: 0.05 }),
-  steel: mat(0x3a3f44, 0.6, 0.55),
-  ceramic: mat(0xdcd6c4, 0.3, 0.1),
-  glow: new THREE.MeshStandardMaterial({ color: 0x3ae6dc, roughness: 0.25, metalness: 0.2, emissive: 0x2ad4c8, emissiveIntensity: 1.4 }),
+  steel: tmat(TXM.steel, 0x8a9098, 0.6, 0.55),
+  ceramic: tmat(TXM.paint, 0xdcd6c4, 0.3, 0.1),
+  glow: new THREE.MeshStandardMaterial({ color: 0x145a55, roughness: 0.25, metalness: 0.2, emissive: 0x2ad4c8, emissiveIntensity: 1.2 }),
   glowOrange: new THREE.MeshBasicMaterial({ color: 0xff5210, toneMapped: false }),
   glowYellow: new THREE.MeshBasicMaterial({ color: 0xffb52e, toneMapped: false }),
   glowCore: new THREE.MeshBasicMaterial({ color: 0xfff0a8, toneMapped: false }),
   carGlass: mat(0x16262d, 0.12, 0.7),
-  lamp: mat(0xd9dde0, 0.3, 0.5),
-  woodDark: mat(0x4a3420, 0.9, 0.05),
-  shardYellow: new THREE.MeshStandardMaterial({ color: 0xc4911c, roughness: 0.42, metalness: 0.4, flatShading: true }),
-  shardGray: new THREE.MeshStandardMaterial({ color: 0x6c7278, roughness: 0.5, metalness: 0.6, flatShading: true }),
+  lamp: tmat(TXM.paint, 0xe4e6e4, 0.3, 0.5, { emissive: 0x3a3520, emissiveIntensity: 0.3 }),
+  woodDark: tmat(TXM.wood, 0x7a5a3a, 0.9, 0.05),
+  shardYellow: tmat(TXM.paint, 0xd8a41c, 0.42, 0.4, { flatShading: true }),
+  shardGray: tmat(TXM.steel, 0x9aa0a6, 0.5, 0.6, { flatShading: true, transparent: true, opacity: 0.92 }),
 };
 
 /* ── TELEWIZOR CRT (wzorzec jakości) — tekstury rysowane lokalnie ── */
@@ -1085,7 +1150,7 @@ function buildKomputer(g, withUsb) {
   const keys = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.12), new THREE.MeshStandardMaterial({ map: keyboardTex(), roughness: 0.7, metalness: 0.05 }));
   keys.rotation.x = -Math.PI / 2; keys.position.set(0, 0.041, 0.30); g.add(keys);
   // mysz obok klawiatury (po prawej stronie)
-  buildMouse(g, M5.beige, 0.292, 0, 0.305, -0.08);
+  buildMouse(g, M5.beige, 0.232, 0.005, 0.305, -0.08);
   if (withUsb) {
     box(0.034, 0.016, 0.012, M2.bezel, 0.17, 0.06, 0.150, g);
     box(0.024, 0.011, 0.05, M.gold, 0.17, 0.06, 0.185, g);
@@ -1274,11 +1339,11 @@ function buildWieza(g) {
     cyl(0.045, 0.05, 0.55, 12, M2.strip, sx, 0.50, sz, g);
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), M.yellow); cap.position.set(sx, 0.79, sz); g.add(cap);
   }
-  const cols = [0x8a4a2a, 0x6a7480, 0xd96a22, 0x4c5b36];
+  const cols = [TEXMAT.rust, TEXMAT.gray, TEXMAT.orange, TEXMAT.green];
   const rots = [0.12, -0.09, 0.15, -0.05];
   const ox = [-0.02, 0.03, -0.03, 0.02], oz = [0.01, -0.02, 0.02, -0.01];
   for (let i = 0; i < 4; i++) {
-    const m = extrudeRR(0.72, 0.72, 0.05, 0.72, 0.035, mat(cols[i], 0.8, 0.25), 3);
+    const m = extrudeRR(0.72, 0.72, 0.05, 0.72, 0.035, cols[i], 3);
     m.position.set(ox[i], 0.62 + i * 0.79, oz[i]); m.rotation.y = rots[i]; g.add(m);
   }
   cyl(0.05, 0.06, 0.35, 12, M2.bezel, 0, 3.56, 0, g);
@@ -1587,24 +1652,28 @@ const M6 = {
   carPaint: new THREE.MeshStandardMaterial({ map: carPaintTex(), roughness: 0.62, metalness: 0.45 }),
   carRust: new THREE.MeshStandardMaterial({ map: carRustTex(), roughness: 0.95, metalness: 0.25 }),
   tire: new THREE.MeshStandardMaterial({ map: tireTex(), roughness: 0.92, metalness: 0.05 }),
-  rim: mat(0x9da3a8, 0.35, 0.85),
+  rim: tmat(TXM.steel, 0xd0d5d9, 0.35, 0.85),
   camo: new THREE.MeshStandardMaterial({ map: camoTex(), roughness: 0.85, metalness: 0.22 }),
-  gunMetal: mat(0x2c2f31, 0.5, 0.65),
+  gunMetal: tmat(TXM.steel, 0x4a4f54, 0.5, 0.65),
   machineYellow: new THREE.MeshStandardMaterial({ map: machineYellowTex(), roughness: 0.58, metalness: 0.4 }),
   steel: new THREE.MeshStandardMaterial({ map: steelTex(), roughness: 0.55, metalness: 0.62 }),
   hazard: new THREE.MeshStandardMaterial({ map: hazardTex(), roughness: 0.6, metalness: 0.2 }),
   fireBarrel: new THREE.MeshStandardMaterial({ map: fireBarrelTex(), roughness: 0.86, metalness: 0.25 }),
-  rustDark: mat(0x1c110b, 0.88, 0.32),
-  charred: mat(0x17110d, 0.95, 0.1),
+  rustDark: tmat(TXM.rust, 0x6b4636, 0.88, 0.32),
+  charred: tmat(TXM.paint, 0x2a2521, 0.95, 0.05),
   bale: new THREE.MeshStandardMaterial({ map: baleTex(), roughness: 0.9, metalness: 0.35 }),
   ember: new THREE.MeshStandardMaterial({ color: 0x3a1a08, emissive: 0xff5a10, emissiveIntensity: 0.85, roughness: 0.95 }),
-  blackPlastic: mat(0x141619, 0.38, 0.3),
-  glossBlack: mat(0x0b0c0f, 0.16, 0.45),
-  gold: new THREE.MeshStandardMaterial({ color: 0xe6b03c, roughness: 0.24, metalness: 0.95, emissive: 0x2a1a00, emissiveIntensity: 0.35 }),
-  carbon: new THREE.MeshStandardMaterial({ map: plasticTex('#24282e'), roughness: 0.4, metalness: 0.55 }),
-  prop: new THREE.MeshStandardMaterial({ map: plasticTex('#1c1e22'), roughness: 0.45, metalness: 0.2 }),
-  droneShell: new THREE.MeshStandardMaterial({ map: plasticTex('#4a4f57'), roughness: 0.42, metalness: 0.35 }),
-  orangeAccent: new THREE.MeshStandardMaterial({ map: plasticTex('#d8641c'), roughness: 0.5, metalness: 0.3 }),
+  blackPlastic: tmat(TXM.paint, 0x23262a, 0.38, 0.3),
+  glossBlack: tmat(TXM.paint, 0x16181b, 0.16, 0.45),
+  gold: tmat(TXM.steel, 0xe6b03c, 0.24, 0.95, { emissive: 0x2a1a00, emissiveIntensity: 0.35 }),
+  carbon: tmat(TXM.paint, 0x24282e, 0.4, 0.55),
+  prop: tmat(TXM.paint, 0x1c1e22, 0.45, 0.2),
+  droneShell: tmat(TXM.paint, 0x4a4f57, 0.42, 0.35),
+  orangeAccent: tmat(TXM.paint, 0xd8641c, 0.5, 0.3),
+  ledCyan: new THREE.MeshStandardMaterial({ color: 0x0a2a2c, emissive: 0x9ff5ff, emissiveIntensity: 1.0, roughness: 0.3, metalness: 0.1 }),
+  ledRed: new THREE.MeshStandardMaterial({ color: 0x2a0a08, emissive: 0xff3a24, emissiveIntensity: 1.0, roughness: 0.3, metalness: 0.1 }),
+  ledGreen: new THREE.MeshStandardMaterial({ color: 0x0a2a14, emissive: 0x66ff9c, emissiveIntensity: 1.0, roughness: 0.3, metalness: 0.1 }),
+  lensGlass: new THREE.MeshStandardMaterial({ color: 0x1a2a30, emissive: 0x6fe6e0, emissiveIntensity: 0.7, roughness: 0.08, metalness: 0.6 }),
   termScreen: new THREE.MeshStandardMaterial({ map: terminalScreenTex(), roughness: 0.14, metalness: 0.5, emissive: 0x0b3a3a, emissiveIntensity: 0.45 }),
   readScreen: new THREE.MeshStandardMaterial({ map: readingScreenTex(), roughness: 0.14, metalness: 0.5, emissive: 0x0c2a14, emissiveIntensity: 0.45 }),
   currency: new THREE.MeshStandardMaterial({ map: T6.currency, transparent: true, roughness: 0.35, metalness: 0.4, emissive: 0x1a5a2a, emissiveIntensity: 0.35, polygonOffset: true, polygonOffsetFactor: -1 }),
@@ -1883,7 +1952,7 @@ function buildTerminalR(g) {
   plq.position.set(0, 0.80, 0.2305); g.add(plq);
   // czytnik kart i drukarka pokwitowan
   box(0.11, 0.016, 0.012, mat(0x050607, 0.6, 0.3), 0.20, 0.78, 0.234, g);
-  const ledc = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), new THREE.MeshBasicMaterial({ color: 0x66ff9c })); ledc.position.set(0.27, 0.78, 0.238); g.add(ledc);
+  const ledc = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), M6.ledGreen); ledc.position.set(0.27, 0.78, 0.238); g.add(ledc);
   box(0.17, 0.016, 0.012, mat(0x050607, 0.6, 0.3), -0.19, 0.78, 0.234, g);
   const pap = box(0.12, 0.13, 0.004, M.white, -0.19, 0.705, 0.242, g); pap.rotation.x = 0.12;
   // pochylony pulpit z klawiatura i trackballem
@@ -1988,7 +2057,7 @@ function buildDronR(g) {
   const rP = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.006, 8, 20), M2.strip); rP.rotation.y = Math.PI / 2; gim.add(rP);
   const camB = new THREE.Mesh(new THREE.SphereGeometry(0.040, 16, 12), M2.knob); camB.scale.set(1, 0.92, 1); camB.position.set(0, -0.005, 0.015); gim.add(camB);
   cyl(0.024, 0.026, 0.02, 18, dk, 0, -0.005, 0.055, gim, Math.PI / 2, 0);
-  cyl(0.018, 0.018, 0.006, 16, M.screenLit, 0, -0.005, 0.068, gim, Math.PI / 2, 0);
+  cyl(0.018, 0.018, 0.006, 16, M6.lensGlass, 0, -0.005, 0.068, gim, Math.PI / 2, 0);
   // silniki, ramiona, śmigła i diody
   const motors = [[0.175, 0.175], [-0.175, 0.175], [0.175, -0.175], [-0.175, -0.175]];
   const spin = [0.35, 1.45, 2.4, 0.9];
@@ -2001,8 +2070,8 @@ function buildDronR(g) {
     cyl(0.040, 0.040, 0.05, 20, M2.knob, mx, 0.19, mz, g);
     cyl(0.036, 0.042, 0.028, 18, M6.rim, mx, 0.228, mz, g);
     cyl(0.008, 0.008, 0.035, 8, dk, mx, 0.255, mz, g);
-    const led = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 6), new THREE.MeshBasicMaterial({ color: mz > 0 ? 0x9ff5ff : 0xff3a24 }));
-    led.position.set(mx, 0.150, mz + (mz > 0 ? 0.036 : -0.036)); g.add(led);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 6), mz > 0 ? M6.ledCyan : M6.ledRed);
+    led.position.set(mx, 0.158, mz + (mz > 0 ? 0.041 : -0.041)); g.add(led);
     // śmigło (2 łopaty, lekko skręcone)
     const pr = new THREE.Group(); pr.position.set(mx, 0.262, mz); pr.rotation.y = spin[i]; g.add(pr);
     for (const side of [-1, 1]) {
@@ -2022,6 +2091,7 @@ function buildDronR(g) {
       st.position.set(sx * 0.092, 0.09, sz * 0.085); st.rotation.z = -sx * 0.30; st.rotation.x = sz * 0.22; g.add(st);
     }
   }
+  mergeByMaterial(g);
 }
 
 function buildZlomR(g) {
@@ -2302,47 +2372,47 @@ function pressScreenTex() {
 }
 const M7 = {
   carPaint: new THREE.MeshStandardMaterial({ map: carPaintSTex(), roughness: 0.62, metalness: 0.22 }),
-  bumper: mat(0x030405, 0.78, 0.05),
-  tire: new THREE.MeshStandardMaterial({ map: tireTex(), roughness: 0.96, metalness: 0.0 }),
-  rim: mat(0xd0d5d9, 0.32, 0.85),
-  rimDark: mat(0x222528, 0.64, 0.5),
-  darkWell: new THREE.MeshStandardMaterial({ color: 0x0e0c0a, roughness: 0.98, metalness: 0.05, side: THREE.DoubleSide }),
+  bumper: tmat(TXM.rubber, 0x2a2c2e, 0.78, 0.05),
+  tire: tmat(TXM.rubber, 0x6a6a6a, 0.96, 0.0),
+  rim: tmat(TXM.steel, 0xd0d5d9, 0.32, 0.85),
+  rimDark: tmat(TXM.steel, 0x50565e, 0.64, 0.5),
+  darkWell: tmat(TXM.paint, 0x2a2420, 0.98, 0.05, { side: THREE.DoubleSide }),
   lamp: new THREE.MeshStandardMaterial({ color: 0xe8e2cc, roughness: 0.12, metalness: 0.4, emissive: 0xfff2cf, emissiveIntensity: 0.75 }),
   tailLamp: new THREE.MeshStandardMaterial({ color: 0x8a1a12, roughness: 0.18, metalness: 0.35, emissive: 0xff2a18, emissiveIntensity: 0.55 }),
   amberLamp: new THREE.MeshStandardMaterial({ color: 0x8a4a12, roughness: 0.18, metalness: 0.35, emissive: 0xff8a1e, emissiveIntensity: 0.5 }),
   reverseLamp: new THREE.MeshStandardMaterial({ color: 0xd8d8d0, roughness: 0.2, metalness: 0.3, emissive: 0xfff8e0, emissiveIntensity: 0.3 }),
   glass: new THREE.MeshStandardMaterial({ color: 0x15242b, roughness: 0.08, metalness: 0.72, side: THREE.DoubleSide }),
-  mirrorGlass: mat(0xa8bcc8, 0.05, 0.92),
-  exhaust: mat(0x0f0907, 0.88, 0.2),
-  wheelWell: new THREE.MeshStandardMaterial({ color: 0x0e0c0a, roughness: 0.96, metalness: 0.08, side: THREE.DoubleSide }),
-  susp: mat(0x1b1d20, 0.62, 0.55),
-  suspSpring: mat(0x4a4e53, 0.5, 0.7),
-  disc: mat(0x6e7378, 0.42, 0.85),
-  caliper: mat(0x3a2418, 0.8, 0.3),
-  fabric: new THREE.MeshStandardMaterial({ map: photoTex('lib/tex/fabric-canvas.jpg', { size: 512, fallback: '#6b4a3a', filter: 'brightness(0.55) saturate(0.8)' }), roughness: 0.92, metalness: 0.0 }),
-  toolSteel: mat(0x70767c, 0.38, 0.85),
-  toolRed: new THREE.MeshStandardMaterial({ map: photoTex('lib/tex/plastic-worn.jpg', { size: 512, fallback: '#7a1d16', filter: 'blur(2.5px) brightness(1.05) contrast(0.95) saturate(0.25)', after: (g, s) => { g.globalCompositeOperation = 'multiply'; g.fillStyle = '#c8412e'; g.fillRect(0, 0, s, s); g.globalCompositeOperation = 'source-over'; for (let i = 0; i < 10; i++) { g.fillStyle = 'rgba(30,14,8,' + (0.2 + Math.random() * 0.3) + ')'; g.beginPath(); g.ellipse(Math.random() * s, Math.random() * s, s * 0.02 + Math.random() * s * 0.05, s * 0.015 + Math.random() * s * 0.03, Math.random() * 3, 0, 6.3); g.fill(); } } }), roughness: 0.5, metalness: 0.35 }),
+  mirrorGlass: tmat(TXM.steel, 0xc8d8e2, 0.05, 0.92),
+  exhaust: tmat(TXM.rust, 0x5a4838, 0.88, 0.2),
+  wheelWell: tmat(TXM.paint, 0x2a2420, 0.96, 0.08, { side: THREE.DoubleSide }),
+  susp: tmat(TXM.steel, 0x4a5058, 0.62, 0.55),
+  suspSpring: tmat(TXM.steel, 0x8a8f94, 0.5, 0.7),
+  disc: tmat(TXM.steel, 0x9aa0a4, 0.42, 0.85),
+  caliper: tmat(TXM.rust, 0x6a4634, 0.8, 0.3),
+  fabric: tmat(TXM.fabric, 0x8a6a58, 0.92, 0.0),
+  toolSteel: tmat(TXM.steel, 0x9aa0a6, 0.38, 0.85),
+  toolRed: tmat(TXM.paint, 0xc8412e, 0.5, 0.35),
   zlomScreen: new THREE.MeshStandardMaterial({ map: zlomOsScreenTex(), roughness: 0.16, metalness: 0.45, emissive: 0x0b3436, emissiveIntensity: 0.55 }),
   camo: new THREE.MeshStandardMaterial({ map: camoSTex(), roughness: 0.80, metalness: 0.16 }),
-  camoPlain: mat(0x20261a, 0.86, 0.18),
-  track: mat(0x1d1a17, 0.9, 0.42),
-  trackTire: mat(0x0e0f10, 0.95, 0.04),
-  drum: mat(0x242a1b, 0.74, 0.33),
-  tarp: mat(0x21251a, 0.94, 0.05),
+  camoPlain: tmat(TXM.camo, 0x7a8068, 0.86, 0.18),
+  track: tmat(TXM.rust, 0x5a5248, 0.9, 0.42),
+  trackTire: tmat(TXM.rubber, 0x4a4a4a, 0.95, 0.04),
+  drum: tmat(TXM.paint, 0x55663f, 0.74, 0.33),
+  tarp: tmat(TXM.fabric, 0x5f6448, 0.94, 0.05),
   lensBlue: new THREE.MeshStandardMaterial({ color: 0xc2d6de, roughness: 0.06, metalness: 0.85, emissive: 0x1e2a30, emissiveIntensity: 0.35 }),
-  deskTop: new THREE.MeshStandardMaterial({ map: deskTopSTex(), roughness: 0.55, metalness: 0.04 }),
-  deskFrame: mat(0x39453c, 0.7, 0.3),
-  deskPanel: new THREE.MeshStandardMaterial({ map: rustTex('#4a5648', 'rgba(18,16,10,0.5)', true), roughness: 0.68, metalness: 0.5 }),
-  pendriveBody: mat(0x0d0e11, 0.42, 0.12),
-  bezelDS: new THREE.MeshStandardMaterial({ color: 0x050607, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide }),
-  currencyDecal: new THREE.MeshBasicMaterial({ map: T6.currency, transparent: true, side: THREE.DoubleSide, toneMapped: false }),
+  deskTop: tmat(TXM.desk, 0xc8a880, 0.55, 0.04),
+  deskFrame: tmat(TXM.paint, 0x4c5a4e, 0.7, 0.3),
+  deskPanel: tmat(TXM.rust, 0x7a8a78, 0.68, 0.5),
+  pendriveBody: tmat(TXM.paint, 0x1a1c20, 0.42, 0.12),
+  bezelDS: tmat(TXM.paint, 0x1a1c20, 0.6, 0.3, { side: THREE.DoubleSide }),
+  currencyDecal: new THREE.MeshStandardMaterial({ map: T6.currency, transparent: true, side: THREE.DoubleSide, roughness: 0.4, metalness: 0.4, emissive: 0x1a5a2a, emissiveIntensity: 0.35, toneMapped: false }),
 };
 // dach i słupki z tym samym lakierem co nadwozie (wspólna tekstura)
 M7.glowTex = glowTex();
 M7.paintDS = new THREE.MeshStandardMaterial({ map: M7.carPaint.map, roughness: 0.56, metalness: 0.24, side: THREE.DoubleSide });
-M7.seam = new THREE.MeshStandardMaterial({ color: 0x020202, roughness: 0.92, metalness: 0.0, side: THREE.DoubleSide });
-M7.trim = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide });
-M7.mirrorHousing = mat(0x030405, 0.72, 0.08);
+M7.seam = tmat(TXM.paint, 0x101010, 0.92, 0.0, { side: THREE.DoubleSide });
+M7.trim = tmat(TXM.rubber, 0x24262a, 0.82, 0.05, { side: THREE.DoubleSide });
+M7.mirrorHousing = tmat(TXM.paint, 0x1a1c20, 0.72, 0.08);
 
 function buildAutoS(g) {
   // wrak auta (hatchback w stylu Poloneza): 4,50 × 1,68 m, wys. 1,43 m
@@ -2703,6 +2773,7 @@ function buildCzolgS(g) {
     for (const bx of [-2.10, -2.24]) box(0.045, 0.09, 0.86, cp, bx, 0.83, s * 0.46, g);
     cyl(0.035, 0.035, 0.04, 12, gm, -2.31, 1.14, s * 0.46 + 0.30, g);
   }
+  mergeByMaterial(g);
 }
 
 function fireTex() {
@@ -2830,18 +2901,18 @@ function buildHubS(g) {
   slabRR(0.44, 0.20, 0.03, 0.020, 0.006, mat(0x1c1e21, 0.7, 0.3), 0.032, 0, 0, g);
   const body = extrudeRR(0.41, 0.165, 0.030, 0.135, 0.012, M6.blackPlastic, 3); body.position.set(0, 0.118, 0); g.add(body);
   slabRR(0.39, 0.120, 0.024, 0.010, 0.004, M6.gunMetal, 0.204, 0, 0, g);
-  const FZ = 0.0695;
+  const FZ = 0.0805;
   for (let i = 0; i < 5; i++) {
     const sx = -0.148 + i * 0.074;
     box(0.050, 0.004, 0.034, M6.gold, sx, 0.212, 0.0, g);
     box(0.038, 0.007, 0.024, M6.glossBlack, sx, 0.213, 0.0, g);
-    const led = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 10, 8), new THREE.MeshBasicMaterial({ color: 0x66ff9c })); led.position.set(sx, 0.172, FZ + 0.002); g.add(led);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 10, 8), M6.ledGreen); led.position.set(sx, 0.172, FZ + 0.002); g.add(led);
     box(0.022, 0.006, 0.004, M2.bezel, sx, 0.172, FZ, g);
   }
   box(0.32, 0.012, 0.005, M6.gold, 0, 0.056, FZ, g);
   box(0.32, 0.007, 0.005, M6.gunMetal, 0, 0.038, FZ, g);
   const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.20, 0.056), new THREE.MeshStandardMaterial({ map: signTex('HUB USB x5', 256, 76, '#9fffc0', '#15181c'), roughness: 0.55, metalness: 0.15 })); lab.position.set(-0.062, 0.122, FZ + 0.002); g.add(lab);
-  const em = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.072), M7.currencyDecal); em.position.set(0.132, 0.122, FZ + 0.003); g.add(em);
+  const em = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.072), M7.currencyDecal); em.position.set(0.132, 0.122, FZ + 0.001); g.add(em);
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) box(0.005, 0.010, 0.06, M2.bezel, s * 0.2168, 0.076 + i * 0.020, 0, g);
   for (let i = 0; i < 5; i++) {
     const sx = -0.148 + i * 0.074;
@@ -2931,6 +3002,7 @@ function buildKomputerS(g) {
   box(0.10, 0.10, 0.07, mat(0x5a2c16, 0.85, 0.3), 0.12, SY + 0.046, -0.02, g).rotation.set(0.2, 0.6, 0.15);
   // na podłodze obok biurka: stara opona
   const tire = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.085, 12, 28), M7.tire); tire.rotation.x = Math.PI / 2; tire.position.set(0.93, 0.088, 0.06); g.add(tire);
+  mergeByMaterial(g);
 }
 
 /* ── katalog ── */

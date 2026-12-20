@@ -1,20 +1,7 @@
 {
  "plik": "komputer-v1.glb",
- "min_z_mm": -5.0,
- "grupy": 3,
- "grupy_nie_przytwierdzone": [
-  {
-   "obj": [
-    "Mesh_21",
-    "Mesh_22"
-   ],
-   "n": 2,
-   "tris": 334,
-   "minz_mm": 6.0,
-   "maxz_mm": 41.0,
-   "grounded": false,
-   "dist_to_ground_mm": 26.0
-  }
- ],
+ "min_z_mm": -0.0,
+ "grupy": 2,
+ "grupy_nie_przytwierdzone": [],
  "grupy_przytwierdzone": 2
 }

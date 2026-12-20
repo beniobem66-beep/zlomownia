@@ -1,9 +1,9 @@
 {
  "plik": "kontener-zielony-v1.glb",
- "bajtow": 709472,
+ "bajtow": 1242280,
  "obiekty": 71,
  "materialy": 4,
- "obrazy": 2,
+ "obrazy": 3,
  "trojkaty": 954,
  "A_otwarte_krawedzie": 4,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "Material_3"
+    "M2_label"
    ]
   }
  ],
@@ -30,71 +30,71 @@
    "a": "Mesh_58",
    "b": "Mesh_60",
    "par_trojkatow": 44,
-   "mat_a": "Material_2",
-   "mat_b": "Material_0"
+   "mat_a": "M2_chrome",
+   "mat_b": "M5_steel"
   },
   {
    "a": "Mesh_61",
    "b": "Mesh_63",
    "par_trojkatow": 44,
-   "mat_a": "Material_2",
-   "mat_b": "Material_0"
+   "mat_a": "M2_chrome",
+   "mat_b": "M5_steel"
   },
   {
    "a": "Mesh_64",
    "b": "Mesh_66",
    "par_trojkatow": 44,
-   "mat_a": "Material_2",
-   "mat_b": "Material_0"
+   "mat_a": "M2_chrome",
+   "mat_b": "M5_steel"
   },
   {
    "a": "Mesh_67",
    "b": "Mesh_69",
    "par_trojkatow": 44,
-   "mat_a": "Material_2",
-   "mat_b": "Material_0"
+   "mat_a": "M2_chrome",
+   "mat_b": "M5_steel"
   },
   {
    "a": "Mesh_58",
    "b": "Mesh_59",
    "par_trojkatow": 38,
-   "mat_a": "Material_2",
-   "mat_b": "Material_2"
+   "mat_a": "M2_chrome",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_61",
    "b": "Mesh_62",
    "par_trojkatow": 38,
-   "mat_a": "Material_2",
-   "mat_b": "Material_2"
+   "mat_a": "M2_chrome",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_64",
    "b": "Mesh_65",
    "par_trojkatow": 38,
-   "mat_a": "Material_2",
-   "mat_b": "Material_2"
+   "mat_a": "M2_chrome",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_67",
    "b": "Mesh_68",
    "par_trojkatow": 38,
-   "mat_a": "Material_2",
-   "mat_b": "Material_2"
+   "mat_a": "M2_chrome",
+   "mat_b": "M2_chrome"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_3",
    "par_trojkatow": 16,
-   "mat_a": "Material_0",
-   "mat_b": "Material_0"
+   "mat_a": "M5_steel",
+   "mat_b": "M5_steel"
   },
   {
    "a": "Mesh_6",
    "b": "Mesh_7",
    "par_trojkatow": 15,
-   "mat_a": "Material_1",
-   "mat_b": "Material_0"
+   "mat_a": "TEXMAT_green",
+   "mat_b": "M5_steel"
   }
  ],
  "D_uv_outliers": [

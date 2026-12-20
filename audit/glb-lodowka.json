@@ -1,6 +1,6 @@
 {
  "materialy": 12,
- "bez_nazwy": 12,
+ "bez_nazwy": 0,
  "blend": 0,
  "mask": 0,
  "doubleSided": 0,
@@ -8,6 +8,21 @@
  "alpha_polprzezroczyste_opaque": 0,
  "tekstury_zewn": 0,
  "atlas_bez_tekstur_material": 0,
- "braki_tekstur_materialow": 9,
- "blend_nazwy": []
+ "braki_tekstur_materialow": 1,
+ "blend_nazwy": [],
+ "tekstury_w_glb": 4,
+ "nazwy_materialow": [
+  "M2_rubber",
+  "M4_shell",
+  "lodowka_mat_0",
+  "M4_door",
+  "M2_chrome",
+  "M2_bezel",
+  "M3_trim",
+  "M2_label",
+  "M4_magRed",
+  "M4_magYellow",
+  "M4_magTeal",
+  "M3_back"
+ ]
 }
