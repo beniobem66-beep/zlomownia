@@ -116,6 +116,8 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - `plonaca-beczka`: płomienie **na sam koniec projektu** (decyzja użytkownika: animacja ognia w labie) — nie ruszane poza wspólnymi materiałami i G1.
 
 ## Ostatnie commity
+- `805339b` / `0c62474` — Część 9H: interakcje w labie (komputer, terminal, stanowisko-komputer, prasa, skrzynia, pendrive); tłok `prasa_tlok` i wieko `skrzynia_wieko` w GLB; zrzuty prasa/skrzynia odświeżone
+- `18e122e` — Część 5 zamknięta (dokumentacja)
 - `9197f50` — Część 5 domknięcie: `auto` scalone (1 grupa), domknięte otwarte bryły (transformator, beczka, czolg, plonaca-beczka), zrzuty kontrolne 533 plików, `tools/lab-zrzuty.mjs`
 - `1a88c7f` — Część 5: stanowisko-komputer + dron + czolg + komputer (tekstury, scalenie, 0 luźnych), partia materiałów TXM, G1 (nazwy materiałów), narzędzia export-glb/glb-audyt
 - `8cdb46c` (STAN-PRAC: plan małych partii), `208ada9` (KOMUNIKAT), `648a4c8`, `6efb88c` (protokół przekazania), `1060d16` (pełny przewodnik), `9d89c78` (instrukcja labu), `dfe1695` (dwa czaty + decyzja), `167bcd3` (STAN-PRAC), `51dd1d4` (stanowisko E1-2), `f4a696a` (dron tekstury), `5bcbbc2` (wieża + dziennik), `9913825` (ramię tekstura), `8a0f7d6` (przycisk Raporty w labie).
