@@ -36,7 +36,7 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 - `auto` (2) — opony domknięte w profilu (otwarte krawędzie 1512 → 1224), poświata świateł jako materiał PBR z emisją zamiast unlit/additive (8 × BLEND); zostały 16 grup dekoracyjnych (listwy/etykiety/lusterka).
 - `terminal` — szczeliny wentylacyjne monitora podniesione na powierzchnię (262 → 296 mm, były ukryte wewnątrz), tabliczka waluty i plakietka dosunięte do cokołu (237 → 230,5 mm); grupy luźne 7 → 0.
 - `czolg` — z-fighting: zdublowane trójkąty 96 → 0 (dwa pręty koszyka reflektora rozsunięte o 12 mm); zostały luźne elementy i 604 siatki.
-- `wieza` — tabliczka z przodu podstawy przesunięta bliżej (785 → 774 mm); odstęp 29 → 18 mm, grupy luźne nadal 1 (tabliczka nie dociera do podstawy).
+- `wieza` — tabliczka z przodu podstawy osadzona w podstawie (z 785 → 752 mm); grupy luźne 1 → 0.
 - `ramie-kop3r` (Etap 3) — pomarańczowa powłoka dostała teksturę (nowy materiał TEXMAT.orange: farba z rysami i rdzą); tekstury w GLB 0 → 1.
 - Do zrobienia: `stanowisko-komputer` (Mesh_45/254, grupy luźne, waga 6,59 MB), `dron` (3 grupy), `auto` (16 grup), `wieza` (Mesh_16), `czolg` (luźne elementy, siatki); potem Etapy 3–6 dla wszystkich (m.in. G1 na koniec).
 

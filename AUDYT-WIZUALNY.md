@@ -190,3 +190,18 @@ Status techniczny bez zmian: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOW
 - Ocena wizualna opiera się na zrzutach kontrolnych z Części 2 (front-45 wszystkich modeli + wybrane widoki dodatkowe) i danych pomiarowych (`audit/glb-*.json`). Nie oglądałem wszystkich 533 zrzutów i nie robiłem nowych renderów (zakaz ingerencji w laboratorium i zrzuty).
 - Nie zmieniano żadnych modeli, GLB, tekstur ani materiałów — to jest wyłącznie raport.
 - Proponowane poprawki wizualne wchodzą w Etap 3–4 Części 5 (materiały i tekstury) i nie oznaczają przebudowy brył.
+
+## 8. Stan realizacji (dziennik zmian)
+
+- `auto` — zwroty ścianek 64 → 0; opony domknięte (otwarte 1512 → 1224); poświata świateł jako PBR emisyjny.
+- `beczka` — etykieta wygięta po płaszczu, wieko 280 mm (styka z płaszczem); grupy luźne 2 → 0.
+- `skrzynia` — stopy 70 mm (szczelina usunięta); grupy luźne 1 → 0.
+- `transformator` — podstawa 120 mm, śruby/izolatory/radiatory osadzone; grupy luźne 6 → 0.
+- `dron` — 4 diody osadzone w oprawach silników; grupy luźne 7 → 3 (zostały 3 skupiska).
+- `zlom` — 3 odłamki osadzone na podłożu; grupy luźne 2 → 0.
+- `pralka` — listwa pokrywy widoczna i stykająca się z korpusem, końce węży zakryte kulami; grupy luźne 1 → 0.
+- `ramie-kop3r` — tabliczka osadzona (grupy 1 → 0); **Etap 3:** pomarańczowa powłoka z teksturą (TEXMAT.orange), tekstury 0 → 1.
+- `terminal` — szczeliny monitora na powierzchni, tabliczki przy cokole; grupy luźne 7 → 0.
+- `czolg` — zdublowane trójkąty koszyka reflektora 96 → 0 (z-fighting); zostały luźne elementy i 604 siatki.
+- `wieza` — tabliczka osadzona w podstawie (z 774 → 752 mm); grupy luźne 1 → 0.
+- Do zrobienia: `stanowisko-komputer` (całość), `dron` (3 grupy + tekstury), `czolg` (luźne elementy, siatki, tekstury), `auto` (16 grup dekoracyjnych), tekstury i Etapy 3–6 dla pozostałych modeli, G1 na koniec.

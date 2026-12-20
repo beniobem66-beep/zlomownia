@@ -1,6 +1,6 @@
 {
  "plik": "wieza-v1.glb",
- "bajtow": 883664,
+ "bajtow": 883760,
  "obiekty": 17,
  "materialy": 9,
  "obrazy": 1,
@@ -15,7 +15,7 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 14,
+ "C_przeciecia_par": 15,
  "C_przeciecia_top": [
   {
    "a": "Mesh_2",
@@ -90,18 +90,11 @@
  ],
  "D_uv_outliers": [],
  "D_bez_uv": 0,
- "wiszace": [
-  {
-   "nazwa": "Mesh_16",
-   "trojkaty": 12,
-   "min_z_mm": 25.0,
-   "mat": "Material_7"
-  }
- ],
- "grupy_wiszace": 1,
+ "wiszace": [],
+ "grupy_wiszace": 0,
  "wymiary": [
   1.5,
-  1.53,
+  1.508,
   3.89
  ],
  "min_z": -0.0
