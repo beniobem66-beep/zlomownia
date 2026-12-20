@@ -1,0 +1,34 @@
+{
+ "plik": "pendrive-v1.glb",
+ "bajtow": 211728,
+ "obiekty_siatki": 16,
+ "materialy": 4,
+ "obrazy": 1,
+ "trojkaty": 2212,
+ "wierzcholki": 4670,
+ "otwarte_krawedzie": 8,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_8",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_8.001",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  0.041,
+  0.135,
+  0.021
+ ]
+}

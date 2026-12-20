@@ -1,0 +1,384 @@
+{
+ "plik": "auto-v1.glb",
+ "bajtow": 1644252,
+ "obiekty_siatki": 198,
+ "materialy": 35,
+ "obrazy": 5,
+ "trojkaty": 31432,
+ "wierzcholki": 28006,
+ "otwarte_krawedzie": 1512,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 16,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_2",
+   "trojkaty": 120,
+   "otwarte_krawedzie": 38,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_3",
+   "trojkaty": 120,
+   "otwarte_krawedzie": 38,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_4",
+   "trojkaty": 120,
+   "otwarte_krawedzie": 38,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_5",
+   "trojkaty": 120,
+   "otwarte_krawedzie": 38,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_6",
+   "trojkaty": 192,
+   "otwarte_krawedzie": 40,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_7",
+   "trojkaty": 256,
+   "otwarte_krawedzie": 48,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_8",
+   "trojkaty": 24,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_9",
+   "trojkaty": 24,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_10",
+   "trojkaty": 66,
+   "otwarte_krawedzie": 68,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_11",
+   "trojkaty": 66,
+   "otwarte_krawedzie": 68,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_12",
+   "trojkaty": 32,
+   "otwarte_krawedzie": 34,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_13",
+   "trojkaty": 32,
+   "otwarte_krawedzie": 34,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_14",
+   "trojkaty": 32,
+   "otwarte_krawedzie": 34,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_15",
+   "trojkaty": 32,
+   "otwarte_krawedzie": 34,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_16",
+   "trojkaty": 32,
+   "otwarte_krawedzie": 34,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_17",
+   "trojkaty": 32,
+   "otwarte_krawedzie": 34,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_18",
+   "trojkaty": 60,
+   "otwarte_krawedzie": 62,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_19",
+   "trojkaty": 60,
+   "otwarte_krawedzie": 62,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_20",
+   "trojkaty": 4,
+   "otwarte_krawedzie": 6,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_21",
+   "trojkaty": 4,
+   "otwarte_krawedzie": 6,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_22",
+   "trojkaty": 4,
+   "otwarte_krawedzie": 6,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_23",
+   "trojkaty": 4,
+   "otwarte_krawedzie": 6,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_26",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_29",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_30",
+   "trojkaty": 726,
+   "otwarte_krawedzie": 6,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_31",
+   "trojkaty": 726,
+   "otwarte_krawedzie": 6,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_44",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_53",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_54",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_55",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_56",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_57",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_58",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_59",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_60",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_61",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_70",
+   "trojkaty": 36,
+   "otwarte_krawedzie": 38,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_71",
+   "trojkaty": 40,
+   "otwarte_krawedzie": 42,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_72",
+   "trojkaty": 20,
+   "otwarte_krawedzie": 22,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_85",
+   "trojkaty": 36,
+   "otwarte_krawedzie": 38,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_86",
+   "trojkaty": 40,
+   "otwarte_krawedzie": 42,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_87",
+   "trojkaty": 20,
+   "otwarte_krawedzie": 22,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_100",
+   "trojkaty": 36,
+   "otwarte_krawedzie": 38,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_101",
+   "trojkaty": 40,
+   "otwarte_krawedzie": 42,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_102",
+   "trojkaty": 20,
+   "otwarte_krawedzie": 22,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_115",
+   "trojkaty": 36,
+   "otwarte_krawedzie": 38,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_116",
+   "trojkaty": 40,
+   "otwarte_krawedzie": 42,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_117",
+   "trojkaty": 20,
+   "otwarte_krawedzie": 22,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_130",
+   "trojkaty": 648,
+   "otwarte_krawedzie": 72,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_147",
+   "trojkaty": 648,
+   "otwarte_krawedzie": 72,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_164",
+   "trojkaty": 648,
+   "otwarte_krawedzie": 72,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_181",
+   "trojkaty": 648,
+   "otwarte_krawedzie": 72,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  4.475,
+  1.834,
+  1.632
+ ]
+}

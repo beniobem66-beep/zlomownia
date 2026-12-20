@@ -1,0 +1,27 @@
+{
+ "plik": "kontener-zolty-v1.glb",
+ "bajtow": 709720,
+ "obiekty_siatki": 71,
+ "materialy": 4,
+ "obrazy": 2,
+ "trojkaty": 954,
+ "wierzcholki": 1844,
+ "otwarte_krawedzie": 4,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_70",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  6.13,
+  2.46,
+  2.605
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "plik": "transformator-v1.glb",
+ "bajtow": 1330908,
+ "obiekty_siatki": 37,
+ "materialy": 8,
+ "obrazy": 2,
+ "trojkaty": 2652,
+ "wierzcholki": 4348,
+ "otwarte_krawedzie": 108,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_24",
+   "trojkaty": 288,
+   "otwarte_krawedzie": 36,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_27",
+   "trojkaty": 288,
+   "otwarte_krawedzie": 36,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_30",
+   "trojkaty": 288,
+   "otwarte_krawedzie": 36,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  1.64,
+  0.74,
+  1.78
+ ]
+}

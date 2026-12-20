@@ -1,0 +1,188 @@
+{
+ "plik": "plonaca-beczka-v1.glb",
+ "bajtow": 1494328,
+ "obiekty_siatki": 45,
+ "materialy": 20,
+ "obrazy": 14,
+ "trojkaty": 5120,
+ "wierzcholki": 3595,
+ "otwarte_krawedzie": 416,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 1,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_0",
+   "trojkaty": 1152,
+   "otwarte_krawedzie": 72,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_1",
+   "trojkaty": 56,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_22",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_23",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_24",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_25",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_26",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_27",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_28",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_29",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_30",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_31",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_32",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_33",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_34",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_35",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_36",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_37",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_38",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_39",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_40",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_41",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_42",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_43",
+   "trojkaty": 12,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  0.646,
+  0.62,
+  1.902
+ ]
+}

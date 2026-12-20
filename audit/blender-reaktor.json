@@ -1,0 +1,27 @@
+{
+ "plik": "reaktor-v1.glb",
+ "bajtow": 316816,
+ "obiekty_siatki": 25,
+ "materialy": 5,
+ "obrazy": 1,
+ "trojkaty": 5490,
+ "wierzcholki": 7005,
+ "otwarte_krawedzie": 4,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_24",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  1.56,
+  1.56,
+  2.31
+ ]
+}

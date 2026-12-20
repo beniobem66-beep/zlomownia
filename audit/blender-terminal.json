@@ -1,0 +1,48 @@
+{
+ "plik": "terminal-v1.glb",
+ "bajtow": 2155756,
+ "obiekty_siatki": 55,
+ "materialy": 18,
+ "obrazy": 8,
+ "trojkaty": 5934,
+ "wierzcholki": 13602,
+ "otwarte_krawedzie": 92,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_25",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_26",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_32",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_40",
+   "trojkaty": 768,
+   "otwarte_krawedzie": 80,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  0.92,
+  0.848,
+  1.455
+ ]
+}

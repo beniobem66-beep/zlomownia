@@ -180,4 +180,12 @@ Uwagi techniczne:
 - Testy: telewizor AV-2, stary transformator, model z dużą liczbą elementów, model z wnętrzem; otwieranie po ID, widok z URL, kopiowanie linków, bezpośredni PNG, odświeżenie, galeria z linku zewnętrznego; potem pozostałe modele. Raport: liczba modeli/zrzutów, komplet, widoki niedostępne, wykrywanie nieaktualnych, galeria, ZIP, linki, publiczne adresy, błędy.
 - Zasady: nie przebudowywać laboratorium od zera, nie zmieniać geometrii przy zrzutach, nie podłączać modeli do `index.html`, nie usuwać modeli/starych wersji, nie zmieniać statusów zatwierdzenia, nie tworzyć drugiej listy modeli; zgodność z Three.js r128.
 - Blender (5.3.1, `G:\blender\blender.exe`, tryb `--background`): niezależna kontrola geometrii/normalnych/materiałów/UV/wnętrza i dodatkowe zrzuty; naprawy tylko w kodzie źródłowym (`katalog.html`, `NEW_DEFS`), jedno źródło prawdy: gra/katalog/laboratorium = ten sam GLB.
-- Status: do realizacji po zakończeniu bieżącego zadania; poprzednie zadania (Część 1 inwentaryzacja, Część 2 audyt 23 modeli + raport zbiorczy, kolejne etapy) pozostają w kolejce.
+- Status: ZREALIZOWANE (commit `574342e`): zrzuty 533 PNG dla 38 modeli, galeria, linki, ZIP, manifest, publiczne adresy sprawdzone; helper lokalny `tools/lab-save.mjs`, wykrywanie zmian `tools/update-manifest.mjs`, kontrola `tools/blender-check.py`.
+
+## Część 2 — audyt wszystkich 38 modeli (ZREALIZOWANE)
+
+- Raport: `AUDYT-CZESC2.md` (tabela 38 modeli, statusy ZATWIERDZONY / DROBNE POPRAWKI / DO PRZEBUDOWY / STARA WERSJA, ustalenia zbiorcze, kolejność poprawek).
+- Dane Blendera: `audit/blender-<id>.json` (38 plików, skrypt `tools/blender-check.py`, generator raportu `tools/raport-audytu.mjs`).
+- Wynik: 16 ZATWIERDZONY, 10 DROBNE POPRAWKI, 0 DO PRZEBUDOWY, 12 STARA WERSJA (archiwum); statusy zapisane w `models/biblioteka.json`.
+- Następny krok: poprawki wg kolejności z raportu (G1 nazwy materiałów w GLB → plonaca-beczka → beczka → pralka → auto → czolg/stanowisko-komputer → dron → komputer → terminal → transformator), po każdej: kod → GLB → Blender → manifest → zrzuty → wpis w raporcie.
+- Odłożone przez użytkownika: płomienie `plonaca-beczka` i animacja ognia, rozpadanie `pendrive` — do zrobienia później w laboratorium (włączanie w podglądzie).

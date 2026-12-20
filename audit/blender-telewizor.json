@@ -1,0 +1,62 @@
+{
+ "plik": "telewizor-av2.glb",
+ "bajtow": 1292072,
+ "obiekty_siatki": 136,
+ "materialy": 16,
+ "obrazy": 11,
+ "trojkaty": 9690,
+ "wierzcholki": 16198,
+ "otwarte_krawedzie": 156,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_17",
+   "trojkaty": 440,
+   "otwarte_krawedzie": 8,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_27",
+   "trojkaty": 440,
+   "otwarte_krawedzie": 8,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_63",
+   "trojkaty": 2016,
+   "otwarte_krawedzie": 128,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_64",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_67",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_115",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  0.837,
+  0.395,
+  1.061
+ ]
+}

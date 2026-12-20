@@ -1,0 +1,19 @@
+{
+ "plik": "kuchenka-v1.glb",
+ "bajtow": 584084,
+ "obiekty_siatki": 43,
+ "materialy": 11,
+ "obrazy": 1,
+ "trojkaty": 4824,
+ "wierzcholki": 9724,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  0.6,
+  0.627,
+  1.072
+ ]
+}

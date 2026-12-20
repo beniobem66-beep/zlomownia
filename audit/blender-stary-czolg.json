@@ -1,0 +1,19 @@
+{
+ "plik": "junk-czolg.glb",
+ "bajtow": 619348,
+ "obiekty_siatki": 17,
+ "materialy": 5,
+ "obrazy": 1,
+ "trojkaty": 456,
+ "wierzcholki": 768,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  3.775,
+  2.24,
+  2.3
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "plik": "junk-komputer.glb",
+ "bajtow": 13556,
+ "obiekty_siatki": 7,
+ "materialy": 5,
+ "obrazy": 0,
+ "trojkaty": 84,
+ "wierzcholki": 168,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  1.455,
+  1.075,
+  1.22
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "plik": "junk-pralka.glb",
+ "bajtow": 18192,
+ "obiekty_siatki": 7,
+ "materialy": 5,
+ "obrazy": 0,
+ "trojkaty": 172,
+ "wierzcholki": 296,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  0.85,
+  0.83,
+  0.97
+ ]
+}

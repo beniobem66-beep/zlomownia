@@ -1,0 +1,19 @@
+{
+ "plik": "junk-transformator.glb",
+ "bajtow": 1174256,
+ "obiekty_siatki": 13,
+ "materialy": 7,
+ "obrazy": 2,
+ "trojkaty": 276,
+ "wierzcholki": 480,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  1.26,
+  1.52,
+  1.925
+ ]
+}

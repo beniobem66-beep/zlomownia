@@ -1,0 +1,19 @@
+{
+ "plik": "skrzynia-v1.glb",
+ "bajtow": 713848,
+ "obiekty_siatki": 23,
+ "materialy": 5,
+ "obrazy": 1,
+ "trojkaty": 1372,
+ "wierzcholki": 2318,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  0.824,
+  0.537,
+  0.609
+ ]
+}

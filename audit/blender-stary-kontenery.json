@@ -1,0 +1,19 @@
+{
+ "plik": "junk-kontenery.glb",
+ "bajtow": 2350644,
+ "obiekty_siatki": 32,
+ "materialy": 7,
+ "obrazy": 4,
+ "trojkaty": 384,
+ "wierzcholki": 768,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  2.598,
+  1.626,
+  0.748
+ ]
+}

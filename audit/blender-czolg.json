@@ -1,0 +1,482 @@
+{
+ "plik": "czolg-v1.glb",
+ "bajtow": 3921620,
+ "obiekty_siatki": 604,
+ "materialy": 14,
+ "obrazy": 4,
+ "trojkaty": 26508,
+ "wierzcholki": 36847,
+ "otwarte_krawedzie": 1324,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_36",
+   "trojkaty": 192,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_37",
+   "trojkaty": 192,
+   "otwarte_krawedzie": 12,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_38",
+   "trojkaty": 256,
+   "otwarte_krawedzie": 16,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_39",
+   "trojkaty": 256,
+   "otwarte_krawedzie": 16,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_48",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_51",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_52",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_53",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_54",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_55",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_62",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_65",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_66",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_67",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_68",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_69",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_76",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_79",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_80",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_81",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_82",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_83",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_90",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_93",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_94",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_95",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_96",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_97",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_104",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_107",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_108",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_109",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_110",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_111",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_294",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_297",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_298",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_299",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_300",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_301",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_308",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_311",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_312",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_313",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_314",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_315",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_322",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_325",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_326",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_327",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_328",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_329",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_336",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_339",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_340",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_341",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_342",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_343",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_350",
+   "trojkaty": 448,
+   "otwarte_krawedzie": 56,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_353",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_354",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_355",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_356",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_357",
+   "trojkaty": 14,
+   "otwarte_krawedzie": 14,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_590",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_591",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  5.799,
+  2.426,
+  2.448
+ ]
+}

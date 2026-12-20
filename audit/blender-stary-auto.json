@@ -1,0 +1,19 @@
+{
+ "plik": "junk-auto.glb",
+ "bajtow": 612716,
+ "obiekty_siatki": 16,
+ "materialy": 6,
+ "obrazy": 1,
+ "trojkaty": 448,
+ "wierzcholki": 752,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  2.5,
+  1.62,
+  1.62
+ ]
+}

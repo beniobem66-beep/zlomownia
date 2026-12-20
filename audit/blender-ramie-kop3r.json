@@ -1,0 +1,19 @@
+{
+ "plik": "ramie-kop3r-v1.glb",
+ "bajtow": 296624,
+ "obiekty_siatki": 25,
+ "materialy": 4,
+ "obrazy": 0,
+ "trojkaty": 3676,
+ "wierzcholki": 8196,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  1.456,
+  0.78,
+  1.392
+ ]
+}

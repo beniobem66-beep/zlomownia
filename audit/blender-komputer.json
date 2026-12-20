@@ -1,0 +1,34 @@
+{
+ "plik": "komputer-v1.glb",
+ "bajtow": 799396,
+ "obiekty_siatki": 28,
+ "materialy": 8,
+ "obrazy": 4,
+ "trojkaty": 3934,
+ "wierzcholki": 9281,
+ "otwarte_krawedzie": 84,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_16",
+   "trojkaty": 768,
+   "otwarte_krawedzie": 80,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_22",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  0.569,
+  0.668,
+  0.545
+ ]
+}

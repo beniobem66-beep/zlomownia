@@ -1,0 +1,62 @@
+{
+ "plik": "pralka-v1.glb",
+ "bajtow": 858960,
+ "obiekty_siatki": 35,
+ "materialy": 15,
+ "obrazy": 5,
+ "trojkaty": 7606,
+ "wierzcholki": 10008,
+ "otwarte_krawedzie": 60,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [
+  {
+   "nazwa": "Mesh_13",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_24",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_31",
+   "trojkaty": 2,
+   "otwarte_krawedzie": 4,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_32",
+   "trojkaty": 960,
+   "otwarte_krawedzie": 16,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_33",
+   "trojkaty": 800,
+   "otwarte_krawedzie": 16,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  },
+  {
+   "nazwa": "Mesh_34",
+   "trojkaty": 800,
+   "otwarte_krawedzie": 16,
+   "zdegenerowane": 0,
+   "wiecej_niz_2_scianki": 0
+  }
+ ],
+ "wymiary_m": [
+  0.719,
+  0.998,
+  1.011
+ ]
+}

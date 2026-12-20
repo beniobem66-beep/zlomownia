@@ -1,0 +1,19 @@
+{
+ "plik": "junk-skrzynia.glb",
+ "bajtow": 11584,
+ "obiekty_siatki": 6,
+ "materialy": 5,
+ "obrazy": 0,
+ "trojkaty": 72,
+ "wierzcholki": 144,
+ "otwarte_krawedzie": 0,
+ "odwrocone_scianki": 0,
+ "zdegenerowane_trojkaty": 0,
+ "bez_uv": 0,
+ "obiekty": [],
+ "wymiary_m": [
+  1.04,
+  1.03,
+  0.9
+ ]
+}
