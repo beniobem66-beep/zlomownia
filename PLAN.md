@@ -207,3 +207,19 @@ Status: **pomysł, nic nie realizowane**. Gra ma wyjść na PC / Steam.
 - **Licznik:** suma sztuk × wartość, bez mnożników stref (do ustalenia, czy bez).
 - **Do decyzji:** czy świat jest strumieniowany kawałkami, czy wszystko widoczne stale; wartości progowe; kiedy robić (teraz idzie Część 9H w labie, potem modele do gry czekają na „pracuj”).
 - Dotyczy `index.html` — bez „pracuj” nie ruszać.
+
+## POMYSŁ (rozmowa 20.12.2026, do ustalenia w odpowiednim momencie) — menu, ustawienia, zapis
+
+Status: **początkowy zamysł, nic nie realizowane**. Standard gry PC na Steam. Zasada: każde ustawienie musi działać w grze; czego nie ma w grze, tego nie ma w menu.
+
+- **Menu główne** (na tle żywej scenki 3D, kamera obraca się powoli): Kontynuuj (poziom i strefa zapisu) · Nowa gra (potwierdzenie, jeśli jest zapis) · Wczytaj grę · Ustawienia · Jak grać · Autorzy / Podziękowania · Wyjście.
+- **Pauza (Esc):** Wracam · Zapisz · Wczytaj · Ustawienia · Menu główne · Wyjście. Teraz Esc tylko zwalnia kursor — na PC ma otwierać pauzę.
+- **Ustawienia — Grafika:** jakość (niska / średnia / wysoka / ultra → cienie, mgła, liczba złomu w tle, jakość tekstur) · tryb okna (okno / pełny ekran / borderless, osobno rozdzielczość i odświeżanie) · limit klatek (30 / 60 / 120 / bez limitu) · VSync · jasność · pole widzenia (60–100°) · skala renderowania (50–100%).
+- **Ustawienia — Dźwięk:** głośność główna, muzyka, efekty, otoczenie — każda osobno.
+- **Ustawienia — Sterowanie:** czułość myszy, odwrócenie osi Y, przypisanie klawiszy (każda akcja); pad — później.
+- **Ustawienia — Rozgrywka:** podpowiedzi na ekranie wł./wył. · autozapis wł./wył. · trudność / obrażenia (jeśli taka mechanika wejdzie).
+- **Ustawienia — Ekran:** znacznik FPS wł./wył. · rozmiar interfejsu HUD (80–120%).
+- **Język:** odrzucone — bez wyboru języka, gra po polsku; angielski ewentualnie przed wydaniem na Steam, bez zmiany menu.
+- **Zapis gry:** autozapis co jakiś czas i po ważnych wydarzeniach + 3 sloty ręczne + kopia zapasowa; w folderze użytkownika (Windows: Dokumenty/ZŁOMOWNIA lub AppData), nie w localStorage. Teraz zapisu w grze nie ma.
+- **Do ustalenia:** nazwy jakości, dokładne wartości suwaków, czy trudność wchodzi, kiedy robić (teraz idzie Część 9H w labie, potem modele do gry czekają na „pracuj”).
+- Dotyczy `index.html` — bez „pracuj” nie ruszać.
