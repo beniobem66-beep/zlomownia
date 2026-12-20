@@ -157,3 +157,8 @@ Uwagi techniczne:
 - Tekstury: lokalne (canvas rysowany w kodzie + zdjęcia CC0 z `lib/tex/`), zero pobierania z internetu; w GLB 11 tekstur osadzonych (brak zewnętrznych URI). Napisy na ekranie, tabliczce i plakietce zmienione na „AV-2”.
 - GLB: `models/telewizor-av2.glb` (1,28 MB, 136 siatek, 9690 trójkątów, 16 materiałów, 11 obrazów w środku) — eksport z `NEW_DEFS.tv` przez `GLTFExporter` r128; `models/telewizor-av1.glb` zachowany.
 - Podgląd `tv-3d.html` wczytuje `models/telewizor-av2.glb` (wczytane: 141 siatek po podziale płytki tabliczki na 6 prymitywów, 9690 trójkątów, 16 materiałów, konsola bez błędów). Galeria `tv-zrzuty.html` → 16 zrzutów `tv-v5-*.png` (przód, tył, lewy/prawy bok, góra, dół, 45° przód, 45° tył, zbliżenie sterowania, zbliżenie ekranu, zbliżenie tabliczki, 3 warianty światła, 2 siatki). Stare `tv-v4-*.png` zachowane.
+
+## Poprawka AV-2: prześwit tyłu pod tabliczką (zgłoszenie użytkownika)
+- Przyczyna: w `loftMesh` kapsel końcowy kaptura (płaska ścianka tylna) miał odwrócone normalne (średnie nx ≈ −0,002 zamiast +x). Przy `side=FrontSide` od tyłu był niewidoczny — widać było wnętrze i teksturę ekranu pod płytką.
+- Poprawka w `NEW_DEFS.tv` (nie w współdzielonym `loftMesh`): po zbudowaniu kaptura ścianki trójkątów kapsla tylnego są odwracane, potem `computeVertexNormals()`. Powierzchnia boczna kaptura bez zmian (648/648 trójkątów na zewnątrz). Kapsel tylny: nx = +0,0021 (na zewnątrz, do tyłu).
+- Ponowny eksport `models/telewizor-av2.glb` (1 293 736 B, 136 siatek, 9690 trójkątów) i nowe zrzuty: `tv-v5-tyl.png`, `tv-v5-tyl45.png`, `tv-v5-tyl-tabliczka.png`, `tv-v5-siatka-tyl.png` oraz dwa nowe widoki od dołu: `tv-v5-tyl-spod.png`, `tv-v5-tyl-spod2.png` (dodane do `tv-zrzuty.html`).
