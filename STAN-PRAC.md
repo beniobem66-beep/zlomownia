@@ -26,5 +26,14 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 4. `auto`: 16 grup dekoracyjnych (decyzja: zostawić/łączyć).
 5. Tekstury i Etapy 3–6 dla reszty wg `AUDYT-WIZUALNY.md` (P1→P3), zrzuty kontrolne, audyt końcowy, **G1 na koniec**.
 
+## Zasady dwóch czatów
+- **Nowy czat** = wykonanie (długie tury): kod, eksporty, pomiary, raporty. **Ten stary czat** = plan, decyzje, przegląd — bez edycji modeli.
+- Jedna zmiana = jeden czat naraz. Nie edytujcie równolegle tych samych plików (`katalog.html`, `models/`, `AUDYT-WIZUALNY.md`).
+- Na starcie: przeczytaj `STAN-PRAC.md` i `AUDYT-WIZUALNY.md` §8. Po zmianie: dopisz do dziennika, zaktualizuj ten plik, `git commit` + `git push`.
+- Decyzje użytkownika zapisuj tutaj (krótko), żeby oba czaty widziały to samo.
+
+## Otwarte decyzje (czekają na użytkownika)
+- `auto`: 16 grup dekoracyjnych (listwy, klamki, etykiety, lusterka — cienkie płaszczyzny na blasze) — zostawić jako warstwy dekoracyjne czy łączyć z bryłą?
+
 ## Ostatnie commity
 `51dd1d4` (stanowisko E1-2), `f4a696a` (dron tekstury), `5bcbbc2` (wieża + dziennik), `9913825` (ramię tekstura), `8a0f7d6` (przycisk Raporty w labie).
