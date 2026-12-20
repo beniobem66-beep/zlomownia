@@ -26,7 +26,7 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 
 - **G1** (nazwy materiałów) — odłożone przez użytkownika na sam koniec.
 - `auto` — zwroty ścianek: 64 → 0 (kapsle `loftMesh`); nowy GLB; zostały koła/UV/światła.
-- `beczka` — etykieta wygięta po płaszczu (przylega), grupy luźne 2 → 0; otwory beczki zakryte dennikami/wiekiem (osobne dyski) — bez zmian.
+- `beczka` — etykieta wygięta po płaszczu (przylega), grupy luźne 2 → 1 (został 1 element: Mesh_3/Mesh_4 przy 862–872 mm — do sprawdzenia); otwory beczki zakryte dennikami/wiekiem (osobne dyski) — bez zmian.
 - `skrzynia` — stopy podwyższone 50 → 70 mm (szczelina 15–18 mm usunięta), grupy luźne 1 → 0.
 - `transformator` — podstawa 80 → 120 mm (styka się z korpusem), śruby i izolatory osadzone w płycie, radiatory dosunięte do korpusu; grupy luźne 6 → 0.
 - `dron` — 4 diody (kule) osadzone w oprawach silników; grupy luźne 7 → 3 (zostały 3 drobne).
