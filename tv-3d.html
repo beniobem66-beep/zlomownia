@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZŁOMOWNIA — Telewizor CRT AV-1 (podgląd 3D)</title>
+<title>ZŁOMOWNIA — Telewizor CRT AV-2 (podgląd 3D)</title>
 <style>
   html, body { margin: 0; height: 100%; background: #17191c; color: #e6e1d3; font: 13px/1.45 "Segoe UI", Arial, sans-serif; overflow: hidden; }
   #app { position: fixed; inset: 0; }
@@ -29,7 +29,7 @@
 <div id="app"></div>
 
 <div id="top">
-  <h1>Telewizor CRT „AV-1” <small>model z katalogu ZŁOMOWNIA — plik GLB po poprawkach</small></h1>
+  <h1>Telewizor CRT „AV-2” <small>model z katalogu ZŁOMOWNIA — plik GLB po poprawkach</small></h1>
   <div class="grp"><span class="lbl">Widok</span>
     <button data-view="front">Przód</button>
     <button data-view="back">Tył</button>
@@ -49,8 +49,8 @@
 
 <div id="hint">
   <b>Obracanie:</b> lewy przycisk myszy • <b>Przybliżanie:</b> kółko myszy • <b>Przesuwanie:</b> prawy przycisk myszy lub Shift + lewy<br>
-  Plik modelu: <a href="models/telewizor-av1.glb" download>models/telewizor-av1.glb</a> (pobierz) •
-  <a href="models/telewizor-av1.glb" target="_blank">bezpośredni link</a> •
+  Plik modelu: <a href="models/telewizor-av2.glb" download>models/telewizor-av2.glb</a> (pobierz) •
+  <a href="models/telewizor-av2.glb" target="_blank">bezpośredni link</a> •
   <a href="tv-zrzuty.html">katalog zrzutów kontrolnych</a>
 </div>
 <div id="status">wczytywanie modelu…</div>
@@ -166,7 +166,7 @@
   });
 
   var loader = new THREE.GLTFLoader();
-  loader.load('models/telewizor-av1.glb', function (gltf) {
+  loader.load('models/telewizor-av2.glb', function (gltf) {
     model = gltf.scene;
     model.updateMatrixWorld(true);
     var box = new THREE.Box3().setFromObject(model);
@@ -193,7 +193,7 @@
     statusEl.style.opacity = '0.9';
   }, undefined, function (e) {
     statusEl.textContent = 'błąd wczytywania';
-    showErr('Nie udało się wczytać models/telewizor-av1.glb. Otwórz stronę przez http(s), nie z pliku lokalnego. ' + (e && e.message ? e.message : ''));
+    showErr('Nie udało się wczytać models/telewizor-av2.glb. Otwórz stronę przez http(s), nie z pliku lokalnego. ' + (e && e.message ? e.message : ''));
   });
 
   window.addEventListener('resize', function () {

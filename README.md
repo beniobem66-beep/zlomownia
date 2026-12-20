@@ -49,16 +49,18 @@ lib/three.min.js      Three.js r128 (MIT)
 lib/GLTFLoader.js     loader GLB (Three.js r128, MIT)
 lib/OrbitControls.js  sterowanie kamerą (Three.js r128, MIT)
 lib/tex/              tekstury zdjęciowe CC0 (Poly Haven) + SOURCES.md (źródła, autorzy, licencje)
-tv-3d.html            interaktywny podgląd 3D telewizora CRT „AV-1” (model z models/telewizor-av1.glb)
-tv-zrzuty.html        katalog zrzutów kontrolnych telewizora (widoki, siatka)
-models/telewizor-av1.glb  telewizor CRT wyeksportowany z katalogu (GLB 2.0, tekstury w środku)
+tv-3d.html            interaktywny podgląd 3D telewizora CRT „AV-2” (model z models/telewizor-av2.glb)
+tv-zrzuty.html        katalog zrzutów kontrolnych telewizora AV-2 (widoki, siatka, światło)
+models/telewizor-av2.glb  telewizor CRT AV-2 wyeksportowany z katalogu (GLB 2.0, tekstury w środku)
+models/telewizor-av1.glb  poprzednia wersja telewizora (zachowana)
 *.png                 zrzuty modeli i arkusze zbiorcze (dokumentacja graficzna)
 ```
 
-## Telewizor CRT „AV-1” — podgląd 3D i zrzuty
+## Telewizor CRT „AV-2” — podgląd 3D i zrzuty
 
 - podgląd 3D (online, GitHub Pages): <https://beniobem66-beep.github.io/zlomownia/tv-3d.html>
-- plik GLB: <https://beniobem66-beep.github.io/zlomownia/models/telewizor-av1.glb>
+- plik GLB (AV-2): <https://beniobem66-beep.github.io/zlomownia/models/telewizor-av2.glb>
+- poprzednia wersja (AV-1): <https://beniobem66-beep.github.io/zlomownia/models/telewizor-av1.glb>
 - zrzuty kontrolne: <https://beniobem66-beep.github.io/zlomownia/tv-zrzuty.html>
 - źródło modelu: `katalog.html`, `NEW_DEFS.tv` (ten sam builder tworzy telewizor w katalogu i plik GLB)
 
