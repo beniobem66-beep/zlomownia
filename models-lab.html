@@ -136,8 +136,24 @@
   <h1>ZŁOMOWNIA <small>Laboratorium 3D</small></h1>
   <div id="cur"><span class="nm">—</span></div>
   <div class="grow"></div>
+  <button onclick="document.getElementById('raporty').classList.toggle('open')" title="Raporty: audyt wizualny, audyt techniczny, inwentaryzacja">📄 Raporty</button>
   <button id="btn-panels" title="Pokaż/ukryj panele">Panele ▸</button>
 </header>
+
+<div id="raporty">
+  <style>#raporty{display:none;position:fixed;right:12px;top:46px;z-index:40;width:360px;max-width:calc(100vw - 24px);max-height:calc(100vh - 60px);overflow:auto;background:#1c1f23f5;border:1px solid #454b54;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.55;box-shadow:0 6px 24px #000a}#raporty.open{display:block}#raporty h3{margin:0 0 6px;font-size:13px}#raporty a{display:block;padding:3px 0}#raporty .dim{opacity:.75;font-size:11.5px;margin-top:8px}#raporty hr{border:0;border-top:1px solid #3a4048;margin:8px 0}</style>
+  <h3>📄 Raporty biblioteki ZŁOMOWNIA</h3>
+  <a href="audyt-wizualny.html" target="_blank">Audyt wizualny i spójność stylistyczna (Część 3) — strona</a>
+  <a href="audyt-czesc2.html" target="_blank">Audyt techniczny A–E (Część 2) — strona</a>
+  <a href="inwentaryzacja.html" target="_blank">Inwentaryzacja modeli — strona</a>
+  <hr>
+  <a href="AUDYT-WIZUALNY.md" target="_blank">AUDYT-WIZUALNY.md — czysty Markdown</a>
+  <a href="AUDYT-CZESC2.md" target="_blank">AUDYT-CZESC2.md — czysty Markdown</a>
+  <a href="INWENTARYZACJA.md" target="_blank">INWENTARYZACJA.md — czysty Markdown</a>
+  <a href="ZADANIE-AUDYT-LAB.md" target="_blank">ZADANIE-AUDYT-LAB.md — specyfikacja</a>
+  <a href="models/biblioteka.json" target="_blank">models/biblioteka.json — dane biblioteki (JSON)</a>
+  <div class="dim">Dla ChatGPT: podaj link do plików <b>.md</b> (czysty Markdown, łatwy do czytania) lub do tej strony. Pełne adresy: <code>https://beniobem66-beep.github.io/zlomownia/AUDYT-WIZUALNY.md</code> itd.</div>
+</div>
 
 <aside id="library">
   <div class="head">
