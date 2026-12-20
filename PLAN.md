@@ -232,3 +232,19 @@ Pełny tekst użytkownika: **`WIZJA-SWIATA.md`** (15 rozdziałów: wizja, układ
 - **Pytania otwarte:** licznik 10 mln złomu (osobna rozmowa); FPS zmierzyć na zwykłym komputerze; czy styl zostaje przy teksturach zdjęciowych CC0; kolejność prac do ustalenia (propozycja: analiza `index.html` → krajobraz + cykl dnia → oczyszczanie z zapisem → strefy i baza → sterty → pogoda).
 - Docelowo aplikacja na komputer (Electron już jest: `electron/main.cjs`, `package.json`, `npm start` / `dist/win-unpacked/ZŁOMOWNIA.exe`), nie tylko przeglądarka.
 - Dotyczy `index.html` — bez „pracuj” nie ruszać.
+
+## POMYSŁ (rozmowa 20.12.2026, do ustalenia) — system pendrive'ów
+
+Status: **początkowy zamysł, nic nie realizowane**. Teraz w grze jest jeden pendrive (z komputera ze złotym słupem w Strefie wojskowej, Lv 5), zanoszony do terminala → ekran wygranej. Docelowo: system w skali 10 mln złomu.
+
+- **Liczba:** przy 10 mln złomu kilka tysięcy pendrive'ów, np. ok. 3000 na całą grę (~1 na 3300 sztuk złomu). Większość w Głębinach i Strefie przemysłowej (stare komputery, serwery, biura), mniej w Strefie 1.
+- **Wygląd:** wszystkie wyglądają tak samo — nie wiadomo, który jest który, dopóki nie sprawdzi się na terminalu.
+- **Skąd wypadają:** z komputerów, terminali, serwerów, skrzyń i sejfów; część luźno w gruzie, część pod warstwami stert.
+- **Zawartość (3 rodzaje):** śmieć (większość — stare zdjęcia, CV, projekty, memy, backupy); cenny, ale nie ten (nagroda: monety, złom, ulepszenie albo fragment historii/poszlaka); prawdziwy portfel — jeden na całą grę, tylko on kończy główny cel.
+- **Sprawdzanie na terminalu (ZŁOM OS):** skan jednego (2–3 s, pełna zawartość, na początku gry) · **skan hurtowy** (garść np. 50 sztuk naraz, lista: ile śmieci, ile ciekawych, ile do sprawdzenia) · **autoskan** (ulepszenie terminala — sam sprawdza wszystko, co przyniesiesz).
+- **Poszlaki:** prawdziwy portfel jeden, gdzieś wśród tysięcy. Każdy pendrive ma metadane (rok, etykieta, właściciel), a w świecie są poszlaki (notatki, e-maile, wpisy w ZŁOM OS), np. „portfel zgubiony w 2013, pendrive z naklejką BACKUP” — zawężają szukanie z tysięcy do kilkunastu pasujących.
+- **Liczniki na HUD:** znalezione / sprawdzone / pasujące do poszlak. Archiwum na terminalu z wyszukiwaniem (żeby nie sprawdzać drugi raz).
+- **Prawdziwy portfel:** może być wszędzie, nie musi być w ostatniej strefie (do ustalenia: poszlaki czy czysta loteria). Komputer ze złotym słupem to wskazówka, nie gwarancja.
+- **Zapis:** które pendrive'y sprawdzone i który był prawdziwy — do zapisu gry (zapisu jeszcze nie ma).
+- **Do ustalenia:** dokładna liczba; poszlaki czy loteria; czy śmieci można sprzedawać hurtem (np. 1–5 monet za sztukę); autoskan jako ulepszenie za monety; kiedy robić.
+- Dotyczy `index.html` — bez „pracuj” nie ruszać.
