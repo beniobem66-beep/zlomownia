@@ -1,0 +1,192 @@
+# AUDYT WIZUALNY I SPÓJNOŚĆ STYLISTYCZNA BIBLIOTEKI ZŁOMOWNIA (Część 3 — uzupełnienie)
+
+Data: 2026-12-20. Podstawa: `AUDYT-CZESC2.md`, `audit/audyt-*.json`, `audit/glb-*.json`, `models/biblioteka.json`, zrzuty kontrolne `screenshots/<id>/*.png`. **W tym etapie niczego nie naprawiano** — nie zmieniano geometrii, tekstur, materiałów, GLB, laboratorium, zrzutów ani `index.html`.
+
+## 1. Zasada: dwa niezależne statusy
+
+- **Status techniczny** — z Części 2 (bez zmian): ZATWIERDZONY / DROBNE POPRAWKI / DO PRZEBUDOWY.
+- **Status wizualny** — nowy: ZATWIERDZONY / DROBNE POPRAWKI / DO POPRAWY.
+- Poprawność techniczna nie oznacza dobrego wyglądu. Model może przejść kontrolę Blendera i wyglądać słabo lub generycznie.
+
+**Wzorzec: Telewizor AV-2** — wizualnie ZATWIERDZONY, punkt odniesienia jakości wykonania (materiały z własną charakterystyką: ABS, szkło, metal szczotkowany, guma, bakelit; tekstury 1024 px z warstwami zużycia; czytelne detale). Nie planujemy jego zmian. Wzorcowy jest **poziom wykonania**, nie wygląd każdego przedmiotu — czołg nie ma wyglądać jak telewizor, ale każdy model ma wyglądać jak element tej samej gry.
+
+**Kierunek artystyczny: stylizowany realizm.** Spójna paleta (wyblakłe farby, rdza, brud eksploatacyjny, ciemne metalowe detale), tekstury 512–1024 px rysowane lub z CC0 (`lib/tex/`), z warstwami: baza → brud w narożnikach → rdza i zacieki przy krawędziach i spoinach → odpryski i rysy → matowość/połysk. Nie: płaskie kolory, rozmyte plamy, jednolite materiały.
+
+## 2. Podsumowanie statusów (26 modeli bieżących)
+
+| Status wizualny | Liczba | Modele |
+|---|---:|---|
+| ZATWIERDZONY | 1 | `telewizor` |
+| DROBNE POPRAWKI | 11 | `lodowka`, `kuchenka`, `kontener-rdzawy`, `kontener-niebieski`, `kontener-zielony`, `kontener-zolty`, `reaktor`, `prasa`, `blok-wiezy`, `odlamek`, `pendrive` |
+| DO POPRAWY | 14 | `pralka`, `beczka`, `skrzynia`, `komputer`, `transformator`, `auto`, `czolg`, `wieza`, `terminal`, `plonaca-beczka`, `dron`, `ramie-kop3r`, `zlom`, `stanowisko-komputer` |
+| Razem | 26 | |
+
+Status techniczny bez zmian: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOWY (12 starych wersji = archiwum, nie oceniamy wizualnie).
+
+### Zestawienie końcowe
+
+| Model | Techniczny | Wizualny | Najważniejsze problemy (tech. + wiz.) | Zalecany zakres | Prio |
+|---|---|---|---|---|---:|
+| `telewizor` | ZATWIERDZONY | ZATWIERDZONY | — wzorzec | brak | — |
+| `lodowka` | ZATWIERDZONY | DROBNE POPRAWKI | emalia bez zabrudzeń i rdzy; 9/12 materiałów bez tekstury; uchwyty/chrom płaskie | tekstury + materiały | 2 |
+| `kuchenka` | ZATWIERDZONY | DROBNE POPRAWKI | 10/11 materiałów bez tekstury; blacha emaliowana i palniki jednolite | tekstury + materiały | 2 |
+| `kontener-*` (×4) | ZATWIERDZONY | DROBNE POPRAWKI | trapes rdzy/farb płaski, brak numerów i zacieków; mało detali drzwi | tekstury + drobna geometria | 3 |
+| `reaktor` | ZATWIERDZONY | DROBNE POPRAWKI | rdzeń bez emisji/poświaty; 4/5 materiałów bez tekstury | tekstury + emisja | 2 |
+| `prasa` | ZATWIERDZONY | DROBNE POPRAWKI | farba maszyny bez przetarć, wycieki oleju, tabliczki; 8/18 bez tekstury | tekstury + materiały | 2 |
+| `blok-wiezy` | ZATWIERDZONY | DROBNE POPRAWKI | 528 tri, bryła-kostka; tylko 1 tekstura; słabe krawędzie | tekstury + drobna geometria | 3 |
+| `odlamek` | ZATWIERDZONY | DROBNE POPRAWKI | 160 tri, 0 tekstur, 3 materiały płaskie, BLEND alpha 0,8 | materiały + tekstury | 3 |
+| `pendrive` | ZATWIERDZONY | DROBNE POPRAWKI | 3/4 materiały bez tekstury; plastik i złoto płaskie, brak nadruku | tekstury + materiały | 3 |
+| `pralka` | DROBNE POPRAWKI | DO POPRAWY | węże otwarte (3×16), 10/15 materiałów bez tekstury, emalia bez brudu | tekstury + geometria (węże) | 2 |
+| `beczka` | DROBNE POPRAWKI | DO POPRAWY | płaszcz otwarty (56), etykieta; 3/5 bez tekstury, brak wgłębień i zacieków | tekstury + geometria | 2 |
+| `skrzynia` | DROBNE POPRAWKI | DO POPRAWY | tylko 1 tekstura (drewno), okucia płaskie, brak gwoździ i szczelin | tekstury + materiały | 2 |
+| `komputer` | DROBNE POPRAWKI | DO POPRAWY | beżowy plastik bez pożółknięcia; 4/8 bez tekstury; ekran i mysz płaskie | tekstury + materiały | 2 |
+| `transformator` | DROBNE POPRAWKI | DO POPRAWY | izolatory i uzwojenia płaskie; 6/8 bez tekstury; brak wycieków oleju | tekstury + materiały | 2 |
+| `auto` | DROBNE POPRAWKI | DO POPRAWY | 22/35 bez tekstury (chrom, guma, listwy), 8 świateł BLEND, 16 grup dekor., rdza tylko na nadwoziu | tekstury + materiały + drobna geometria | 1 |
+| `czolg` | DROBNE POPRAWKI | DO POPRAWY | 604 siatki, gąsienice luźne, 10/14 bez tekstury, farba i błoto płaskie | tekstury + geometria + scalanie | 1 |
+| `wieza` | DROBNE POPRAWKI | DO POPRAWY | bloki jako jednolite kolory (mat), 8/9 bez tekstury, luźna tabliczka | tekstury + materiały + geometria | 2 |
+| `terminal` | DROBNE POPRAWKI | DO POPRAWY | 10/18 bez tekstury; obudowa i cokół czyste, brak zużycia i brudu | tekstury + materiały | 2 |
+| `plonaca-beczka` | DROBNE POPRAWKI | DO POPRAWY | płomienie 13 BLEND / 14 unlit, otwarty Mesh_0, 6/20 bez tekstury | materiały (ogień) + tekstury + geometria | 2 |
+| `dron` | DROBNE POPRAWKI | DO POPRAWY | 15/16 bez tekstury (karbon, obudowa, pomarańczowe akcenty), diody unlit | tekstury + materiały + geometria | 1 |
+| `ramie-kop3r` | DROBNE POPRAWKI | DO POPRAWY | 0 tekstur, 4 materiały (pomarańczowy, chrom, guma) jednolite | tekstury + materiały | 1 |
+| `zlom` | DROBNE POPRAWKI | DO POPRAWY | 524 tri, ścinki płaskie, 4/7 bez tekstury; brak zgięć i ostrej rdzy | tekstury + geometria | 3 |
+| `stanowisko-komputer` | DROBNE POPRAWKI | DO POPRAWY | 260 siatek, 27/40 bez tekstury, 6 unlit, biurko bez tekstury, 6,59 MB | tekstury + materiały + optymalizacja | 1 |
+
+### Grupy
+
+1. **Zatwierdzone technicznie i wizualnie:** `telewizor`.
+2. **Poprawne technicznie, wymagające poprawy wizualnej (11):** `lodowka`, `kuchenka`, `kontener-rdzawy`, `kontener-niebieski`, `kontener-zielony`, `kontener-zolty`, `reaktor`, `prasa`, `blok-wiezy`, `odlamek`, `pendrive`.
+3. **Wymagające i napraw technicznych, i wizualnych (14):** `pralka`, `beczka`, `skrzynia`, `komputer`, `transformator`, `auto`, `czolg`, `wieza`, `terminal`, `plonaca-beczka`, `dron`, `ramie-kop3r`, `zlom`, `stanowisko-komputer`.
+
+## 3. Zalecenia szczegółowe — modele DO POPRAWY (14)
+
+### `ramie-kop3r` (P1)
+- **Źle:** wszystkie materiały to jednolite kolory (0 tekstur w GLB: 4 materiały). Pomarańczowa powłoka, chrom siłowników i czarne elementy są płaskie; na tle TV wygląda jak makieta z klocków.
+- **Materiały/tekstury:** pomarańczowa farba z odparzeniami i przetarciami na krawędziach (rdza pod spodem), ciemny metal ze smugami smaru, chrom tłoczysk (rough 0.25, metal 0.9), czarna guma (rough 0.95), tabliczka z ostrzeżeniem.
+- **Detale/geometria:** dodać przewody wzdłuż ramienia, obejmy, śruby przy przegubach; bryła jest sensowna, bez przebudowy.
+- **Zakres:** tekstury + materiały (geometria: drobne dodatki).
+- **Efekt:** maszyna warsztatowa wyglądająca jak zużyty robot z jednej rodziny z prasą i terminalem.
+
+### `dron` (P1)
+- **Źle:** 15 z 16 materiałów bez tekstury — karbon, obudowa i pomarańczowe akcenty to jednolite kolory; diody (5 unlit) i kamera płaskie.
+- **Materiały/tekstury:** karbon z widocznym splotem (normalna), matowy plastik obudowy z odciskami, pomarańczowe akcenty z rysami, śmigła półprzezroczyste z brudnym obrysem, szkło kamery z odbłyskiem.
+- **Detale/geometria:** osadzić 3 pozostałe luźne skupiska; dodać ślady śrub i mocowania śmigieł.
+- **Zakres:** tekstury + materiały + domknięcie luźnych grup.
+- **Efekt:** mały dron-inspekcyjny z wyraźnym karbonem i świecącymi diodami, jak sprzęt z tego samego świata.
+
+### `auto` (P1)
+- **Źle:** wygląd lakieru jest dobry (tekstura wrakowa), ale 22 z 35 materiałów nie ma tekstury: chrom atrapy, listwy, uszczelki, lusterka, tłumik i podwozie są płaskie; światła (8 BLEND/unlit) po eksporcie świecą słabiej; 16 elementów dekoracyjnych (listwy, klamki, blachy) wisi jako osobne płaszczyzny.
+- **Materiały/tekstury:** guma (matowa, z szarzeniem), chrom (smugi, przyciemnienia), czarny plastik z przetarciami, szkło z kurzem i zaciekami, wnęki kół zabłocone, tablice rejestracyjne z brudem.
+- **Detale/geometria:** osadzić/połączyć drobne elementy w jedną bryłę z blachą, dodać zagięcia i wgniecenia;
+- **Zakres:** tekstury + materiały + drobna geometria.
+- **Efekt:** wrak czytelny jak bohater sceny, spójny z lodówką i pralką w stylu brudu.
+
+### `czolg` (P1)
+- **Źle:** 10 z 14 materiałów bez tekstury; zielona farba, metal gąsienic i błoto są jednolite; 604 siatki obciążają scenę; ogniwa gąsienic luźne (38 grup).
+- **Materiały/tekstury:** zielona farba wojskowa z odpryskami i błotem, stal gąsienic z rdzą i polerowaniem, osłony i lufa z przetarciami, plandeka z tkaniną (widoczny tarp jest gładki).
+- **Detale/geometria:** ogniwa osadzić w kołach, domknąć koła; scalić powtarzalne elementy (ogniwa, kołki) w mniejszą liczbę siatek.
+- **Zakres:** tekstury + geometria + scalanie siatek.
+- **Efekt:** czołg z ciężarem i zużyciem, jak pojazd po wielu latach na złomowisku.
+
+### `pralka` (P2)
+- **Źle:** biała emalia jednolita (10 z 15 materiałów bez tekstury), panel i przyciski płaskie; węże są gładkimi rurami bez złączek; brak brudu przy nóżkach i uszczelce.
+- **Materiały/tekstury:** emalia z pożółknięciem i otarciami, rdza przy nóżkach i krawędzi drzwi, guma uszczelki szara, szkło drzwi lekko mętne, plastik węży z żeberkami.
+- **Detale/geometria:** końce węży z złączkami (korek + nakrętka) zamiast samych kul; drobne elementy panelu.
+- **Zakres:** tekstury + materiały + drobna geometria.
+- **Efekt:** pralka z podwórka, która stoi obok telewizora na tym samym złomowisku.
+
+### `beczka` (P2)
+- **Źle:** 3 z 5 materiałów bez tekstury: obręcze, etykieta i denka są płaskie; płaszcz ma tylko teksturę rdzy bez wgnieceń i zacieków; otwarty płaszcz (56 krawędzi).
+- **Materiały/tekstury:** rdza z ciemnymi smugami pod obręczami, blacha obręczy z rdzawymi krawędziami, etykieta z przetarciem i papierem, denka z zabrudzeniem.
+- **Detale/geometria:** płaszcz z wgnieceniami (kilka wierszy w profilu obrotu) i domknięcie;
+- **Zakres:** tekstury + materiały + drobna geometria.
+- **Efekt:** stara beczka z widocznymi śladami ognia i deszczu.
+
+### `skrzynia` (P2)
+- **Źle:** tylko 1 tekstura (drewno) — okucia, zawiasy, klamra i uchwyty są jednolitym czarnym/chromem; wieko gładkie bez desek.
+- **Materiały/tekstury:** drewno z wyraźnymi deskami i szczelinami (normalna), okucia z rdzą i otarciami, klamra z połyskiem, gwoździe z ciemnymi główkami.
+- **Detale/geometria:** dodać gwoździe i szczeliny między deskami, fazować krawędzie;
+- **Zakres:** tekstury + materiały + drobna geometria.
+- **Efekt:** skrzynia z magazynu ze starym drewnem, jak pozostałe przedmioty.
+
+### `komputer` (P2)
+- **Źle:** 4 z 8 materiałów bez tekstury: obudowa, monitor i mysz to beżowy plastik bez pożółknięcia; obudowa czysta, brak naklejek i szczelin kurzu.
+- **Materiały/tekstury:** beżowy ABS z pożółknięciem i otarciami na krawędziach, ciemniejsze wnęki stacji dyskietek, szkło ekranu z lekkim odbiciem, klawiatura z ciemnymi klawiszami (tekstura jest).
+- **Detale/geometria:** geometrycznie poprawny; klawiatura i mysz to osobne przedmioty — zostawić.
+- **Zakres:** tylko tekstury + materiały.
+- **Efekt:** komputer retro z tej samej rodziny co telewizor AV-2 (pożółkły plastik, kurz w zakamarkach).
+
+### `transformator` (P2)
+- **Źle:** 6 z 8 materiałów bez tekstury: izolatory, przewody i śruby płaskie; korpus ma tylko teksturę rdzy/szarości, brak wycieków oleju i tabliczki ostrzegawczej.
+- **Materiały/tekstury:** szara blacha z zaciekami rdzy i oleju, ceramika izolatorów z połyskiem, miedź uzwojeń, żółta tabliczka z nadrukiem, radiatory z ciemnymi szczelinami.
+- **Detale/geometria:** poprawiona wcześniej (podstawa, śruby, izolatory, radiatory) — bez większych zmian; dodać przewody między izolatorami.
+- **Zakres:** tekstury + materiały.
+- **Efekt:** stacja trafo z ciężką, zużytą metalurgią.
+
+### `wieza` (P2)
+- **Źle:** bloki są zbudowane z jednolitych kolorów (`mat(cols[i])`) — 8 z 9 materiałów bez tekstury; podstawa gładka; tabliczka luźna.
+- **Materiały/tekstury:** każdy blok z własną teksturą (rdzawa stal, szary beton, pomarańczowa farba z odpryskami, zielony wojskowy), zabrudzenia na krawędziach, ślady dźwigania.
+- **Detale/geometria:** fazować krawędzie bloków, osadzić tabliczkę w podstawie, dodać druciane pętle do podnoszenia.
+- **Zakres:** tekstury + materiały + drobna geometria.
+- **Efekt:** wieża z bloków do złomowania, wyglądająca jak stos prawdziwych bloków, nie kolorowych sześcianów.
+
+### `terminal` (P2)
+- **Źle:** 10 z 18 materiałów bez tekstury; cokół i obudowa czyste, brak zużycia, plakatów i brudu w zagłębieniach; klawiatura i ekran są dobre.
+- **Materiały/tekstury:** stal malowana z otarciami i rdzą przy stopach, kurz w szczelinach, żółte wstawki z odpryskami, tabliczka zacieki, moneta/znak waluty z cieniem.
+- **Detale/geometria:** poprawione wcześniej (szczeliny monitora, tabliczki); bez przebudowy.
+- **Zakres:** tekstury + materiały.
+- **Efekt:** terminal ZŁOM OS jak maszyna używana latami na skupie.
+
+### `plonaca-beczka` (P2)
+- **Źle:** płomienie w GLB to 13 materiałów BLEND / 14 unlit — tracą blending addytywny i wyglądają płasko; beczka ma otwarty płaszcz i 6 z 20 materiałów bez tekstury; żar wewnątrz matowy.
+- **Materiały/tekstury:** płomienie jako materiały PBR z emisją (3 warstwy: pomarańcz, żółć, jasny rdzeń), żar z mapą emisji, okopcony płaszcz z sadzą i łuszczącą farbą, obręcze z rdzą.
+- **Detale/geometria:** domknąć płaszcz, osadzić węgliki w żarze.
+- **Zakres:** materiały (ogień) + tekstury + geometria.
+- **Efekt:** płonąca beczka jako źródło światła sceny, czytelna z każdej strony.
+
+### `zlom` (P3)
+- **Źle:** 524 trójkąty, ścinki i śruby są płaskie; 4 z 7 materiałów bez tekstury; rdza to jedna tekstura z auta bez zróżnicowania.
+- **Materiały/tekstury:** rdza z łuszczącymi płatami, farba z resztkami, metal z połyskiem na krawędziach, ziemia i brud pod spodem.
+- **Detale/geometria:** ścinki z zawiniętymi krawędziami (dodatkowe zagięcia), więcej małych odłamków.
+- **Zakres:** tekstury + drobna geometria.
+- **Efekt:** kupa złomu, w której każdy kawałek ma własną historię.
+
+### `stanowisko-komputer` (P1)
+- **Źle:** 260 siatek, 27 z 40 materiałów bez tekstury, 6 unlit; komputer z tego zestawu dziedziczy problemy `komputer`, a biurko i drobnica są płaskie; 6,59 MB obciąża scenę.
+- **Materiały/tekstury:** biurko z drewnem i otarciami, stalowa rama z rdzą, komputer jak w `komputer`, drobnica (narzędzia, kubek) z własnymi teksturami.
+- **Detale/geometria:** usunąć luźne grupy, scalić drobnicę i powtarzalne elementy (mniej siatek), zmniejszyć liczbę tekstur.
+- **Zakres:** tekstury + materiały + optymalizacja geometrii.
+- **Efekt:** kompletne stanowisko warsztatowe, spójne z `komputer` i `terminal`.
+
+## 4. Zalecenia szczegółowe — modele DROBNE POPRAWKI wizualnie (11, bez napraw technicznych)
+
+- `lodowka` — 9 z 12 materiałów bez tekstury; biała emalia bez pożółknięcia, rdzy przy krawędziach drzwi i nóżkach; uszczelka i uchwyty płaskie. Dodać teksturę emalii, brud na uszczelce, chrom z odbiciem. Zakres: tekstury + materiały. Efekt: stara lodówka obok TV (ta sama rodzina ABS/emalia).
+- `kuchenka` — 10 z 11 materiałów bez tekstury; emalia czarna i biała jednolite, palniki i pokrętła płaskie. Dodać emalię z przypaleniami i otarciami, stalowe palniki, szybę piekarnika z tłustym nalotem, pokrętła z nadrukami. Zakres: tekstury + materiały.
+- `kontener-*` (×4) — po 4 materiały (2 z teksturą); trapes w 4 kolorach bez rdzy, zacieków, numerów i zabrudzeń; drzwi z płaskimi zamknięciami. Dodać teksturę trapesu z korozją i napisami (numer, logo), zacieki pod dachem, rdza na narożnikach, uszczelki drzwi. Zakres: tekstury + drobna geometria (zawiasy, zasuwy). Efekt: 4 równie wiarygodne kontenery, różniące się kolorem i zużyciem.
+- `reaktor` — 1 tekstura na 5 materiałów; rdzeń bez emisji, chłodzenie i obudowa płaskie. Dodać emisję rdzenia (pulsująca poświata w labie), teksturę metalu z utlenieniem, tabliczki ostrzegawcze, przewody. Zakres: tekstury + materiały (emisja).
+- `prasa` — 8 z 18 materiałów bez tekstury; farba maszyny bez przetarć, brak wycieków oleju i tabliczek BHP. Dodać farbę z odpryskami, olej i smar przy siłowniku, stalowe prowadnice z połyskiem, naklejki ostrzegawcze. Zakres: tekstury + materiały.
+- `blok-wiezy` — 528 tri, 1 tekstura (rdza) na 3 materiały; bryła to prosta kostka. Dodać fazowanie krawędzi i przekrzywienie, teksturę stali z odpryskami, ślady podnoszenia. Zakres: tekstury + drobna geometria.
+- `odlamek` — 160 tri, 0 tekstur, 3 materiały płaskie, 1 BLEND alpha 0,8. Dodać teksturę/odblask i wyraźną krawędź (jak na szkle lub tworzywie), ściemnienie przy podstawie. Zakres: materiały + tekstury.
+- `pendrive` — 3 z 4 materiałów bez tekstury; plastik i złoto płaskie, brak nadruku. Dodać plastik z otarciami, metal ze śladami palców, złote piny z wyraźnym podziałem, nadruk Ƶ na obudowie. Zakres: tekstury + materiały.
+
+## 5. Wspólne zasady poprawy wizualnej
+
+1. **Tekstury:** 512–1024 px, rysowane w kodzie (canvas) lub z `lib/tex/` (CC0), z warstwami: baza → brud w narożnikach → rdza/zacieki przy krawędziach → odpryski i rysy → chropowatość. Bez płaskich kolorów na dużych powierzchniach.
+2. **Materiały:** każdy materiał ma nazwę (G1 — na sam koniec), swoją chropowatość i metaliczność: emalia 0,35–0,5; stal malowana 0,5–0,7; chrom 0,25–0,35; guma 0,9–0,95; szkło 0,05–0,12; drewno 0,7–0,85.
+3. **Brud i rdza:** zawsze od dołu, w narożnikach i pod obręczami/okuciami — nie losowe plamy.
+4. **Poświata i emisja:** zamiast unlit/additive (r128 ich nie odtworzy w GLB) — PBR z mapą emisji (wzór: światła `auto`, TV AV-2).
+5. **Detale:** drobne elementy (śruby, tabliczki, przewody, złącza) osadzone w bryle, nie wiszące.
+6. **Wydajność:** scalić powtarzalne drobne siatki w modelach z dużą liczbą siatek (`czolg`, `stanowisko-komputer`).
+7. **Jeden warsztat:** te same tekstury bazowe (rdza, szara stal, drewno, guma, emalia) w całej bibliotece — spójność z TV AV-2.
+
+## 6. Proponowana kolejność przebudowy wizualnej (do zatwierdzenia)
+
+1. **P1 (najsłabsze wizualnie / flat):** `ramie-kop3r`, `dron`, `auto`, `czolg`, `stanowisko-komputer`.
+2. **P2 (dobre bryły, brak tekstur na częściach):** `pralka`, `beczka`, `skrzynia`, `komputer`, `transformator`, `wieza`, `terminal`, `plonaca-beczka`, `lodowka`, `kuchenka`, `reaktor`, `prasa`.
+3. **P3 (drobne):** `kontener-*` (×4), `blok-wiezy`, `odlamek`, `pendrive`, `zlom`.
+4. **Na koniec:** G1 (nazwy materiałów w 37 modelach) + zrzuty kontrolne po zmianach.
+
+## 7. Ograniczenia oceny
+
+- Ocena wizualna opiera się na zrzutach kontrolnych z Części 2 (front-45 wszystkich modeli + wybrane widoki dodatkowe) i danych pomiarowych (`audit/glb-*.json`). Nie oglądałem wszystkich 533 zrzutów i nie robiłem nowych renderów (zakaz ingerencji w laboratorium i zrzuty).
+- Nie zmieniano żadnych modeli, GLB, tekstur ani materiałów — to jest wyłącznie raport.
+- Proponowane poprawki wizualne wchodzą w Etap 3–4 Części 5 (materiały i tekstury) i nie oznaczają przebudowy brył.
