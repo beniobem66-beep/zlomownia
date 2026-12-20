@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZŁOMOWNIA — Laboratorium 3D modeli</title>
+<style>
+  :root { --bg:#15171a; --panel:#1c1f23ee; --line:#333840; --txt:#e6e1d3; --dim:#9aa3ad; --acc:#ffc531; --ok:#7fbf6a; --warn:#e0a040; --bad:#e06c5a; --info:#9fc7ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--txt); font: 13px/1.45 "Segoe UI", Arial, sans-serif; overflow: hidden; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+  button, select, input[type=text] { font: inherit; color: var(--txt); background: #2a2e34; border: 1px solid #454b54; border-radius: 5px; padding: 4px 8px; }
+  button { cursor: pointer; }
+  button:hover { background: #363c44; }
+  button.on { background: #55663f; border-color: #8aa36c; }
+  button.off { background: #5a3a34; border-color: #9a5c4f; }
+  button.pri { background: #6b5a2a; border-color: var(--acc); }
+  a { color: var(--info); }
+
+  /* pasek górny */
+  #top { position: fixed; left: 0; right: 0; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: linear-gradient(#121417f2, #121417cc 75%, #12141700); pointer-events: none; }
+  #top > * { pointer-events: auto; }
+  #top h1 { margin: 0; font-size: 14px; letter-spacing: .4px; white-space: nowrap; }
+  #top h1 small { font-weight: 400; opacity: .65; margin-left: 6px; }
+  #cur { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; }
+  #cur .nm { font-weight: 600; font-size: 14px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge { font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid #555; white-space: nowrap; }
+  .b-zatwierdzony { background: #2d4a26; border-color: var(--ok); color: #cdeec0; }
+  .b-oczekuje { background: #4a3d1f; border-color: var(--warn); color: #ffe3ad; }
+  .b-drobne-poprawki { background: #4a3a1f; border-color: var(--warn); color: #ffe3ad; }
+  .b-do-przebudowy { background: #4a2620; border-color: var(--bad); color: #ffc7bd; }
+  .b-w-pracach { background: #23405a; border-color: var(--info); color: #cfe4ff; }
+  .b-stara-wersja { background: #333; border-color: #666; color: #bbb; }
+  .b-wersja { background: #2a2e34; border-color: #555; color: #cfd5db; }
+  #top .grow { flex: 1; }
+
+  /* biblioteka */
+  #library { position: fixed; left: 0; top: 46px; bottom: 0; width: 310px; z-index: 15; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .2s; }
+  #library.hidden { transform: translateX(-100%); }
+  #library .head { padding: 8px 10px 4px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--line); }
+  #q { width: 100%; }
+  #library .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  #library .filters select { width: 100%; min-width: 0; }
+  #count { font-size: 11px; color: var(--dim); padding: 4px 2px 0; }
+  #list { flex: 1; overflow-y: auto; padding: 6px 8px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .card { display: flex; gap: 8px; align-items: center; padding: 5px; border: 1px solid #2f343b; border-radius: 7px; background: #20242a; cursor: pointer; }
+  .card:hover { border-color: #5a6470; }
+  .card.active { border-color: var(--acc); background: #2b2a22; }
+  .card img { width: 62px; height: 47px; object-fit: contain; background: #17191c; border-radius: 4px; flex: none; }
+  .card .t { min-width: 0; flex: 1; }
+  .card .t b { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .t span { display: block; font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .t .badge { display: inline-block; margin-top: 2px; }
+
+  /* panel prawy */
+  #panels { position: fixed; right: 0; top: 46px; bottom: 0; width: 330px; z-index: 15; overflow-y: auto; padding: 6px 8px 20px; background: var(--panel); border-left: 1px solid var(--line); transition: transform .2s; }
+  #panels.hidden { transform: translateX(100%); }
+  .sec { border: 1px solid #2f343b; border-radius: 7px; margin-bottom: 6px; background: #1f2328; }
+  .sec > h3 { margin: 0; padding: 7px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: #cfd5db; cursor: pointer; display: flex; justify-content: space-between; user-select: none; }
+  .sec > h3::after { content: '▾'; opacity: .6; }
+  .sec.closed > h3::after { content: '▸'; }
+  .sec.closed > .body { display: none; }
+  .sec > .body { padding: 8px 10px 10px; border-top: 1px solid #2a2f35; }
+  .row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 6px; }
+  .row:last-child { margin-bottom: 0; }
+  .row .lbl { font-size: 11px; color: var(--dim); width: 100%; }
+  .row input[type=range] { flex: 1; min-width: 0; accent-color: var(--acc); }
+  .row .val { font-size: 11px; color: #cfd5db; width: 46px; text-align: right; }
+  .row input[type=color] { width: 34px; height: 24px; padding: 0; border: 1px solid #454b54; background: #2a2e34; border-radius: 4px; }
+  .row select { min-width: 0; flex: 1; }
+  .kv { display: grid; grid-template-columns: 112px 1fr; gap: 2px 6px; font-size: 12px; }
+  .kv dt { color: var(--dim); }
+  .kv dd { margin: 0; word-break: break-word; }
+  .parts label { display: flex; align-items: center; gap: 6px; padding: 2px 0; font-size: 12px; cursor: pointer; }
+  .parts .sw { width: 11px; height: 11px; border-radius: 3px; border: 1px solid #555; flex: none; }
+  .parts .cnt { color: var(--dim); font-size: 11px; margin-left: auto; }
+  .note { font-size: 11.5px; color: var(--dim); margin-top: 4px; }
+  .demo { font-size: 11px; color: #ffe3ad; }
+
+  #hint { position: fixed; left: 320px; bottom: 10px; z-index: 12; background: #121417cc; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 12px; max-width: 640px; }
+  #hint a { color: var(--info); }
+  #err { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #3a1f1c; border: 1px solid #9a5c4f; padding: 12px 16px; border-radius: 8px; display: none; max-width: 440px; z-index: 40; }
+  #err button { margin-top: 8px; }
+  #loading { position: fixed; left: 50%; top: 54px; transform: translateX(-50%); background: #121417dd; border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; font-size: 12px; display: none; z-index: 30; }
+  #lightgizmo-note { display: none; }
+
+  @media (max-width: 980px) {
+    #library { width: 270px; }
+    #panels { width: 290px; }
+    #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<header id="top">
+  <button id="btn-lib" title="Pokaż/ukryj bibliotekę">☰ Biblioteka</button>
+  <h1>ZŁOMOWNIA <small>Laboratorium 3D</small></h1>
+  <div id="cur"><span class="nm">—</span></div>
+  <div class="grow"></div>
+  <button id="btn-panels" title="Pokaż/ukryj panele">Panele ▸</button>
+</header>
+
+<aside id="library">
+  <div class="head">
+    <input id="q" type="text" placeholder="Szukaj modelu (nazwa, opis, id)…">
+    <div class="filters">
+      <select id="f-cat" title="Kategoria"></select>
+      <select id="f-status" title="Status"></select>
+      <select id="f-sort" title="Sortowanie">
+        <option value="kategoria">Sortuj: kategoria</option>
+        <option value="nazwa">Sortuj: nazwa</option>
+        <option value="status">Sortuj: status</option>
+        <option value="rozmiar">Sortuj: rozmiar GLB</option>
+        <option value="trojkaty">Sortuj: trójkąty</option>
+      </select>
+      <select id="f-cat2" title="Druga oś sortowania" style="visibility:hidden"></select>
+    </div>
+    <div id="count"></div>
+  </div>
+  <div id="list"></div>
+</aside>
+
+<aside id="panels">
+  <section class="sec" data-sec="kamera"><h3>Kamera i widoki</h3>
+    <div class="body">
+      <div class="row">
+        <button data-view="iso" class="on">3/4</button>
+        <button data-view="front">Przód</button>
+        <button data-view="back">Tył</button>
+        <button data-view="left">Lewy</button>
+        <button data-view="right">Prawy</button>
+        <button data-view="top">Góra</button>
+        <button data-view="bottom">Dół</button>
+      </div>
+      <div class="row">
+        <button id="c-reset">Reset kamery</button>
+        <button id="c-auto">Auto-obrót: WYŁ</button>
+        <button id="c-pivot" title="Pokaż środek obrotu">Pivot: WYŁ</button>
+      </div>
+      <div class="note">Obrót: LPM • Zoom: kółko • Przesuwanie: PPM lub Shift+LPM. Obroty zawsze wokół środka bryły (bounding box).</div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="swiatlo"><h3>Światło</h3>
+    <div class="body">
+      <div class="row">
+        <span class="lbl">Gotowe ustawienia</span>
+        <select id="l-preset">
+          <option value="neutral">Neutralne</option>
+          <option value="front">Światło z przodu</option>
+          <option value="side">Światło z boku</option>
+          <option value="back">Światło z tyłu (kontra)</option>
+          <option value="top">Światło z góry</option>
+          <option value="under">Światło od dołu</option>
+          <option value="dark">Słabe (ciemne)</option>
+          <option value="bright">Mocne (jasne)</option>
+          <option value="three">Trzy światła (studio)</option>
+        </select>
+      </div>
+      <div class="row"><span class="lbl">Główne światło — pozycja X (lewo/prawo)</span><input id="l-x" type="range" min="-1.6" max="1.6" step="0.02"><span class="val" id="l-xv"></span></div>
+      <div class="row"><span class="lbl">Pozycja Y (góra/dół)</span><input id="l-y" type="range" min="-1.4" max="2.2" step="0.02"><span class="val" id="l-yv"></span></div>
+      <div class="row"><span class="lbl">Pozycja Z (przód/tył)</span><input id="l-z" type="range" min="-1.6" max="1.6" step="0.02"><span class="val" id="l-zv"></span></div>
+      <div class="row"><span class="lbl">Odległość od modelu</span><input id="l-d" type="range" min="1.1" max="6" step="0.05"><span class="val" id="l-dv"></span></div>
+      <div class="row"><span class="lbl">Intensywność</span><input id="l-i" type="range" min="0" max="3" step="0.02"><span class="val" id="l-iv"></span></div>
+      <div class="row"><span class="lbl">Barwa światła</span><input id="l-c" type="color"><span class="lbl" style="width:auto;margin:0 4px 0 8px">Rodzaj</span><select id="l-type" style="flex:1"><option value="dir">Kierunkowe (słońce)</option><option value="spot">Reflektor</option><option value="point">Punktowe (żarówka)</option></select></div>
+      <div class="row"><span class="lbl">Światło otoczenia (ambient)</span><input id="l-amb" type="range" min="0" max="2" step="0.02"><span class="val" id="l-ambv"></span></div>
+      <div class="row">
+        <label><input id="l-fill" type="checkbox"> Drugie światło (wypełniające)</label>
+      </div>
+      <div class="row"><span class="lbl">Intensywność drugiego światła</span><input id="l-filli" type="range" min="0" max="2" step="0.02"><span class="val" id="l-filliv"></span></div>
+      <div class="row">
+        <label><input id="l-sh" type="checkbox"> Cienie</label>
+        <label style="margin-left:10px"><input id="l-giz" type="checkbox"> Wskaźnik światła</label>
+      </div>
+      <div class="note">Wskaźnik: żółta kulka pokazuje położenie głównego światła. Cienie wymagają włączonej podłogi (sekcja „Części i tryby”).</div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="czesci"><h3>Części i tryby</h3>
+    <div class="body">
+      <div class="row">
+        <button id="m-wire">Siatka: WYŁ</button>
+        <button id="m-norm" title="Podgląd kierunku normalnych (FrontSide) — odwrócone ścianki są niewidoczne">Normalne: WYŁ</button>
+      </div>
+      <div class="row">
+        <label><input id="m-floor" type="checkbox" checked> Podłoga</label>
+        <label style="margin-left:10px"><input id="m-sh" type="checkbox" checked> Model rzuca cień</label>
+        <button id="m-showall" style="margin-left:6px">Pokaż wszystkie części</button>
+      </div>
+      <div class="parts" id="parts-list"></div>
+      <div class="note">Lista pokazuje grupy części według materiału w pliku GLB. Odznacz, aby ukryć części z danym materiałem.</div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="interakcje"><h3>Interakcje</h3>
+    <div class="body" id="inter-body"></div>
+  </section>
+
+  <section class="sec" data-sec="info"><h3>Informacje techniczne</h3>
+    <div class="body" id="info-body"></div>
+  </section>
+</aside>
+
+<div id="hint">Plik: <a id="h-glb" href="#" target="_blank">—</a> • <a href="tv-zrzuty.html">zrzuty AV-2</a> • <a href="katalog.html?set=nowe">katalog</a> • <a href="./">gra</a></div>
+<div id="err"></div>
+<div id="loading"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var ESC = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fmtM = function (m) { return (m < 1 ? (m * 100).toFixed(0) + ' cm' : m.toFixed(2) + ' m'); };
+  var fmtMB = function (b) { return (b / 1048576).toFixed(2) + ' MB'; };
+
+  // ── renderer / scena ──
+  var app = $('#app');
+  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  app.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1b1d21);
+  var camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.01, 400);
+  camera.position.set(2, 1.4, 2.6);
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.09;
+  controls.autoRotateSpeed = 1.5;
+  controls.screenSpacePanning = true;
+
+  // ── światła ──
+  var hemi = new THREE.HemisphereLight(0xffffff, 0x363b44, 0.55); scene.add(hemi);
+  var amb = new THREE.AmbientLight(0xffffff, 0.0); scene.add(amb);
+  var mainDir = new THREE.DirectionalLight(0xfff1dc, 1.15); mainDir.castShadow = true;
+  mainDir.shadow.mapSize.set(1536, 1536); mainDir.shadow.bias = -0.0005; scene.add(mainDir); scene.add(mainDir.target);
+  var mainSpot = new THREE.SpotLight(0xfff1dc, 1.15, 0, 0.52, 0.45, 0); mainSpot.visible = false; mainSpot.castShadow = true; scene.add(mainSpot); scene.add(mainSpot.target);
+  var mainPoint = new THREE.PointLight(0xfff1dc, 1.15, 0, 0); mainPoint.visible = false; mainPoint.castShadow = true; scene.add(mainPoint);
+  var fill = new THREE.DirectionalLight(0xbfd4ff, 0.4); fill.visible = false; scene.add(fill); scene.add(fill.target);
+  var gizmo = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshBasicMaterial({ color: 0xffd24a, depthTest: false, transparent: true, opacity: 0.95 }));
+  gizmo.renderOrder = 999; scene.add(gizmo);
+  var gizmoLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xffd24a, depthTest: false, transparent: true, opacity: 0.55 }));
+  gizmoLine.renderOrder = 998; scene.add(gizmoLine);
+  var floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x2b2f34, roughness: 0.96, metalness: 0 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.visible = false; scene.add(floor);
+  var pivotMark = new THREE.Group();
+  pivotMark.add(new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff5a4a, depthTest: false })));
+  for (var ax = 0; ax < 3; ax++) {
+    var g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    var ln = new THREE.Line(g, new THREE.LineBasicMaterial({ color: [0xff5a5a, 0x5aff6a, 0x5a8aff][ax], depthTest: false }));
+    ln.renderOrder = 997; pivotMark.add(ln); pivotMark.userData['line' + ax] = ln;
+  }
+  pivotMark.visible = false; scene.add(pivotMark);
+
+  // ── stan ──
+  var S = {
+    manifest: null, meta: null, model: null, token: 0,
+    bbox: { center: new THREE.Vector3(), size: new THREE.Vector3(), min: new THREE.Vector3(), max: new THREE.Vector3(), R: 1, dist: 3, minY: 0 },
+    parts: [], origMats: new Map(), normalMat: new THREE.MeshNormalMaterial({ side: THREE.FrontSide }),
+    modes: { wire: false, normals: false, auto: false },
+    light: { x: 0.55, y: 0.75, z: 0.65, dist: 2.8, I: 1.15, color: '#fff1dc', type: 'dir', ambient: 0.55, fill: false, fillI: 0.4, shadows: true, gizmo: true, floor: true, cast: true },
+    tv: null, interactCleanup: null,
+    hash: { id: null }
+  };
+
+  var PRESETS = {
+    neutral: { x: 0.55, y: 0.75, z: 0.65, dist: 2.8, I: 1.15, color: '#fff1dc', ambient: 0.55, fill: false, fillI: 0.4 },
+    front: { x: 0.15, y: 0.4, z: 1.0, dist: 2.6, I: 1.25, color: '#fff6ea', ambient: 0.4, fill: false, fillI: 0.3 },
+    side: { x: 1.0, y: 0.45, z: 0.15, dist: 2.6, I: 1.3, color: '#fff6ea', ambient: 0.35, fill: false, fillI: 0.25 },
+    back: { x: -0.1, y: 0.5, z: -1.0, dist: 2.6, I: 1.3, color: '#fff0d8', ambient: 0.35, fill: false, fillI: 0.25 },
+    top: { x: 0.1, y: 1.0, z: 0.1, dist: 2.4, I: 1.25, color: '#ffffff', ambient: 0.35, fill: false, fillI: 0.25 },
+    under: { x: 0.1, y: -1.0, z: 0.25, dist: 2.4, I: 1.3, color: '#ffffff', ambient: 0.3, fill: false, fillI: 0.2 },
+    dark: { x: 0.55, y: 0.75, z: 0.65, dist: 2.8, I: 0.5, color: '#fff1dc', ambient: 0.22, fill: false, fillI: 0.2 },
+    bright: { x: 0.55, y: 0.75, z: 0.65, dist: 2.8, I: 1.9, color: '#fff1dc', ambient: 0.85, fill: true, fillI: 0.6 },
+    three: { x: 0.9, y: 0.7, z: 0.7, dist: 2.7, I: 1.25, color: '#fff1dc', ambient: 0.4, fill: true, fillI: 0.55 }
+  };
+
+  // ── UI pomocnicze ──
+  var errEl = $('#err'), loadEl = $('#loading');
+  function showErr(msg) { errEl.style.display = 'block'; errEl.innerHTML = ESC(msg) + '<br><button onclick="this.parentNode.style.display=\'none\'">Zamknij</button>'; }
+  function hideErr() { errEl.style.display = 'none'; }
+  function showLoading(t) { loadEl.style.display = 'block'; loadEl.textContent = t; }
+  function hideLoading() { loadEl.style.display = 'none'; }
+
+  // ── kamera / światło ──
+  function fitCamera(instant) {
+    var b = S.bbox, fovV = camera.fov * Math.PI / 180;
+    var aspect = camera.aspect;
+    var panelW = ($('#panels').classList.contains('hidden') ? 0 : $('#panels').offsetWidth) + ($('#library').classList.contains('hidden') ? 0 : $('#library').offsetWidth);
+    var effAspect = Math.max(0.35, (window.innerWidth - panelW * 0.6) / window.innerHeight);
+    var halfV = Math.min(fovV, 2 * Math.atan(Math.tan(fovV / 2) * effAspect));
+    b.dist = (b.R / Math.sin(halfV / 2)) * 1.08;
+    controls.minDistance = b.R * 0.25;
+    controls.maxDistance = b.R * 14;
+    setView('iso', instant);
+  }
+  function setView(name, instant) {
+    var b = S.bbox;
+    var dirs = { iso: [0.55, 0.32, 0.77], front: [0, 0.04, 1], back: [0, 0.04, -1], left: [-1, 0.04, 0], right: [1, 0.04, 0], top: [0, 1, 0.015], bottom: [0, -1, 0.015] };
+    var o = dirs[name] || dirs.iso;
+    var v = new THREE.Vector3(o[0], o[1], o[2]).normalize().multiplyScalar(b.dist);
+    camera.position.copy(b.center).add(v);
+    controls.target.copy(b.center);
+    controls.update();
+    document.querySelectorAll('button[data-view]').forEach(function (bt) { bt.classList.toggle('on', bt.getAttribute('data-view') === name); });
+  }
+  function updateLight() {
+    var L = S.light, b = S.bbox;
+    var d = new THREE.Vector3(L.x, L.y, L.z);
+    if (d.lengthSq() < 1e-6) d.set(0.3, 1, 0.3);
+    var pos = b.center.clone().add(d.clone().multiplyScalar(b.R * L.dist));
+    var col = new THREE.Color(L.color);
+    var k = L.type === 'dir' ? 1 : Math.max(1.5, b.R * 1.4 * L.dist);
+    [mainDir, mainSpot, mainPoint].forEach(function (l) {
+      l.visible = false;
+      l.color.copy(col);
+      l.intensity = L.I * k;
+      l.castShadow = L.shadows && L.type !== 'point' ? true : (L.type === 'point' ? L.shadows : false);
+      if (l === mainPoint) l.castShadow = false;
+    });
+    // cień kierunkowego: aktualny typ
+    if (L.type === 'dir') {
+      mainDir.visible = true; mainDir.intensity = L.I; mainDir.castShadow = L.shadows && L.cast;
+      mainDir.position.copy(pos); mainDir.target.position.copy(b.center);
+      var sc = mainDir.shadow.camera, R = b.R * 3.2;
+      sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = Math.max(0.01, b.R * L.dist * 0.15); sc.far = b.R * L.dist * 4 + b.R * 4;
+      sc.updateProjectionMatrix();
+      mainDir.shadow.normalBias = b.R * 0.012;
+    } else if (L.type === 'spot') {
+      mainSpot.visible = true; mainSpot.intensity = L.I * k; mainSpot.castShadow = L.shadows && L.cast;
+      mainSpot.position.copy(pos); mainSpot.target.position.copy(b.center); mainSpot.distance = 0; mainSpot.angle = 0.55; mainSpot.penumbra = 0.45;
+      var sc2 = mainSpot.shadow.camera; sc2.near = 0.05; sc2.far = b.R * L.dist * 4 + b.R * 4; sc2.updateProjectionMatrix();
+    } else {
+      mainPoint.visible = true; mainPoint.intensity = L.I * k; mainPoint.position.copy(pos);
+    }
+    hemi.intensity = L.ambient; amb.intensity = 0;
+    fill.visible = L.fill; fill.intensity = L.fillI; fill.color.set(0xbfd4ff);
+    fill.position.copy(b.center).add(new THREE.Vector3(-d.x, Math.max(0.25, d.y * 0.6), -d.z).multiplyScalar(b.R * Math.max(1.6, L.dist * 0.8)));
+    fill.target.position.copy(b.center);
+    gizmo.visible = L.gizmo; gizmoLine.visible = L.gizmo;
+    var gr = Math.max(0.012, b.R * 0.045);
+    gizmo.scale.setScalar(gr); gizmo.position.copy(pos);
+    gizmoLine.geometry.setFromPoints([b.center.clone(), pos.clone()]);
+    // suwaki
+    $('#l-x').value = L.x; $('#l-y').value = L.y; $('#l-z').value = L.z; $('#l-d').value = L.dist; $('#l-i').value = L.I;
+    $('#l-c').value = L.color; $('#l-type').value = L.type; $('#l-amb').value = L.ambient; $('#l-filli').value = L.fillI;
+    $('#l-fill').checked = L.fill; $('#l-sh').checked = L.shadows; $('#l-giz').checked = L.gizmo;
+    $('#l-xv').textContent = L.x.toFixed(2); $('#l-yv').textContent = L.y.toFixed(2); $('#l-zv').textContent = L.z.toFixed(2);
+    $('#l-dv').textContent = L.dist.toFixed(1); $('#l-iv').textContent = L.I.toFixed(2); $('#l-ambv').textContent = L.ambient.toFixed(2); $('#l-filliv').textContent = L.fillI.toFixed(2);
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  // ── części / tryby ──
+  function applyModes() {
+    S.origMats.forEach(function (orig, mesh) {
+      var mats = Array.isArray(orig) ? orig : [orig];
+      if (S.modes.normals) {
+        mesh.material = S.normalMat;
+      } else {
+        mesh.material = orig;
+        mats.forEach(function (m) { if (m) m.wireframe = S.modes.wire; });
+      }
+    });
+    S.normalMat.wireframe = S.modes.wire;
+    controls.autoRotate = S.modes.auto;
+    $('#m-wire').textContent = 'Siatka: ' + (S.modes.wire ? 'WŁ' : 'WYŁ'); $('#m-wire').classList.toggle('on', S.modes.wire);
+    $('#m-norm').textContent = 'Normalne: ' + (S.modes.normals ? 'WŁ' : 'WYŁ'); $('#m-norm').classList.toggle('on', S.modes.normals);
+    $('#c-auto').textContent = 'Auto-obrót: ' + (S.modes.auto ? 'WŁ' : 'WYŁ'); $('#c-auto').classList.toggle('on', S.modes.auto);
+    floor.visible = S.light.floor && !!S.model;
+    if (S.model) S.model.traverse(function (o) { if (o.isMesh) { o.castShadow = S.light.cast; } });
+    updateLight();
+  }
+
+  function buildParts() {
+    var list = $('#parts-list'); list.innerHTML = '';
+    S.parts.forEach(function (p, i) {
+      var lab = document.createElement('label');
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
+      cb.addEventListener('change', function () { p.meshes.forEach(function (m) { m.visible = cb.checked; }); });
+      var sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = p.color;
+      var nm = document.createElement('span'); nm.textContent = p.name;
+      var cnt = document.createElement('span'); cnt.className = 'cnt'; cnt.textContent = p.meshes.length + ' szt.';
+      lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(nm); lab.appendChild(cnt);
+      list.appendChild(lab);
+      p.cb = cb;
+    });
+    if (!S.parts.length) list.innerHTML = '<div class="note">Brak części.</div>';
+  }
+
+  function disposeModel() {
+    if (S.interactCleanup) { try { S.interactCleanup(); } catch (e) {} S.interactCleanup = null; }
+    S.tv = null;
+    if (!S.model) return;
+    scene.remove(S.model);
+    var texSeen = new Set();
+    S.model.traverse(function (o) {
+      if (o.geometry) o.geometry.dispose();
+      var mats = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+      mats.forEach(function (m) {
+        if (!m || texSeen.has(m)) return; texSeen.add(m);
+        ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'alphaMap'].forEach(function (k) { if (m[k] && m[k].dispose) m[k].dispose(); });
+        m.dispose();
+      });
+    });
+    S.model = null; S.origMats.clear(); S.parts = [];
+    renderer.renderLists.dispose();
+  }
+
+  // ── interakcje TV ──
+  var tvPatterns = null;
+  function makeTvPattern(kind) {
+    var c = document.createElement('canvas'); c.width = 480; c.height = 360;
+    var g = c.getContext('2d');
+    if (kind === 0) {
+      var bars = ['#f2f2f2', '#f2f200', '#00e5e5', '#00d000', '#e500e5', '#e50000', '#0000e5', '#101010'];
+      for (var i = 0; i < 8; i++) { g.fillStyle = bars[i]; g.fillRect(i * 60, 0, 60, 252); }
+      var low = ['#1010e5', '#101010', '#e500e5', '#101010', '#00e5e5', '#101010', '#f2f2f2', '#101010'];
+      for (var j = 0; j < 8; j++) { g.fillStyle = low[j]; g.fillRect(j * 60, 252, 60, 38); }
+      var gr = g.createLinearGradient(0, 290, 0, 360); gr.addColorStop(0, '#3c3c3c'); gr.addColorStop(0.5, '#181818'); gr.addColorStop(1, '#0a0a0a');
+      g.fillStyle = gr; g.fillRect(0, 290, 480, 70);
+      g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 1;
+      for (var x = 0; x <= 480; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 290); g.stroke(); }
+      for (var y = 0; y <= 290; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(480, y); g.stroke(); }
+      g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 2; g.beginPath(); g.arc(240, 150, 92, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.moveTo(240, 40); g.lineTo(240, 260); g.moveTo(140, 150); g.lineTo(340, 150); g.stroke();
+      g.fillStyle = 'rgba(0,0,0,0.7)'; g.fillRect(8, 8, 158, 24);
+      g.fillStyle = '#fff'; g.font = 'bold 15px Consolas, monospace'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('AV-2  KANAŁ 03', 15, 21);
+      g.fillStyle = '#ffe14a'; g.font = 'bold 13px Consolas, monospace'; g.fillText('ZŁOMOWNIA 03 · 14:32', 15, 333);
+    } else if (kind === 1) {
+      g.fillStyle = '#1c2024'; g.fillRect(0, 0, 480, 360);
+      var pal = ['#d8d8d8', '#d8d800', '#00d8d8', '#00c000', '#d800d8', '#d80000', '#0000d8', '#101010'];
+      for (var b = 0; b < 8; b++) { g.fillStyle = pal[b]; g.fillRect(40 + b * 50, 60, 46, 120); }
+      var pal2 = ['#0000d8', '#101010', '#d800d8', '#101010', '#00d8d8', '#101010', '#d8d8d8', '#101010'];
+      for (var b2 = 0; b2 < 8; b2++) { g.fillStyle = pal2[b2]; g.fillRect(40 + b2 * 50, 186, 46, 48); }
+      g.strokeStyle = '#f2f2f2'; g.lineWidth = 2; g.strokeRect(36, 56, 408, 182);
+      g.beginPath(); g.arc(240, 150, 60, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.moveTo(240, 56); g.lineTo(240, 238); g.moveTo(36, 147); g.lineTo(444, 147); g.stroke();
+      g.fillStyle = '#fff'; g.font = 'bold 18px Segoe UI, sans-serif'; g.textAlign = 'center'; g.fillText('PLANSZA KONTROLNA', 240, 290);
+      g.font = '13px Consolas, monospace'; g.fillStyle = '#9fc7ff'; g.fillText('ZŁOMOWNIA · LAB 3D · AV-2', 240, 314);
+    } else {
+      g.fillStyle = '#2a2c2e'; g.fillRect(0, 0, 480, 360);
+      var im = g.getImageData(0, 0, 480, 360), dd = im.data;
+      for (var p = 0; p < dd.length; p += 4) { var v = Math.random() * 230 | 0; dd[p] = v; dd[p + 1] = v; dd[p + 2] = v; dd[p + 3] = 255; }
+      g.putImageData(im, 0, 0);
+      g.fillStyle = 'rgba(0,0,0,0.25)'; for (var yb = 0; yb < 360; yb += 4) g.fillRect(0, yb, 480, 1);
+      g.fillStyle = 'rgba(0,0,0,0.65)'; g.fillRect(8, 8, 92, 22);
+      g.fillStyle = '#fff'; g.font = 'bold 14px Consolas, monospace'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('KANAŁ 00', 15, 20);
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = 4;
+    return tex;
+  }
+  function setupTV(model, meta, box) {
+    var screenMat = null, glowMats = [], glowMeshes = [], screenMeshes = [];
+    model.traverse(function (o) {
+      if (!o.isMesh || !o.material) return;
+      var mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach(function (m) {
+        if (!m) return;
+        if (/glass_screen|screen/i.test(m.name || '') && !screenMat) screenMat = m;
+        if (m.transparent && m.blending === THREE.AdditiveBlending) { glowMats.push(m); glowMeshes.push(o); }
+      });
+      if (screenMat && mats.indexOf(screenMat) >= 0) screenMeshes.push(o);
+    });
+    if (!screenMat) {
+      // próba: materiał z mapą emisyjną
+      model.traverse(function (o) { if (o.isMesh && o.material && o.material.emissiveMap && !screenMat) { screenMat = o.material; screenMeshes.push(o); } });
+    }
+    if (!screenMat) return null;
+    if (!tvPatterns) tvPatterns = [makeTvPattern(0), makeTvPattern(1), makeTvPattern(2)];
+    var darkC = document.createElement('canvas'); darkC.width = 16; darkC.height = 12;
+    var dg = darkC.getContext('2d'); dg.fillStyle = '#0b0d0f'; dg.fillRect(0, 0, 16, 12);
+    var darkTex = new THREE.CanvasTexture(darkC); darkTex.encoding = THREE.sRGBEncoding;
+    var origMap = screenMat.map || null;
+    var baseEmissive = (typeof screenMat.emissiveIntensity === 'number' && screenMat.emissiveIntensity > 0) ? screenMat.emissiveIntensity : 0.55;
+    if (!screenMat.emissiveMap && origMap) { screenMat.emissiveMap = origMap; screenMat.emissive = new THREE.Color(0xffffff); screenMat.needsUpdate = true; }
+    var tv = { on: true, channel: 0, bright: 100 };
+    function apply() {
+      var tex = tvPatterns[tv.channel];
+      if (tv.on) {
+        screenMat.map = tex; screenMat.emissiveMap = tex;
+        screenMat.color.set(0xffffff);
+        screenMat.emissiveIntensity = baseEmissive * (tv.bright / 100);
+        glowMeshes.forEach(function (o) { o.visible = true; });
+        glowMats.forEach(function (m) { m.opacity = Math.min(1, 0.42 * (tv.bright / 100)); });
+      } else {
+        screenMat.map = darkTex; if (screenMat.emissiveMap) screenMat.emissiveMap = darkTex;
+        screenMat.color.set(0x8a8f94);
+        screenMat.emissiveIntensity = 0;
+        glowMeshes.forEach(function (o) { o.visible = false; });
+      }
+      screenMat.needsUpdate = true;
+    }
+    apply();
+    return { api: tv, apply: apply, origMap: origMap };
+  }
+  function renderInteractions(meta, model, box) {
+    var el = $('#inter-body'); el.innerHTML = '';
+    S.tv = null;
+    if (meta.id === 'telewizor' && model) {
+      var r = setupTV(model, meta, box);
+      if (r) {
+        S.tv = r;
+        var d1 = document.createElement('div'); d1.className = 'row';
+        var bp = document.createElement('button'); bp.textContent = 'Zasilanie: WŁ'; bp.className = 'on pri';
+        bp.addEventListener('click', function () { r.api.on = !r.api.on; bp.textContent = 'Zasilanie: ' + (r.api.on ? 'WŁ' : 'WYŁ'); bp.className = r.api.on ? 'on pri' : 'off'; r.apply(); });
+        d1.appendChild(bp); el.appendChild(d1);
+        var d2 = document.createElement('div'); d2.className = 'row';
+        var l2 = document.createElement('span'); l2.className = 'lbl'; l2.textContent = 'Kanał / obraz'; d2.appendChild(l2);
+        ['1 — pasy testowe', '2 — plansza', '3 — śnieg'].forEach(function (nm, i) {
+          var b = document.createElement('button'); b.textContent = nm; if (i === 0) b.className = 'on';
+          b.addEventListener('click', function () { r.api.channel = i; r.apply(); d2.querySelectorAll('button').forEach(function (x) { x.className = ''; }); b.className = 'on'; });
+          d2.appendChild(b);
+        });
+        el.appendChild(d2);
+        var d3 = document.createElement('div'); d3.className = 'row';
+        var l3 = document.createElement('span'); l3.className = 'lbl'; l3.textContent = 'Jasność ekranu';
+        var rg = document.createElement('input'); rg.type = 'range'; rg.min = '10'; rg.max = '160'; rg.value = '100'; rg.step = '1';
+        var vv = document.createElement('span'); vv.className = 'val'; vv.textContent = '100%';
+        rg.addEventListener('input', function () { r.api.bright = +rg.value; vv.textContent = rg.value + '%'; r.apply(); });
+        d3.appendChild(rg); d3.appendChild(vv); el.appendChild(d3);
+        var n = document.createElement('div'); n.className = 'note'; n.innerHTML = 'Działa na materiale <b>' + ESC(r.origMap ? 'ekran (AV2_glass_screen)' : 'ekranu') + '</b> w pliku GLB: zmienia mapę emisyjną, poświatę i jasność. Obrazy kanałów rysowane lokalnie (bez internetu). <span class="demo">Tryb demonstracyjny w laboratorium — w grze ekran jest statycznym pasem testowym.</span>';
+        el.appendChild(n);
+      } else {
+        el.innerHTML = '<div class="note">Nie znaleziono materiału ekranu w modelu.</div>';
+      }
+      S.interactCleanup = function () { if (S.tv) S.tv.origMap = null; };
+      return;
+    }
+    // pozostałe modele: lista zaplanowanych funkcji (bez atrap)
+    var planned = meta.interakcje || [];
+    if (!planned.length) {
+      el.innerHTML = '<div class="note">Brak interakcji dla tego modelu (konstrukcja nie wymaga lub nie zdefiniowano).</div>';
+    } else {
+      el.innerHTML = '<div class="note">Zaplanowane funkcje (jeszcze nie zaimplementowane w laboratorium):</div>';
+      var w = document.createElement('div'); w.className = 'row';
+      planned.forEach(function (f) { var s = document.createElement('span'); s.className = 'badge b-wersja'; s.textContent = f; w.appendChild(s); });
+      el.appendChild(w);
+      el.appendChild(Object.assign(document.createElement('div'), { className: 'note demo', textContent: 'Do zbudowania w etapie tego modelu (wtedy pojawi się tu panel testowy).' }));
+    }
+  }
+
+  // ── info techniczne ──
+  function renderInfo(meta, live) {
+    var el = $('#info-body');
+    var st = meta.statystyki || {};
+    var lv = live || {};
+    var rows = [
+      ['ID', ESC(meta.id)],
+      ['Nazwa', ESC(meta.nazwa)],
+      ['Kategoria', ESC(meta.kategoria)],
+      ['Wersja', ESC(meta.wersja)],
+      ['Status', '<span class="badge b-' + ESC(meta.status) + '">' + ESC((S.manifest && S.manifest.statusy[meta.status]) || meta.status) + '</span>' + (meta.wPracach ? ' <span class="badge b-w-pracach">W PRACACH</span>' : '')],
+      ['Plik GLB', '<a href="' + ESC(meta.glb) + '" target="_blank">' + ESC(meta.glb) + '</a>'],
+      ['Poprzednia wersja', meta.zapasowy ? '<a href="' + ESC(meta.zapasowy) + '" target="_blank">' + ESC(meta.zapasowy) + '</a>' : '—'],
+      ['Rozmiar pliku', st.bajtow ? fmtMB(st.bajtow) : '—'],
+      ['Siatki', lv.meshes != null ? (lv.meshes + ' (w pliku: ' + st.siatek + ')') : (st.siatek != null ? st.siatek : '—')],
+      ['Trójkąty', (st.trojkatow != null ? st.trojkatow : '—')],
+      ['Materiały', lv.mats != null ? (lv.mats + ' (w pliku: ' + st.materialow + ')') : (st.materialow != null ? st.materialow : '—')],
+      ['Tekstury', (st.tekstur != null ? st.tekstur + (st.zewnetrzneTekstury ? ' (zewnętrzne: ' + st.zewnetrzneTekstury + '!)' : ' (wszystkie w GLB)') : '—')],
+      ['Wymiary (bbox)', lv.dims || '—'],
+      ['Środek obrotu', lv.pivot || '—'],
+      ['Skala podglądu', '×' + meta.skalaPodgladu],
+      ['Wnętrze', meta.wnetrze ? 'tak' : 'nie (brak zaprojektowanego wnętrza)'],
+      ['Animacje', (meta.animacje && meta.animacje.length) ? meta.animacje.join(', ') : '—'],
+      ['Interakcje', (meta.interakcje && meta.interakcje.length) ? meta.interakcje.join(', ') : '—']
+    ];
+    var html = '<dl class="kv">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
+    html += '<div class="note" style="margin-top:6px">' + ESC(meta.opis) + '</div>';
+    el.innerHTML = html;
+  }
+
+  // ── ładowanie modelu ──
+  var loader = new THREE.GLTFLoader();
+  function updateHash(id) {
+    var h = '#id=' + encodeURIComponent(id);
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+  function loadModel(meta) {
+    var token = ++S.token;
+    S.meta = meta;
+    updateHash(meta.id);
+    hideErr();
+    showLoading('Wczytywanie: ' + meta.nazwa + '…');
+    // podświetl kartę
+    document.querySelectorAll('.card').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-id') === meta.id); });
+    // nagłówek
+    $('#cur').innerHTML = '<span class="nm">' + ESC(meta.nazwa) + '</span><span class="badge b-wersja">' + ESC(meta.wersja) + '</span><span class="badge b-' + ESC(meta.status) + '">' + ESC(S.manifest.statusy[meta.status] || meta.status) + '</span>';
+    $('#h-glb').textContent = meta.glb; $('#h-glb').href = meta.glb;
+    renderInfo(meta);
+    disposeModel();
+    var url = meta.glb + '?v=' + encodeURIComponent(meta.wersja) + '-' + encodeURIComponent(S.manifest.aktualizacja);
+    loader.load(url, function (gltf) {
+      if (token !== S.token) { gltf.scene && gltf.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); return; }
+      var model = gltf.scene;
+      if (meta.skalaPodgladu && meta.skalaPodgladu !== 1) model.scale.setScalar(meta.skalaPodgladu);
+      model.updateMatrixWorld(true);
+      var box = new THREE.Box3().setFromObject(model);
+      var b = S.bbox;
+      box.getCenter(b.center); box.getSize(b.size); b.min.copy(box.min); b.max.copy(box.max);
+      b.minY = box.min.y;
+      b.R = Math.max(0.02, 0.5 * Math.max(b.size.x, b.size.y, b.size.z));
+      var meshes = 0, tris = 0, mats = new Set(), partsMap = new Map();
+      model.traverse(function (o) {
+        if (!o.isMesh) return;
+        meshes++;
+        var g = o.geometry; tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+        o.castShadow = true; o.receiveShadow = true;
+        S.origMats.set(o, o.material);
+        var ms = Array.isArray(o.material) ? o.material : [o.material];
+        ms.forEach(function (m) {
+          if (!m) return;
+          mats.add(m);
+          if (m.transparent && m.blending === THREE.AdditiveBlending) { o.castShadow = false; o.renderOrder = 6; }
+          var key = m.name || ('materiał #' + (m.color ? m.color.getHexString() : '?'));
+          if (!partsMap.has(key)) partsMap.set(key, { name: key, color: '#' + (m.color ? m.color.getHexString() : '888888'), meshes: [] });
+          partsMap.get(key).meshes.push(o);
+          if (!m.name) m.name = key;
+        });
+      });
+      S.parts = Array.from(partsMap.values()).sort(function (a, c) { return c.meshes.length - a.meshes.length; });
+      S.model = model;
+      scene.add(model);
+      floor.geometry.dispose(); floor.geometry = new THREE.CircleGeometry(Math.max(0.15, b.R * 4.2), 72);
+      floor.position.set(b.center.x, b.minY - Math.max(0.001, b.R * 0.002), b.center.z);
+      pivotMark.position.copy(b.center); pivotMark.scale.setScalar(Math.max(0.004, b.R * 0.02));
+      var axL = Math.max(0.01, b.R * 0.5);
+      pivotMark.userData.line0.geometry.setFromPoints([new THREE.Vector3(-axL, 0, 0), new THREE.Vector3(axL, 0, 0)]);
+      pivotMark.userData.line1.geometry.setFromPoints([new THREE.Vector3(0, -axL, 0), new THREE.Vector3(0, axL, 0)]);
+      pivotMark.userData.line2.geometry.setFromPoints([new THREE.Vector3(0, 0, -axL), new THREE.Vector3(0, 0, axL)]);
+      camera.near = Math.max(0.004, b.R * 0.01); camera.far = Math.max(60, b.R * 90); camera.updateProjectionMatrix();
+      fitCamera(true);
+      buildParts();
+      renderInteractions(meta, model, box);
+      renderInfo(meta, {
+        meshes: meshes, tris: Math.round(tris), mats: mats.size,
+        dims: fmtM(b.size.x) + ' × ' + fmtM(b.size.y) + ' × ' + fmtM(b.size.z),
+        pivot: '(' + b.center.x.toFixed(3) + ', ' + b.center.y.toFixed(3) + ', ' + b.center.z.toFixed(3) + ') m'
+      });
+      applyModes();
+      hideLoading();
+    }, undefined, function (e) {
+      if (token !== S.token) return;
+      hideLoading();
+      showErr('Nie udało się wczytać modelu: ' + meta.glb + ' (' + (e && e.message ? e.message : 'błąd') + '). Otwórz stronę przez http(s), nie z pliku lokalnego.');
+    });
+  }
+
+  // ── biblioteka ──
+  var STATUS_ORDER = { 'zatwierdzony': 0, 'drobne-poprawki': 1, 'do-przebudowy': 2, 'w-pracach': 3, 'oczekuje': 4, 'stara-wersja': 5 };
+  function renderList() {
+    if (!S.manifest) return;
+    var q = $('#q').value.trim().toLowerCase();
+    var cat = $('#f-cat').value, st = $('#f-status').value, sort = $('#f-sort').value;
+    var arr = S.manifest.modele.filter(function (m) {
+      if (cat && m.kategoria !== cat) return false;
+      if (st && m.status !== st) return false;
+      if (q) {
+        var hay = (m.nazwa + ' ' + m.opis + ' ' + m.id + ' ' + m.kategoria + ' ' + (m.interakcje || []).join(' ')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    arr.sort(function (a, b) {
+      if (sort === 'nazwa') return a.nazwa.localeCompare(b.nazwa, 'pl');
+      if (sort === 'status') return (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) || a.nazwa.localeCompare(b.nazwa, 'pl');
+      if (sort === 'rozmiar') return b.statystyki.bajtow - a.statystyki.bajtow;
+      if (sort === 'trojkaty') return b.statystyki.trojkatow - a.statystyki.trojkatow;
+      return a.kategoria.localeCompare(b.kategoria, 'pl') || a.nazwa.localeCompare(b.nazwa, 'pl');
+    });
+    var list = $('#list'); list.innerHTML = '';
+    arr.forEach(function (m) {
+      var el = document.createElement('div'); el.className = 'card'; el.setAttribute('data-id', m.id);
+      el.innerHTML = '<img loading="lazy" src="' + ESC(m.mini) + '?v=' + encodeURIComponent(S.manifest.aktualizacja) + '" alt=""><div class="t"><b>' + ESC(m.nazwa) + '</b><span>' + ESC(m.kategoria) + ' • ' + ESC(m.wersja) + ' • ' + (m.statystyki ? (m.statystyki.trojkatow / 1000).toFixed(1) + ' tys. trójkątów' : '') + '</span><span class="badge b-' + ESC(m.status) + '">' + ESC(S.manifest.statusy[m.status] || m.status) + '</span></div>';
+      el.addEventListener('click', function () { loadModel(m); });
+      list.appendChild(el);
+    });
+    $('#count').textContent = 'Modeli: ' + arr.length + ' z ' + S.manifest.modele.length + ' • wersja biblioteki: ' + S.manifest.aktualizacja;
+    if (S.meta) document.querySelectorAll('.card').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-id') === S.meta.id); });
+  }
+
+  // ── zdarzenia UI ──
+  function bindUI() {
+    $('#btn-lib').addEventListener('click', function () { $('#library').classList.toggle('hidden'); });
+    $('#btn-panels').addEventListener('click', function () {
+      var p = $('#panels'); p.classList.toggle('hidden');
+      $('#btn-panels').textContent = p.classList.contains('hidden') ? 'Panele ◂' : 'Panele ▸';
+    });
+    document.querySelectorAll('.sec > h3').forEach(function (h) { h.addEventListener('click', function () { h.parentNode.classList.toggle('closed'); }); });
+    document.querySelectorAll('button[data-view]').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
+    $('#c-reset').addEventListener('click', function () { S.modes.auto = false; applyModes(); fitCamera(); });
+    $('#c-auto').addEventListener('click', function () { S.modes.auto = !S.modes.auto; applyModes(); });
+    $('#c-pivot').addEventListener('click', function () { pivotMark.visible = !pivotMark.visible; this.textContent = 'Pivot: ' + (pivotMark.visible ? 'WŁ' : 'WYŁ'); this.classList.toggle('on', pivotMark.visible); });
+    $('#m-wire').addEventListener('click', function () { S.modes.wire = !S.modes.wire; applyModes(); });
+    $('#m-norm').addEventListener('click', function () { S.modes.normals = !S.modes.normals; applyModes(); });
+    $('#m-floor').addEventListener('change', function () { S.light.floor = this.checked; applyModes(); });
+    $('#m-sh').addEventListener('change', function () { S.light.cast = this.checked; applyModes(); });
+    $('#m-showall').addEventListener('click', function () { S.parts.forEach(function (p) { p.meshes.forEach(function (m) { m.visible = true; }); if (p.cb) p.cb.checked = true; }); });
+    // światło
+    $('#l-preset').addEventListener('change', function () { var p = PRESETS[this.value]; if (!p) return; Object.keys(p).forEach(function (k) { S.light[k] = p[k]; }); updateLight(); });
+    [['l-x', 'x'], ['l-y', 'y'], ['l-z', 'z'], ['l-d', 'dist'], ['l-i', 'I'], ['l-amb', 'ambient'], ['l-filli', 'fillI']].forEach(function (p) {
+      $( '#' + p[0]).addEventListener('input', function () { S.light[p[1]] = parseFloat(this.value); updateLight(); });
+    });
+    $('#l-c').addEventListener('input', function () { S.light.color = this.value; updateLight(); });
+    $('#l-type').addEventListener('change', function () { S.light.type = this.value; updateLight(); });
+    $('#l-fill').addEventListener('change', function () { S.light.fill = this.checked; updateLight(); });
+    $('#l-sh').addEventListener('change', function () { S.light.shadows = this.checked; updateLight(); });
+    $('#l-giz').addEventListener('change', function () { S.light.gizmo = this.checked; updateLight(); });
+    // biblioteka
+    $('#q').addEventListener('input', renderList);
+    ['f-cat', 'f-status', 'f-sort'].forEach(function (id) { $('#' + id).addEventListener('change', renderList); });
+    window.addEventListener('resize', function () {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+    window.addEventListener('hashchange', function () {
+      var id = idFromHash();
+      if (id && S.manifest && (!S.meta || S.meta.id !== id)) {
+        var m = S.manifest.modele.filter(function (x) { return x.id === id; })[0];
+        if (m) loadModel(m);
+      }
+    });
+  }
+  function idFromHash() {
+    var m = /[#&]id=([^&]+)/.exec(location.hash);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
+  // ── pętla ──
+  (function loop() {
+    requestAnimationFrame(loop);
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+
+  // ── start ──
+  function boot(man) {
+    S.manifest = man;
+    var cat = $('#f-cat'), st = $('#f-status');
+    cat.innerHTML = '<option value="">Wszystkie kategorie</option>' + man.kategorie.map(function (c) { return '<option value="' + ESC(c) + '">' + ESC(c) + '</option>'; }).join('');
+    st.innerHTML = '<option value="">Wszystkie statusy</option>' + Object.keys(man.statusy).map(function (k) { return '<option value="' + ESC(k) + '">' + ESC(man.statusy[k]) + '</option>'; }).join('');
+    bindUI();
+    updateLight();
+    renderList();
+    var id = idFromHash() || (man.modele.filter(function (m) { return m.id === 'telewizor'; })[0] || man.modele[0]).id;
+    var m = man.modele.filter(function (x) { return x.id === id; })[0] || man.modele[0];
+    loadModel(m);
+  }
+  fetch('models/biblioteka.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(boot)
+    .catch(function (e) { showErr('Nie udało się wczytać manifestu models/biblioteka.json: ' + e.message); });
+
+  // API do testów automatycznych
+  window.__lab = {
+    get state() { return S; },
+    get model() { return S.model; },
+    load: function (id) { var m = S.manifest.modele.filter(function (x) { return x.id === id; })[0]; if (m) loadModel(m); return !!m; },
+    setView: setView, updateLight: updateLight, applyModes: applyModes
+  };
+})();
+</script>
+</body>
+</html>
