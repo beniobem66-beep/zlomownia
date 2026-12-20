@@ -1,0 +1,34 @@
+# Tekstury w `lib/tex/` — źródła i licencje
+
+Wszystkie pliki `.jpg` w tym katalogu pochodzą z biblioteki **Poly Haven** (https://polyhaven.com)
+i są udostępnione na licencji **CC0 1.0 Universal (domena publiczna / „no rights reserved”)**.
+
+Potwierdzenie licencji: https://polyhaven.com/license
+> „Our assets are all licensed as CC0, which is effectively Public Domain (…) You can use our assets for any purpose, including commercial work.”
+
+CC0 nie wymaga podawania autora, ale źródła są tu spisane dla porządku.
+Pobrano 20.12.2026 — pliki Diffuse, 1K, JPG. Pliki nie były modyfikowane na dysku;
+przyciemnienie, zabarwienie, obrót i drobne detale (rdza, rysy, okopcenie) są nakładane
+dopiero w kodzie (`photoTex(...)` w `katalog.html`, funkcje `*Tex`).
+W razie błędu wczytywania zdjęcia `photoTex` rysuje zapas: kolor + ziarno + smugi
+(`fallbackSurface`), a nie płaskie szare tło.
+
+| Plik | Zasób Poly Haven | Autorzy | Strona źródła | Licencja | Gdzie użyty |
+|---|---|---|---|---|---|
+| `tank-camo.jpg` | Green Metal Rust (`green_metal_rust`) | Rob Tuytel | https://polyhaven.com/a/green_metal_rust | CC0 | kamuflaż czołgu (`camoSTex`, `camoTex`) |
+| `barrel-steel.jpg` | Rusty Metal 02 (`rusty_metal_02`) | Rob Tuytel | https://polyhaven.com/a/rusty_metal_02 | CC0 | płonąca beczka (`fireBarrelTex`) |
+| `desk-wood.jpg` | Wood Table 001 (`wood_table_001`) | Dimitrios Savva, Rico Cilliers | https://polyhaven.com/a/wood_table_001 | CC0 | blat stanowiska (`deskTopSTex`) |
+| `painted-metal.jpg` | Painted Metal Shutter (`painted_metal_shutter`) | Dario Barresi, Rico Cilliers, Charlotte Baglioni | https://polyhaven.com/a/painted_metal_shutter | CC0 | żółto-czarne pasy (`hazardTex`) |
+| `metal-plate.jpg` | Metal Plate 02 (`metal_plate_02`) | Rob Tuytel | https://polyhaven.com/a/metal_plate_02 | CC0 | stal (`steelTex`), kratka głośnika (`grilleTex`), panele stanowiska |
+| `rust-metal.jpg` | Rusty Metal 04 (`rusty_metal_04`) | Amal Kumar | https://polyhaven.com/a/rusty_metal_04 | CC0 | rdza (`rustTex` — kontenery, transformator, terminal), `carRustTex`, bloki złomu (`baleTex`) |
+| `plastic-worn.jpg` | Weathered PVC Tank (`weathered_pvc_tank`) | Amal Kumar | https://polyhaven.com/a/weathered_pvc_tank | CC0 | lakier auta (`carPaintSTex`, rozmyty), żółty lakier maszyn (`machineYellowTex`), skrzynka z narzędziami (`M7.toolRed`), obudowy plastikowe komputerów, pralek, lodówek itd. (`plasticTex`) |
+| `wood-planks.jpg` | Brown Planks 09 (`brown_planks_09`) | Rob Tuytel | https://polyhaven.com/a/brown_planks_09 | CC0 | drewno (`woodTex`, `plankTex`) |
+| `fabric-canvas.jpg` | Hessian 230 (`hessian_230`) | colormass, Rico Cilliers | https://polyhaven.com/a/hessian_230 | CC0 | szmata pod hubem (`M7.fabric`) |
+| `rubber.jpg` | Rubberized Track (`rubberized_track`) | Charlotte Baglioni | https://polyhaven.com/a/rubberized_track | CC0 | opony (`tireTex`) |
+
+## Tekstury rysowane w kodzie (bez plików)
+
+Zostają tylko tekstury, które nie są powierzchniami fotograficznymi:
+ekrany systemów (ZŁOM OS, prasa, terminal, ZŁOM-DOS), tablice rejestracyjne, znak waluty Ƶ,
+numer taktyczny czołgu, tabliczki, etykiety, klawiatura, cyfry pralki, bęben pralki
+(szyba), ogień i iskry, ziarna/znaki. Nie zależą od plików zewnętrznych.

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Asteroid Miner — Kosmiczny Clicker</title>
+<style>
+  :root {
+    --bg: #0b0d1a;
+    --panel: #161a30;
+    --panel2: #1d2240;
+    --line: rgba(255,255,255,.08);
+    --txt: #eef1ff;
+    --dim: rgba(238,241,255,.55);
+    --gold: #ffd93d;
+    --cyan: #4ecdc4;
+    --violet: #a78bfa;
+    --green: #6ee787;
+    --red: #ff6b6b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; overflow:hidden; overscroll-behavior:none; }
+  body {
+    background: var(--bg);
+    color: var(--txt);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  #stars { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .star { position:absolute; background:#fff; border-radius:50%; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100%{opacity:.15} 50%{opacity:.9} }
+
+  #app {
+    position:relative; z-index:1;
+    width:100%; max-width:480px; height:100%; margin:0 auto;
+    display:flex; flex-direction:column;
+    padding: max(8px, env(safe-area-inset-top)) 12px max(6px, env(safe-area-inset-bottom));
+    gap:6px;
+  }
+
+  /* ── Nagłówek: zasoby ─────────────────── */
+  #resPanel {
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid var(--line); border-radius:16px;
+    padding:8px 14px; text-align:center;
+  }
+  #crystals { font-size:30px; font-weight:800; color:var(--cyan); line-height:1.1;
+    text-shadow:0 0 18px rgba(78,205,196,.35); }
+  #crystals small { font-size:14px; font-weight:600; color:var(--dim); }
+  #cpsLine { font-size:12px; color:var(--dim); margin-top:2px; }
+  #cpsLine b { color:var(--gold); }
+
+  /* ── Strefa asteroidy ─────────────────── */
+  #mineZone {
+    flex:1; min-height:0; position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px;
+  }
+  #asteroidWrap { position:relative; width:200px; height:200px; display:flex; align-items:center; justify-content:center; }
+  #asteroid {
+    font-size:150px; line-height:1; cursor:pointer;
+    filter: drop-shadow(0 12px 30px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(167,139,250,.15));
+    animation: floaty 4s ease-in-out infinite;
+    transition: transform .08s;
+  }
+  #asteroid:active { transform: scale(.93) rotate(-2deg); }
+  #asteroid.crit { animation: critShake .3s; }
+  @keyframes floaty { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
+  @keyframes critShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px) scale(1.05)} 75%{transform:translateX(6px) scale(1.05)} }
+  #asteroidGlow {
+    position:absolute; inset:-30px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(167,139,250,.18), transparent 65%);
+  }
+  .floatNum {
+    position:absolute; pointer-events:none; font-weight:800; z-index:5;
+    color:var(--gold); text-shadow:0 2px 8px rgba(0,0,0,.7);
+    animation: riseFade .9s ease-out forwards; white-space:nowrap;
+  }
+  .floatNum.crit { color:var(--red); font-size:22px; }
+  @keyframes riseFade {
+    0% { transform:translate(-50%,0) scale(.7); opacity:0; }
+    15% { transform:translate(-50%,-14px) scale(1.15); opacity:1; }
+    100% { transform:translate(-50%,-70px) scale(1); opacity:0; }
+  }
+  .spark {
+    position:absolute; width:7px; height:7px; border-radius:2px; pointer-events:none; z-index:4;
+    animation: sparkFly .55s ease-out forwards;
+  }
+  @keyframes sparkFly { to { transform:translate(var(--dx),var(--dy)) rotate(var(--rot)); opacity:0; } }
+
+  /* ── Combo ────────────────────────────── */
+  #comboWrap { width:min(78%, 300px); opacity:.35; transition:opacity .2s; }
+  #comboWrap.on { opacity:1; }
+  #comboLabel { font-size:11px; text-align:center; color:var(--dim); letter-spacing:.06em; margin-bottom:3px; text-transform:uppercase; }
+  #comboLabel b { color:var(--gold); }
+  #comboBar { height:8px; background:rgba(255,255,255,.09); border-radius:99px; overflow:hidden; }
+  #comboFill { height:100%; width:0%; background:linear-gradient(90deg, var(--gold), #ff9f43); border-radius:99px; transition:width .12s linear; }
+
+  /* ── Zakładki ─────────────────────────── */
+  #tabs { display:flex; gap:6px; }
+  .tab {
+    flex:1; padding:9px 4px; text-align:center; font-size:13px; font-weight:700;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    cursor:pointer; color:var(--dim); transition:all .15s;
+  }
+  .tab.active { background:var(--panel2); color:var(--txt); border-color:rgba(255,255,255,.2); box-shadow:0 0 14px rgba(167,139,250,.12); }
+  .tab .badge { display:inline-block; min-width:16px; padding:0 4px; margin-left:3px; border-radius:99px;
+    background:var(--red); color:#fff; font-size:10px; font-weight:800; vertical-align:2px; }
+
+  /* ── Lista zakupów ────────────────────── */
+  #panelWrap { height:42%; min-height:180px; display:flex; flex-direction:column; }
+  #buyBar { display:flex; gap:6px; padding:4px 0; }
+  .buyAmt { flex:1; padding:6px; text-align:center; font-size:12px; font-weight:700;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; color:var(--dim); cursor:pointer; }
+  .buyAmt.active { color:var(--cyan); border-color:var(--cyan); }
+  #panelList { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-bottom:4px; }
+  #panelList::-webkit-scrollbar { width:4px; }
+  #panelList::-webkit-scrollbar-thumb { background:rgba(255,255,255,.15); border-radius:99px; }
+
+  .row {
+    display:flex; align-items:center; gap:10px;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; cursor:pointer; transition:all .12s; position:relative; overflow:hidden;
+  }
+  .row:active { transform:scale(.98); }
+  .row .icon { font-size:26px; width:34px; text-align:center; flex-shrink:0; }
+  .row .info { flex:1; min-width:0; }
+  .row .name { font-size:14px; font-weight:700; }
+  .row .sub { font-size:11px; color:var(--dim); margin-top:1px; }
+  .row .cost { font-size:13px; font-weight:800; color:var(--gold); white-space:nowrap; }
+  .row .owned { font-size:16px; font-weight:800; color:var(--dim); margin-left:8px; }
+  .row.affordable { border-color:rgba(110,231,135,.4); box-shadow:0 0 12px rgba(110,231,135,.07); }
+  .row.affordable .cost { color:var(--green); }
+  .row.locked { opacity:.45; }
+  .row.ownedMax { border-color:rgba(167,139,250,.4); }
+  .row.flash { animation: boughtFlash .4s; }
+  @keyframes boughtFlash { 0%{background:rgba(110,231,135,.25)} 100%{background:var(--panel)} }
+
+  /* ── Prestiż ──────────────────────────── */
+  #prestigeBox { padding:14px; text-align:center; }
+  #prestigeBox .big { font-size:34px; font-weight:800; color:var(--violet); text-shadow:0 0 16px rgba(167,139,250,.4); }
+  #prestigeBox .desc { font-size:12px; color:var(--dim); margin:6px 0 12px; line-height:1.5; }
+  #prestigeBtn {
+    width:100%; padding:13px; border:none; border-radius:14px; cursor:pointer;
+    background:linear-gradient(180deg, var(--violet), #7c5ce0); color:#fff;
+    font-size:15px; font-weight:800; box-shadow:0 4px 0 #4d3494;
+    transition:transform .1s;
+  }
+  #prestigeBtn:active { transform:translateY(2px); }
+  #prestigeBtn:disabled { filter:grayscale(.8); opacity:.5; box-shadow:none; cursor:default; }
+  #prestigeBtn.confirm { background:linear-gradient(180deg, var(--red), #d64545); box-shadow:0 4px 0 #8f2b2b; }
+
+  /* ── Modal (offline) ──────────────────── */
+  #modal { position:fixed; inset:0; background:rgba(5,6,15,.85); backdrop-filter:blur(6px);
+    display:none; align-items:center; justify-content:center; z-index:60; padding:20px; }
+  #modal.show { display:flex; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:26px;
+    text-align:center; max-width:320px; width:100%; animation:cardIn .35s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes cardIn { from { transform:scale(.85); opacity:0; } }
+  .card h2 { font-size:20px; margin-bottom:6px; }
+  .card .offlineGain { font-size:32px; font-weight:800; color:var(--cyan); margin:10px 0; }
+  .card p { font-size:12px; color:var(--dim); line-height:1.5; }
+  .card button { margin-top:16px; width:100%; padding:12px; border:none; border-radius:12px;
+    background:linear-gradient(180deg, var(--cyan), #2fb3aa); color:#04211f; font-weight:800; font-size:15px; cursor:pointer; }
+
+  .footerTip { font-size:10px; color:rgba(238,241,255,.3); text-align:center; letter-spacing:.03em; }
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="app">
+  <div id="resPanel">
+    <div id="crystals">0 <small>💎 kryształów</small></div>
+    <div id="cpsLine"><b>0</b>/s · klik: <b>1</b></div>
+  </div>
+
+  <div id="mineZone">
+    <div id="asteroidWrap">
+      <div id="asteroidGlow"></div>
+      <div id="asteroid">🪨</div>
+    </div>
+    <div id="comboWrap">
+      <div id="comboLabel">Combo <b>×1.0</b></div>
+      <div id="comboBar"><div id="comboFill"></div></div>
+    </div>
+  </div>
+
+  <div id="tabs">
+    <div class="tab active" data-tab="gens">🏭 Kopalnie</div>
+    <div class="tab" data-tab="ups">⚡ Ulepszenia<span class="badge" id="upBadge" style="display:none">0</span></div>
+    <div class="tab" data-tab="prestige">🌌 Prestiż</div>
+  </div>
+
+  <div id="panelWrap">
+    <div id="buyBar" style="display:flex">
+      <div class="buyAmt active" data-amt="1">×1</div>
+      <div class="buyAmt" data-amt="10">×10</div>
+      <div class="buyAmt" data-amt="max">MAX</div>
+    </div>
+    <div id="panelList"></div>
+  </div>
+
+  <div class="footerTip">Klikaj asteroidę · kupuj kopalnie · zbieraj rdzenie kwantowe</div>
+</div>
+
+<div id="modal">
+  <div class="card">
+    <h2>🛰️ Witaj z powrotem!</h2>
+    <p>Twoje kopalnie pracowały, gdy Cię nie było:</p>
+    <div class="offlineGain" id="offlineGain">+0 💎</div>
+    <p id="offlineTime"></p>
+    <button id="modalBtn">Weź kryształy</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ═══════════════ DANE ═══════════════ */
+const GENS = [
+  { icon:'🤖', name:'Robot kopiący',      base:15,     cps:0.1 },
+  { icon:'🔩', name:'Wiertło automatyczne', base:100,    cps:1 },
+  { icon:'🛰️', name:'Dron górniczy',      base:1100,   cps:8 },
+  { icon:'🏭', name:'Fabryka plazmowa',    base:12000,  cps:47 },
+  { icon:'🧲', name:'Kopalnia magnetyczna',base:130000, cps:260 },
+  { icon:'🚀', name:'Statek frachtowy',    base:1.4e6,  cps:1400 },
+  { icon:'🌌', name:'Stacja orbitalna',    base:2e7,    cps:7800 },
+  { icon:'🕳️', name:'Portal wymiarowy',   base:3.3e8,  cps:44000 },
+  { icon:'⏳', name:'Sfond czasowy',      base:5.1e9,  cps:260000 },
+  { icon:'🌠', name:'Rdzeń galaktyki',    base:7.5e10, cps:1.6e6 },
+];
+
+// Ulepszenia: klikowe + generowane ×2 dla każdej kopalni
+const UPGRADES = [
+  { id:'pick1', icon:'⛏️', name:'Stalowy kilof',      desc:'+1 do kliknięcia',           cost:100,   type:'click', add:1 },
+  { id:'pick2', icon:'⛏️', name:'Tytanowy kilof',     desc:'+3 do kliknięcia',           cost:1500,  type:'click', add:3 },
+  { id:'pick3', icon:'⚡', name:'Wzbudnik plazmowy',  desc:'+15 do kliknięcia',          cost:20000, type:'click', add:15 },
+  { id:'arm',   icon:'🦾', name:'Cybernetyczne ramię',desc:'klik dostaje +1% Twojego CPS',cost:50000, type:'clickCps', pct:0.01 },
+  { id:'crit1', icon:'🎯', name:'Moduł celowania',    desc:'+5% szansy na trafienie krytyczne', cost:30000, type:'crit', add:0.05 },
+  { id:'crit2', icon:'💥', name:'Głowice wybuchowe',  desc:'krytyk x15 zamiast x10',     cost:250000,type:'critMult', mult:15 },
+  { id:'combo1',icon:'⏱️', name:'Szybki refleks',     desc:'combo wygasa wolniej (+0.5s)',cost:150000,type:'comboWin', add:0.5 },
+  { id:'combo2',icon:'🥁', name:'Rytm maszyny',       desc:'limit combo +20 (do x3)',    cost:1.5e6, type:'comboCap', add:20 },
+  { id:'combo3',icon:'🎼', name:'Symbioza neuronowa', desc:'limit combo +20 (do x4)',    cost:5e7,   type:'comboCap', add:20 },
+];
+GENS.forEach((g, gi) => {
+  [[10, 12], [25, 150], [50, 1500]].forEach(([req, mult], ui) => {
+    UPGRADES.push({
+      id:`g${gi}_u${ui}`, icon:g.icon, name:`${g.name} ×2`,
+      desc:`podwaja produkcję: ${g.name}`, cost:g.base*mult, type:'genMult', gen:gi, mult:2, req
+    });
+  });
+});
+
+/* ═══════════════ STAN ═══════════════ */
+const SAVE_KEY = 'asteroid_miner_v1';
+let S = null;
+function freshState() {
+  return {
+    crystals: 0, totalEarned: 0, clicks: 0,
+    owned: Array(GENS.length).fill(0),
+    ups: {},                       // id -> true
+    cores: 0, runs: 0,
+    t: Date.now(),
+  };
+}
+S = freshState();
+
+let comboCount = 0, comboUntil = 0;
+const COMBO_WINDOW = () => 1.5 + (S.ups.combo1 ? 0.5 : 0);
+const COMBO_CAP    = () => 20 + (S.ups.combo2 ? 20 : 0) + (S.ups.combo3 ? 20 : 0);
+let buyAmt = '1';
+let activeTab = 'gens';
+let prestigeArmed = false;
+let dirtyList = true;
+
+/* ═══════════════ OBLICZENIA ═══════════════ */
+function genMult(gi) {
+  let m = 1;
+  for (let u = 0; u < 3; u++) if (S.ups[`g${gi}_u${u}`]) m *= 2;
+  return m;
+}
+function globalMult() { return 1 + S.cores * 0.02; }
+function cps() {
+  let sum = 0;
+  GENS.forEach((g, i) => sum += S.owned[i] * g.cps * genMult(i));
+  return sum * globalMult();
+}
+function clickPower() {
+  let p = 1 + (S.ups.pick1 ? 1 : 0) + (S.ups.pick2 ? 3 : 0) + (S.ups.pick3 ? 15 : 0);
+  if (S.ups.arm) p += cps() * 0.01;
+  return p * globalMult() * comboMult();
+}
+function critChance() { return 0.05 + (S.ups.crit1 ? 0.05 : 0); }
+function critMultVal() { return S.ups.crit2 ? 15 : 10; }
+function comboMult() { return 1 + Math.min(comboCount, COMBO_CAP()) * 0.05; }
+
+function genCost(gi, n = 1) {
+  const g = GENS[gi];
+  const o = S.owned[gi];
+  return g.base * Math.pow(1.15, o) * (Math.pow(1.15, n) - 1) / 0.15;
+}
+function maxAffordable(gi) {
+  const g = GENS[gi], o = S.owned[gi];
+  const n = Math.floor(Math.log(S.crystals * 0.15 / (g.base * Math.pow(1.15, o)) + 1) / Math.log(1.15));
+  return Math.max(0, Math.min(n, 1000));
+}
+function coresPending() {
+  return Math.max(0, Math.floor(Math.sqrt(S.totalEarned / 1e6)) - S.cores);
+}
+
+/* ═══════════════ FORMAT ═══════════════ */
+function fmt(n) {
+  if (!isFinite(n)) return '∞';
+  if (n < 0) return '-' + fmt(-n);
+  if (n < 1000) return n < 10 && n % 1 !== 0 ? n.toFixed(1) : String(Math.floor(n));
+  const U = ['K','M','B','T','Qa','Qi','Sx','Sp','Oc'];
+  let u = -1;
+  while (n >= 1000 && u < U.length - 1) { n /= 1000; u++; }
+  return n.toFixed(n < 10 ? 2 : n < 100 ? 1 : 0) + U[u];
+}
+function fmtTime(s) {
+  s = Math.floor(s);
+  if (s < 60) return s + ' sek.';
+  if (s < 3600) return Math.floor(s/60) + ' min';
+  return (s/3600).toFixed(1) + ' godz.';
+}
+
+/* ═══════════════ DŹWIĘK ═══════════════ */
+let AC = null;
+function beep(freq, dur=.08, type='triangle', vol=.12, when=0) {
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime + when;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(t); o.stop(t + dur);
+  } catch (e) {}
+}
+const sfx = {
+  click(c) { beep(280 + Math.min(c, 30) * 22, .07, 'triangle', .1); },
+  crit()   { beep(880, .1, 'square', .09); beep(1320, .18, 'square', .09, .07); },
+  buy()    { beep(520, .07, 'sine', .12); beep(780, .1, 'sine', .12, .06); },
+  deny()   { beep(130, .1, 'sawtooth', .06); },
+  prestige(){ [440, 554, 659, 880].forEach((f, i) => beep(f, .18, 'sine', .12, i * .1)); },
+};
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = id => document.getElementById(id);
+const crystalsEl = $('crystals'), cpsLineEl = $('cpsLine');
+const asteroidEl = $('asteroid'), asteroidWrap = $('asteroidWrap');
+const comboWrap = $('comboWrap'), comboFill = $('comboFill'), comboLabel = $('comboLabel');
+const panelList = $('panelList'), buyBar = $('buyBar'), upBadge = $('upBadge');
+
+// gwiazdy w tle
+(() => {
+  const box = $('stars');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2 + 1;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+    box.appendChild(s);
+  }
+})();
+
+/* ═══════════════ KLIKANIE ═══════════════ */
+asteroidEl.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const now = performance.now();
+  comboCount = (now < comboUntil) ? comboCount + 1 : 1;
+  comboUntil = now + COMBO_WINDOW() * 1000;
+  comboWrap.classList.add('on');
+
+  const crit = Math.random() < critChance();
+  const mult = crit ? critMultVal() : 1;
+  const gain = clickPower() * mult;
+  S.crystals += gain; S.totalEarned += gain; S.clicks++;
+  dirtyList = true;
+
+  crit ? sfx.crit() : sfx.click(comboCount);
+  floatNum(`+${fmt(gain)}`, e.clientX, e.clientY, crit);
+  spawnSparks(crit);
+  if (crit) { asteroidEl.classList.remove('crit'); void asteroidEl.offsetWidth; asteroidEl.classList.add('crit'); }
+  updateHUD();
+});
+
+function floatNum(text, x, y, crit) {
+  const d = document.createElement('div');
+  d.className = 'floatNum' + (crit ? ' crit' : '');
+  d.textContent = crit ? '💥 ' + text : text;
+  d.style.left = (x - asteroidWrap.getBoundingClientRect().left) + 'px';
+  d.style.top = (y - asteroidWrap.getBoundingClientRect().top - 10) + 'px';
+  d.style.fontSize = crit ? '22px' : '16px';
+  asteroidWrap.appendChild(d);
+  setTimeout(() => d.remove(), 950);
+}
+function spawnSparks(crit) {
+  const n = crit ? 10 : 4;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = '50%'; s.style.top = '50%';
+    s.style.background = crit ? '#ff6b6b' : '#ffd93d';
+    s.style.setProperty('--dx', (Math.random()*160-80) + 'px');
+    s.style.setProperty('--dy', (Math.random()*160-80) + 'px');
+    s.style.setProperty('--rot', (Math.random()*360) + 'deg');
+    asteroidWrap.appendChild(s);
+    setTimeout(() => s.remove(), 600);
+  }
+}
+
+/* ═══════════════ PANEL: LISTY ═══════════════ */
+function buildGens() {
+  panelList.innerHTML = '';
+  GENS.forEach((g, i) => {
+    const row = document.createElement('div');
+    row.className = 'row'; row.dataset.gi = i;
+    row.innerHTML = `<div class="icon">${g.icon}</div>
+      <div class="info"><div class="name">${g.name}</div><div class="sub"></div></div>
+      <div style="text-align:right"><div class="cost"></div></div>
+      <div class="owned"></div>`;
+    row.addEventListener('pointerdown', ev => { ev.preventDefault(); buyGen(i, row); });
+    panelList.appendChild(row);
+  });
+}
+function buildUps() {
+  panelList.innerHTML = '';
+  const vis = UPGRADES.filter(u => {
+    if (S.ups[u.id]) return false;
+    if (u.type === 'genMult') return S.owned[u.gen] >= u.req;
+    return S.totalEarned >= u.cost / 4;
+  });
+  if (!vis.length) {
+    panelList.innerHTML = '<div style="text-align:center;color:var(--dim);font-size:13px;padding:30px 10px">Brak dostępnych ulepszeń — kupuj kopalnie, by odblokować więcej! ⚡</div>';
+    return;
+  }
+  vis.sort((a, b) => a.cost - b.cost).forEach(u => {
+    const row = document.createElement('div');
+    row.className = 'row'; row.dataset.uid = u.id;
+    row.innerHTML = `<div class="icon">${u.icon}</div>
+      <div class="info"><div class="name">${u.name}</div><div class="sub">${u.desc}</div></div>
+      <div class="cost">${fmt(u.cost)} 💎</div>`;
+    row.addEventListener('pointerdown', ev => { ev.preventDefault(); buyUp(u.id, row); });
+    panelList.appendChild(row);
+  });
+}
+function buildPrestige() {
+  const pend = coresPending();
+  panelList.innerHTML = `
+    <div id="prestigeBox" class="row" style="cursor:default">
+      <div style="width:100%">
+        <div style="font-size:12px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase">Rdzenie kwantowe</div>
+        <div class="big">⚛️ ${S.cores}</div>
+        <div class="desc">Każdy rdzeń daje <b style="color:var(--gold)">+2%</b> produkcji na zawsze.<br>
+        Restartuje kryształy i kopalnie.<br><br>
+        Do zdobycia teraz: <b style="color:var(--violet)">${pend} rdz.</b><br>
+        <small>(wymaga ${fmt(Math.pow(S.cores + pend + 1, 2) * 1e6)} łącznych kryształów w tym świecie)</small></div>
+        <button id="prestigeBtn" ${pend < 1 ? 'disabled' : ''}>
+          ${pend < 1 ? 'Zbieraj dalej…' : `RESET + ${pend} ⚛️`}
+        </button>
+      </div>
+    </div>`;
+  const btn = $('prestigeBtn');
+  if (btn && !btn.disabled) btn.addEventListener('pointerdown', doPrestige);
+}
+
+function doPrestige(e) {
+  e.preventDefault();
+  const btn = $('prestigeBtn');
+  if (!prestigeArmed) {
+    prestigeArmed = true;
+    btn.classList.add('confirm');
+    btn.textContent = 'NA PEWNO? (wszystko znika!)';
+    setTimeout(() => { prestigeArmed = false; if (activeTab === 'prestige') buildPrestige(); }, 3000);
+    return;
+  }
+  const pend = coresPending();
+  S.cores += pend; S.runs++;
+  S.crystals = 0; S.totalEarned = 0;
+  S.owned = Array(GENS.length).fill(0);
+  S.ups = {};
+  comboCount = 0;
+  prestigeArmed = false;
+  sfx.prestige();
+  dirtyList = true;
+  renderPanel();
+  updateHUD();
+  save();
+}
+
+function renderPanel() {
+  if (activeTab === 'gens') buildGens();
+  else if (activeTab === 'ups') buildUps();
+  else buildPrestige();
+}
+
+/* ═══════════════ ZAKUPY ═══════════════ */
+function buyGen(gi, row) {
+  let n = buyAmt === 'max' ? maxAffordable(gi) : +buyAmt;
+  if (n < 1) { sfx.deny(); return; }
+  const cost = genCost(gi, n);
+  if (S.crystals < cost) { sfx.deny(); return; }
+  S.crystals -= cost;
+  S.owned[gi] += n;
+  sfx.buy();
+  row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+  updateHUD(); refreshRows();
+}
+function buyUp(uid, row) {
+  const u = UPGRADES.find(x => x.id === uid);
+  if (!u || S.ups[uid] || S.crystals < u.cost) { sfx.deny(); return; }
+  S.crystals -= u.cost;
+  S.ups[uid] = true;
+  sfx.buy();
+  row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+  setTimeout(() => { dirtyList = true; if (activeTab === 'ups') buildUps(); }, 350);
+  updateHUD();
+}
+
+/* ═══════════════ UI ═══════════════ */
+function updateHUD() {
+  crystalsEl.innerHTML = `${fmt(S.crystals)} <small>💎 kryształów</small>`;
+  cpsLineEl.innerHTML = `<b>${fmt(cps())}</b>/s &nbsp;·&nbsp; klik: <b>${fmt(clickPower())}</b>${S.cores ? ` &nbsp;·&nbsp; ⚛️ +${S.cores*2}%` : ''}`;
+
+  // combo
+  const rem = comboUntil - performance.now();
+  if (rem > 0) {
+    const frac = Math.max(0, rem / (COMBO_WINDOW() * 1000));
+    comboFill.style.width = (frac * 100) + '%';
+    comboLabel.innerHTML = `Combo <b>×${comboMult().toFixed(2)}</b>`;
+  } else {
+    if (comboCount > 0) { comboCount = 0; comboWrap.classList.remove('on'); }
+    comboFill.style.width = '0%';
+  }
+}
+
+function refreshRows() {
+  if (activeTab === 'gens') {
+    panelList.querySelectorAll('.row').forEach(row => {
+      const gi = +row.dataset.gi;
+      const g = GENS[gi];
+      let n = buyAmt === 'max' ? Math.max(1, maxAffordable(gi)) : +buyAmt;
+      const cost = genCost(gi, n);
+      const afford = S.crystals >= cost;
+      row.classList.toggle('affordable', afford);
+      row.querySelector('.cost').textContent = `${fmt(cost)} 💎${n > 1 ? ` (×${n})` : ''}`;
+      row.querySelector('.sub').textContent = `${fmt(g.cps * genMult(gi) * globalMult())}/s każdy${S.owned[gi] ? ` · ${fmt(S.owned[gi] * g.cps * genMult(gi) * globalMult())}/s łącznie` : ''}`;
+      const oEl = row.querySelector('.owned');
+      oEl.textContent = S.owned[gi] || '';
+      oEl.style.color = genMult(gi) > 1 ? 'var(--violet)' : 'var(--dim)';
+    });
+  } else if (activeTab === 'ups') {
+    panelList.querySelectorAll('.row').forEach(row => {
+      const u = UPGRADES.find(x => x.id === row.dataset.uid);
+      if (u) {
+        const afford = S.crystals >= u.cost;
+        row.classList.toggle('affordable', afford);
+      }
+    });
+  }
+  // badge ulepszeń
+  const avail = UPGRADES.filter(u => !S.ups[u.id] &&
+    (u.type === 'genMult' ? S.owned[u.gen] >= u.req : S.totalEarned >= u.cost / 4) &&
+    S.crystals >= u.cost).length;
+  upBadge.style.display = avail ? 'inline-block' : 'none';
+  upBadge.textContent = avail;
+}
+
+/* zakładki + kwoty */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  activeTab = t.dataset.tab;
+  buyBar.style.display = activeTab === 'gens' ? 'flex' : 'none';
+  dirtyList = true;
+  renderPanel(); refreshRows();
+}));
+document.querySelectorAll('.buyAmt').forEach(b => b.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  document.querySelectorAll('.buyAmt').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  buyAmt = b.dataset.amt;
+  refreshRows();
+}));
+
+/* ═══════════════ ZAPIS / OFFLINE ═══════════════ */
+function save() { S.t = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
+function load() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    if (typeof d.crystals !== 'number') return false;
+    S = Object.assign(freshState(), d);
+    S.owned = Array.from({length: GENS.length}, (_, i) => d.owned?.[i] || 0);
+    return true;
+  } catch (e) { return false; }
+}
+function checkOffline() {
+  const dt = (Date.now() - S.t) / 1000;
+  if (dt > 90 && cps() > 0) {
+    const capped = Math.min(dt, 8 * 3600);
+    const gain = cps() * 0.5 * capped;
+    S.crystals += gain; S.totalEarned += gain;
+    $('offlineGain').textContent = `+${fmt(gain)} 💎`;
+    $('offlineTime').textContent = `Nieobecność: ${fmtTime(dt)}${dt > 8*3600 ? ' (liczyło się pierwsze 8 godz., 50% wydajności)' : ' · 50% wydajności'}`;
+    $('modal').classList.add('show');
+    dirtyList = true;
+  }
+}
+$('modalBtn').addEventListener('click', () => { $('modal').classList.remove('show'); sfx.buy(); });
+setInterval(save, 10000);
+window.addEventListener('beforeunload', save);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+/* ═══════════════ PĘTLA ═══════════════ */
+setInterval(() => {
+  const gain = cps() / 10;
+  S.crystals += gain; S.totalEarned += gain;
+  updateHUD();
+}, 100);
+
+setInterval(() => {
+  refreshRows();
+  if (dirtyList) { renderPanel(); dirtyList = false; }
+}, 500);
+
+/* ═══════════════ START ═══════════════ */
+const hadSave = load();
+buildGens();
+updateHUD();
+refreshRows();
+if (hadSave) checkOffline();
+</script>
+</body>
+</html>

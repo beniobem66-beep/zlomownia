@@ -1,0 +1,26 @@
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Edytory i narzędzia
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Zależności, cache, logi
+node_modules/
+.cache/
+*.log
+npm-debug.log*
+bun.lockb.tmp
+
+# Dane robocze Freebuff (nie są częścią gry)
+.freebuff/
+.cloud-attachments/
+
+# Kopie robocze i pliki tymczasowe
+*.tmp
+*.bak
+*.orig

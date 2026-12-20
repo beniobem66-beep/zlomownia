@@ -1,0 +1,130 @@
+# ZŁOMOWNIA — plan zmian (ustalenia z rozmowy)
+
+**Nie robimy nic z tego, dopóki użytkownik nie napisze „pracuj”.**
+
+## Zmiany techniczne (ustalone)
+- Ogrodzenia stref — zostają, podobają się.
+- Śmieci w każdej strefie: znacznie więcej niż teraz, złom **skończony** (bez respawnu). Ilość tak dobrana, żeby przejście zajęło **20–40 h**.
+- **Hałdy w każdej strefie**: złom i plastik leżą jedne na drugich, nieregularnie (nie proste rzędy). Zniszczenie przedmiotu na dole → wszystko wyżej traci podparcie i spada, może się przewrócić i oprzeć na resztkach.
+- Spadające przedmioty nie robią krzywdy, ale **mogą zasypać gracza** — gracz się wykopuje ciosami.
+- **Dwa surowce w plecaku (dwa liczniki)**: złom i plastik.
+- Plastik to osobny surowiec (butelki, kanistry, krzesła, beczki plastikowe, obudowy).
+- **Drzewko technologiczne**: drzewiaste, podzielone na sekcje; każda sekcja daje coraz lepsze i szybsze zbieranie śmieci (podobnie jak w Lost Bitcoin).
+- **Bez skomplikowania w stylu Satisfactory**: żadnych taśm, logistyki, układania linii produkcyjnych. Maszyny proste: wrzucasz surowiec (E) i dostajesz wynik.
+
+## Propozycja sekcji drzewka (do potwierdzenia)
+1. **Niszczenie** — siła ciosu, szybkość ciosów, zasięg, fala uderzeniowa, krytyki.
+2. **Zbieranie** — plecak, magnes, szybkość ruchu, większy zasięg zbierania.
+3. **Przetwórstwo** — piec na złom (tempo, wydajność monet), rozdrabniacz plastiku (tempo, zysk).
+4. **Drony i automaty** — drony zbieracze/bojowe, samo-podawanie do pieca.
+5. **Strefy** — przepustki otwierające kolejne ogrodzenia.
+6. **Ekonomia** — monety, XP, lepsze ceny.
+
+- Plastik idzie **prosto do rozdrabniacza za monety** (bez produktów).
+- **Prasa, bloki i wieża zostają** (obok pieca na złom i rozdrabniacza plastiku).
+- **Lepszy blok jest wart więcej** — bloki mają poziomy/jakość, lepsze dają więcej monet.
+
+## Otwarte pytania
+- Kolejność odblokowań: poziomy robota (XP) + monety, czy osobne klucze do stref w drzewku?
+
+## Zmiany graficzne (lista użytkownika — do dopisania)
+- Zasada: **każdą grafikę przerabiamy po kolei**. Modele nie mogą być zlepkiem prostych kul, walców i kwadratów — mają mieć zaokrąglenia, faktury, detale i czytelny kształt (styl podobny do Lost Bitcoin).
+- Projekt nowych modeli powstaje najpierw w `katalog.html` (zestaw `?set=nowe` — **interaktywny podgląd 3D**: obrót myszką/palcem, zoom kółkiem, reset, auto-obrót, sylwetka człowieka 1,75 m do porównania skali). Do gry trafia po akceptacji i po „pracuj”.
+- **Skala:** wymiary przedmiotów mają być realne względem siebie i względem postaci gracza (1 jednostka = 1 m). Np. telewizor ok. 0,59 × 0,59 m (z anteną ok. 1,04 m), pralka ok. 0,60 × 0,85 m, lodówka ok. 0,60 × 1,70 m. Każdy nowy model ma podane wymiary w panelu podglądu.
+- Widok 3D: przedmiot jest dokładnie na środku ekranu (cel kamery = środek modelu), człowiek stoi z boku. Przyciski „Poprzedni/Następny” przełączają zaakceptowane modele.
+- **Bez kabli, węży i rurek** przy nowych przedmiotach (ustalenie: szkoda czasu).
+- **Wszystkie 26 nowych modeli (v2) jest gotowych w katalogu** (`katalog.html?set=nowe`, indeksy 0–25; arkusz zbiorczy: `katalog.html?set=nowe&arkusz=1`). Użytkownik przejrzy je dopiero po zrobieniu wszystkich.
+- Lista nowych modeli (kolejność w podglądzie): Telewizor, Pralka, Lodówka, Kuchenka, Beczka, Skrzynia, Stary komputer, Transformator, Wrak auta, Czołg, Kontener (rdzawy/niebieski/zielony/żółty), Rdzeń reaktora, Prasa, Wieża z blokami, Terminal ZŁOM OS, Płonąca beczka, Dron, Ramię robota KOP-3R, Blok wieży, Kawałek złomu, Odłamek, Pendrive, Komputer z pendrive'em.
+- Małe przedmioty (dron, złom, odłamek, pendrive) mają w podglądzie powiększenie ×2,5–×5 (opisane w panelu); realne wymiary podane przy każdym modelu.
+
+## Poprawki graficzne v3 (20.12.2026) — po uwagach użytkownika
+Użytkownik poprosił o bardziej realistyczne (mniej „generowane przez AI”) modele: **Wrak auta, Czołg, Prasa, Terminal ZŁOM OS, Płonąca beczka, Dron, Kawałek złomu, Odłamek, Pendrive, Komputer z pendrive'em**. Wszystkie zrobione od nowa w `katalog.html` (buildery z końcówką `R`, np. `buildAutoR`). `index.html` nadal nietknięty.
+- **Wrak auta** — gładki profil nadwozia z zaokrągleniami, wyblakły zielono-niebieski lakier z rdzą, szyby w ramkach, chromowane listwy, klamki, lusterka, zderzaki, atrapa chłodnicy, reflektory, tablica rejestracyjna, felgi z pięcioma szprychami, jedno koło na flaku, wydech, dziury rdzawe. Wymiary ok. 450 × 168 cm (z lusterkami 196), wys. 149 cm.
+- **Czołg** — gąsienice z ogniwami, 6 kół jezdnych na stronę, koło napędowe z zębami, koło napinające, błotniki, kadłub z pochyłym pancerzem, właz kierowcy, zapasowe ogniwa, reflektory w koszach, haki, skrzynki, beczki z paliwem, odlewana wieża z kopułką, peryskopami, dachem, lufa z wyrzutnikiem spalin i hamulcem wylotowym, numer taktyczny 317, wyrzutnie granatów, antena. Wymiary ok. 550 × 240 cm, wys. 165 cm (z anteną 240).
+- **Prasa** — podstawa z kotwami, komora z otworem i sprasowaną kostką złomu, kolumny C-ramy z prowadnicami i śrubami, belka z taśmą ostrzegawczą, siłownik hydrauliczny z tłoczyskiem, płyta dociskowa z żebrami, pulpit z grzybkiem hamulcowym, przyciskami, wyświetlaczem, tabliczki ostrzegawcze, osłony wentylacyjne. Wymiary ok. 174 × 330 × 108 cm.
+- **Terminal ZŁOM OS** — stopa z kotwami, cokół z rewizją, żółte wstawki, znak waluty, tabliczka, czytnik kart, drukarka pokwitowań, pochylony pulpit z klawiaturą i trackballem, monitor CRT z zakrzywionym ekranem i nową grafiką ekranu, gałki, diody, śruby. Wymiary ok. 92 × 145 × 85 cm.
+- **Płonąca beczka** — beczkowata, przerdzewiała, okopcona u góry, obręcze, otwory wentylacyjne z blaskiem, popiół i żar, wygięte falujące płomienie w 3 warstwach (pomarańcz, żółć, jasny rdzeń), iskry. Wymiary: beczka 59 × 88 cm, z płomieniami ok. 170 cm.
+- **Dron** — quadcopter: kadłub z osłoną i pomarańczową wstawką, akumulator z zatrzaskiem i diodą, GPS, anteny, gimbal z kamerą (pierścienie, obiektyw), 4 ramiona węglowe, silniki z dzwonami i diodami (przód jasne, tył czerwone), 2-łopatowe śmigła ze skrętem i pomarańczowymi końcówkami, płozy. Wymiary realne ok. 57 × 55 × 27 cm (podgląd ×2,5).
+- **Kawałek złomu** — dwa poszarpane arkusze blachy (rdzawy + podgięty z resztkami farby), śruba z nakrętką, wygięty kątownik z wkrętami, nity, drobne odłamki. Wymiary realne ok. 31 × 30 cm (podgląd ×2,5).
+- **Odłamek** — ostry odłamek zielonkawego szkła (z ekranu CRT) + drugi mniejszy, żółty i szary odłamek, okruchy. Wymiary realne ok. 25 × 22 cm (podgląd ×3).
+- **Pendrive** — większy: czarny korpus, złote oprawki z przodu i z tyłu, złote paski, złoty pierścień, uszko na smycz, złote złącze USB z otworami. Wymiary realne ok. 12 × 3,7 × 1,9 cm (podgląd ×4).
+- **Wymyślona waluta gry**: **kredyty złomowe**, znak **Ƶ** (Z z pionową kreską) — zielony na czarnym pendrive i na emblemacie terminala. Propozycja nazwy i znaku do akceptacji; łatwo zmienić w funkcji `drawZlot` / `currencyTex`.
+- **Komputer z hubem USB** — stary komputer (ekran pokazuje odczyt 5 nośników), pendrive w przednim porcie, obok hub USB z 5 pendrivami, diodami i tabliczką.
+- **Efekt znalezienia pendrive'a (do gry, przy „pracuj”)**: po znalezieniu/odczytaniu pendrive rozpada się na zielone cząstki w stylu Matrix (znaki Ƶ unoszące się i opadające, gasnące). W katalogu jest podgląd: przycisk „✦ Rozpad na cząstki” w widoku pendrive'a (`?set=nowe&i=24`).
+- Zrzuty końcowe (1280×720): `katalog-auto-v3.png`, `katalog-czolg-v3.png`, `katalog-prasa-v3.png`, `katalog-terminal-v3.png`, `katalog-beczka-v3.png`, `katalog-dron-v3.png`, `katalog-zlom-v3.png`, `katalog-odlamek-v3.png`, `katalog-pendrive-v3.png`, `katalog-pendrive-rozpad-v3.png`, `katalog-komputer-v3.png`, `arkusz-nowe-v6.png`. Uwaga: dysk G: był chwilowo pełny, po sprzątaniu moich starych zrzutów roboczych zwolniło się miejsce.
+
+## Wcześniejsza lista pomocnicza — techniczna (nadal do wyboru)
+1. Skaner złomu. 2. Więcej typów śmieci i skrzynie z bonusami. 3. Zapis gry (localStorage). 4. Szybszy start.
+5. Dekoracje w strefach. 6. Różne kolory stref. 7. Różnorodne góry śmieci. 8. Pomoc w pauzie. 9. Licznik postępu strefy. 10. Kroki i ambient. 11. Dalszy cel po wygranej.
+
+---
+Stan gry na 2026-12-19: `index.html` (pierwszoosobowa ZŁOMOWNIA), `lib/three.min.js`, `server.js` (podgląd 127.0.0.1:8137), `asteroid-miner.html` (stary clicker).
+
+## Poprawki graficzne v4 (20.12.2026) — po uwagach do v3
+
+Nowe buildery (w `katalog.html`, stare `…R` zostają nieużywane; `SETS.nowe` wskazuje na `…S`):
+- **Wrak auta (`buildAutoS`)** — hatchback w stylu Poloneza: nadwozie z profilowanych przekrojów (loft, 4,50 × 1,68 × 1,43 m, antena do 164 cm), kabina ze szkła zwężająca się ku górze, malowany dach, słupki A/B/D jako pasy na bryle kabiny, zderzaki owijające narożniki, prostokątne reflektory, atrapa z listwami, tablice ZŁ 317K, lusterka, wycieraczki, antena, wydech, opony z profilu, stalowe felgi z otworami. Nowe tekstury: `carPaintSTex`.
+- **Czołg (`buildCzolgS`)** — styl T-55 (5,85 × 2,40 m z działem): kadłub z płyt pancernych, 5 kół jezdnych z otworami, koło napędowe z zębami, koło napinające, gąsienice z osobnych ogniw (stadium z ogniw wzdłuż obwodu), błotniki ze skrzynkami i zapasowymi ogniwami, odlewana wieża (lathe z UV w metrach), jarzmo, lufa 100 mm z wyrzutnikiem spalin, kopułka dowódcy z DShK, właz ładowacza, reflektor IR, wyrzutnie granatów, uchwyty, brezent, antena, dwa zbiorniki paliwa z tyłu, numer 317. Nowe tekstury: `camoSTex` (ciemna kamuflaż 3-kolorowa, kafle 2,4 m).
+- **Płonąca beczka (`buildPlonacaBeczkaS`)** — beczka jak v3, nowy ogień: 12 półprzezroczystych języków (tekstura `fireTex()` na czarnym tle + blending additive, bez widocznych krawędzi), animacja w `userData.tick(t)`: falowanie, kołysanie, drganie światła (PointLight), 70 iskier (Points z kolorami). Pętla widoku woła `itemGroup.userData.tick(t)`.
+- **Pendrive (`buildPendriveS`)** — czarny korpus (`M7.pendriveBody`) + złote oprawki, znak Ƶ na podstawie `MeshBasicMaterial` (`M7.currencyDecal`), większe złącze USB-A (16,5 × 6,6 × 24 mm) z czarnymi otworami. Wymiary realne ok. 13,5 × 4,1 × 2,1 cm (podgląd ×4).
+- **Rozpad pendrive'a** — zamiast natychmiastowego zaniku: płaszczyzny obcinające (`renderer.localClippingEnabled`) wycinają siatkę powoli z OBU końców do środka (5200 ms), a z miejsca cięcia uwalniają się cząstki (1400 punktów próbkujących powierzchnię modelu, glify Ƶ, additive, zanikają w locie). `window.__pendriveBurst(p)` (p 0..1) do ręcznych zrzutów.
+- **Hub USB (`buildHubS`)** — stoi pionowo (ok. 30 × 14,5 × 10 cm): korpus z 5 gniazdami na górze, diody, tabliczka „HUB USB x5”, znak Ƶ, mata antypoślizgowa. 5 pendrive'ów wpiętych pionowo, znakami Ƶ do przodu (widoczne, gdy stoi się naprzeciw komputera).
+- **Stanowisko (`buildKomputerS`)** — stalowe biurko (146 × 74 cm, blat 78 cm, rama malowana na zielono, półka, panel, tabliczka „STANOWISKO 01 • ZŁOMOWNIA”), na blacie stary komputer z pendrive'em w porcie (ekran „odczyt 5 nośników”) i hub z 5 pendrivami po prawej.
+
+Uwagi techniczne:
+- `loftMesh(stations, ringFn, mat, {caps, open})` — siatka z przekrojów, UV w metrach, normalne na zewnątrz; `barBox()` — pręty między punktami; `interpKeys()` — interpolacja profilu.
+- Oświetlenie katalogu (hemi 0,95 + key 1,35 + ekspozycja 1,12) mocno rozjaśnia powierzchnie skierowane do góry — dlatego tekstury kamuflażu, lakieru i blatu są ciemniejsze niż „naturalne”.
+- Nowe zrzuty (1280×720): `katalog-auto-v4.png`, `katalog-czolg-v4.png`, `katalog-beczka-v4.png`, `katalog-pendrive-v4.png`, `katalog-pendrive-rozpad-v4.png`, `katalog-komputer-v4.png`, `arkusz-nowe-v7.png`. Stare zrzuty v3 tych modeli usunięte.
+- `index.html` nadal nie zmieniony — czeka na „pracuj”.
+
+## Poprawki po uwagach do v4 (20.12.2026)
+
+- **Samochód**: dach i słupki z tą samą teksturą lakieru co nadwozie (`M7.paintDS` = kopia `M7.carPaint` z `DoubleSide`, wspólna mapa — wcześniej osobny losowy wzór). Słupki A/D to teraz wąskie listwy przy krawędzi szyb (`IDX_R=[5,6,7]`, `IDX_L=[17,18,19]`) — wcześniej zasłaniały pół przedniej szyby i klapy. Dach przycięty symetrycznie (`slice(6,19)`). Mniej i ciemniejsze rdzawe plamy (7 zamiast 12, kolory 82/64/90). Zderzaki i opony mniej metaliczne i ciemniejsze, lusterka czarne i bliżej karoserii, listwy/drzwi/handles bliżej blachy (z s*0.838–0.839), luki w nadkolach mniejsze (RA 0.385).
+- **Czołg**: koła końcowe nie przechodzą przez gąsienice — obręcz gąsienicy wokół koła napędowego r=0.26 (środek y=0.40), wokół koła napinającego r=0.225 (środek y=0.42); dyski kół mniejsze (0.185 / 0.165, zęby 0.195+0.0225). Błotniki podniesione na y=0.70, skrzynki i zapasowe ogniwa wyżej.
+- **Beczka**: materiał płaszcza `DoubleSide` (kopia `M6.fireBarrel`) + ciemna wewnętrzna tuleja pod kołnierzem — środek nie jest już prześwitujący.
+- **Pendrive (rozpad)**: klonowane materiały w trybie rozpadu mają `side = DoubleSide` — środek nie prześwituje w trakcie zanikania.
+- **Hub**: naprawione wywołania `slabRR` z nadmiarowym argumentem (płyta podstawy i mata antypoślizgowa wcześniej nie były dodawane do grupy).
+- **Stanowisko**: blat `slabRR` miał nadmiarowy argument `0` (blat i rama pod blatem nie trafiały do grupy — brakowało blatu!). Teraz blat 146 × 74 × 5 cm jest, ciemniejszy orzech (`deskTopSTex` tło `#1f150d`) z ciemną okuciną krawędzi (przód i boki).
+- Zrzuty odświeżone: `katalog-auto-v4.png`, `katalog-czolg-v4.png`, `katalog-beczka-v4.png`, `katalog-pendrive-v4.png`, `katalog-pendrive-rozpad-v4.png`, `katalog-komputer-v4.png`, `arkusz-nowe-v8.png` (v7 usunięty).
+- Pomysł na dalszą poprawę tekstur: pobrać zdjęciowe tekstury CC0 (ambientCG / Poly Haven, API działa) do `lib/tex/` zamiast rysowanych proceduralnie — do ustalenia z użytkownikiem.
+
+## Tekstury zdjęciowe CC0 + przebudowa auta (20.12.2026)
+
+- **Tekstury z bibliotek CC0 (Poly Haven)** w `lib/tex/`: `car-paint.jpg` (container_side), `tank-camo.jpg` (green_metal_rust), `barrel-steel.jpg` (rusty_metal_02), `desk-wood.jpg` (wood_table_001). Ładowane przez `photoTex(url, opts)` (rysuje zdjęcie na płótnie, opcjonalny filtr/obrót/`after`; `encoding = sRGBEncoding`, repeat).
+  - `carPaintSTex` = zdjęcie zielonej blachy obrócone 90°, przyciemnione, + drobne rdzawe plamy (14 małych, alpha 0.30).
+  - `camoSTex` = zdjęcie malowanej blachy + kamuflażowe plamy przez `multiply`; repeat 0.42.
+  - `fireBarrelTex` = zdjęcie pordzewiałej blachy × `#9a6444` + okopcenie u góry i smugi sadzy.
+  - `deskTopSTex` = zdjęcie drewna obrócone 90° (słoje wzdłuż blatu), przyciemnione.
+- **`buildAutoS` przebudowany**:
+  - przekrój nadwozia superelipsa n=6,5 (płaskie boki, równe „ramiona”), obsługa `NN=6.5`;
+  - `bodyZ(x,y)` i `surfTopY(x,z)` — funkcje powierzchni nadwozia;
+  - kabina (szyby) osadzona na linii pasa: `yB = TOP-0.03`, `wB = bodyZ(x,yB)-0.002` (wcześniej szyby wystawały poza obrys nadwozia o ~20 cm u dołu);
+  - detale boczne jako wstęgi `ribbon()` na powierzchni: szwy drzwi (0.50, -0.18, -0.86), gumowa listwa boczna, klamki — nic nie wisi w powietrzu; usunięta pływająca listwa przy szybie;
+  - zderzaki generowane po obrysie nadwozia na wysokości 0.475 (`bodyZ`), z zaokrągleniem narożników, przód od x=1.70, tył od x=-1.70; tablica przednia na x=2.228, tylna -2.162;
+  - wydech: tłumik pod podłogą (-1.72, 0.29, -0.40), rura `pipe()` do wylotu (-2.245, 0.335, -0.445), uchwyt do podłogi;
+  - lusterka na trójkącie drzwi (0.62, 0.94/0.965), obudowy czarne (`M7.mirrorHousing`), antena na błotniku wg `surfTopY(1.62, 0.735)`;
+  - materiały ciemniejsze (przy nadświetlonym katalogu): `M7.bumper` 0x030405, `M7.seam` 0x020202, `M7.trim` 0x050505, `M7.exhaust` 0x0f0907, `M6.rustDark` 0x1c110b.
+- Zrzuty: `katalog-auto-v4.png`, `katalog-czolg-v4.png`, `katalog-beczka-v4.png`, `katalog-komputer-v4.png`, `arkusz-nowe-v9.png` (v8 usunięty).
+
+## Poprawki po uwagach do v4 — tekstury, licencje, auto, hub, stanowisko, systemy (20.12.2026)
+
+- **Licencje i ładowanie tekstur (`lib/tex/`)**: potwierdzone CC0 1.0 (Poly Haven, https://polyhaven.com/license). Źródła, autorzy i użycie każdego pliku spisane w `lib/tex/SOURCES.md`. Nowe pliki: `painted-metal.jpg`, `metal-plate.jpg`, `rust-metal.jpg`, `plastic-worn.jpg`, `wood-planks.jpg`, `fabric-canvas.jpg`, `rubber.jpg` (usunięte nieużywane: `car-paint.jpg`, `leather-worn.jpg`).
+  - `photoTex(url, opts)` ma teraz zapas `fallbackSurface()`: kolor + ziarno + smugi rysowane od razu na płótnie, podmieniane przez zdjęcie po wczytaniu; przy błędzie (`img.onerror`) zapas zostaje i jest ostrzeżenie w konsoli. Sprawdzone: brakujący plik → zapas (flagi `userData.fallback=true`, `loaded=false`, wiele barw w płótnie), poprawny plik → `loaded=true`.
+- **Tekstury wszystkich modeli na zdjęcia CC0**: `rustTex` (kontenery, transformator, terminal, panele) = rusty_metal_04 + kolor; `plasticTex` = weathered_pvc_tank (rozmyty); `woodTex`/`plankTex` = brown_planks_09; `steelTex`/`grilleTex` = metal_plate_02; `machineYellowTex`/`M7.toolRed` = weathered_pvc_tank × kolor; `tireTex`/`M7.tire` = rubberized_track; `baleTex`/`carRustTex` = rusty_metal_04; `camoTex` = green_metal_rust; `hazardTex` = painted_metal_shutter + pasy; `M7.fabric` = hessian_230. Rysowane zostają tylko ekrany systemów, tablice, znak Ƶ, numery, tabliczki, klawiatura, cyfry, ogień/iskry.
+- **Wrak auta (`buildAutoS`)**:
+  - lakier: `carPaintSTex` = weathered_pvc_tank (blur 5 px) × wyblakły bordowy + rdzawe wykwity i rysy;
+  - kabina przebudowana: malowana skorupa (dach + słupki A/B/D + ramki) z `paintDS`, a szyby to osobne, cienkie panele na skorupie (`cabinBand`, odsunięcie 4,5 mm) — koniec z przenikaniem i prześwitami od środka; podstawa kabiny 7 cm w nadwoziu (brak ciemnej linii między szybą a drzwiami); czarny słupek B i czarne listwy rynien dachu;
+  - nadkola: gęstsze przekroje przy kołach (krok 2,5 cm), rant błotnika (`archFlare`), półokrągłe nadkole z ciemną ścianką, zawieszenie: amortyzator ze sprężyną śrubową, tarcza hamulca z zaciskiem, półoś (zamiast czarnych skrzynek za kołami);
+  - światła: `lamp`/`tailLamp`/`amberLamp`/`reverseLamp` z emisją + delikatna poświata (plaszczyzny additive z `glowTex`);
+  - felgi: otwory jako ciemne walce (widoczne), opony z teksturą gumy.
+- **Hub (`buildHubS`)**: większy (mata 48 × 25 cm, korpus 41 cm, gniazda co 7,4 cm, pendrive'y ×1,25) — dobrze widoczny na biurku.
+- **Stanowisko (`buildKomputerS`)**: obiekty stoją na skutej wysokości blatu (`surf = 77,8 cm`) — hub nie wchodzi już w blat; pod hubem szmata warsztatowa (`M7.fabric`); komputer z ekranem **ZŁOM OS 4.2** (`zlomOsScreenTex`: zakładki PRZEGLĄD/ZŁOM/OSIĄGNIĘCIA/NOŚNIKI/MAPA/FINANSE, złom przerobiony 1240 kg dziś, pasek poziomu, bloczki 86 szt., pendrive'y 23/60, rewiry 3/9 — następny Huta, osiągnięcia 7/24, zarobione Ƶ 14 820, komunikat); lepsza mysz obok klawiatury (`buildMouse`: korpus, szczelina przycisków, kółko); narzędzia na blacie (klucze płaskie, śrubokręty, puszka z wkrętami, zapasowy pendrive); pod blatem skrzynka z narzędziami (czerwona) i złom na półce (felga, wygięta rura, blacha, sprężyna, drobnica); stara opona na podłodze.
+- **Prasa (`buildPrasaR`)**: konsola ma własny system **PRASA P-200** (`pressScreenTex`): nacisk 160 t, stan PRASOWANIE, pasek, cykl 1248, bloki dziś 86 szt., wydajność 412 kg/h, blok nr 86. `screenTex` (stare maszyny) pokazuje skrócony panel złomowiska.
+- Zrzuty: `katalog-auto-v5.png`, `katalog-komputer-v5.png`, `katalog-prasa-v4.png`, `katalog-czolg-v5.png`, `katalog-beczka-v5.png`, `katalog-terminal-v4.png`, `arkusz-nowe-v10.png` (starsze wersje usunięte). `index.html` nadal nietknięty — czeka na „pracuj”.
+
+## Przygotowanie pod Steam (do ustalenia po „pracuj”)
+
+- Gra to obecnie czysty HTML + Three.js + Bun (`server.js`). Na Steam może działać jako aplikacja desktopowa: opakowanie w **Electron** albo **Tauri** (albo NW.js), w środku ten sam `index.html`, pliki `lib/` i tekstury.
+- Integracja ze Steam: Steamworks SDK przez dodatek (np. `steamworks.js` dla Electrona) — osiągnięcia, Steam Cloud na zapis gry, warsztat (modowanie), statystyki. Wymaga konta Steamworks (opłata Steam Direct 100 USD) i zgody na build.
+- Wymagane zmiany w kodzie (po „pracuj”): oddzielić logikę gry od HTML (moduły), zapis gry do pliku/`localStorage` z wersjonowaniem, ustawienia (rozdzielczość, pełny ekran), obsługa padów, bundling i ikona. Kod jest już w większości „webowy” — nie trzeba go przepisywać od zera, tylko przenieść i opakować.
+- Możliwe też: najpierw wydać przez przeglądarkę (itch.io/Web), a na Steam przenieść to samo później.
