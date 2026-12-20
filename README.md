@@ -42,7 +42,7 @@ dwuklik — reset, przyciski na dole: Reset, Auto-obrót, Człowiek 1,75 m,
 ```
 index.html            gra (Three.js, jeden plik)
 katalog.html          katalog i podgląd 3D wszystkich modeli (te same buildery co w grze)
-asteroid-miner.html   osobnym plikiem: prototyp clickera „Asteroid Miner”
+asteroid-miner.html   osobny plik: prototyp clickera „Asteroid Miner”
 server.js             prosty serwer statyczny (Bun, 127.0.0.1:8137)
 PLAN.md               plan zmian i notatki z prac (ustalenia, co zrobione)
 lib/three.min.js      Three.js r128 (MIT)
