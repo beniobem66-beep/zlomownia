@@ -26,6 +26,15 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 4. `auto`: 16 grup dekoracyjnych (decyzja: zostawić/łączyć).
 5. Tekstury i Etapy 3–6 dla reszty wg `AUDYT-WIZUALNY.md` (P1→P3), zrzuty kontrolne, audyt końcowy, **G1 na koniec**.
 
+## Laboratorium i zrzuty kontrolne (jak obsługiwać)
+- Pliki: `models-lab.html` (lab), `lib/lab-zrzuty.js`, `lib/GLTFLoader.js`, `lib/three.min.js`, `models/biblioteka.json` (manifest), `screenshots/<id>/<widok>.png`.
+- Lokalnie: `bun tools/lab-save.mjs` → http://127.0.0.1:8138/models-lab.html. Serwer przyjmuje zrzuty: `POST /__zrzut?id=<id>&view=<widok>&sha=<sha256>` (zapis do `screenshots/<id>/<widok>.png`) i `POST /__zrzuty-manifest` (aktualizuje `zrzuty` w manifeście).
+- Generowanie: w labie przycisk **GENERUJ ZRZUTY KONTROLNE** (pojedynczy model) albo generowanie całej biblioteki; pasek postępu, błędy, ponawianie, pomijanie aktualnych; galeria „ZDJĘCIA KONTROLNE”. Po nowym eksporcie GLB stare zrzuty są oznaczone `nieaktualne` (sha się nie zgadza).
+- Kolejność po zmianie modelu: eksport GLB → `bun tools/update-manifest.mjs` (sha256/statystyki) → zrzuty w labie (zrzuty dostają nowy sha) → `bun tools/raport-audytu.mjs` → `bun tools/md-do-html.mjs` → commit + push.
+- Publikacja: GitHub Pages potrzebuje ~60–120 s po `git push`, potem sprawdzić `curl -s -o /dev/null -w "%{http_code}" https://beniobem66-beep.github.io/zlomownia/<plik>`. Strony raportów: `audyt-wizualny.html`, `audyt-czesc2.html`, `inwentaryzacja.html`; w labie przycisk „📄 Raporty”.
+- Linki z labu: `models-lab.html#id=<id>&view=<widok>` (albo skrót: `#id=telewizor-av2&view=front-45`); odświeżenie utrzymuje widok.
+- Zrzuty rób po zmianach wizualnych (polecenie użytkownika), nie po każdym drobnym commicie.
+
 ## Zasady dwóch czatów
 - **Nowy czat** = wykonanie (długie tury): kod, eksporty, pomiary, raporty. **Ten stary czat** = plan, decyzje, przegląd — bez edycji modeli.
 - Jedna zmiana = jeden czat naraz. Nie edytujcie równolegle tych samych plików (`katalog.html`, `models/`, `AUDYT-WIZUALNY.md`).
