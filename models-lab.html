@@ -1019,6 +1019,22 @@
     }
   }
 
+  function revealInteractions() {
+    var sec = document.querySelector('section[data-sec="interakcje"]');
+    var body = $('#inter-body');
+    if (!sec || !body || !body.querySelector('button')) return;
+    sec.classList.remove('closed');
+    setTimeout(function () {
+      var pan = $('#panels');
+      if (pan && pan.scrollHeight > pan.clientHeight) {
+        var r = sec.getBoundingClientRect(), pr = pan.getBoundingClientRect();
+        pan.scrollTop += (r.top - pr.top) - 12;
+      } else {
+        sec.scrollIntoView({ block: 'center' });
+      }
+    }, 120);
+  }
+
   // ── info techniczne ──
   function renderInfo(meta, live) {
     var el = $('#info-body');
@@ -1113,6 +1129,7 @@
       fitCamera(true);
       buildParts();
       renderInteractions(meta, model, box);
+      revealInteractions();
       renderInfo(meta, {
         meshes: meshes, tris: Math.round(tris), mats: mats.size,
         dims: fmtM(b.size.x) + ' × ' + fmtM(b.size.y) + ' × ' + fmtM(b.size.z),
