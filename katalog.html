@@ -882,7 +882,7 @@ const NEW_DEFS = {
       const st = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.10), M2.label);
       st.position.set(-0.225, 0.16, 0.2815); st.rotation.z = 0.06; g.add(st);
       // linia pokrywy na górze
-      box(0.5, 0.006, 0.014, M3.trim, 0, 0.876, 0.19, g);
+      box(0.5, 0.006, 0.014, M3.trim, 0, 0.893, 0.19, g);
       // tył: panel, śruby transportowe, tabliczka
       box(0.5, 0.66, 0.016, M3.back, 0, 0.5, -0.288, g);
       for (const sx of [-0.17, 0.17]) for (const sy of [0.24, 0.76]) cyl(0.022, 0.022, 0.05, 10, M2.bezel, sx, sy, -0.31, g, Math.PI / 2, 0);
@@ -895,6 +895,7 @@ const NEW_DEFS = {
         new THREE.Vector3(0.1, 0.04, -0.46), new THREE.Vector3(-0.02, 0.022, -0.56)
       ]);
       g.add(new THREE.Mesh(new THREE.TubeGeometry(h1, 60, 0.014, 8, false), M3.hose));
+      for (const pt of [h1.getPoint(0), h1.getPoint(1)]) { const cap = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), M3.hose); cap.position.copy(pt); g.add(cap); }
       // wąż odpływu
       const h2 = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.23, 0.72, -0.29), new THREE.Vector3(0.33, 0.62, -0.4),
@@ -902,6 +903,7 @@ const NEW_DEFS = {
         new THREE.Vector3(0.1, 0.022, -0.64)
       ]);
       g.add(new THREE.Mesh(new THREE.TubeGeometry(h2, 50, 0.018, 8, false), M3.hoseLight));
+      for (const pt of [h2.getPoint(0), h2.getPoint(1)]) { const cap = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), M3.hoseLight); cap.position.copy(pt); g.add(cap); }
       // kabel zasilający
       const c1 = new THREE.CatmullRomCurve3([
         new THREE.Vector3(-0.18, 0.78, -0.29), new THREE.Vector3(-0.3, 0.6, -0.4),
@@ -909,6 +911,7 @@ const NEW_DEFS = {
         new THREE.Vector3(-0.12, 0.022, -0.66), new THREE.Vector3(0.05, 0.022, -0.62)
       ]);
       g.add(new THREE.Mesh(new THREE.TubeGeometry(c1, 50, 0.011, 8, false), M2.rubber));
+      for (const pt of [c1.getPoint(0), c1.getPoint(1)]) { const cap = new THREE.Mesh(new THREE.SphereGeometry(0.011, 10, 8), M2.rubber); cap.position.copy(pt); g.add(cap); }
   } },
   lodowka: { name: 'Lodówka', build(g) {
       // nóżki
@@ -1008,7 +1011,7 @@ function buildBeczka(g) {
   cyl(0.278, 0.278, 0.025, 28, M2.bezel, 0, 0.012, 0, g);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.276, 0.014, 8, 28), M2.strip);
   rim.rotation.x = Math.PI / 2; rim.position.y = 0.878; g.add(rim);
-  cyl(0.25, 0.25, 0.012, 24, M2.bezel, 0, 0.868, 0, g);
+  cyl(0.280, 0.280, 0.012, 24, M2.bezel, 0, 0.868, 0, g);
   cyl(0.035, 0.035, 0.025, 12, M2.strip, 0.13, 0.885, 0.06, g);
   for (const hy of [0.293, 0.587]) {
     const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.296, 0.014, 8, 28), M3.trim);
@@ -1370,7 +1373,7 @@ function buildArm(g) {
   for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; cyl(0.02, 0.02, 0.03, 6, M2.strip, Math.cos(a) * 0.24, 0.175, Math.sin(a) * 0.24, g); }
   const rng = new THREE.Mesh(new THREE.TorusGeometry(0.275, 0.018, 8, 28), M2.chrome); rng.rotation.x = Math.PI / 2; rng.position.y = 0.16; g.add(rng);
   cyl(0.19, 0.23, 0.20, 20, M.orange, 0, 0.26, 0, g);
-  box(0.16, 0.05, 0.012, M2.strip, 0, 0.27, 0.222, g);
+  box(0.16, 0.05, 0.012, M2.strip, 0, 0.27, 0.210, g);
   const A = new THREE.Group(), B = new THREE.Group(), C = new THREE.Group();
   A.position.set(0, 0.48, 0); A.rotation.z = -0.45; g.add(A);
   cyl(0.12, 0.12, 0.30, 20, M2.bezel, 0, 0, 0, A, Math.PI / 2, 0);

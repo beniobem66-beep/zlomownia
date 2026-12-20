@@ -26,12 +26,14 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 
 - **G1** (nazwy materiałów) — odłożone przez użytkownika na sam koniec.
 - `auto` — zwroty ścianek: 64 → 0 (kapsle `loftMesh`); nowy GLB; zostały koła/UV/światła.
-- `beczka` — etykieta wygięta po płaszczu (przylega), grupy luźne 2 → 1 (został 1 element: Mesh_3/Mesh_4 przy 862–872 mm — do sprawdzenia); otwory beczki zakryte dennikami/wiekiem (osobne dyski) — bez zmian.
+- `beczka` — etykieta wygięta po płaszczu (przylega), wieko poszerzone 250 → 280 mm (styka się z płaszczem); grupy luźne 2 → 0; otwory płaszcza nadal 56 (zakryte dennikiem i wiekiem).
 - `skrzynia` — stopy podwyższone 50 → 70 mm (szczelina 15–18 mm usunięta), grupy luźne 1 → 0.
 - `transformator` — podstawa 80 → 120 mm (styka się z korpusem), śruby i izolatory osadzone w płycie, radiatory dosunięte do korpusu; grupy luźne 6 → 0.
 - `dron` — 4 diody (kule) osadzone w oprawach silników; grupy luźne 7 → 3 (zostały 3 drobne).
 - `zlom` — 3 odłamki osadzone na podłożu; grupy luźne 2 → 0.
-- Do zrobienia: `pralka`, `czolg`, `stanowisko-komputer`, `komputer`, `terminal`, `ramie-kop3r`, `wieza` (Etap 1–2), potem Etapy 3–6 dla wszystkich.
+- `pralka` — listwa pokrywy podniesiona na 893 mm (widoczna, dotyka korpusu), końce 3 węży zakryte kulami (rury nadal otwarte w siatce: 3 × 16 krawędzi); grupy luźne 1 → 0.
+- `ramie-kop3r` — tabliczka osadzona w wieżyczce (222 → 210 mm); grupy luźne 1 → 0.
+- Do zrobienia: `czolg` (zdublowane trójkąty Mesh_37), `terminal` (pierścienie nad obudową), `wieza` (Mesh_16), `stanowisko-komputer` (Mesh_45/254, grupy luźne, waga 6,59 MB), `dron` (3 grupy), `auto` (koła/światła); potem Etapy 3–6 dla wszystkich (m.in. G1 na koniec).
 
 ## Tabela raportu (Część 4) — modele bieżące
 

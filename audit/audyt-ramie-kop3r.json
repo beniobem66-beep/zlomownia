@@ -15,7 +15,7 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 36,
+ "C_przeciecia_par": 37,
  "C_przeciecia_top": [
   {
    "a": "Mesh_0",
@@ -90,15 +90,8 @@
  ],
  "D_uv_outliers": [],
  "D_bez_uv": 0,
- "wiszace": [
-  {
-   "nazwa": "Mesh_9",
-   "trojkaty": 12,
-   "min_z_mm": 318.5,
-   "mat": "Material_1"
-  }
- ],
- "grupy_wiszace": 1,
+ "wiszace": [],
+ "grupy_wiszace": 0,
  "wymiary": [
   1.453,
   0.78,

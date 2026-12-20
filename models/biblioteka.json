@@ -118,14 +118,14 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 35,
-    "trojkatow": 7606,
+    "siatek": 41,
+    "trojkatow": 8446,
     "materialow": 0,
     "tekstur": 5,
     "zewnetrzneTekstury": 0,
-    "bajtow": 858960,
+    "bajtow": 895960,
     "materialy": [],
-    "sha256": "e879cb3bb3d2395c30b4e254059061e1f97318c2e43f2e6616a12e18dcd4fe18"
+    "sha256": "0c6f02f1ebefc921abede8abd7f0913e570abb58fa980e58d647c65279556736"
    },
    "zrzuty": {
     "id": "pralka",
@@ -134,7 +134,7 @@
     "sha256": "e879cb3bb3d2395c30b4e254059061e1f97318c2e43f2e6616a12e18dcd4fe18",
     "data": "2026-12-20 15:21",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/pralka/front.png",
      "rear": "screenshots/pralka/rear.png",
@@ -291,9 +291,9 @@
     "materialow": 0,
     "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 644520,
+    "bajtow": 646756,
     "materialy": [],
-    "sha256": "0b57d511a8f916ce9c1fbbc5159ad48dbc85ff45eb50b77d0a566b04b2183f42"
+    "sha256": "1420acdf8742e542c1d5b527470928acc422bad623e5068764a0717ff4e1689c"
    },
    "zrzuty": {
     "id": "beczka",
@@ -1206,7 +1206,7 @@
     "zewnetrzneTekstury": 0,
     "bajtow": 296624,
     "materialy": [],
-    "sha256": "44fa016216889220a3c233d06649f0ef74074fa41ba23220c3b7f9e4fad18202"
+    "sha256": "aa49adb8cdd6bed9c8d5fc9c8d49671e36bf1b1094b850239ec27bac15a1f363"
    },
    "zrzuty": {
     "id": "ramie-kop3r",
@@ -1215,7 +1215,7 @@
     "sha256": "44fa016216889220a3c233d06649f0ef74074fa41ba23220c3b7f9e4fad18202",
     "data": "2026-12-20 15:25",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/ramie-kop3r/front.png",
      "rear": "screenshots/ramie-kop3r/rear.png",

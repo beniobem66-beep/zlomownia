@@ -1,6 +1,6 @@
 {
  "plik": "beczka-v1.glb",
- "bajtow": 644520,
+ "bajtow": 646756,
  "obiekty": 8,
  "materialy": 5,
  "obrazy": 2,
@@ -32,7 +32,7 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 5,
+ "C_przeciecia_par": 7,
  "C_przeciecia_top": [
   {
    "a": "Mesh_0",
@@ -47,6 +47,20 @@
    "par_trojkatow": 212,
    "mat_a": "Material_0",
    "mat_b": "Material_3"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_3",
+   "par_trojkatow": 176,
+   "mat_a": "Material_2",
+   "mat_b": "Material_1"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_3",
+   "par_trojkatow": 152,
+   "mat_a": "Material_0",
+   "mat_b": "Material_1"
   },
   {
    "a": "Mesh_0",
@@ -72,21 +86,8 @@
  ],
  "D_uv_outliers": [],
  "D_bez_uv": 0,
- "wiszace": [
-  {
-   "nazwa": "Mesh_3",
-   "trojkaty": 96,
-   "min_z_mm": 862.0,
-   "mat": "Material_1"
-  },
-  {
-   "nazwa": "Mesh_4",
-   "trojkaty": 48,
-   "min_z_mm": 872.5,
-   "mat": "Material_2"
-  }
- ],
- "grupy_wiszace": 1,
+ "wiszace": [],
+ "grupy_wiszace": 0,
  "wymiary": [
   0.62,
   0.62,
