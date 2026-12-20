@@ -1,6 +1,6 @@
 # STAN PRAC — ZŁOMOWNIA — krótki przekaźnik dla nowego czatu (2026-12-20)
 
-Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/). Trwa **Część 5 — stały standard realizacji modeli** wg `ZADANIE-AUDYT-LAB.md`.
+Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/). **Część 5 — stały standard realizacji modeli — ZAMKNIĘTA (2026-12-20)**; poza nią: płomienie `plonaca-beczka` — na sam koniec projektu, raport końcowy (Część 10) — na koniec projektu. Następne: Część 9 (interakcje urządzeń, wnętrza, wydajność, testy labu) wg `ZADANIE-AUDYT-LAB.md`.
 Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, po każdej zmianie uzupełniać `AUDYT-WIZUALNY.md` (sekcja 8 — dziennik), potem generować strony HTML i dopiero na końcu zrzuty kontrolne.
 
 ## Gdzie patrzeć
@@ -14,7 +14,7 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Pomiar: `"/g/blender/blender.exe" --background --factory-startup --python tools/blender-audyt.py -- models/<plik>.glb audit/audyt-<id>.json`.
 - Eksport hurtowy (zalecany): `bun tools/export-glb.mjs [id ...]` — headless Edge + CDP, wszystkie modele w jednej sesji; nazwy materiałów nadaje `nazwijMaterialy()` w `katalog.html`, scalanie — `mergeByMaterial()`.
 - Po eksporcie: `bun tools/update-manifest.mjs`, `bun tools/raport-audytu.mjs`, `bun tools/md-do-html.mjs`; `bun tools/glb-audyt.mjs [id ...]` odświeża `audit/glb-<id>.json`.
-- Zrzuty kontrolne: `bun tools/lab-save.mjs` (8138) + `models-lab.html` (generowanie zrzutów w przeglądarce) — nie uruchamiane od zmian; zrzuty są nieaktualne.
+- Zrzuty kontrolne: `bun tools/lab-save.mjs` (8138, w tle) + `bun tools/lab-zrzuty.mjs [id ...]` (headless Edge; bez argumentów = tylko nieaktualne). Stan: 533 pliki, 38 modeli, wszystkie aktualne.
 - Budżet: `"$FREEBUFF_BUN"` to Bun.
 
 ## Zrobione (szczegóły w `AUDYT-WIZUALNY.md` §8)
@@ -33,9 +33,13 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - **Zrzuty kontrolne**: wygenerowano od nowa całą bibliotekę (533 pliki, 38 modeli) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; wszystkie zgodne z GLB (sha256).
 
 ## Następne kroki (kolejność)
-1. `plonaca-beczka`: płomienie — **na sam koniec projektu** (decyzja użytkownika: animacja ognia w labie, materiał płomieni) — nie ruszane do tego czasu.
-2. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli).
-3. Ewentualne domknięcie pozostałych otwartych krawędzi (ekrany/dekale 2-trójkątne są celowe; zostają też końce rur haków/koszyka `czolg` i `stanowisko-komputer`, węże `pralka`, otwarty wierzch beczki ognia, taśmy szyb/ozdób `auto`).
+1. **Część 9H** — interakcje urządzeń w laboratorium: komputer (zasilanie, ZŁOM OS, pendrive), terminal (zasilanie, ZŁOM OS), prasa (cykl pracy, prędkość), dron (śmigła), ramię KOP-3R (ruch ramienia). Tylko rzeczywiste funkcje — bez atrap.
+2. **Część 9G** — wnętrza i konstrukcja: otwierane pokrywy, widok rozłożony, ukrywanie pojedynczych części; wnętrze na razie ma tylko `plonaca-beczka`.
+3. **Część 9D/K/L** — odświeżanie miniatury i definicji w grze, sprawdzenie zwalniania GPU (dispose), pełny test każdego modelu w labie.
+4. **Część 10 — końcowy raport laboratorium** — na koniec projektu (decyzja użytkownika).
+5. **Płomienie `plonaca-beczka`** — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie, materiał płomieni).
+6. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli).
+- Część 5 zamknięta: celowe otwarte powierzchnie (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży `pralka`, końce rur haków/koszyka `czolg` i `stanowisko-komputer`, otwarty wierzch beczki ognia) są opisane w `AUDYT-WIZUALNY.md` §8 i `AUDYT-CZESC2.md`.
 
 ## Laboratorium i zrzuty kontrolne (jak obsługiwać)
 - Pliki: `models-lab.html` (lab), `lib/lab-zrzuty.js`, `lib/GLTFLoader.js`, `lib/three.min.js`, `models/biblioteka.json` (manifest), `screenshots/<id>/<widok>.png`.
@@ -81,10 +85,11 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Kolejność: P1 `ramie-kop3r` (zrobione), `dron` (tekstury zrobione; 3 grupy), `auto`, `czolg`, `stanowisko-komputer`; P2 `pralka`, `beczka`, `skrzynia`, `komputer`, `transformator`, `wieza`, `terminal`, `plonaca-beczka`, `lodowka`, `kuchenka`, `reaktor`, `prasa`; P3 kontenery ×4, `blok-wiezy`, `odlamek`, `pendrive`, `zlom`.
 
 ### 6. Otwarte kwestie / pułapki
-- 16 grup dekoracyjnych `auto` — decyzja użytkownika (zostawić/łączyć).
-- `plonaca-beczka`: płomienie odłożone przez użytkownika (animacja ognia w labie) — na razie nie ruszać.
-- Zrzuty kontrolne robić na polecenie (po zmianach wizualnych); obecnie wszystkie po zmianach są nieaktualne.
-- Nie oglądać wyglądu, jeśli nie było zrzutu; nie pisać „wygląda dobrze” bez zrzutu.
+- `auto`: 16 grup dekoracyjnych — decyzja: łączyć; zrobione (1 grupa).
+- `plonaca-beczka`: płomienie — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie) — nie ruszać do tego czasu.
+- Raport końcowy (Część 10) — na koniec projektu (decyzja użytkownika).
+- Zrzuty kontrolne robić po zmianach wizualnych (`bun tools/lab-save.mjs` + `bun tools/lab-zrzuty.mjs`); obecnie wszystkie 533 są aktualne.
+- Nie oglądać wyglądu, jeśli nie było zrzutu; nie pisać „wygląda dobrze” bez zrzutu. Modeli wizualnie nie zatwierdzono po zmianach Części 5 (obejrzano 1 zrzut).
 - `index.html` gry używa starych definicji JUNK_DEFS — nie zmieniać bez polecenia.
 - `files w repo`: `STAN-PRAC.md` (ten plik), `AUDYT-WIZUALNY.md`, `AUDYT-CZESC2.md`, `PLAN.md`, `ZADANIE-AUDYT-LAB.md`.
 

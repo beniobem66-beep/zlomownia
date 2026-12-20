@@ -50,7 +50,7 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 - `plonaca-beczka` — dno beczki i podszewka domknięte; płomienie bez zmian (odłożone przez użytkownika).
 - `wieza` — 4 bloki z teksturami (rdza, stal, farba, kamuflaż) zamiast płaskich kolorów.
 - **G1 (2026-12-20, koniec):** nazwy materiałów w GLB — `nazwijMaterialy()` w `katalog.html`, ponowny eksport 25 modeli (telewizor nietknięty); `bez nazwy` 0 we wszystkich modelach bieżących.
-- Do zrobienia: otwarte krawędzie brył (koła/gąsienice/węże/radiatory), zrzuty kontrolne po zmianach.
+- **Część 5 zamknięta (2026-12-20)**: otwarte bryły domknięte tam, gdzie były wadą; pozostałe otwarte powierzchnie są celowe (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży i rur, otwarty wierzch beczki ognia). Zrzuty kontrolne: 533 pliki, 38 modeli, wszystkie aktualne. Poza Częścią 5: płomienie `plonaca-beczka` — na sam koniec projektu (decyzja użytkownika).
 
 ## Tabela raportu (Część 4) — modele bieżące
 
