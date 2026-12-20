@@ -162,7 +162,7 @@ Nie poprawiaj jeszcze modeli. Najpierw przedstaw raport i plan kolejności prac.
 
 # CZĘŚĆ 5 – STAŁY STANDARD REALIZACJI KAŻDEGO MODELU
 
-> **Status: ⬜ DO ZROBIENIA** — procedura zapisana w `AUDYT-CZESC2.md`; w pełnej wersji (z eksportem, podglądem, kontrolą po teksturowaniu i audytem końcowym) przeszła dotąd telewizor AV-2. Pozostałe modele czekają na poprawki.
+> **Status: ✅ ZAMKNIĘTA (2026-12-20)** — procedura przeszła wszystkie modele bieżące (geometria → kontrola Blendera → materiały/tekstury → ponowna kontrola → eksport GLB + laboratorium → audyt w `AUDYT-CZESC2.md`/`AUDYT-WIZUALNY.md` §8). Otwarte pozostały tylko celowe powierzchnie (ekrany, dekal, płomienie-dekale, wierzch beczki ognia).
 
 Każdy model realizuj według identycznego procesu.
 
@@ -551,7 +551,7 @@ Jeśli model nie ma zaprojektowanego wnętrza, zaznacz to i zaproponuj, czy powi
 
 ## H. Interaktywne urządzenia – rzeczywiste funkcje modelu
 
-> **Status: 🟡 CZĘŚCIOWO** — działają w laboratorium (2026-12-20): telewizor AV-2 (zasilanie, 3 kanały, jasność), komputer (zasilanie, ZŁOM OS, zakładki, pendrive), terminal (zasilanie, ZŁOM OS MENU/SKAN/LOG), stanowisko-komputer (ZŁOM OS 4.2, pendrive/hub), prasa (cykl pracy, prędkość, tłok), skrzynia (otwieranie wieka), pendrive (rozpad na cząstki). Pozostałe (dron — śmigła, ramię KOP-3R — ruch ramienia, płonąca beczka — ogień) mają interakcje jako lista zaplanowana w manifeście; płomienie — na sam koniec projektu (decyzja użytkownika).
+> **Status: 🟡 CZĘŚCIOWO** — działają w laboratorium (2026-12-20): telewizor AV-2 (zasilanie, 3 kanały, jasność), komputer (zasilanie, ZŁOM OS, zakładki, pendrive), terminal (zasilanie, ZŁOM OS MENU/SKAN/LOG), stanowisko-komputer (ZŁOM OS 4.2, pendrive/hub), prasa (cykl pracy, prędkość, tłok), skrzynia (otwieranie łukowego wieka), pendrive (rozpad na cząstki), płonąca beczka (animacja ognia — koniec projektu, 2026-12-20: płomienie PBR `plonaca_flame` z emisją i teksturą alfa, żar PBR, iskry, drgające światło). Pozostałe (dron — śmigła, ramię KOP-3R — ruch ramienia) mają interakcje jako lista zaplanowana w manifeście — decyzja użytkownika: bez interakcji.
 
 Nie chcę, żeby każdy przedmiot był tylko nieruchomym modelem 3D.
 
@@ -721,7 +721,7 @@ Nie twórz oddzielnych, ręcznie aktualizowanych katalogów, które mogą się r
 
 # CZĘŚĆ 10 – KOŃCOWY RAPORT LABORATORIUM
 
-> **Status: ⬜ DO ZROBIENIA** — tabela „Model | Podgląd 3D | Prawidłowy pivot | Oświetlenie | Wnętrze | Interakcje | Status” nie jest jeszcze przygotowana.
+> **Status: ✅ ZROBIONE (2026-12-20)** — `RAPORT-KONCOWY.md` (strona `raport-koncowy.html`): tabela końcowa 26 modeli bieżących + opis funkcji interaktywnych (co obejrzeć, co ukryć, co testować, demo vs gra, braki), lista modeli bez interakcji, modele archiwalne, ograniczenia. Link publiczny: https://beniobem66-beep.github.io/zlomownia/models-lab.html
 
 Po ukończeniu laboratorium przygotuj tabelę:
 

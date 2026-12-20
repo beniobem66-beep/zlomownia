@@ -136,7 +136,7 @@
   <h1>ZŁOMOWNIA <small>Laboratorium 3D</small></h1>
   <div id="cur"><span class="nm">—</span></div>
   <div class="grow"></div>
-  <button onclick="document.getElementById('raporty').classList.toggle('open')" title="Raporty: audyt wizualny, audyt techniczny, inwentaryzacja">📄 Raporty</button>
+  <button onclick="document.getElementById('raporty').classList.toggle('open')" title="Raporty: audyt wizualny, audyt techniczny, inwentaryzacja, raport końcowy">📄 Raporty</button>
   <button id="btn-panels" title="Pokaż/ukryj panele">Panele ▸</button>
 </header>
 
@@ -146,10 +146,12 @@
   <a href="audyt-wizualny.html" target="_blank">Audyt wizualny i spójność stylistyczna (Część 3) — strona</a>
   <a href="audyt-czesc2.html" target="_blank">Audyt techniczny A–E (Część 2) — strona</a>
   <a href="inwentaryzacja.html" target="_blank">Inwentaryzacja modeli — strona</a>
+  <a href="raport-koncowy.html" target="_blank">Końcowy raport laboratorium (Część 10) — strona</a>
   <hr>
   <a href="AUDYT-WIZUALNY.md" target="_blank">AUDYT-WIZUALNY.md — czysty Markdown</a>
   <a href="AUDYT-CZESC2.md" target="_blank">AUDYT-CZESC2.md — czysty Markdown</a>
   <a href="INWENTARYZACJA.md" target="_blank">INWENTARYZACJA.md — czysty Markdown</a>
+  <a href="RAPORT-KONCOWY.md" target="_blank">RAPORT-KONCOWY.md — czysty Markdown</a>
   <a href="ZADANIE-AUDYT-LAB.md" target="_blank">ZADANIE-AUDYT-LAB.md — specyfikacja</a>
   <a href="models/biblioteka.json" target="_blank">models/biblioteka.json — dane biblioteki (JSON)</a>
   <div class="dim">Dla ChatGPT: podaj link do plików <b>.md</b> (czysty Markdown, łatwy do czytania) lub do tej strony. Pełne adresy: <code>https://beniobem66-beep.github.io/zlomownia/AUDYT-WIZUALNY.md</code> itd.</div>
@@ -969,9 +971,72 @@
     }
   }
 
+  // ── Animacja ognia: plonaca-beczka ──
+  function setupFire(meta, model, box, el) {
+    function row() { var d = document.createElement('div'); d.className = 'row'; el.appendChild(d); return d; }
+    function btn(parent, label, fn, on) { var b = document.createElement('button'); b.textContent = label; if (on) b.className = 'on'; b.addEventListener('click', fn); parent.appendChild(b); return b; }
+    function note(html) { var d = document.createElement('div'); d.className = 'note'; d.innerHTML = html; el.appendChild(d); return d; }
+    var flames = [], light = null, emberPts = null;
+    model.updateMatrixWorld(true);
+    model.traverse(function (o) {
+      if (o.isLight && o.type === 'PointLight' && !light) light = o;
+      if (o.isPoints && !emberPts) emberPts = o;
+      if (!o.isMesh || !o.material) return;
+      var ms = Array.isArray(o.material) ? o.material : [o.material];
+      ms.forEach(function (m) {
+        if (m && /flame/i.test(m.name || '')) flames.push({ o: o, m: m, yaw: o.rotation.y, baseO: m.opacity, ph: Math.random() * 6.3, sp: 5 + Math.random() * 3 });
+      });
+    });
+    if (!flames.length) { el.innerHTML = '<div class="note">Brak siatek płomieni „plonaca_flame” w pliku GLB — wyeksportuj beczkę ponownie.</div>'; return; }
+    var st = { on: true, anim: true, speed: 1 };
+    var lI = light ? light.intensity : 0;
+    var ptO = (emberPts && emberPts.material && typeof emberPts.material.opacity === 'number') ? emberPts.material.opacity : 1;
+    function resetFire() {
+      flames.forEach(function (f) { f.o.visible = true; f.o.scale.set(1, 1, 1); f.o.rotation.z = 0; f.o.rotation.y = f.yaw; f.m.opacity = f.baseO; });
+      if (emberPts) { emberPts.visible = true; if (emberPts.material) emberPts.material.opacity = ptO; }
+      if (light) { light.visible = true; light.intensity = lI; }
+    }
+    S.tick = function (now) {
+      if (!st.anim || !st.on) return;
+      var t = (now / 1000) * st.speed;
+      flames.forEach(function (f) {
+        var k = 1 + 0.15 * Math.sin(t * f.sp + f.ph) + 0.07 * Math.sin(t * f.sp * 2.1 + f.ph * 1.7);
+        f.o.scale.set(1 + 0.07 * Math.sin(t * f.sp * 0.8 + f.ph), k, 1);
+        f.o.rotation.z = 0.12 * Math.sin(t * f.sp * 0.5 + f.ph * 1.3);
+        f.o.rotation.y = f.yaw + 0.18 * Math.sin(t * f.sp * 0.45 + f.ph);
+        f.m.opacity = f.baseO * (0.82 + 0.18 * Math.sin(t * f.sp * 1.3 + f.ph * 3));
+      });
+      if (light) light.intensity = lI * (0.9 + 0.25 * Math.sin(t * 9.3) + 0.14 * Math.sin(t * 15.7));
+      if (emberPts && emberPts.material) emberPts.material.opacity = ptO * (0.78 + 0.22 * Math.sin(t * 11.3));
+    };
+    S.interactCleanup = function () { resetFire(); S.tick = null; };
+    var r1 = row();
+    var bon = btn(r1, 'Ogień: WŁ', function () {
+      st.on = !st.on; bon.textContent = 'Ogień: ' + (st.on ? 'WŁ' : 'WYŁ'); bon.className = st.on ? 'on' : 'off';
+      flames.forEach(function (f) { f.o.visible = st.on; if (!st.on) { f.m.opacity = 0; f.o.scale.set(1, 1, 1); f.o.rotation.z = 0; f.o.rotation.y = f.yaw; } else f.m.opacity = f.baseO; });
+      if (emberPts) emberPts.visible = st.on;
+      if (light) { light.visible = st.on; if (!st.on) light.intensity = lI; }
+    }, true);
+    var ban = btn(r1, 'Animacja: WŁ', function () {
+      st.anim = !st.anim; ban.textContent = 'Animacja: ' + (st.anim ? 'WŁ' : 'WYŁ'); ban.className = st.anim ? 'on' : 'off';
+      if (!st.anim) resetFire();
+    }, true);
+    var r2 = row();
+    var l2 = document.createElement('span'); l2.className = 'lbl'; l2.textContent = 'Prędkość ognia'; r2.appendChild(l2);
+    var rng = document.createElement('input'); rng.type = 'range'; rng.min = '30'; rng.max = '200'; rng.step = '5'; rng.value = '100';
+    var vv = document.createElement('span'); vv.className = 'val'; vv.textContent = '100%';
+    rng.addEventListener('input', function () { st.speed = +rng.value / 100; vv.textContent = rng.value + '%'; });
+    r2.appendChild(rng); r2.appendChild(vv);
+    note('Płomienie: ' + flames.length + ' siatek w węzłach z materiałem <b>plonaca_flame</b> (PBR z emisją, wspólna tekstura z kanałem alfa), iskry jako punkty, światło punktowe z GLB (KHR_lights_punctual). Animacja kołysze językami, drga światłem i iskrami; suwak zmienia tempo 30–200%. <span class="demo">Animacja demonstracyjna w laboratorium — w grze ogień ma własną, prostszą logikę.</span>');
+  }
+
   function renderInteractions(meta, model, box) {
     var el = $('#inter-body'); el.innerHTML = '';
     S.tv = null;
+    if (meta.id === 'plonaca-beczka' && model) {
+      setupFire(meta, model, box, el);
+      return;
+    }
     if (model && ['komputer', 'terminal', 'stanowisko-komputer', 'prasa', 'skrzynia', 'pendrive'].indexOf(meta.id) >= 0) {
       setupInteractions9H(meta, model, box, el);
       return;
@@ -1108,7 +1173,7 @@
         ms.forEach(function (m) {
           if (!m) return;
           mats.add(m);
-          if (m.transparent && m.blending === THREE.AdditiveBlending) { o.castShadow = false; o.renderOrder = 6; }
+          if ((m.transparent && m.blending === THREE.AdditiveBlending) || /flame/i.test(m.name || '')) { o.castShadow = false; o.renderOrder = 6; }
           var key = m.name || ('materiał #' + (m.color ? m.color.getHexString() : '?'));
           if (!partsMap.has(key)) partsMap.set(key, { name: key, color: '#' + (m.color ? m.color.getHexString() : '888888'), meshes: [] });
           partsMap.get(key).meshes.push(o);

@@ -1,9 +1,9 @@
 {
  "plik": "plonaca-beczka-v1.glb",
- "bajtow": 2387876,
+ "bajtow": 2093644,
  "obiekty": 45,
  "materialy": 20,
- "obrazy": 16,
+ "obrazy": 5,
  "trojkaty": 5248,
  "A_otwarte_krawedzie": 324,
  "A_krawedzie_ponad_2": 0,
@@ -14,7 +14,7 @@
    "otwarte": 36,
    "trojkaty": 1188,
    "materialy": [
-    "M6_fireBarrel"
+    "plonaca-beczka_mat_0"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_1"
+    "plonaca_flame"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_2"
+    "plonaca_flame.001"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_3"
+    "plonaca_flame.002"
    ]
   },
   {
@@ -46,7 +46,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_4"
+    "plonaca_flame.003"
    ]
   },
   {
@@ -54,7 +54,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_5"
+    "plonaca_flame.004"
    ]
   },
   {
@@ -62,7 +62,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_6"
+    "plonaca_flame.005"
    ]
   },
   {
@@ -70,7 +70,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_7"
+    "plonaca_flame.006"
    ]
   },
   {
@@ -78,7 +78,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_8"
+    "plonaca_flame.007"
    ]
   },
   {
@@ -86,7 +86,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_9"
+    "plonaca_flame.008"
    ]
   },
   {
@@ -94,7 +94,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_10"
+    "plonaca_flame.009"
    ]
   },
   {
@@ -102,7 +102,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_11"
+    "plonaca_flame.010"
    ]
   },
   {
@@ -110,7 +110,7 @@
    "otwarte": 14,
    "trojkaty": 12,
    "materialy": [
-    "plonaca-beczka_mat_12"
+    "plonaca_flame.011"
    ]
   },
   {
@@ -118,7 +118,7 @@
    "otwarte": 12,
    "trojkaty": 12,
    "materialy": [
-    "M5_glowOrange"
+    "plonaca_emberHot"
    ]
   }
  ],
@@ -128,41 +128,41 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 129,
+ "C_przeciecia_par": 130,
  "C_przeciecia_top": [
   {
    "a": "Mesh_0",
    "b": "Mesh_2",
    "par_trojkatow": 284,
-   "mat_a": "M6_fireBarrel",
+   "mat_a": "plonaca-beczka_mat_0",
    "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_3",
    "par_trojkatow": 283,
-   "mat_a": "M6_fireBarrel",
+   "mat_a": "plonaca-beczka_mat_0",
    "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_4",
    "par_trojkatow": 281,
-   "mat_a": "M6_fireBarrel",
+   "mat_a": "plonaca-beczka_mat_0",
    "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_1",
    "b": "Mesh_5",
    "par_trojkatow": 160,
-   "mat_a": "plonaca-beczka_mat_0",
+   "mat_a": "plonaca-beczka_mat_1",
    "mat_b": "M6_rustDark"
   },
   {
    "a": "Mesh_0",
    "b": "Mesh_5",
    "par_trojkatow": 133,
-   "mat_a": "M6_fireBarrel",
+   "mat_a": "plonaca-beczka_mat_0",
    "mat_b": "M6_rustDark"
   },
   {
@@ -206,9 +206,9 @@
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [
-  0.62,
-  0.648,
-  1.908
+  0.708,
+  0.647,
+  1.906
  ],
  "min_z": 0.0
 }

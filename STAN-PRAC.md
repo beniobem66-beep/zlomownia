@@ -1,6 +1,6 @@
 # STAN PRAC — ZŁOMOWNIA — krótki przekaźnik dla nowego czatu (2026-12-20)
 
-Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/). **Część 5 — ZAMKNIĘTA (2026-12-20)**. **Część 9H — ZAMKNIĘTA (2026-12-20)**: modele interaktywne to tylko `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive` — żadnych więcej (dron i ramię bez interakcji). **Część 9G — pominięta decyzją użytkownika** (bez otwierania pralki ani lodówki). Zrobione 9D (miniatury), 9K (pamięć GPU), 9L (test 38/38). Na sam koniec projektu: raport końcowy (Część 10) i płomienie `plonaca-beczka`.
+Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/). **Część 5 — ZAMKNIĘTA (2026-12-20)**. **Część 9H — ZAMKNIĘTA (2026-12-20)**: modele interaktywne to tylko `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive` — żadnych więcej (dron i ramię bez interakcji). **Część 9G — pominięta decyzją użytkownika** (bez otwierania pralki ani lodówki). Zrobione 9D (miniatury), 9K (pamięć GPU), 9L (test 38/38), 9I (modele w grze). **Projekt zamknięty (2026-12-20)**: płomienie `plonaca-beczka` (materiał PBR + animacja w labie) i **Część 10 — raport końcowy** (`RAPORT-KONCOWY.md`, `raport-koncowy.html`).
 Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, po każdej zmianie uzupełniać `AUDYT-WIZUALNY.md` (sekcja 8 — dziennik), potem generować strony HTML i dopiero na końcu zrzuty kontrolne.
 
 ## Gdzie patrzeć
@@ -34,6 +34,8 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - **Część 9H (interakcje w labie, 2026-12-20)**: `komputer` (ZŁOM OS 3.1, zakładki, pendrive), `terminal` (ZŁOM OS MENU/SKAN/LOG), `stanowisko-komputer` (ZŁOM OS 4.2, pendrive/hub), `prasa` (tłok `prasa_tlok`, start/stop, prędkość, ekran), `skrzynia` (uchylne **łukowe** wieko `skrzynia_wieko`, puste wnętrze), `pendrive` (rozpad na cząstki Ƶ). Sekcja Interakcje automatycznie się otwiera i przewija po wyborze modelu.
 - **Część 9D/K/L (2026-12-20)**: miniatury biblioteki odświeżone z aktualnych zrzutów (`tools/mini-odswiez.mjs`, 26 modeli); `window.__lab.memory`; `tools/test-labu.mjs` — 38/38 modeli OK, 0 błędów, brak wycieku pamięci (po powtórce 144/12); wynik `audit/test-labu.json`.
 - **Część 9I (modele w grze, 2026-12-20)**: `index.html` ładuje `lib/GLTFLoader.js` i 15 GLB z `models/` (12 typów złomu + 4 warianty kontenera); wszystkie 65 obiektów złomu w 4 strefach zbudowane z nowych modeli, logika `JUNK_DEFS` bez zmian, awaryjny powrót do modelu proceduralnego przy błędzie wczytania. Test headless: 65/65 obiektów z GLB, 15/15 plików wczytanych, 0 błędów, rozbicie skrzyni daje odpady; 2821 siatek, ~750 wywołań rysowania, ~205 tys. trójkątów w widoku startowym.
+- **Płomienie `plonaca-beczka` (2026-12-20, koniec projektu)**: płomienie jako PBR `plonaca_flame` (emisja + tekstura z kanałem alfa, jedna wspólna tekstura), żar jako PBR `plonaca_emberHot`/`plonaca_emberCore`; GLB 0 unlit (było 14), 5 obrazów (było 16), 2,09 MB (było 2,39 MB), 0 niespójnych zwrotów, 0 grup luźnych; laboratorium: animacja ognia (ogień WŁ/WY, animacja WŁ/WY, prędkość 30–200%; 12 płomieni, iskry, drgające światło) — sprawdzona headless, 0 błędów; zrzuty `plonaca-beczka` (15) odświeżone.
+- **Część 10 — końcowy raport laboratorium (2026-12-20)**: `RAPORT-KONCOWY.md` + `raport-koncowy.html` (tabela końcowa 26 modeli, opis interakcji demo vs gra, modele bez interakcji, archiwum, ograniczenia, publiczny link); linki w labie („📄 Raporty”) i w nawigacji stron.
 
 ## Pomysły (rozmowy 20.12.2026 — do ustalenia, NIE realizować bez polecenia)
 - **`WIZJA-SWIATA.md`** — pełna wizja świata użytkownika (15 rozdziałów): stylizowany realizm, 4 strefy z własną tożsamością, baza jako osada przemysłowa, sterty z warstwami, krajobraz za mapą w 3 planach, cykl dnia i nocy, pogoda, oczyszczanie stref 0–100% z zapisem, spójność modeli, wydajność r128, etapami bez przebudowy od zera. Status: pomysł; nic nie realizowane; bez „pracuj” nie ruszać `index.html`.
@@ -42,10 +44,9 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - FPS do zmierzenia na zwykłym sprzęcie przed decyzją o liczbie obiektów w tle.
 
 ## Następne kroki (kolejność)
-1. **Część 10 — końcowy raport laboratorium** — na koniec projektu (decyzja użytkownika).
-2. **Płomienie `plonaca-beczka`** — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie, materiał płomieni).
-3. Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli, miniatury odświeżone).
-4. Opcjonalnie (do decyzji): zamiana bazowej prasy i terminala w grze na nowe modele `prasa`/`terminal` oraz zmniejszenie liczby siatek złomu (obecnie 2821 — głównie telewizor 141 siatek); gra działa bez błędów.
+- **Brak otwartych zadań obowiązkowych** — wszystkie części zadania zrobione (5, 9A–9M z wyjątkiem pominiętej 9G, 10).
+- Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli, miniatury odświeżone).
+- Opcjonalnie (do decyzji): zamiana bazowej prasy i terminala w grze na nowe modele `prasa`/`terminal` oraz zmniejszenie liczby siatek złomu (obecnie 2821 — głównie telewizor 141 siatek); gra działa bez błędów.
 - 9H zamknięta (tylko 6 modeli interaktywnych), 9G pominięta (bez pralki/lodówki), 9D/K/L i 9I zrobione.
 - Część 5 zamknięta: celowe otwarte powierzchnie (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży `pralka`, końce rur haków/koszyka `czolg` i `stanowisko-komputer`, otwarty wierzch beczki ognia) są opisane w `AUDYT-WIZUALNY.md` §8 i `AUDYT-CZESC2.md`.
 
@@ -126,6 +127,8 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Część 10 (raport końcowy) — na koniec projektu.
 
 ## Ostatnie commity
+- płomienie `plonaca-beczka` + Część 10 (raport końcowy) — ten commit
+- `3ab0576` — Część 9I/9D: gra ładuje 15 GLB (65 obiektów złomu), miniatury, test labu 38/38, pamięć GPU (`da7a11d`)
 - `805339b` / `0c62474` — Część 9H: interakcje w labie (komputer, terminal, stanowisko-komputer, prasa, skrzynia, pendrive); tłok `prasa_tlok` i wieko `skrzynia_wieko` w GLB; zrzuty prasa/skrzynia odświeżone
 - `18e122e` — Część 5 zamknięta (dokumentacja)
 - `9197f50` — Część 5 domknięcie: `auto` scalone (1 grupa), domknięte otwarte bryły (transformator, beczka, czolg, plonaca-beczka), zrzuty kontrolne 533 plików, `tools/lab-zrzuty.mjs`

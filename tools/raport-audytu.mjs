@@ -165,14 +165,14 @@ const OCENA = {
   },
   'plonaca-beczka': {
     st: 'D', prio: 1,
-    geo: 'Otwarte 416: Mesh_0 72/1152 (beczka) + płomienie (13 siatek). 1 siatka bez UV (płomienie). 1 grupa.',
+    geo: 'Otwarte 324: Mesh_0 36/1188 (otwarty wierzch beczki — celowy, zakryty kołnierzem i podszewką), płomienie-dekale 12 × 14 (celowe), żar 12 (celowe); 1 siatka bez UV (iskry — punkty). 1 grupa.',
     norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości.',
-    mat: '20 materiałów bez nazw (G1); 14 tekstur w GLB; 13 BLEND + 14 DoubleSide unlit (płomienie — additive zapisany jako alpha-blend => ciemne płaszczyzny w GLB); UV: płomienie bez UV.',
-    e: 'Rozpoznawalna płonąca beczka (beczka + języki ognia); w GLB płomienie wyglądają jak ciemne półprzezroczyste płaszczyzny.',
-    prob: 'płomienie w GLB (alpha-blend zamiast additive, brak UV); Mesh_0 72/1152 otwartych krawędzi',
-    przyczyna: 'eksport r128 traci AdditiveBlending; siatka beczki otwarta w 72 krawędziach',
-    naprawa: 'odłożone przez użytkownika (płomienie + animacja ognia w laboratorium); domknąć Mesh_0',
-    zakres: 'średni (materiał przezroczysty + animacja w labie)'
+    mat: '20 materiałów, 0 bez nazwy (G1); 5 obrazów w GLB (było 16); 0 unlit (było 14); 13 BLEND (12 × `plonaca_flame` — PBR z emisją i teksturą alfa + punkty iskier); żar `plonaca_emberHot`/`plonaca_emberCore` jako PBR z emisją; UV płomieni OK.',
+    e: 'Rozpoznawalna płonąca beczka (beczka + języki ognia z teksturą alfa i emisją); w laboratorium animacja ognia z drgającym światłem i iskrami.',
+    prob: 'płomienie w GLB (alpha-blend zamiast additive, brak UV, 16 obrazów) — ZROBIONE (2026-12-20: PBR `plonaca_flame` + emisja + tekstura alfa, wspólna tekstura); Mesh_0 36/1188 otwartych krawędzi (wierzch beczki — celowy)',
+    przyczyna: 'eksport r128 traci AdditiveBlending; siatka beczki jest otwarta u góry (zakryte kołnierzem i podszewką)',
+    naprawa: '✅ płomienie, żar i animacja ognia w laboratorium (2026-12-20); wierzch beczki celowo otwarty (Część 5)',
+    zakres: 'mały (tylko wierzch beczki — celowy)'
   },
   dron: {
     st: 'D', prio: 9,
@@ -318,7 +318,8 @@ md += '- **G1 (2026-12-20, koniec):** nazwy materiałów w GLB — `nazwijMateri
 md += '- **Część 9H (interakcje w labie, 2026-12-20):** komputer (zasilanie, ZŁOM OS 3.1, zakładki, pendrive), terminal (zasilanie, ekrany MENU/SKAN/LOG), stanowisko-komputer (ZŁOM OS 4.2, pendrive/hub), prasa (start/stop, prędkość, ruchomy tłok `prasa_tlok`, ekran), skrzynia (uchylne łukowe wieko `skrzynia_wieko`, puste wnętrze), pendrive (rozpad na cząstki Ƶ). To jedyne modele interaktywne (decyzja użytkownika; dron i ramię bez interakcji). 9G pominięta (bez otwierania pralki/lodówki).\n';
 md += '- **Część 9D/K/L (2026-12-20):** miniatury biblioteki odświeżone (`tools/mini-odswiez.mjs`, 26 modeli), test całej biblioteki `tools/test-labu.mjs`: 38/38 modeli OK, 0 błędów, brak wycieku pamięci; `audit/test-labu.json`.\n';
 md += '- **Część 9I (2026-12-20):** gra `index.html` ładuje 15 GLB z `models/`; 65/65 obiektów złomu w 4 strefach z nowych modeli, logika `JUNK_DEFS` bez zmian, awaryjny model proceduralny; test headless: 15/15 plików, 0 błędów, rozbicie działa.\n';
-md += '- **Część 5 zamknięta (2026-12-20)**: otwarte bryły domknięte tam, gdzie były wadą; pozostałe otwarte powierzchnie są celowe (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży i rur, otwarty wierzch beczki ognia). Zrzuty kontrolne: 533 pliki, 38 modeli, wszystkie aktualne. Poza Częścią 5: płomienie `plonaca-beczka` — na sam koniec projektu (decyzja użytkownika).\n\n';
+md += '- **Płomienie `plonaca-beczka` + Część 10 (2026-12-20, koniec projektu):** płomienie jako PBR `plonaca_flame` z mapą emisji i teksturą z kanałem alfa (jedna wspólna tekstura), żar jako PBR `plonaca_emberHot`/`plonaca_emberCore`; GLB: 0 unlit (było 14), 5 obrazów (było 16), 2,09 MB (było 2,39 MB), 0 niespójnych zwrotów, 0 zdublowanych trójkątów, 0 grup luźnych; nowy eksport, pomiar Blendera, zrzuty 15 plików odświeżone; laboratorium: animacja ognia (ogień WŁ/WY, animacja WŁ/WY, prędkość 30–200%, kołysanie płomieni, drganie światła i iskier) — sprawdzona headless (12 płomieni, 1 światło, 1 punkty, 0 błędów). Raport końcowy: `RAPORT-KONCOWY.md` + `raport-koncowy.html`.\n';
+md += '- **Część 5 zamknięta (2026-12-20)**: otwarte bryły domknięte tam, gdzie były wadą; pozostałe otwarte powierzchnie są celowe (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży i rur, otwarty wierzch beczki ognia). Zrzuty kontrolne: 533 pliki, 38 modeli, wszystkie aktualne.\n\n';
 md += '## Tabela raportu (Część 4) — modele bieżące\n\nUwaga: opisy w kolumnach tabeli pochodzą z audytu Części 2 (stan przed pracami Części 5); aktualne statystyki i nazwy materiałów są w `models/biblioteka.json` i `audit/glb-*.json`. Dziennik zmian: `AUDYT-WIZUALNY.md` §8.\n\n';
 md += '| Model | Geometria | Normalne i prześwity | Materiały | Ogólna ocena | Status |\n|---|---|---|---|---|---|\n';
 for (const r of rows.filter(x => !x.isOld)) {
@@ -357,7 +358,7 @@ const INTER = {
   skrzynia: ['—', 'otwieranie wieka, podgląd wnętrza', '✅ działa (lab: wieko skrzynia_wieko, wnętrze)'],
   dron: ['zaplanowane (smigla)', 'obrót śmigieł', '⬜ planowane'],
   'ramie-kop3r': ['zaplanowane (ruch-ramienia)', 'ruch ramienia i szczypiec', '⬜ planowane'],
-  'plonaca-beczka': ['zaplanowane (ogien)', 'języki ognia, iskry, drgające światło', '⬜ odłożone przez użytkownika'],
+  'plonaca-beczka': ['animacje (lab: ogien)', 'języki ognia, iskry, drgające światło, prędkość', '✅ działa (lab: ogień WŁ/WY, animacja WŁ/WY, prędkość 30–200%; animacja demonstracyjna)'],
   pendrive: ['— (waluta)', 'rozpadanie się na cząstki; podpięcie w komputerze', '✅ działa (lab: rozpad na cząstki Ƶ; podpięcie w komputerze)'],
   pralka: ['—', 'otwieranie drzwi/szuflady (opcjonalnie — do decyzji)', '⬜ propozycja'],
   lodowka: ['—', 'otwieranie drzwi (opcjonalnie — do decyzji)', '⬜ propozycja'],
