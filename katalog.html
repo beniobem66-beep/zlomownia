@@ -149,6 +149,7 @@ const TEXMAT = {
   green: new THREE.MeshStandardMaterial({ map: rustTex('#4c5b36', 'rgba(16,18,6,0.5)', true), roughness: 0.9, metalness: 0.25 }),
   gray: new THREE.MeshStandardMaterial({ map: rustTex('#5f6772', 'rgba(20,12,8,0.45)', true), roughness: 0.8, metalness: 0.5 }),
   yellow: new THREE.MeshStandardMaterial({ map: rustTex('#c99524', 'rgba(40,22,6,0.45)', true), roughness: 0.7, metalness: 0.35 }),
+  orange: new THREE.MeshStandardMaterial({ map: rustTex('#c45f1c', 'rgba(34,16,6,0.5)', true), roughness: 0.65, metalness: 0.3 }),
 };
 const containerMats = ['rust', 'blue', 'green', 'yellow'].map(k => TEXMAT[k]);
 
@@ -1372,17 +1373,17 @@ function buildArm(g) {
   cyl(0.27, 0.30, 0.16, 24, M2.bezel, 0, 0.08, 0, g);
   for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; cyl(0.02, 0.02, 0.03, 6, M2.strip, Math.cos(a) * 0.24, 0.175, Math.sin(a) * 0.24, g); }
   const rng = new THREE.Mesh(new THREE.TorusGeometry(0.275, 0.018, 8, 28), M2.chrome); rng.rotation.x = Math.PI / 2; rng.position.y = 0.16; g.add(rng);
-  cyl(0.19, 0.23, 0.20, 20, M.orange, 0, 0.26, 0, g);
+  cyl(0.19, 0.23, 0.20, 20, TEXMAT.orange, 0, 0.26, 0, g);
   box(0.16, 0.05, 0.012, M2.strip, 0, 0.27, 0.210, g);
   const A = new THREE.Group(), B = new THREE.Group(), C = new THREE.Group();
   A.position.set(0, 0.48, 0); A.rotation.z = -0.45; g.add(A);
   cyl(0.12, 0.12, 0.30, 20, M2.bezel, 0, 0, 0, A, Math.PI / 2, 0);
-  const up = extrudeRR(0.13, 0.52, 0.05, 0.14, 0.03, M.orange, 3); up.position.set(0, 0.26, 0); A.add(up);
+  const up = extrudeRR(0.13, 0.52, 0.05, 0.14, 0.03, TEXMAT.orange, 3); up.position.set(0, 0.26, 0); A.add(up);
   for (const sz of [-0.16, 0.16]) cyl(0.07, 0.07, 0.02, 16, M2.chrome, 0, 0, sz, A, Math.PI / 2, 0);
   B.position.set(0, 0.52, 0); B.rotation.z = -1.40; A.add(B);
   cyl(0.10, 0.10, 0.26, 18, M2.bezel, 0, 0, 0, B, Math.PI / 2, 0);
   const fo = extrudeRR(0.11, 0.42, 0.045, 0.11, 0.025, M2.strip, 3); fo.position.set(0, 0.21, 0); B.add(fo);
-  box(0.17, 0.06, 0.17, M.orange, 0, 0.20, 0, B);
+  box(0.17, 0.06, 0.17, TEXMAT.orange, 0, 0.20, 0, B);
   C.position.set(0, 0.42, 0); C.rotation.z = -0.95; B.add(C);
   const wr = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), M2.bezel); C.add(wr);
   const grip = extrudeRR(0.16, 0.14, 0.04, 0.16, 0.03, M2.bezel, 2); grip.position.set(0, 0.10, 0); C.add(grip);

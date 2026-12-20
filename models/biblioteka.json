@@ -1202,11 +1202,11 @@
     "siatek": 25,
     "trojkatow": 3676,
     "materialow": 0,
-    "tekstur": 0,
+    "tekstur": 1,
     "zewnetrzneTekstury": 0,
-    "bajtow": 296624,
+    "bajtow": 869076,
     "materialy": [],
-    "sha256": "aa49adb8cdd6bed9c8d5fc9c8d49671e36bf1b1094b850239ec27bac15a1f363"
+    "sha256": "a496dfd315dbc540f0e7167d44adef1e3856a8c8d08c495dad9fc0bd00960777"
    },
    "zrzuty": {
     "id": "ramie-kop3r",
