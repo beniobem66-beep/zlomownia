@@ -33,7 +33,11 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 - `zlom` — 3 odłamki osadzone na podłożu; grupy luźne 2 → 0.
 - `pralka` — listwa pokrywy podniesiona na 893 mm (widoczna, dotyka korpusu), końce 3 węży zakryte kulami (rury nadal otwarte w siatce: 3 × 16 krawędzi); grupy luźne 1 → 0.
 - `ramie-kop3r` — tabliczka osadzona w wieżyczce (222 → 210 mm); grupy luźne 1 → 0.
-- Do zrobienia: `czolg` (zdublowane trójkąty Mesh_37), `terminal` (pierścienie nad obudową), `wieza` (Mesh_16), `stanowisko-komputer` (Mesh_45/254, grupy luźne, waga 6,59 MB), `dron` (3 grupy), `auto` (koła/światła); potem Etapy 3–6 dla wszystkich (m.in. G1 na koniec).
+- `auto` (2) — opony domknięte w profilu (otwarte krawędzie 1512 → 1224), poświata świateł jako materiał PBR z emisją zamiast unlit/additive (8 × BLEND); zostały 16 grup dekoracyjnych (listwy/etykiety/lusterka).
+- `terminal` — szczeliny wentylacyjne monitora podniesione na powierzchnię (262 → 296 mm, były ukryte wewnątrz), tabliczka waluty i plakietka dosunięte do cokołu (237 → 230,5 mm); grupy luźne 7 → 0.
+- `czolg` — z-fighting: zdublowane trójkąty 96 → 0 (dwa pręty koszyka reflektora rozsunięte o 12 mm); zostały luźne elementy i 604 siatki.
+- `wieza` — bez zmian: Mesh_16 (12 tri) nadal luźny.
+- Do zrobienia: `stanowisko-komputer` (Mesh_45/254, grupy luźne, waga 6,59 MB), `dron` (3 grupy), `auto` (16 grup), `wieza` (Mesh_16), `czolg` (luźne elementy, siatki); potem Etapy 3–6 dla wszystkich (m.in. G1 na koniec).
 
 ## Tabela raportu (Część 4) — modele bieżące
 

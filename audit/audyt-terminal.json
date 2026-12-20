@@ -1,6 +1,6 @@
 {
  "plik": "terminal-v1.glb",
- "bajtow": 2155756,
+ "bajtow": 2153980,
  "obiekty": 55,
  "materialy": 18,
  "obrazy": 8,
@@ -48,7 +48,7 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 55,
+ "C_przeciecia_par": 61,
  "C_przeciecia_top": [
   {
    "a": "Mesh_39",
@@ -129,55 +129,12 @@
   }
  ],
  "D_bez_uv": 0,
- "wiszace": [
-  {
-   "nazwa": "Mesh_25",
-   "trojkaty": 2,
-   "min_z_mm": 550.0,
-   "mat": "Material_6"
-  },
-  {
-   "nazwa": "Mesh_45",
-   "trojkaty": 12,
-   "min_z_mm": 1373.7,
-   "mat": "Material_3"
-  },
-  {
-   "nazwa": "Mesh_46",
-   "trojkaty": 12,
-   "min_z_mm": 1377.7,
-   "mat": "Material_3"
-  },
-  {
-   "nazwa": "Mesh_47",
-   "trojkaty": 12,
-   "min_z_mm": 1381.7,
-   "mat": "Material_3"
-  },
-  {
-   "nazwa": "Mesh_48",
-   "trojkaty": 12,
-   "min_z_mm": 1385.7,
-   "mat": "Material_3"
-  },
-  {
-   "nazwa": "Mesh_49",
-   "trojkaty": 12,
-   "min_z_mm": 1389.7,
-   "mat": "Material_3"
-  },
-  {
-   "nazwa": "Mesh_50",
-   "trojkaty": 12,
-   "min_z_mm": 1393.7,
-   "mat": "Material_3"
-  }
- ],
- "grupy_wiszace": 7,
+ "wiszace": [],
+ "grupy_wiszace": 0,
  "wymiary": [
   0.92,
   0.844,
-  1.452
+  1.456
  ],
  "min_z": -0.015
 }

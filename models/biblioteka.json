@@ -515,13 +515,13 @@
    "animacje": [],
    "statystyki": {
     "siatek": 198,
-    "trojkatow": 31432,
+    "trojkatow": 32296,
     "materialow": 0,
     "tekstur": 5,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1632864,
+    "bajtow": 1661264,
     "materialy": [],
-    "sha256": "d43d18dde49162f929f97776a7bf36c7e005707c28406d2d83595709a289dbca"
+    "sha256": "837e71951a10e6673d4746257b05c9823cf3fd7c351a2a6be2bf762750d90d1a"
    },
    "zrzuty": {
     "id": "auto",
@@ -575,9 +575,9 @@
     "materialow": 0,
     "tekstur": 4,
     "zewnetrzneTekstury": 0,
-    "bajtow": 3921620,
+    "bajtow": 3935936,
     "materialy": [],
-    "sha256": "efc2ab962e0c6481265cb1e21eed25eaca1646456f1e6d192eefdc15fbd027d0"
+    "sha256": "eff55a177c7bbd2b8545266867a5a05934326dea7a7e31ffd1d44cbd99e3ac84"
    },
    "zrzuty": {
     "id": "czolg",
@@ -586,7 +586,7 @@
     "sha256": "efc2ab962e0c6481265cb1e21eed25eaca1646456f1e6d192eefdc15fbd027d0",
     "data": "2026-12-20 15:22",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/czolg/front.png",
      "rear": "screenshots/czolg/rear.png",
@@ -970,9 +970,9 @@
     "materialow": 0,
     "tekstur": 1,
     "zewnetrzneTekstury": 0,
-    "bajtow": 885732,
+    "bajtow": 883792,
     "materialy": [],
-    "sha256": "4772d27da199ad90c047ee6f15b50ba4bafc8138ed1d95391f1d0adb88390b5d"
+    "sha256": "7917332294b561ba42e79a0cc47d7fa7c55ab2963b5962432ecdedd6b5111fba"
    },
    "zrzuty": {
     "id": "wieza",
@@ -981,7 +981,7 @@
     "sha256": "4772d27da199ad90c047ee6f15b50ba4bafc8138ed1d95391f1d0adb88390b5d",
     "data": "2026-12-20 15:24",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/wieza/front.png",
      "rear": "screenshots/wieza/rear.png",
@@ -1029,9 +1029,9 @@
     "materialow": 0,
     "tekstur": 8,
     "zewnetrzneTekstury": 0,
-    "bajtow": 2155756,
+    "bajtow": 2153980,
     "materialy": [],
-    "sha256": "43d2f58beb92fe258dbd90209756ed9e7374985764c7904738bb03a083ed7d82"
+    "sha256": "bc017237cb03de28505272dbf152b0d374c51aadb9915cb0b09ad24659ab9765"
    },
    "zrzuty": {
     "id": "terminal",
@@ -1040,7 +1040,7 @@
     "sha256": "43d2f58beb92fe258dbd90209756ed9e7374985764c7904738bb03a083ed7d82",
     "data": "2026-12-20 15:24",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/terminal/front.png",
      "rear": "screenshots/terminal/rear.png",

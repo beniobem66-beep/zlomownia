@@ -1877,9 +1877,9 @@ function buildTerminalR(g) {
     box(0.012, 0.16, 0.34, M2.grille, sgn * 0.357, 0.82, 0, g);
   }
   // znak waluty i tabliczka na cokole
-  const em = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.18), M6.currency); em.position.set(0, 0.64, 0.237); g.add(em);
+  const em = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.18), M6.currency); em.position.set(0, 0.64, 0.2305); g.add(em);
   const plq = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.065), new THREE.MeshStandardMaterial({ map: signTex('ZŁOMOWNIA • SKUP ZŁOMU', 512, 72, '#ffe9b8', '#1c1a16'), roughness: 0.6, metalness: 0.2 }));
-  plq.position.set(0, 0.80, 0.237); g.add(plq);
+  plq.position.set(0, 0.80, 0.2305); g.add(plq);
   // czytnik kart i drukarka pokwitowan
   box(0.11, 0.016, 0.012, mat(0x050607, 0.6, 0.3), 0.20, 0.78, 0.234, g);
   const ledc = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), new THREE.MeshBasicMaterial({ color: 0x66ff9c })); ledc.position.set(0.27, 0.78, 0.238); g.add(ledc);
@@ -1903,7 +1903,7 @@ function buildTerminalR(g) {
   cyl(0.016, 0.016, 0.018, 12, M2.knob, 0.22, -0.195, 0.176, mon, Math.PI / 2, 0);
   const ledp = new THREE.Mesh(new THREE.SphereGeometry(0.010, 8, 6), new THREE.MeshBasicMaterial({ color: 0x66ff9c })); ledp.position.set(0.34, -0.195, 0.178); mon.add(ledp);
   box(0.12, 0.03, 0.01, M2.strip, -0.02, -0.205, 0.176, mon);
-  for (let i = 0; i < 6; i++) box(0.36, 0.012, 0.02, M2.bezel, 0, 0.262, -0.10 + i * 0.04, mon);
+  for (let i = 0; i < 6; i++) box(0.36, 0.012, 0.02, M2.bezel, 0, 0.296, -0.10 + i * 0.04, mon);
   for (const sx of [-0.33, 0.33]) for (const sy of [-0.20, 0.20]) boltHead(mon, sx, sy, 0.211, 0.013, 0.014, M2.chrome, 'z');
 }
 
@@ -2489,7 +2489,8 @@ function buildAutoS(g) {
   const rp = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.085), new THREE.MeshStandardMaterial({ map: signTex('ZŁ 317K', 256, 76, '#1a1a1a', '#e8e4d8'), roughness: 0.65 })); rp.rotation.y = -Math.PI / 2; rp.position.set(-2.162, 0.625, 0); g.add(rp);
   // delikatna poświata świateł: reflektory, kierunkowskazy, światła tylne i stopu
   function glowPlane(w, h, color, opacity, x, y, z, face) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: M7.glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+    // materiał PBR z emisją zamiast unlit/additive — poprawnie zapisuje się w GLB (r128 nie odtwarza KHR_materials_unlit)
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: M7.glowTex, color, transparent: true, opacity, depthWrite: false, emissive: color, emissiveMap: M7.glowTex, emissiveIntensity: 1.0, roughness: 1, metalness: 0, toneMapped: false }));
     m.position.set(x, y, z); m.rotation.y = face; g.add(m); return m;
   }
   for (const s of [-1, 1]) {
@@ -2540,7 +2541,7 @@ function buildAutoS(g) {
   // koła — opona z profilu, stalowa felga z otworami i kapslem
   function makeWheel(flat) {
     const wg = new THREE.Group();
-    const tp = [[0.195, -0.082], [0.235, -0.087], [0.272, -0.078], [0.295, -0.050], [0.300, -0.015], [0.300, 0.015], [0.295, 0.050], [0.272, 0.078], [0.235, 0.087], [0.195, 0.082]];
+    const tp = [[0.195, -0.082], [0.235, -0.087], [0.272, -0.078], [0.295, -0.050], [0.300, -0.015], [0.300, 0.015], [0.295, 0.050], [0.272, 0.078], [0.235, 0.087], [0.195, 0.082], [0.182, 0.055], [0.182, -0.055], [0.195, -0.082]];
     const tire = new THREE.Mesh(new THREE.LatheGeometry(tp.map(p => new THREE.Vector2(p[0], p[1])), 36), M7.tire); tire.rotation.x = Math.PI / 2; wg.add(tire);
     cyl(0.192, 0.192, 0.15, 28, M7.rimDark, 0, 0, 0.005, wg, Math.PI / 2, 0);
     cyl(0.186, 0.186, 0.014, 28, M7.rim, 0, 0, 0.060, wg, Math.PI / 2, 0);
@@ -2588,7 +2589,7 @@ function buildCzolgS(g) {
   cyl(0.055, 0.06, 0.12, 14, cp, 2.02, 0.775, 0.98, g, 0, Math.PI / 2);
   cyl(0.085, 0.085, 0.11, 18, cp, 2.10, 0.775, 0.98, g, 0, Math.PI / 2);
   cyl(0.073, 0.073, 0.02, 18, M7.lensBlue, 2.16, 0.775, 0.98, g, 0, Math.PI / 2);
-  for (const a of [0, Math.PI / 2]) { const bar = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.007, 6, 16, Math.PI), gm); bar.position.set(2.17, 0.775, 0.98); bar.rotation.set(0, Math.PI / 2, a); g.add(bar); }
+  for (const a of [0, Math.PI / 2]) { const bar = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.007, 6, 16, Math.PI), gm); bar.position.set(2.17 + (a ? 0.012 : 0), 0.775, 0.98); bar.rotation.set(0, Math.PI / 2, a); g.add(bar); }
   // haki holownicze
   for (const s of [-0.56, 0.56]) { const hk = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.022, 8, 16, Math.PI * 1.3), gm); hk.rotation.set(0, 0, -0.4); hk.position.set(2.17, 0.47, s); g.add(hk); }
   // ogniwa zapasowe na płycie czołowej

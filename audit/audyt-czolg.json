@@ -1,6 +1,6 @@
 {
  "plik": "czolg-v1.glb",
- "bajtow": 3921620,
+ "bajtow": 3935936,
  "obiekty": 604,
  "materialy": 14,
  "obrazy": 4,
@@ -126,17 +126,8 @@
  "B_niespojne_zwroty": 0,
  "B_odwrocone_sciankowe": [],
  "B_ujemna_objetosc": [],
- "C_duplikaty_trojkatow": 96,
- "C_duplikaty_przyklady": [
-  "Mesh_36 <-> Mesh_37",
-  "Mesh_36 <-> Mesh_37",
-  "Mesh_36 <-> Mesh_37",
-  "Mesh_36 <-> Mesh_37",
-  "Mesh_36 <-> Mesh_37",
-  "Mesh_36 <-> Mesh_37",
-  "Mesh_36 <-> Mesh_37",
-  "Mesh_36 <-> Mesh_37"
- ],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
  "C_przeciecia_par": 548,
  "C_przeciecia_top": [
   {
