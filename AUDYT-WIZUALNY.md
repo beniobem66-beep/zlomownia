@@ -205,4 +205,5 @@ Status techniczny bez zmian: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOW
 - `czolg` — zdublowane trójkąty koszyka reflektora 96 → 0 (z-fighting); zostały luźne elementy i 604 siatki.
 - `wieza` — tabliczka osadzona w podstawie (z 774 → 752 mm); grupy luźne 1 → 0.
 - `dron` (Etap 3) — karbon, śmigła i pomarańczowe akcenty dostały tekstury (plasticTex); tekstury w GLB 1 → 4.
-- Do zrobienia: `stanowisko-komputer` (całość), `dron` (3 grupy), `czolg` (luźne elementy, siatki, tekstury), `czolg` (luźne elementy, siatki, tekstury), `auto` (16 grup dekoracyjnych), tekstury i Etapy 3–6 dla pozostałych modeli, G1 na koniec.
+- `stanowisko-komputer` (Etap 1–2, częściowo) — elementy na półce obniżone do blatu półki (wygięta rura, sprężyna, felga, tabliczka, blaszka, bryłka); grupy luźne 5 → 4. Do zrobienia: tekstury (27/40 materiałów bez tekstury), scalenie drobnicy (267 siatek, 6,92 MB), reszta grup.
+- Do zrobienia: `dron` (3 grupy), `czolg` (luźne elementy, siatki, tekstury), `czolg` (luźne elementy, siatki, tekstury), `auto` (16 grup dekoracyjnych), tekstury i Etapy 3–6 dla pozostałych modeli, G1 na koniec.

@@ -1484,9 +1484,9 @@
     "materialow": 0,
     "tekstur": 13,
     "zewnetrzneTekstury": 0,
-    "bajtow": 6913772,
+    "bajtow": 6923284,
     "materialy": [],
-    "sha256": "f0d94b65dfe2da028d4d8e6bbc47e41bcb3ce5a176e91060a0a9deda4b303ee1"
+    "sha256": "128c465c5030a30f352ad0093bb5f5c7437ebea155582fdc587dcbf2e847b6a5"
    },
    "zrzuty": {
     "id": "stanowisko-komputer",
@@ -1495,7 +1495,7 @@
     "sha256": "f0d94b65dfe2da028d4d8e6bbc47e41bcb3ce5a176e91060a0a9deda4b303ee1",
     "data": "2026-12-20 15:26",
     "status": "ok",
-    "aktualne": true,
+    "aktualne": false,
     "widoki": {
      "front": "screenshots/stanowisko-komputer/front.png",
      "rear": "screenshots/stanowisko-komputer/rear.png",

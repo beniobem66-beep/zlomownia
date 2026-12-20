@@ -1,6 +1,6 @@
 {
  "plik": "stanowisko-komputer-v1.glb",
- "bajtow": 6913772,
+ "bajtow": 6923284,
  "obiekty": 267,
  "materialy": 40,
  "obrazy": 13,
@@ -128,7 +128,7 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 384,
+ "C_przeciecia_par": 392,
  "C_przeciecia_top": [
   {
    "a": "Mesh_44",
@@ -483,7 +483,7 @@
    "mat": "Material_11"
   }
  ],
- "grupy_wiszace": 5,
+ "grupy_wiszace": 4,
  "wymiary": [
   1.995,
   0.839,

@@ -2920,15 +2920,15 @@ function buildKomputerS(g) {
   for (const sx of [-0.10, 0.10]) box(0.014, 0.035, 0.014, M7.deskFrame, sx, 0.236, 0, tb);
   box(0.22, 0.022, 0.026, M2.bezel, 0, 0.262, 0, tb);
   // pod blatem: złom na półce (prawa strona) — felga, wygięta rura, blacha, sprężyna, drobnica
-  const rim = new THREE.Group(); rim.position.set(0.34, SY + 0.048, 0.05); rim.rotation.y = 0.35; g.add(rim);
+  const rim = new THREE.Group(); rim.position.set(0.34, SY + 0.038, 0.05); rim.rotation.y = 0.35; g.add(rim);
   const rimOuter = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.045, 10, 26), M6.steel); rimOuter.rotation.x = Math.PI / 2; rim.add(rimOuter);
   cyl(0.070, 0.070, 0.085, 18, M6.steel, 0, 0, 0, rim, Math.PI / 2, 0);
   for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.4; box(0.036, 0.085, 0.040, M6.steel, Math.cos(a) * 0.105, 0, Math.sin(a) * 0.105, rim); }
-  const bend = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.026, 8, 20, Math.PI * 1.15), M6.rustDark); bend.rotation.set(Math.PI / 2, 0, 0.5); bend.position.set(0.02, SY + 0.045, -0.10); g.add(bend);
-  box(0.06, 0.30, 0.026, M6.rustDark, -0.10, SY + 0.15, 0.10, g).rotation.z = -0.22;
-  const sp2 = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.011, 6, 20), M7.suspSpring); sp2.position.set(0.05, SY + 0.10, 0.12); sp2.rotation.set(0.4, 0.3, 0.5); g.add(sp2);
-  box(0.16, 0.022, 0.11, M6.rustDark, 0.20, SY + 0.012, 0.16, g).rotation.y = 0.5;
-  box(0.10, 0.10, 0.07, mat(0x5a2c16, 0.85, 0.3), 0.12, SY + 0.05, -0.02, g).rotation.set(0.2, 0.6, 0.15);
+  const bend = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.026, 8, 20, Math.PI * 1.15), M6.rustDark); bend.rotation.set(Math.PI / 2, 0, 0.5); bend.position.set(0.02, SY + 0.020, -0.10); g.add(bend);
+  box(0.06, 0.30, 0.026, M6.rustDark, -0.10, SY + 0.145, 0.10, g).rotation.z = -0.22;
+  const sp2 = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.011, 6, 20), M7.suspSpring); sp2.position.set(0.05, SY + 0.056, 0.12); sp2.rotation.set(0.4, 0.3, 0.5); g.add(sp2);
+  box(0.16, 0.022, 0.11, M6.rustDark, 0.20, SY + 0.006, 0.16, g).rotation.y = 0.5;
+  box(0.10, 0.10, 0.07, mat(0x5a2c16, 0.85, 0.3), 0.12, SY + 0.046, -0.02, g).rotation.set(0.2, 0.6, 0.15);
   // na podłodze obok biurka: stara opona
   const tire = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.085, 12, 28), M7.tire); tire.rotation.x = Math.PI / 2; tire.position.set(0.93, 0.088, 0.06); g.add(tire);
 }
