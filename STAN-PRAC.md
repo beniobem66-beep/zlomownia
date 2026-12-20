@@ -31,10 +31,11 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - `czolg`: otwory felg i obręcze opon domknięte (otwarte 1324 → 64: końce haków/koszyka reflektora i tablica).
 - `plonaca-beczka`: dno beczki i podszewka domknięte; płomienie **nie ruszane** (odłożone); wspólne materiały biblioteki, G1.
 - **Zrzuty kontrolne**: wygenerowano od nowa całą bibliotekę (533 pliki, 38 modeli) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; wszystkie zgodne z GLB (sha256).
+- **Część 9H (interakcje w labie, 2026-12-20)**: `komputer` (ZŁOM OS 3.1, zakładki, pendrive), `terminal` (ZŁOM OS MENU/SKAN/LOG), `stanowisko-komputer` (ZŁOM OS 4.2, pendrive/hub), `prasa` (tłok `prasa_tlok`, start/stop, prędkość, ekran), `skrzynia` (wieko `skrzynia_wieko`, puste wnętrze), `pendrive` (rozpad na cząstki Ƶ).
 
 ## Następne kroki (kolejność)
-1. **Część 9H** — interakcje urządzeń w laboratorium: komputer (zasilanie, ZŁOM OS, pendrive), terminal (zasilanie, ZŁOM OS), prasa (cykl pracy, prędkość), dron (śmigła), ramię KOP-3R (ruch ramienia). Tylko rzeczywiste funkcje — bez atrap.
-2. **Część 9G** — wnętrza i konstrukcja: otwierane pokrywy, widok rozłożony, ukrywanie pojedynczych części; wnętrze na razie ma tylko `plonaca-beczka`.
+1. **Część 9H — reszta:** dron (śmigła — wymaga rozdzielenia śmigieł w GLB), ramię KOP-3R (ruch ramienia — wymaga rozdzielenia ogniw), ewentualnie inne modele z tabeli interakcji. Zrobione: komputer, terminal, stanowisko-komputer, prasa, skrzynia, pendrive.
+2. **Część 9G** — wnętrza i konstrukcja: otwierane pokrywy (skrzynia już działa), widok rozłożony, ukrywanie pojedynczych części; wnętrze na razie ma tylko `plonaca-beczka`.
 3. **Część 9D/K/L** — odświeżanie miniatury i definicji w grze, sprawdzenie zwalniania GPU (dispose), pełny test każdego modelu w labie.
 4. **Część 10 — końcowy raport laboratorium** — na koniec projektu (decyzja użytkownika).
 5. **Płomienie `plonaca-beczka`** — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie, materiał płomieni).

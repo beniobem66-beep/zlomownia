@@ -513,6 +513,7 @@
       });
     });
     S.model = null; S.origMats.clear(); S.parts = [];
+    S.tick = null; S.tickLast = 0;
     renderer.renderLists.dispose();
   }
 
@@ -605,9 +606,376 @@
     apply();
     return { api: tv, apply: apply, origMap: origMap };
   }
+  // ── Część 9H: interakcje urządzeń ──
+  var scrDark = null, glyphMap = null;
+  function darkTex() {
+    if (scrDark) return scrDark;
+    var c = document.createElement('canvas'); c.width = 16; c.height = 12;
+    var g = c.getContext('2d'); g.fillStyle = '#070a0b'; g.fillRect(0, 0, 16, 12);
+    scrDark = new THREE.CanvasTexture(c); scrDark.encoding = THREE.sRGBEncoding; return scrDark;
+  }
+  function canvasTex(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  function findMaterial(model, re) {
+    var found = null;
+    model.traverse(function (o) {
+      if (found || !o.isMesh || !o.material) return;
+      var ms = Array.isArray(o.material) ? o.material : [o.material];
+      ms.forEach(function (m) { if (m && !found && re.test(m.name || '')) found = m; });
+    });
+    return found;
+  }
+  function findNode(model, re) {
+    var f = null;
+    model.traverse(function (o) { if (!f && o.name && re.test(o.name)) f = o; });
+    return f;
+  }
+  function makeScreenCtrl(mat) {
+    var o = { map: mat.map || null, cur: null };
+    o.set = function (tex) {
+      if (o.cur && o.cur !== tex && o.cur !== o.map) o.cur.dispose();
+      o.cur = tex; mat.map = tex;
+      if (mat.emissiveMap !== undefined) mat.emissiveMap = tex;
+      if (mat.emissive) mat.emissive = new THREE.Color(0xffffff);
+      if (typeof mat.emissiveIntensity === 'number') mat.emissiveIntensity = 0.85;
+      if (mat.color) mat.color.setHex(0xffffff);
+      mat.needsUpdate = true;
+    };
+    o.off = function () {
+      if (o.cur && o.cur !== o.map) o.cur.dispose();
+      o.cur = null; mat.map = darkTex();
+      if (mat.emissiveMap !== undefined) mat.emissiveMap = darkTex();
+      if (typeof mat.emissiveIntensity === 'number') mat.emissiveIntensity = 0;
+      if (mat.color) mat.color.setHex(0x9aa0a4);
+      mat.needsUpdate = true;
+    };
+    o.dispose = function () { if (o.cur && o.cur !== o.map) o.cur.dispose(); };
+    return o;
+  }
+  function glyphTexture() {
+    if (glyphMap) return glyphMap;
+    var c = document.createElement('canvas'); c.width = 64; c.height = 64; var g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.font = 'bold 52px Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('Ƶ', 32, 34);
+    glyphMap = new THREE.CanvasTexture(c); return glyphMap;
+  }
+
+  // ── ZŁOM OS (komputer + stanowisko) ──
+  function drawZlomOs(g, W, H, o) {
+    g.fillStyle = '#041013'; g.fillRect(0, 0, W, H);
+    if (!o.on) { g.fillStyle = '#090d0f'; g.fillRect(0, 0, W, H); g.fillStyle = '#18262a'; g.font = 'bold 16px monospace'; g.fillText('BRAK SYGNAŁU', 24, H - 26); return; }
+    var gr = g.createRadialGradient(250, 160, 20, 256, 160, 340); gr.addColorStop(0, '#0c3336'); gr.addColorStop(1, '#031013');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(26, 20); g.scale(0.90, 0.90);
+    g.fillStyle = '#0f5a5c'; g.fillRect(0, 0, 512, 34);
+    g.fillStyle = '#d6fff8'; g.font = 'bold 19px monospace'; g.fillText('ZŁOM OS ' + o.ver, 12, 24);
+    g.fillStyle = '#9ff0e6'; g.font = '13px monospace'; g.fillText(o.title, 150, 23);
+    g.textAlign = 'right'; g.fillText('DZIEŃ 47 • 14:32', 500, 23); g.textAlign = 'left';
+    var tabs = ['PRZEGLĄD', 'ZŁOM', 'OSIĄGNIĘCIA', 'NOŚNIKI', 'MAPA', 'FINANSE'];
+    for (var i = 0; i < tabs.length; i++) {
+      var y = 46 + i * 34;
+      g.fillStyle = i === o.tab ? '#1f7e80' : '#0b2b2e'; g.fillRect(8, y, 106, 28);
+      g.strokeStyle = '#2ad4c8'; g.lineWidth = 1; g.strokeRect(8.5, y + 0.5, 105, 27);
+      g.fillStyle = i === o.tab ? '#eafffb' : '#86d8cf'; g.font = (i === o.tab ? 'bold ' : '') + '13px monospace'; g.fillText(tabs[i], 16, y + 19);
+    }
+    g.fillStyle = 'rgba(6,32,34,0.85)'; g.fillRect(124, 44, 380, 242);
+    g.strokeStyle = '#1f6e6c'; g.lineWidth = 1; g.strokeRect(124.5, 44.5, 379, 241);
+    var head = '', big = '', right = '', lines = [];
+    if (o.tab === 0) {
+      head = 'ZŁOM PRZEROBIONY (DZIŚ)'; big = '1 240 kg'; right = '+18%';
+      lines = ['BLOCZKI: 86 szt. (prasa P-200, cykl 1248)', "PENDRIVE'Y ZESKANOWANE: " + (o.pendrive ? 24 : 23) + ' / 60', 'REWIRY MAPY: 3 / 9 — następny: Huta', 'OSIĄGNIĘCIA: 7 / 24 (nowe: „Złomiarz”)', o.notice || 'KOMUNIKAT: cena złomu +5% do dnia _'];
+    } else if (o.tab === 1) {
+      head = 'ZŁOM — STAN MAGAZYNU'; lines = ['BLOCZKI: 86 szt. — 1 240 kg', 'PRĘTY STALOWE: 34 szt. — 410 kg', 'BLACHA: 52 szt. — 670 kg', 'MIEDŹ: 9 szt. — 38 kg', 'CENA DNIA: 1 kg = 4 Ƶ (+5%)'];
+    } else if (o.tab === 2) {
+      head = 'OSIĄGNIĘCIA 7 / 24'; lines = ['[x] Pierwszy blok', '[x] Złomiarz', '[x] 5 ton w dniu', '[ ] Huta odkryta', '[ ] Kolekcjoner nośników'];
+    } else if (o.tab === 3) {
+      head = 'NOŚNIKI USB';
+      lines = o.pendrive
+        ? ['WYKRYTO NOWY NOŚNIK Ƶ', '  pliki: 5 (wallet.dat, klucz.dat, ...)', '  uprawnienia: ODCZYT', '  uwaga: nośnik po odczycie rozpada się', o.notice || 'KOMUNIKAT: nośnik gotowy do odczytu']
+        : ['BRAK NOWEGO NOŚNIKA', 'Podłącz pendrive do portu USB', 'HUB x5: ' + (o.hub != null ? o.hub : 5) + ' / 5 nośników', "PENDRIVE'Y ZESKANOWANE: 23 / 60", o.notice || 'Czekam na nośnik...'];
+    } else if (o.tab === 4) {
+      head = 'REWIRY MAPY 3 / 9'; lines = ['Wysypisko — odkryte', 'Strefa wojskowa — odkryta', 'Skup ZŁOMOWNIA — odkryta', 'Huta — następny (Lv 5)', 'Kolejne rewiry zablokowane'];
+    } else {
+      head = 'FINANSE'; big = '14 820 Ƶ'; right = '+2 610';
+      lines = ['WYDANE: 6 240 Ƶ', 'BILANS DNIA: +2 610 Ƶ', 'CENA ZŁOMU: +5% do dnia _', 'PODATEK: 0 Ƶ', 'KOMUNIKAT: ' + (o.notice || 'wypłata w terminalu')];
+    }
+    g.fillStyle = '#86d8cf'; g.font = '13px monospace'; g.fillText(head, 138, 64);
+    if (big) {
+      g.fillStyle = '#eafffb'; g.font = 'bold 32px monospace'; g.fillText(big, 138, 98);
+      if (right) { g.fillStyle = '#3dff7a'; g.font = 'bold 15px monospace'; g.fillText(right, 332, 96); }
+      g.fillStyle = '#0b2b2e'; g.fillRect(138, 110, 352, 14); g.fillStyle = '#2ad4c8'; g.fillRect(138, 110, 352 * 0.62, 14);
+    }
+    g.font = '12.5px monospace';
+    lines.forEach(function (r, k) {
+      var y = (big ? 160 : 92) + k * 25;
+      g.fillStyle = 'rgba(10,48,50,0.9)'; g.fillRect(138, y - 15, 352, 22);
+      g.fillStyle = (k === 1 && o.tab === 3 && o.pendrive) ? '#8dffc4' : (k === 0 && o.tab === 3 && o.pendrive ? '#ffd24a' : '#c8fff6'); g.fillText(r, 143, y);
+    });
+    g.fillStyle = '#86d8cf'; g.font = '12px monospace';
+    g.fillText('STATUS: ' + (o.pendrive ? 'NOŚNIK Ƶ PODŁĄCZONY' : 'GOTOWY'), 138, 274);
+    g.restore();
+    g.globalAlpha = 0.12; g.fillStyle = '#000'; for (var sy = 0; sy < H; sy += 4) g.fillRect(0, sy, W, 2); g.globalAlpha = 1;
+    g.strokeStyle = '#2ad4c8'; g.lineWidth = 4; g.strokeRect(4, 4, W - 8, H - 8);
+  }
+  function drawTerminal(g, W, H, o) {
+    g.fillStyle = '#031112'; g.fillRect(0, 0, W, H);
+    if (!o.on) { g.fillStyle = '#090d0f'; g.fillRect(0, 0, W, H); g.fillStyle = '#18262a'; g.font = 'bold 16px monospace'; g.fillText('BRAK SYGNAŁU', 24, H - 26); return; }
+    var gr = g.createRadialGradient(230, 150, 20, 256, 160, 330); gr.addColorStop(0, '#0c3b3c'); gr.addColorStop(1, '#031112');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#0f5f60'; g.fillRect(10, 10, 492, 46);
+    g.fillStyle = '#c8fff6'; g.font = 'bold 30px monospace'; g.fillText('ZŁOM OS', 24, 43);
+    g.fillStyle = '#9ff0e6'; g.font = '18px monospace'; g.fillText('v2.4  punkt skupu', 300, 41);
+    g.font = '22px monospace';
+    var lines;
+    if (o.mode === 0) lines = ['> skan portow USB... OK', '> wykryto nośnik: 1 szt.', '> waluta: kredyty złomowe Ƶ', '> [1] skup złomu  [2] odczyt', '> status: GOTOWY DO ODBIORU _'];
+    else if (o.mode === 1) lines = ['> skanowanie nośnika...', '> sektory: 0% .. 37% .. 100%', '> plik: wallet.dat (0.42 BTC)', '> klucz: odzyskany', '> nośnik rozpadnie się po odczycie'];
+    else lines = ['> 14:28 start terminala', '> 14:30 nośnik podłączony', '> 14:31 odczyt zakończony OK', '> 14:32 nośnik rozpadł się', '> status: GOTOWY _'];
+    lines.forEach(function (r, i) { g.fillStyle = i === 4 ? '#ffd24a' : '#7fe8dc'; g.fillText(r, 28, 96 + i * 38); });
+    g.globalAlpha = 0.13; g.fillStyle = '#000'; for (var y = 0; y < H; y += 4) g.fillRect(0, y, W, 2); g.globalAlpha = 1;
+    g.strokeStyle = '#2ad4c8'; g.lineWidth = 5; g.strokeRect(8, 8, W - 16, H - 16);
+  }
+  function drawPress(g, W, H, st) {
+    g.fillStyle = '#0f120e'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#ffb21e'; g.font = 'bold 22px monospace'; g.fillText('PRASA P-200', 14, 28);
+    g.fillStyle = '#9fd8a0'; g.font = '13px monospace'; g.fillText('ZŁOMOWNIA • LINIA 01', 222, 26);
+    g.fillStyle = '#ffb21e'; g.fillRect(14, 38, 356, 2);
+    var status = st.run ? (st.phase < 0.52 ? 'CYKL PRACY — DOCISK' : 'CYKL PRACY — POWRÓT') : 'GOTOWA';
+    g.fillStyle = st.run ? '#ffd24a' : '#3dff7a'; g.font = 'bold 24px monospace'; g.fillText(status, 14, 72);
+    g.fillStyle = '#d6ffe0'; g.font = '14px monospace';
+    g.fillText('CYKL: ' + st.count, 14, 102); g.fillText('PRĘDKOŚĆ: ' + Math.round(st.speed * 100) + '%', 190, 102);
+    g.fillText('TŁOK: ' + st.pos.toFixed(2) + ' m / 0,45 m', 14, 124); g.fillText('NACISK: ' + Math.round(st.pos / 0.45 * 180) + ' kN', 190, 124);
+    g.fillStyle = '#0b2b2e'; g.fillRect(14, 136, 356, 12); g.fillStyle = '#ffb21e'; g.fillRect(14, 136, 356 * st.phase, 12);
+    g.fillStyle = '#86d8cf'; g.font = '12px monospace';
+    g.fillText('BLOCZKI DZIŚ: 86 szt. • OSTATNI CYKL: OK', 14, 170);
+    g.fillText(st.run ? 'TŁOK W RUCHU — NIE WCHODZIĆ W STREFĘ PRASY' : 'TŁOK W GÓRNYM POŁOŻENIU — BEZPIECZNIE', 14, 190);
+    g.globalAlpha = 0.13; g.fillStyle = '#000'; for (var y = 0; y < H; y += 4) g.fillRect(0, y, W, 2); g.globalAlpha = 1;
+    g.strokeStyle = '#ffb21e'; g.lineWidth = 4; g.strokeRect(4, 4, W - 8, H - 8);
+  }
+
+  function setupInteractions9H(meta, model, box, el) {
+    var cleanup = [];
+    function row() { var d = document.createElement('div'); d.className = 'row'; el.appendChild(d); return d; }
+    function btn(parent, label, fn, on) { var b = document.createElement('button'); b.textContent = label; if (on) b.className = 'on'; b.addEventListener('click', fn); parent.appendChild(b); return b; }
+    function note(html) { var d = document.createElement('div'); d.className = 'note'; d.innerHTML = html; el.appendChild(d); return d; }
+    S.interactCleanup = function () { cleanup.forEach(function (f) { try { f(); } catch (e) {} }); cleanup = []; };
+
+    if (meta.id === 'komputer' || meta.id === 'stanowisko-komputer') {
+      var isStd = meta.id === 'stanowisko-komputer';
+      var mat = findMaterial(model, /screen/i);
+      if (!mat) { note('Nie znaleziono materiału ekranu w modelu.'); return; }
+      var ctrl = makeScreenCtrl(mat); cleanup.push(ctrl.dispose);
+      var app = { on: true, tab: 0, pendrive: false, notice: '', ver: isStd ? '4.2' : '3.1', title: isStd ? 'PANEL ZŁOMOWNI' : 'STACJA ROBOCZA' };
+      function apply() {
+        if (!app.on) { ctrl.off(); return; }
+        ctrl.set(canvasTex(512, 320, function (g, W, H) { drawZlomOs(g, W, H, app); }));
+      }
+      apply();
+      var r1 = row();
+      var bp = btn(r1, 'Zasilanie: WŁ', function () { app.on = !app.on; bp.textContent = 'Zasilanie: ' + (app.on ? 'WŁ' : 'WYŁ'); bp.className = app.on ? 'on' : 'off'; apply(); }, true);
+      var r2 = row();
+      var lbl2 = document.createElement('span'); lbl2.className = 'lbl'; lbl2.textContent = 'ZŁOM OS — zakładka'; r2.appendChild(lbl2);
+      var tabs = ['PRZEGLĄD', 'ZŁOM', 'OSIĄGNIĘCIA', 'NOŚNIKI', 'MAPA', 'FINANSE'];
+      var tabBtns = tabs.map(function (nm, i) { return btn(r2, nm, function () { app.tab = i; app.notice = ''; tabBtns.forEach(function (b, k) { b.className = k === i ? 'on' : ''; }); apply(); }, i === 0); });
+      var r3 = row();
+      var bpd = btn(r3, 'Pendrive: odłączony', function () {
+        app.pendrive = !app.pendrive; app.tab = 3;
+        tabBtns.forEach(function (b, k) { b.className = k === 3 ? 'on' : ''; });
+        app.notice = app.pendrive ? 'Wykryto nośnik Ƶ — 5 plików' : 'Nośnik odłączony';
+        bpd.textContent = 'Pendrive: ' + (app.pendrive ? 'podłączony' : 'odłączony'); bpd.className = app.pendrive ? 'on' : '';
+        apply();
+      });
+      note('ZŁOM OS ' + app.ver + ' — zakładki PRZEGLĄD / ZŁOM / OSIĄGNIĘCIA / NOŚNIKI / MAPA / FINANSE. Ekran rysowany na materiale <b>' + ESC(mat.name) + '</b> w GLB (zmiana mapy i emisji). ' +
+        (isStd ? 'Hub USB x5: podłączenie testowe zmienia odczyt w zakładce NOŚNIKI.' : 'Pendrive podłączany w przednim porcie USB.') +
+        ' <span class="demo">Tryb demonstracyjny w laboratorium — w grze ekran jest statyczny.</span>');
+      return;
+    }
+
+    if (meta.id === 'terminal') {
+      var matT = findMaterial(model, /termScreen|screen/i);
+      if (!matT) { note('Nie znaleziono materiału ekranu w modelu.'); return; }
+      var ctrlT = makeScreenCtrl(matT); cleanup.push(ctrlT.dispose);
+      var stT = { on: true, mode: 0 };
+      function applyT() { if (!stT.on) { ctrlT.off(); return; } ctrlT.set(canvasTex(512, 320, function (g, W, H) { drawTerminal(g, W, H, stT); })); }
+      applyT();
+      var rt1 = row();
+      var bpt = btn(rt1, 'Zasilanie: WŁ', function () { stT.on = !stT.on; bpt.textContent = 'Zasilanie: ' + (stT.on ? 'WŁ' : 'WYŁ'); bpt.className = stT.on ? 'on' : 'off'; applyT(); }, true);
+      var rt2 = row();
+      var lblT = document.createElement('span'); lblT.className = 'lbl'; lblT.textContent = 'ZŁOM OS — ekran'; rt2.appendChild(lblT);
+      var modes = ['MENU', 'SKAN NOŚNIKA', 'LOG'];
+      var mb = modes.map(function (nm, i) { return btn(rt2, nm, function () { stT.mode = i; mb.forEach(function (b, k) { b.className = k === i ? 'on' : ''; }); applyT(); }, i === 0); });
+      note('Terminal ZŁOM OS — zasilanie i przełączanie ekranów (MENU / SKAN NOŚNIKA / LOG) na materiale <b>' + ESC(matT.name) + '</b>. <span class="demo">Tryb demonstracyjny w laboratorium — w grze ekran jest statyczny.</span>');
+      return;
+    }
+
+    if (meta.id === 'prasa') {
+      var ram = findNode(model, /prasa_tlok/i);
+      var matP = findMaterial(model, /prasa_screen/i);
+      if (!ram) { note('Brak ruchomego węzła „prasa_tlok” w pliku GLB — wyeksportuj prasę ponownie.'); return; }
+      var stP = { run: false, speed: 1, phase: 0, count: 1248, pos: 0 };
+      var y0 = ram.position.y;
+      var ctrlP = matP ? makeScreenCtrl(matP) : null;
+      if (ctrlP) cleanup.push(ctrlP.dispose);
+      var lastScr = 0;
+      function applyP(force) {
+        if (!ctrlP) return;
+        var now = performance.now(); if (!force && now - lastScr < 160) return; lastScr = now;
+        ctrlP.set(canvasTex(384, 208, function (g, W, H) { drawPress(g, W, H, stP); }));
+      }
+      if (ctrlP) applyP(true);
+      S.tick = function (now) {
+        var dt = Math.min(0.05, (now - (S.tickLast || now)) / 1000); S.tickLast = now;
+        if (stP.run) {
+          stP.phase += dt * stP.speed / 4.2;
+          if (stP.phase >= 1) { stP.phase -= 1; stP.count++; }
+          var p = stP.phase, f;
+          if (p < 0.42) { var u = p / 0.42; f = u * u * (3 - 2 * u); }
+          else if (p < 0.52) f = 1;
+          else { var u2 = (p - 0.52) / 0.48; f = 1 - (u2 * u2 * (3 - 2 * u2)); }
+          stP.pos = f * 0.45; ram.position.y = y0 - stP.pos;
+        } else ram.position.y = y0 - stP.pos;
+        applyP(false);
+      };
+      cleanup.push(function () { ram.position.y = y0; S.tick = null; });
+      var rp1 = row();
+      var br = btn(rp1, 'Cykl pracy: START', function () {
+        stP.run = !stP.run; br.textContent = 'Cykl pracy: ' + (stP.run ? 'STOP' : 'START'); br.className = stP.run ? 'on' : '';
+        applyP(true);
+      }, true);
+      var rp2 = row();
+      var lp2 = document.createElement('span'); lp2.className = 'lbl'; lp2.textContent = 'Prędkość cyklu'; rp2.appendChild(lp2);
+      var rng = document.createElement('input'); rng.type = 'range'; rng.min = '30'; rng.max = '150'; rng.step = '5'; rng.value = '100';
+      var vv = document.createElement('span'); vv.className = 'val'; vv.textContent = '100%';
+      rng.addEventListener('input', function () { stP.speed = +rng.value / 100; vv.textContent = rng.value + '%'; applyP(true); });
+      rp2.appendChild(rng); rp2.appendChild(vv);
+      note('Ruchomy tłok: węzeł <b>prasa_tlok</b> w GLB (płyta dociskowa + żebra + śruba + sworznie, skok 0,45 m, cykl 4,2 s przy 100%). Ekran prasy zmienia status (GOTOWA / CYKL PRACY) i licznik cykli na materiale <b>' + ESC(matP ? matP.name : '—') + '</b>. <span class="demo">Tryb demonstracyjny w laboratorium.</span>');
+      return;
+    }
+
+    if (meta.id === 'skrzynia') {
+      var lid = findNode(model, /skrzynia_wieko/i);
+      if (!lid) { note('Brak węzła „skrzynia_wieko” w pliku GLB — wyeksportuj skrzynię ponownie.'); return; }
+      var stS = { open: false, ang: 0, target: 0 };
+      var MAXA = 1.75;
+      lid.rotation.x = 0;
+      S.tick = function (now) {
+        var dt = Math.min(0.05, (now - (S.tickLast || now)) / 1000); S.tickLast = now;
+        var d = stS.target - stS.ang;
+        if (Math.abs(d) > 0.0008) { stS.ang += Math.max(-dt * 1.8, Math.min(dt * 1.8, d)); lid.rotation.x = -stS.ang; }
+        if (rngS) { rngS.value = Math.round(stS.ang / MAXA * 100); valS.textContent = rngS.value + '%'; }
+      };
+      cleanup.push(function () { lid.rotation.x = 0; S.tick = null; });
+      var rs1 = row();
+      var bo = btn(rs1, 'Otwórz wieko', function () {
+        stS.open = true; stS.target = MAXA; bo.className = 'on'; bz.className = '';
+      }, false);
+      var bz = btn(rs1, 'Zamknij wieko', function () { stS.open = false; stS.target = 0; bz.className = 'on'; bo.className = ''; }
+      );
+      var rs2 = row();
+      var ls2 = document.createElement('span'); ls2.className = 'lbl'; ls2.textContent = 'Uchylenie wieka'; rs2.appendChild(ls2);
+      var rngS = document.createElement('input'); rngS.type = 'range'; rngS.min = '0'; rngS.max = '100'; rngS.step = '1'; rngS.value = '0';
+      var valS = document.createElement('span'); valS.className = 'val'; valS.textContent = '0%';
+      rngS.addEventListener('input', function () { stS.target = +rngS.value / 100 * MAXA; stS.open = +rngS.value > 0; });
+      rs2.appendChild(rngS); rs2.appendChild(valS);
+      note('Wieko obraca się wokół zawiasów z tyłu (węzeł <b>skrzynia_wieko</b>, kąt do 100°) i pokazuje puste wnętrze skrzyni. <span class="demo">Tryb demonstracyjny w laboratorium.</span>');
+      return;
+    }
+
+    if (meta.id === 'pendrive') {
+      var bb = new THREE.Box3().setFromObject(model);
+      var z0 = bb.min.z, z1 = bb.max.z, L = Math.max(0.01, z1 - z0), zc = (z0 + z1) / 2, k = L / 0.16;
+      var tris = [], areaSum = 0;
+      model.updateMatrixWorld(true);
+      model.traverse(function (o) {
+        if (!o.isMesh) return;
+        var geo = o.geometry, P = geo.attributes.position, ix = geo.index, ia = ix ? ix.array : null, tn = ia ? ia.length / 3 : P.count / 3;
+        var va = new THREE.Vector3(), vb = new THREE.Vector3(), vc = new THREE.Vector3(), c1 = new THREE.Vector3(), c2 = new THREE.Vector3();
+        function getV(i, out) { return out.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); }
+        for (var t = 0; t < tn; t++) {
+          if (ia) { getV(ia[t * 3], va); getV(ia[t * 3 + 1], vb); getV(ia[t * 3 + 2], vc); } else { getV(t * 3, va); getV(t * 3 + 1, vb); getV(t * 3 + 2, vc); }
+          c1.subVectors(vb, va); c2.subVectors(vc, va); var ar = 0.5 * c1.cross(c2).length();
+          if (ar > 1e-10) { areaSum += ar; tris.push({ p: [va.clone(), vb.clone(), vc.clone()], cum: areaSum }); }
+        }
+      });
+      if (!tris.length) { note('Nie udało się próbkować powierzchni pendrive’a.'); return; }
+      var N = 1400;
+      var base = new Float32Array(N * 3), rel = new Float32Array(N), side = new Float32Array(N), col = new Float32Array(N * 3), seeds = [];
+      for (var i = 0; i < N; i++) {
+        var r = Math.random() * areaSum, lo = 0, hi = tris.length - 1;
+        while (lo < hi) { var mid = (lo + hi) >> 1; if (tris[mid].cum < r) lo = mid + 1; else hi = mid; }
+        var tr = tris[lo], u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+        var px = tr.p[0].x + (tr.p[1].x - tr.p[0].x) * u + (tr.p[2].x - tr.p[0].x) * v;
+        var py = tr.p[0].y + (tr.p[1].y - tr.p[0].y) * u + (tr.p[2].y - tr.p[0].y) * v;
+        var pz = tr.p[0].z + (tr.p[1].z - tr.p[0].z) * u + (tr.p[2].z - tr.p[0].z) * v;
+        base[i * 3] = px; base[i * 3 + 1] = py; base[i * 3 + 2] = pz;
+        rel[i] = Math.min(1, 2 * Math.min(pz - z0, z1 - pz) / L) * 0.94;
+        side[i] = pz >= zc ? 1 : -1;
+        seeds.push({ vx: (Math.random() - 0.5) * 0.10, vy: (Math.random() - 0.35) * 0.10, vz: 0.02 + Math.random() * 0.05, ph: Math.random() * 6.3, tw: 6 + Math.random() * 8 });
+      }
+      var planeL = new THREE.Plane(new THREE.Vector3(0, 0, 1), -z0);
+      var planeR = new THREE.Plane(new THREE.Vector3(0, 0, -1), z1);
+      renderer.localClippingEnabled = true;
+      var seen = new Map(), clones = [];
+      model.traverse(function (o) {
+        if (!o.isMesh) return;
+        var m = seen.get(o.material);
+        if (!m) { m = o.material.clone(); m.clippingPlanes = [planeL, planeR]; m.side = THREE.DoubleSide; m.needsUpdate = true; seen.set(o.material, m); clones.push(m); }
+        o.material = m;
+      });
+      var pgeo = new THREE.BufferGeometry();
+      pgeo.setAttribute('position', new THREE.BufferAttribute(base.slice(), 3));
+      pgeo.setAttribute('color', new THREE.BufferAttribute(col.slice(), 3));
+      var pmat = new THREE.PointsMaterial({ map: glyphTexture(), size: Math.max(0.006, 0.042 * k), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+      var pts = new THREE.Points(pgeo, pmat); pts.visible = false; pts.frustumCulled = false; scene.add(pts);
+      var burst = { pts: pts, pgeo: pgeo, pmat: pmat, base: base, rel: rel, side: side, seeds: seeds, on: false, start: 0, ms: 5200, p: 0 };
+      function setBurst(p) {
+        burst.p = p;
+        var arr = pgeo.attributes.position.array, ca = pgeo.attributes.color.array;
+        planeL.constant = -(z0 + p * L * 0.5); planeR.constant = z1 - p * L * 0.5;
+        for (var j = 0; j < N; j++) {
+          var rr = rel[j], s = seeds[j];
+          var ax = base[j * 3], ay = base[j * 3 + 1], az = base[j * 3 + 2], al = 0;
+          if (p > rr && p < 1) {
+            var gg = Math.min(1, (p - rr) / (1 - rr) * 1.06);
+            ax += (s.vx * gg * 3 + Math.sin(gg * 7 + s.ph) * 0.018 * gg) * k;
+            ay += (s.vy * gg * 3 + 0.05 * Math.sin(gg * Math.PI) - gg * gg * 0.30) * k;
+            az += side[j] * (0.03 * gg + 0.02 * Math.sin(gg * 8 + s.ph)) * k;
+            al = Math.pow(1 - gg, 1.25) * Math.min(1, gg / 0.08) * (0.75 + 0.25 * Math.sin(p * burst.ms * 0.02 * s.tw + s.ph));
+          }
+          arr[j * 3] = ax; arr[j * 3 + 1] = ay; arr[j * 3 + 2] = az;
+          ca[j * 3] = 0.30 * al; ca[j * 3 + 1] = 0.95 * al; ca[j * 3 + 2] = 0.50 * al;
+        }
+        pgeo.attributes.position.needsUpdate = true; pgeo.attributes.color.needsUpdate = true;
+        pts.visible = p > 0 && p < 1; model.visible = p < 1;
+      }
+      cleanup.push(function () {
+        scene.remove(pts); pgeo.dispose(); pmat.dispose();
+        seen.forEach(function (m) { m.dispose(); });
+        model.visible = true; renderer.localClippingEnabled = false; S.tick = null;
+      });
+      var rpw = row();
+      var bb2 = btn(rpw, '✦ Rozpad na cząstki', function () { if (burst.on) return; burst.on = true; burst.start = performance.now(); setBurst(0.0001); bb2.textContent = '✦ Rozpad trwa…'; });
+      var stp = document.createElement('span'); stp.className = 'val'; stp.textContent = '0%'; rpw.appendChild(stp);
+      S.tick = function (now) {
+        if (!burst.on) return;
+        var p = Math.min(1, (now - burst.start) / burst.ms);
+        if (p >= 1) { setBurst(0); burst.on = false; bb2.textContent = '✦ Rozpad na cząstki'; stp.textContent = 'gotowe'; }
+        else { setBurst(p); stp.textContent = Math.round(p * 100) + '%'; }
+      };
+      note('Rozpad pendrive’a (efekt Matrix): płaszczyzny obcinające wycinają siatkę z obu końców do środka (~5,2 s), z miejsca cięcia uwalniają się cząstki Ƶ. Po zakończeniu model wraca do stanu wyjściowego. <span class="demo">Tryb demonstracyjny w laboratorium — w grze rozpad po odczytaniu nośnika.</span>');
+      return;
+    }
+  }
+
   function renderInteractions(meta, model, box) {
     var el = $('#inter-body'); el.innerHTML = '';
     S.tv = null;
+    if (model && ['komputer', 'terminal', 'stanowisko-komputer', 'prasa', 'skrzynia', 'pendrive'].indexOf(meta.id) >= 0) {
+      setupInteractions9H(meta, model, box, el);
+      return;
+    }
     if (meta.id === 'telewizor' && model) {
       var r = setupTV(model, meta, box);
       if (r) {
@@ -868,6 +1236,7 @@
   (function loop() {
     requestAnimationFrame(loop);
     controls.update();
+    if (S.tick) S.tick(performance.now());
     renderer.render(scene, camera);
   })();
 

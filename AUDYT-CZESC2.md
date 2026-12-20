@@ -50,6 +50,7 @@ Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0
 - `plonaca-beczka` — dno beczki i podszewka domknięte; płomienie bez zmian (odłożone przez użytkownika).
 - `wieza` — 4 bloki z teksturami (rdza, stal, farba, kamuflaż) zamiast płaskich kolorów.
 - **G1 (2026-12-20, koniec):** nazwy materiałów w GLB — `nazwijMaterialy()` w `katalog.html`, ponowny eksport 25 modeli (telewizor nietknięty); `bez nazwy` 0 we wszystkich modelach bieżących.
+- **Część 9H (interakcje w labie, 2026-12-20):** komputer (zasilanie, ZŁOM OS 3.1, zakładki, pendrive), terminal (zasilanie, ekrany MENU/SKAN/LOG), stanowisko-komputer (ZŁOM OS 4.2, pendrive/hub), prasa (start/stop, prędkość, ruchomy tłok `prasa_tlok`, ekran), skrzynia (uchylne wieko `skrzynia_wieko`, puste wnętrze), pendrive (rozpad na cząstki Ƶ). Dron, ramię i płomienie bez zmian.
 - **Część 5 zamknięta (2026-12-20)**: otwarte bryły domknięte tam, gdzie były wadą; pozostałe otwarte powierzchnie są celowe (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży i rur, otwarty wierzch beczki ognia). Zrzuty kontrolne: 533 pliki, 38 modeli, wszystkie aktualne. Poza Częścią 5: płomienie `plonaca-beczka` — na sam koniec projektu (decyzja użytkownika).
 
 ## Tabela raportu (Część 4) — modele bieżące
@@ -157,8 +158,8 @@ Pozostałe 12 modeli to archiwalne `stare-wersje` (nie poprawiamy).
 | `lodowka` | — | otwieranie drzwi (opcjonalnie — do decyzji) | ⬜ propozycja |
 | `kuchenka` | — | otwieranie drzwiczek piekarnika (opcjonalnie — do decyzji) | ⬜ propozycja |
 | `beczka` | — | brak (przedmiot nie wymaga interakcji) | — |
-| `skrzynia` | — | brak (przedmiot nie wymaga interakcji) | — |
-| `komputer` | zaplanowane (interakcje: zasilanie, złom-os, pendrive) | zasilanie, ZŁOM OS (ekran, okna, zakładki), podłączanie/odłączanie pendrive, komunikaty | ⬜ planowane — odłożone |
+| `skrzynia` | — | otwieranie wieka, podgląd wnętrza | ✅ działa (lab: wieko skrzynia_wieko, wnętrze) |
+| `komputer` | zaplanowane (interakcje: zasilanie, złom-os, pendrive) | zasilanie, ZŁOM OS (ekran, okna, zakładki), podłączanie/odłączanie pendrive, komunikaty | ✅ działa (lab: ZŁOM OS 3.1, zakładki, pendrive) |
 | `transformator` | — | brak (przedmiot nie wymaga interakcji) | — |
 | `auto` | — | koła/kierownica (opcjonalnie) | ⬜ propozycja |
 | `czolg` | — | obrót wieży/koła (opcjonalnie) | ⬜ propozycja |
@@ -167,19 +168,19 @@ Pozostałe 12 modeli to archiwalne `stare-wersje` (nie poprawiamy).
 | `kontener-zielony` | — | brak (przedmiot nie wymaga interakcji) | — |
 | `kontener-zolty` | — | brak (przedmiot nie wymaga interakcji) | — |
 | `reaktor` | — | brak (przedmiot nie wymaga interakcji) | — |
-| `prasa` | zaplanowane (cykl-pracy, predkosc) | start/stop, pełny cykl, prędkość, ruch tłoka/prowadnic, kolizje ruchomych części | ⬜ planowane |
+| `prasa` | zaplanowane (cykl-pracy, predkosc) | start/stop, pełny cykl, prędkość, ruch tłoka/prowadnic, kolizje ruchomych części | ✅ działa (lab: start/stop, prędkość, tłok prasa_tlok, ekran) |
 | `wieza` | — | brak (przedmiot nie wymaga interakcji) | — |
-| `terminal` | zaplanowane (zasilanie, złom-os) | zasilanie, ZŁOM OS, reakcja ekranu | ⬜ planowane |
+| `terminal` | zaplanowane (zasilanie, złom-os) | zasilanie, ZŁOM OS, reakcja ekranu | ✅ działa (lab: zasilanie, ekrany MENU/SKAN/LOG) |
 | `plonaca-beczka` | zaplanowane (ogien) | języki ognia, iskry, drgające światło | ⬜ odłożone przez użytkownika |
 | `dron` | zaplanowane (smigla) | obrót śmigieł | ⬜ planowane |
 | `ramie-kop3r` | zaplanowane (ruch-ramienia) | ruch ramienia i szczypiec | ⬜ planowane |
 | `blok-wiezy` | — | brak (przedmiot nie wymaga interakcji) | — |
 | `zlom` | — | brak (przedmiot nie wymaga interakcji) | — |
 | `odlamek` | — | brak (przedmiot nie wymaga interakcji) | — |
-| `pendrive` | — (waluta) | rozpadanie się (odłożone); podpięcie w komputerze | ⬜ odłożone przez użytkownika |
-| `stanowisko-komputer` | — (nie podłączone) | jak komputer + hub USB | ⬜ planowane |
+| `pendrive` | — (waluta) | rozpadanie się na cząstki; podpięcie w komputerze | ✅ działa (lab: rozpad na cząstki Ƶ; podpięcie w komputerze) |
+| `stanowisko-komputer` | — (nie podłączone) | jak komputer + hub USB | ✅ działa (lab: ZŁOM OS 4.2, zakładki, pendrive/hub) |
 
-Modeli bez żadnych interakcji (bo konstrukcja nie wymaga): kontenery ×4, reaktor, wieża, blok-wiezy, skrzynia, beczka, złom, odłamek, transformator.
+Modeli bez żadnych interakcji (bo konstrukcja nie wymaga): kontenery ×4, reaktor, wieża, blok-wiezy, beczka, złom, odłamek, transformator.
 
 
 ## Uwagi końcowe do audytu (ograniczenia)

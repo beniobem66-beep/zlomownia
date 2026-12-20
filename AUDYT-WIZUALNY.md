@@ -221,3 +221,11 @@ Status techniczny bez zmian: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOW
 - `pralka`, `lodowka`, `kuchenka`, `beczka`, `skrzynia`, `transformator`, `kontener-*` (×4), `reaktor`, `prasa`, `terminal`, `ramie-kop3r`, `blok-wiezy`, `zlom`, `odlamek`, `pendrive` — tekstury materiałów pokryw, ram, okuć, ekranów i gum (wspólna biblioteka); bez zmian geometrii.
 - **G1 (koniec)** — nazwy materiałów w GLB (`nazwijMaterialy()`, ponowny eksport 25 modeli; telewizor nietknięty): `bez nazwy` 0 dla wszystkich modeli bieżących.
 - Pozostałe otwarte krawędzie (akceptowane): ekrany i dekal 2-trójkątne, taśmy szyb/ozdób `auto` i `seam`, łuki wnęk kół, końce węży `pralka` (zakryte kulami), końce rur haków/koszyka `czolg` i `stanowisko-komputer`, otwarty wierzch beczki ognia, płomienie-dekale.
+- **Część 9H — interakcje urządzeń w laboratorium (2026-12-20):**
+  - `komputer` — zasilanie, ZŁOM OS 3.1 na ekranie (zakładki PRZEGLĄD/ZŁOM/OSIĄGNIĘCIA/NOŚNIKI/MAPA/FINANSE), podłączanie/odłączanie pendrive (komunikat, odczyt w NOŚNIKI); ekran `M5_screenOld`.
+  - `terminal` — zasilanie, ekrany ZŁOM OS: MENU / SKAN NOŚNIKA / LOG; ekran `M6_termScreen`.
+  - `stanowisko-komputer` — ZŁOM OS 4.2 (jak komputer + hub USB x5), pendrive zmienia odczyt w NOŚNIKI; ekran `M7_zlomScreen`.
+  - `prasa` — tłok w osobnym węźle `prasa_tlok` (śruba dłuższa 1,32 → 1,80 m, schowana w siłowniku; skok 0,45 m), start/stop, prędkość 30–150%, ekran `prasa_screen` (status GOTOWA/CYKL PRACY, licznik cykli).
+  - `skrzynia` — korpus z desek z pustym wnętrzem, wieko w węźle `skrzynia_wieko` (zawiasy z tyłu, otwarcie do 100°), przycisk i suwak uchylenia; klamra przeniesiona na wieko (przytwierdzona, grupy 1, luzy 0, otwarte 0).
+  - `pendrive` — rozpad na cząstki Ƶ (płaszczyzny obcinające + 1400 punktów, ~5,2 s), powrót do stanu wyjściowego.
+  - Manifest: `interakcje`/`animacje` dla `skrzynia`, `pendrive`, `stanowisko-komputer`; zrzuty `prasa` i `skrzynia` odświeżone (aktualne).

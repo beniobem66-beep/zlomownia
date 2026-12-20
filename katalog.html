@@ -1091,10 +1091,14 @@ function buildBeczka(g) {
 
 function buildSkrzynia(g) {
   for (const sz of [-0.18, 0.18]) box(0.74, 0.07, 0.08, M5.woodDark, 0, 0.035, sz, g);
-  const body = extrudeRR(0.76, 0.40, 0.03, 0.46, 0.015, M5.plank, 3);
-  body.position.set(0, 0.28, 0); g.add(body);
+  // korpus: skrzynia z deskami (puste wnętrze pod wiekiem)
+  box(0.79, 0.045, 0.49, M5.plank, 0, 0.1025, 0, g);
+  for (const sz of [-1, 1]) box(0.79, 0.355, 0.045, M5.plank, 0, 0.3025, sz * 0.2225, g);
+  for (const sx of [-1, 1]) box(0.045, 0.355, 0.40, M5.plank, sx * 0.3725, 0.3025, 0, g);
+  // wieko na zawiasach z tyłu — grupa skrzynia_wieko (obrót wokół X w labie)
+  const lidG = new THREE.Group(); lidG.name = 'skrzynia_wieko'; lidG.position.set(0, 0.50, -0.25); g.add(lidG);
   const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.80, 24), M5.plank);
-  lid.scale.set(0.42, 1, 1); lid.rotation.z = Math.PI / 2; lid.position.set(0, 0.50, 0); g.add(lid);
+  lid.scale.set(0.42, 1, 1); lid.rotation.z = Math.PI / 2; lid.position.set(0, 0, 0.25); lidG.add(lid);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     box(0.07, 0.07, 0.07, M2.strip, sx * 0.365, 0.10, sz * 0.22, g);
     box(0.07, 0.07, 0.07, M2.strip, sx * 0.365, 0.47, sz * 0.22, g);
@@ -1105,7 +1109,7 @@ function buildSkrzynia(g) {
   }
   box(0.11, 0.13, 0.012, M2.chrome, 0, 0.46, 0.262, g);
   cyl(0.013, 0.013, 0.014, 10, M2.bezel, 0, 0.455, 0.270, g, Math.PI / 2, 0);
-  const hasp = box(0.045, 0.10, 0.012, M2.chrome, 0, 0.525, 0.175, g); hasp.rotation.x = -0.5;
+  const hasp = box(0.045, 0.10, 0.012, M2.chrome, 0, 0.02, 0.47, lidG); hasp.rotation.x = -0.5;
   for (const sx of [-1, 1]) {
     const h = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 8, 18), M2.strip);
     h.position.set(sx * 0.40, 0.30, 0); h.rotation.y = Math.PI / 2; g.add(h);
@@ -1909,18 +1913,20 @@ function buildPrasaR(g) {
   cyl(0.16, 0.16, 0.50, 26, gm, 0, 2.99, 0, g);
   cyl(0.185, 0.185, 0.07, 26, M2.bezel, 0, 3.25, 0, g);
   cyl(0.10, 0.10, 0.06, 20, M2.chrome, 0, 2.70, 0, g);
-  cyl(0.07, 0.07, 1.32, 20, M2.chrome, 0, 2.02, 0, g);
-  // plyta dociskowa z zebrami
-  slabRR(1.04, 0.70, 0.04, 0.16, 0.025, gm, 1.27, 0, 0, g);
-  for (const rx of [-0.30, 0, 0.30]) box(0.06, 0.075, 0.60, gm, rx, 1.385, 0, g);
-  for (const sx of [-0.40, 0.40]) for (const sz of [-0.24, 0.24]) boltHead(g, sx, 1.18, sz, 0.024, 0.035, M2.chrome);
+  const ram = new THREE.Group(); ram.name = 'prasa_tlok'; g.add(ram);
+  cyl(0.07, 0.07, 1.80, 20, M2.chrome, 0, 2.25, 0, ram);
+  // plyta dociskowa z zebrami (ruchomy tlok — grupa prasa_tlok)
+  slabRR(1.04, 0.70, 0.04, 0.16, 0.025, gm, 1.27, 0, 0, ram);
+  for (const rx of [-0.30, 0, 0.30]) box(0.06, 0.075, 0.60, gm, rx, 1.385, 0, ram);
+  for (const sx of [-0.40, 0.40]) for (const sz of [-0.24, 0.24]) boltHead(ram, sx, 1.18, sz, 0.024, 0.035, M2.chrome);
   // pulpit sterowania na prawej kolumnie
   const con = extrudeRR(0.30, 0.42, 0.035, 0.10, 0.022, M2.bezel, 3); con.position.set(0.675, 1.58, 0.475); g.add(con);
   cyl(0.05, 0.05, 0.018, 18, M.yellow, 0.61, 1.70, 0.552, g, Math.PI / 2, 0);
   cyl(0.04, 0.04, 0.035, 18, M.red, 0.61, 1.70, 0.568, g, Math.PI / 2, 0);
   for (let i = 0; i < 3; i++) cyl(0.018, 0.018, 0.02, 14, [M.green, M.yellow, M2.btn][i], 0.71 + i * 0.045, 1.70, 0.553, g, Math.PI / 2, 0);
   box(0.185, 0.115, 0.012, gm, 0.675, 1.535, 0.543, g);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.092), new THREE.MeshBasicMaterial({ map: pressScreenTex(), toneMapped: false }));
+  const scrMat = new THREE.MeshBasicMaterial({ map: pressScreenTex(), toneMapped: false }); scrMat.name = 'prasa_screen';
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.092), scrMat);
   scr.position.set(0.675, 1.535, 0.551); g.add(scr);
   const wl = new THREE.Mesh(new THREE.PlaneGeometry(0.20, 0.065), new THREE.MeshStandardMaterial({ map: signTex('UWAGA: PRASA', 256, 80, '#1c1a17', '#e0b01e'), roughness: 0.7 }));
   wl.position.set(0.675, 1.445, 0.553); g.add(wl);

@@ -386,30 +386,34 @@
    "status": "drobne-poprawki",
    "wPracach": false,
    "wnetrze": false,
-   "interakcje": [],
-   "animacje": [],
+   "interakcje": [
+    "wieko"
+   ],
+   "animacje": [
+    "otwieranie-wieka"
+   ],
    "statystyki": {
-    "siatek": 23,
-    "trojkatow": 1372,
+    "siatek": 27,
+    "trojkatow": 988,
     "materialow": 5,
     "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1859788,
+    "bajtow": 1825352,
     "materialy": [
      "M5_woodDark",
      "M5_plank",
-     "M2_strip",
      "M2_chrome",
+     "M2_strip",
      "M2_bezel"
     ],
-    "sha256": "5f93f906bd24c10d51182b66241d5f1be61fcea1fdaf5d13a6614c330eb47cc9"
+    "sha256": "98394cc7790ae0cf19e798da7cf57bcd1de4f0afa527a91d39b4e40c932d32ee"
    },
    "zrzuty": {
     "id": "skrzynia",
     "nazwa": "Skrzynia",
     "wersja": "v1",
-    "sha256": "5f93f906bd24c10d51182b66241d5f1be61fcea1fdaf5d13a6614c330eb47cc9",
-    "data": "2026-12-20 19:18",
+    "sha256": "98394cc7790ae0cf19e798da7cf57bcd1de4f0afa527a91d39b4e40c932d32ee",
+    "data": "2026-12-20 19:49",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -1062,7 +1066,7 @@
     "materialow": 18,
     "tekstur": 13,
     "zewnetrzneTekstury": 0,
-    "bajtow": 3343368,
+    "bajtow": 3342592,
     "materialy": [
      "M6_steel",
      "M2_bezel",
@@ -1079,18 +1083,18 @@
      "M_red",
      "M_green",
      "M2_btn",
+     "prasa_screen",
      "prasa_mat_2",
-     "prasa_mat_3",
-     "prasa_mat_4"
+     "prasa_mat_3"
     ],
-    "sha256": "f5e9a393a0417f00e0708ed96b6cb2f1fc916b6087470200d0ba3c2811b869dd"
+    "sha256": "4697e970c4998ad2f80840f891781a4b005d389d41f9813dda2b475bb8cd73a5"
    },
    "zrzuty": {
     "id": "prasa",
     "nazwa": "Prasa",
     "wersja": "v1",
-    "sha256": "f5e9a393a0417f00e0708ed96b6cb2f1fc916b6087470200d0ba3c2811b869dd",
-    "data": "2026-12-20 19:19",
+    "sha256": "4697e970c4998ad2f80840f891781a4b005d389d41f9813dda2b475bb8cd73a5",
+    "data": "2026-12-20 19:49",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -1672,8 +1676,12 @@
    "status": "zatwierdzony",
    "wPracach": false,
    "wnetrze": false,
-   "interakcje": [],
-   "animacje": [],
+   "interakcje": [
+    "rozpad"
+   ],
+   "animacje": [
+    "rozpad"
+   ],
    "statystyki": {
     "siatek": 15,
     "trojkatow": 2210,
@@ -1733,7 +1741,11 @@
    "status": "drobne-poprawki",
    "wPracach": false,
    "wnetrze": false,
-   "interakcje": [],
+   "interakcje": [
+    "zasilanie",
+    "złom-os",
+    "pendrive"
+   ],
    "animacje": [],
    "statystyki": {
     "siatek": 36,

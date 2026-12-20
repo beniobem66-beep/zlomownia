@@ -1,6 +1,6 @@
 {
  "plik": "prasa-v1.glb",
- "bajtow": 3343368,
+ "bajtow": 3342592,
  "obiekty": 70,
  "materialy": 18,
  "obrazy": 13,
@@ -30,7 +30,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "prasa_mat_2"
+    "prasa_screen"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "prasa_mat_3"
+    "prasa_mat_2"
    ]
   },
   {
@@ -46,7 +46,7 @@
    "otwarte": 4,
    "trojkaty": 2,
    "materialy": [
-    "prasa_mat_4"
+    "prasa_mat_3"
    ]
   }
  ],
@@ -56,8 +56,22 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 113,
+ "C_przeciecia_par": 115,
  "C_przeciecia_top": [
+  {
+   "a": "Mesh_47",
+   "b": "Mesh_51",
+   "par_trojkatow": 120,
+   "mat_a": "M2_bezel",
+   "mat_b": "M2_chrome"
+  },
+  {
+   "a": "Mesh_50",
+   "b": "Mesh_51",
+   "par_trojkatow": 112,
+   "mat_a": "M2_chrome",
+   "mat_b": "M2_chrome"
+  },
   {
    "a": "Mesh_11",
    "b": "Mesh_13",
@@ -113,20 +127,6 @@
    "par_trojkatow": 84,
    "mat_a": "M6_charred",
    "mat_b": "M6_bale"
-  },
-  {
-   "a": "Mesh_48",
-   "b": "Mesh_49",
-   "par_trojkatow": 76,
-   "mat_a": "M6_gunMetal",
-   "mat_b": "M2_bezel"
-  },
-  {
-   "a": "Mesh_47",
-   "b": "Mesh_48",
-   "par_trojkatow": 74,
-   "mat_a": "M2_bezel",
-   "mat_b": "M6_gunMetal"
   }
  ],
  "D_uv_outliers": [

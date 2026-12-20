@@ -315,6 +315,7 @@ md += '- `czolg` — domknięte otwory felg i obręcze opon (otwarte 1324 → 64
 md += '- `plonaca-beczka` — dno beczki i podszewka domknięte; płomienie bez zmian (odłożone przez użytkownika).\n';
 md += '- `wieza` — 4 bloki z teksturami (rdza, stal, farba, kamuflaż) zamiast płaskich kolorów.\n';
 md += '- **G1 (2026-12-20, koniec):** nazwy materiałów w GLB — `nazwijMaterialy()` w `katalog.html`, ponowny eksport 25 modeli (telewizor nietknięty); `bez nazwy` 0 we wszystkich modelach bieżących.\n';
+md += '- **Część 9H (interakcje w labie, 2026-12-20):** komputer (zasilanie, ZŁOM OS 3.1, zakładki, pendrive), terminal (zasilanie, ekrany MENU/SKAN/LOG), stanowisko-komputer (ZŁOM OS 4.2, pendrive/hub), prasa (start/stop, prędkość, ruchomy tłok `prasa_tlok`, ekran), skrzynia (uchylne wieko `skrzynia_wieko`, puste wnętrze), pendrive (rozpad na cząstki Ƶ). Dron, ramię i płomienie bez zmian.\n';
 md += '- **Część 5 zamknięta (2026-12-20)**: otwarte bryły domknięte tam, gdzie były wadą; pozostałe otwarte powierzchnie są celowe (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży i rur, otwarty wierzch beczki ognia). Zrzuty kontrolne: 533 pliki, 38 modeli, wszystkie aktualne. Poza Częścią 5: płomienie `plonaca-beczka` — na sam koniec projektu (decyzja użytkownika).\n\n';
 md += '## Tabela raportu (Część 4) — modele bieżące\n\nUwaga: opisy w kolumnach tabeli pochodzą z audytu Części 2 (stan przed pracami Części 5); aktualne statystyki i nazwy materiałów są w `models/biblioteka.json` i `audit/glb-*.json`. Dziennik zmian: `AUDYT-WIZUALNY.md` §8.\n\n';
 md += '| Model | Geometria | Normalne i prześwity | Materiały | Ogólna ocena | Status |\n|---|---|---|---|---|---|\n';
@@ -347,14 +348,15 @@ md += '\n## Funkcje interaktywne urządzeń (Część 13 pkt 7 — do zatwierdze
 md += '| Model | Stan w grze | Funkcje do testowania w laboratorium | Stan w labie |\n|---|---|---|---|\n';
 const INTER = {
   telewizor: ['— (gra v2 nie ma TV AV-2)', 'zasilanie, 3 kanały, jasność, reakcja ekranu, poświata', '✅ działa'],
-  komputer: ['zaplanowane (interakcje: zasilanie, złom-os, pendrive)', 'zasilanie, ZŁOM OS (ekran, okna, zakładki), podłączanie/odłączanie pendrive, komunikaty', '⬜ planowane — odłożone'],
-  terminal: ['zaplanowane (zasilanie, złom-os)', 'zasilanie, ZŁOM OS, reakcja ekranu', '⬜ planowane'],
-  'stanowisko-komputer': ['— (nie podłączone)', 'jak komputer + hub USB', '⬜ planowane'],
-  prasa: ['zaplanowane (cykl-pracy, predkosc)', 'start/stop, pełny cykl, prędkość, ruch tłoka/prowadnic, kolizje ruchomych części', '⬜ planowane'],
+  komputer: ['zaplanowane (interakcje: zasilanie, złom-os, pendrive)', 'zasilanie, ZŁOM OS (ekran, okna, zakładki), podłączanie/odłączanie pendrive, komunikaty', '✅ działa (lab: ZŁOM OS 3.1, zakładki, pendrive)'],
+  terminal: ['zaplanowane (zasilanie, złom-os)', 'zasilanie, ZŁOM OS, reakcja ekranu', '✅ działa (lab: zasilanie, ekrany MENU/SKAN/LOG)'],
+  'stanowisko-komputer': ['— (nie podłączone)', 'jak komputer + hub USB', '✅ działa (lab: ZŁOM OS 4.2, zakładki, pendrive/hub)'],
+  prasa: ['zaplanowane (cykl-pracy, predkosc)', 'start/stop, pełny cykl, prędkość, ruch tłoka/prowadnic, kolizje ruchomych części', '✅ działa (lab: start/stop, prędkość, tłok prasa_tlok, ekran)'],
+  skrzynia: ['—', 'otwieranie wieka, podgląd wnętrza', '✅ działa (lab: wieko skrzynia_wieko, wnętrze)'],
   dron: ['zaplanowane (smigla)', 'obrót śmigieł', '⬜ planowane'],
   'ramie-kop3r': ['zaplanowane (ruch-ramienia)', 'ruch ramienia i szczypiec', '⬜ planowane'],
   'plonaca-beczka': ['zaplanowane (ogien)', 'języki ognia, iskry, drgające światło', '⬜ odłożone przez użytkownika'],
-  pendrive: ['— (waluta)', 'rozpadanie się (odłożone); podpięcie w komputerze', '⬜ odłożone przez użytkownika'],
+  pendrive: ['— (waluta)', 'rozpadanie się na cząstki; podpięcie w komputerze', '✅ działa (lab: rozpad na cząstki Ƶ; podpięcie w komputerze)'],
   pralka: ['—', 'otwieranie drzwi/szuflady (opcjonalnie — do decyzji)', '⬜ propozycja'],
   lodowka: ['—', 'otwieranie drzwi (opcjonalnie — do decyzji)', '⬜ propozycja'],
   kuchenka: ['—', 'otwieranie drzwiczek piekarnika (opcjonalnie — do decyzji)', '⬜ propozycja'],
@@ -367,7 +369,7 @@ for (const r of rows.filter(x => !x.isOld)) {
   if (!it) { md += '| `' + r.m.id + '` | — | brak (przedmiot nie wymaga interakcji) | — |\n'; continue; }
   md += '| `' + r.m.id + '` | ' + it[0] + ' | ' + it[1] + ' | ' + z + ' |\n';
 }
-md += '\nModeli bez żadnych interakcji (bo konstrukcja nie wymaga): kontenery ×4, reaktor, wieża, blok-wiezy, skrzynia, beczka, złom, odłamek, transformator.\n\n';
+md += '\nModeli bez żadnych interakcji (bo konstrukcja nie wymaga): kontenery ×4, reaktor, wieża, blok-wiezy, beczka, złom, odłamek, transformator.\n\n';
 md += '\n## Uwagi końcowe do audytu (ograniczenia)\n\n';
 md += '- Przecięcia parzyste (C) występują w każdym modelu złożonym z wielu stykających się brył (od 1 do 548 par) — to normalne dla modeli składanych; jako błąd zgłaszam tylko zdublowane trójkąty (z-fighting: `czolg`).\n';
 md += '- „Grupy luźne” to elementy w odległości > 6 mm od grupy dotykającej podłoża (dokładny pomiar wierzchołek–siatka). Mogą to być świadome odstępy (etykiety 2-tri, płomienie) lub błędy (kule drona, korpus skrzyni). W tabelach wymieniam je z opisem.\n';

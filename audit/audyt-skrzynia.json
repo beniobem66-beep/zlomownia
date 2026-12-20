@@ -1,10 +1,10 @@
 {
  "plik": "skrzynia-v1.glb",
- "bajtow": 1859788,
- "obiekty": 23,
+ "bajtow": 1825352,
+ "obiekty": 27,
  "materialy": 5,
  "obrazy": 3,
- "trojkaty": 1372,
+ "trojkaty": 988,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
  "A_zdegenerowane": 0,
@@ -15,86 +15,80 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 36,
+ "C_przeciecia_par": 57,
  "C_przeciecia_top": [
   {
-   "a": "Mesh_2",
-   "b": "Mesh_3",
-   "par_trojkatow": 88,
+   "a": "Mesh_5",
+   "b": "Mesh_23",
+   "par_trojkatow": 76,
+   "mat_a": "M5_plank",
+   "mat_b": "M2_strip"
+  },
+  {
+   "a": "Mesh_6",
+   "b": "Mesh_25",
+   "par_trojkatow": 76,
+   "mat_a": "M5_plank",
+   "mat_b": "M2_strip"
+  },
+  {
+   "a": "Mesh_23",
+   "b": "Mesh_24",
+   "par_trojkatow": 45,
+   "mat_a": "M2_strip",
+   "mat_b": "M2_strip"
+  },
+  {
+   "a": "Mesh_25",
+   "b": "Mesh_26",
+   "par_trojkatow": 45,
+   "mat_a": "M2_strip",
+   "mat_b": "M2_strip"
+  },
+  {
+   "a": "Mesh_5",
+   "b": "Mesh_7",
+   "par_trojkatow": 36,
    "mat_a": "M5_plank",
    "mat_b": "M5_plank"
   },
   {
-   "a": "Mesh_2",
-   "b": "Mesh_19",
-   "par_trojkatow": 76,
+   "a": "Mesh_6",
+   "b": "Mesh_7",
+   "par_trojkatow": 36,
    "mat_a": "M5_plank",
-   "mat_b": "M2_strip"
-  },
-  {
-   "a": "Mesh_2",
-   "b": "Mesh_21",
-   "par_trojkatow": 76,
-   "mat_a": "M5_plank",
-   "mat_b": "M2_strip"
-  },
-  {
-   "a": "Mesh_2",
-   "b": "Mesh_10",
-   "par_trojkatow": 48,
-   "mat_a": "M5_plank",
-   "mat_b": "M2_strip"
-  },
-  {
-   "a": "Mesh_2",
-   "b": "Mesh_4",
-   "par_trojkatow": 45,
-   "mat_a": "M5_plank",
-   "mat_b": "M2_strip"
-  },
-  {
-   "a": "Mesh_19",
-   "b": "Mesh_20",
-   "par_trojkatow": 45,
-   "mat_a": "M2_strip",
-   "mat_b": "M2_strip"
+   "mat_b": "M5_plank"
   },
   {
    "a": "Mesh_21",
    "b": "Mesh_22",
-   "par_trojkatow": 45,
-   "mat_a": "M2_strip",
-   "mat_b": "M2_strip"
+   "par_trojkatow": 22,
+   "mat_a": "M2_chrome",
+   "mat_b": "M2_bezel"
   },
   {
-   "a": "Mesh_2",
-   "b": "Mesh_8",
-   "par_trojkatow": 44,
+   "a": "Mesh_3",
+   "b": "Mesh_18",
+   "par_trojkatow": 16,
    "mat_a": "M5_plank",
    "mat_b": "M2_strip"
   },
   {
-   "a": "Mesh_2",
-   "b": "Mesh_6",
-   "par_trojkatow": 43,
+   "a": "Mesh_3",
+   "b": "Mesh_20",
+   "par_trojkatow": 16,
    "mat_a": "M5_plank",
    "mat_b": "M2_strip"
   },
   {
-   "a": "Mesh_2",
-   "b": "Mesh_7",
-   "par_trojkatow": 42,
+   "a": "Mesh_4",
+   "b": "Mesh_17",
+   "par_trojkatow": 16,
    "mat_a": "M5_plank",
    "mat_b": "M2_strip"
   }
  ],
- "D_uv_outliers": [
-  {
-   "nazwa": "Mesh_2",
-   "powyzej_25x_mediany": 8,
-   "trojkaty": 444
-  }
- ],
+ "D_uv_outliers": [],
  "D_bez_uv": 0,
  "wiszace": [],
  "grupy_wiszace": 0,

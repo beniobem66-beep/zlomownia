@@ -551,7 +551,7 @@ Jeśli model nie ma zaprojektowanego wnętrza, zaznacz to i zaproponuj, czy powi
 
 ## H. Interaktywne urządzenia – rzeczywiste funkcje modelu
 
-> **Status: 🟡 CZĘŚCIOWO** — działa telewizor AV-2: zasilanie, 3 kanały, jasność. Pozostałe modele mają interakcje tylko jako lista zaplanowana w manifeście (bez atrap): komputer/terminal (zasilanie, ZŁOM OS, pendrive), prasa (cykl pracy, prędkość), dron (śmigła), ramię KOP-3R (ruch ramienia), płonąca beczka (ogień), pendrive (rozpadanie — odłożone). Do zbudowania w laboratorium.
+> **Status: 🟡 CZĘŚCIOWO** — działają w laboratorium (2026-12-20): telewizor AV-2 (zasilanie, 3 kanały, jasność), komputer (zasilanie, ZŁOM OS, zakładki, pendrive), terminal (zasilanie, ZŁOM OS MENU/SKAN/LOG), stanowisko-komputer (ZŁOM OS 4.2, pendrive/hub), prasa (cykl pracy, prędkość, tłok), skrzynia (otwieranie wieka), pendrive (rozpad na cząstki). Pozostałe (dron — śmigła, ramię KOP-3R — ruch ramienia, płonąca beczka — ogień) mają interakcje jako lista zaplanowana w manifeście; płomienie — na sam koniec projektu (decyzja użytkownika).
 
 Nie chcę, żeby każdy przedmiot był tylko nieruchomym modelem 3D.
 
