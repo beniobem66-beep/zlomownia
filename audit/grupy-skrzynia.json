@@ -1,0 +1,28 @@
+{
+ "plik": "skrzynia-v1.glb",
+ "min_z_mm": 0.0,
+ "grupy": 3,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_2",
+    "Mesh_3",
+    "Mesh_4",
+    "Mesh_5",
+    "Mesh_6",
+    "Mesh_7",
+    "Mesh_8",
+    "Mesh_9",
+    "Mesh_10",
+    "Mesh_11"
+   ],
+   "n": 21,
+   "tris": 1348,
+   "minz_mm": 65.0,
+   "maxz_mm": 609.2,
+   "grounded": false,
+   "dist_to_ground_mm": 18.0
+  }
+ ],
+ "grupy_przytwierdzone": 2
+}

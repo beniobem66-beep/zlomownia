@@ -1,0 +1,100 @@
+{
+ "plik": "transformator-v1.glb",
+ "min_z_mm": 0.0,
+ "grupy": 8,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_2",
+    "Mesh_3",
+    "Mesh_4",
+    "Mesh_5",
+    "Mesh_6",
+    "Mesh_7",
+    "Mesh_24",
+    "Mesh_27",
+    "Mesh_30",
+    "Mesh_33"
+   ],
+   "n": 13,
+   "tris": 1896,
+   "minz_mm": 100.0,
+   "maxz_mm": 1660.0,
+   "grounded": false,
+   "dist_to_ground_mm": 20.0
+  },
+  {
+   "obj": [
+    "Mesh_8",
+    "Mesh_9",
+    "Mesh_10",
+    "Mesh_11",
+    "Mesh_12",
+    "Mesh_13",
+    "Mesh_14",
+    "Mesh_15"
+   ],
+   "n": 8,
+   "tris": 96,
+   "minz_mm": 250.0,
+   "maxz_mm": 1250.0,
+   "grounded": false,
+   "dist_to_ground_mm": 192.4
+  },
+  {
+   "obj": [
+    "Mesh_16",
+    "Mesh_17",
+    "Mesh_18",
+    "Mesh_19",
+    "Mesh_20",
+    "Mesh_21",
+    "Mesh_22",
+    "Mesh_23"
+   ],
+   "n": 8,
+   "tris": 96,
+   "minz_mm": 250.0,
+   "maxz_mm": 1250.0,
+   "grounded": false,
+   "dist_to_ground_mm": 192.4
+  },
+  {
+   "obj": [
+    "Mesh_25",
+    "Mesh_26"
+   ],
+   "n": 2,
+   "tris": 180,
+   "minz_mm": 1665.0,
+   "maxz_mm": 1780.0,
+   "grounded": false,
+   "dist_to_ground_mm": 1595.2
+  },
+  {
+   "obj": [
+    "Mesh_28",
+    "Mesh_29"
+   ],
+   "n": 2,
+   "tris": 180,
+   "minz_mm": 1665.0,
+   "maxz_mm": 1780.0,
+   "grounded": false,
+   "dist_to_ground_mm": 1595.2
+  },
+  {
+   "obj": [
+    "Mesh_31",
+    "Mesh_32"
+   ],
+   "n": 2,
+   "tris": 180,
+   "minz_mm": 1665.0,
+   "maxz_mm": 1780.0,
+   "grounded": false,
+   "dist_to_ground_mm": 1595.2
+  }
+ ],
+ "grupy_przytwierdzone": 2
+}

@@ -1,0 +1,19 @@
+{
+ "plik": "ramie-kop3r-v1.glb",
+ "min_z_mm": 0.0,
+ "grupy": 2,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_9"
+   ],
+   "n": 1,
+   "tris": 12,
+   "minz_mm": 318.5,
+   "maxz_mm": 383.5,
+   "grounded": false,
+   "dist_to_ground_mm": 23.5
+  }
+ ],
+ "grupy_przytwierdzone": 1
+}

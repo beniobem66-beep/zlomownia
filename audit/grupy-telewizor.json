@@ -1,0 +1,19 @@
+{
+ "plik": "telewizor-av2.glb",
+ "min_z_mm": 0.0,
+ "grupy": 2,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_64"
+   ],
+   "n": 1,
+   "tris": 2,
+   "minz_mm": 107.0,
+   "maxz_mm": 537.0,
+   "grounded": false,
+   "dist_to_ground_mm": 25.9
+  }
+ ],
+ "grupy_przytwierdzone": 1
+}

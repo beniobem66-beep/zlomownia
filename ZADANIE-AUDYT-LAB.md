@@ -23,7 +23,7 @@ Najpierw wykonaj audyt wszystkich modeli. Nie rozpoczynaj masowych modyfikacji b
 
 # CZĘŚĆ 1 – INWENTARYZACJA WSZYSTKICH MODELI
 
-> **Status: 🟡 CZĘŚCIOWO** — manifest `models/biblioteka.json` ma 38 pozycji (26 bieżących + 12 starych wersji), README/PLAN opisują formaty (GLB), źródła definicji (`katalog.html`, `index.html`) i zrzuty. Brakuje pełnej tabeli „model → gdzie używany (gra / katalog / laboratorium)” i listy plików testowych.
+> **Status: ✅ ZROBIONE** — `INWENTARYZACJA.md`: formaty (tylko GLB; 39 plików), 27 GLB w `models/` + 12 w `models/stare/`, źródła definicji (`index.html` JUNK_DEFS — gra; `katalog.html` NEW_DEFS — 26 nowych; manifest), zależności, duplikaty, starsze wersje, pliki testowe, użycie w grze (0 nowych GLB w grze).
 
 Przejrzyj całe repozytorium ZŁOMOWNIA.
 
@@ -42,10 +42,7 @@ Przygotuj kompletną listę modeli wraz z lokalizacją plików i informacją o i
 
 # CZĘŚĆ 2 – AUDYT WSZYSTKICH MODELI
 
-> **Status: 🟡 CZĘŚCIOWO**
-> - Zrobione: otwarte krawędzie, krawędzie >2 trójkątów, zdegenerowane trójkąty, wymiary vs opis, obecność UV, nazwy materiałów w GLB (G1), przegląd `front-45` wszystkich modeli i wybrane widoki dodatkowe → `AUDYT-CZESC2.md`, `audit/blender-<id>.json`, `tools/blender-audyt.py`.
-> - Nowe pomiary (jeszcze nieopisane w raporcie): `audit/audyt-<id>.json` (spójność zwrotów ścianek, objętość ze znakiem, pary przecinających się trójkątów, zdublowane trójkąty, rozciągnięcie UV, elementy wiszące) oraz `audit/glb-<id>.json` (BLEND / DoubleSide / unlit).
-> - Brakuje: pełnego B (normalne i prześwity każdego modelu), pełnego C, pełnego D (depthWrite, przezroczystość, UV), pełnej oceny E i dopisania wyników do raportu.
+> **Status: ✅ ZROBIONE** — pełny audyt A–E w `AUDYT-CZESC2.md` (tabele wg Części 4, problemy/przyczyna/naprawa/priorytet/zakres, kolejność poprawek). Pomiary: `audit/audyt-<id>.json` (A: otwarte krawędzie, zdegenerowane, >2 ścianki, wymiary; B: spójność zwrotów, objętość ze znakiem; C: przecięcia par, zdublowane trójkąty; D: UV), `audit/glb-<id>.json` (nazwy, BLEND, DoubleSide, unlit), `audit/grupy-<id>.json` (elementy nieprzytwierdzone), `audit/blender-<id>.json` (podstawowe). Skrypty: `tools/blender-audyt.py`, `tools/blender-grupy.py`, `tools/blender-check.py`. Ograniczenia opisane w raporcie (depthWrite do sprawdzenia w labie; nie każdy z 533 zrzutów oglądany; pełna weryfikacja wizualna przy poprawkach).
 
 Sprawdź każdy model osobno.
 
@@ -139,7 +136,7 @@ Nie wpisuj, że coś zostało sprawdzone, jeżeli faktycznie nie zostało zweryf
 
 # CZĘŚĆ 4 – RAPORT ZBIORCZY
 
-> **Status: 🟡 CZĘŚCIOWO** — `AUDYT-CZESC2.md` ma tabelę 38 modeli, statusy (16 ZATWIERDZONY, 10 DROBNE POPRAWKI, 0 DO PRZEBUDOWY, 12 STARA WERSJA), priorytety i kolejność poprawek. Brakuje kolumn „Normalne i prześwity” i „Materiały” w układzie z tej części oraz dla każdego modelu przyczyny, sposobu naprawy i przewidywanego zakresu prac. Modeli nie poprawiano.
+> **Status: ✅ ZROBIONE** — `AUDYT-CZESC2.md`: tabela `Model | Geometria | Normalne i prześwity | Materiały | Ogólna ocena | Status` (26 bieżących), tabela problemów z przyczyną, naprawą, priorytetem i zakresem, kolejność poprawek, lista modeli bez potrzeby poprawiania, funkcje interaktywne. Wynik: 12 ZATWIERDZONY, 14 DROBNE POPRAWKI, 0 DO PRZEBUDOWY, 12 STARA WERSJA (archiwum). Modeli nie poprawiano.
 
 Po audycie wszystkich modeli przygotuj tabelę:
 
@@ -783,16 +780,16 @@ Wszystkie zmiany wykonuj bezpiecznie.
 
 # CZĘŚĆ 13 – KOLEJNOŚĆ REALIZACJI
 
-> **Status: 🟡 CZĘŚCIOWO**
-> 1. Inwentaryzacja — 🟡 częściowo (manifest + README/PLAN; brak tabeli użycia w grze).
-> 2. Audyt — 🟡 częściowo (A/D/E wstępnie; B, C, pełne D/E do zrobienia).
-> 3. Podglądy kontrolne — ✅ zrzuty 15 widoków dla 38 modeli; brak wariantów oświetlenia.
-> 4. Raport zbiorczy — 🟡 `AUDYT-CZESC2.md` (brak kolumn normalne/materiały i przyczyn/zakresów).
-> 5. Proponowana kolejność realizacji — ✅ (kolejność poprawek w `AUDYT-CZESC2.md`).
-> 6. Modele bez potrzeby poprawiania — ✅ lista 16 ZATWIERDZONYCH.
-> 7. Funkcje interaktywne urządzeń — ⬜ brak zbiorczej listy (częściowo w manifeście: `interakcje`).
-> 8. Architektura laboratorium i manifestu — ✅ istnieje i działa (`models-lab.html`, `lib/lab-zrzuty.js`, `models/biblioteka.json`); opis w README.md/PLAN.md.
-> - Masowych poprawek nie rozpoczęto; zatwierdzonych modeli nie zmieniano.
+> **Status: ✅ ZROBIONE (etap początkowy)**
+> 1. Inwentaryzacja — ✅ `INWENTARYZACJA.md`.
+> 2. Audyt wszystkich modeli (A–E) — ✅ `AUDYT-CZESC2.md`.
+> 3. Podglądy kontrolne — ✅ zrzuty 14/15 widoków dla 38 modeli (533 PNG); warianty oświetlenia: 🟡 tylko TV wcześniej.
+> 4. Raport zbiorczy — ✅ `AUDYT-CZESC2.md`.
+> 5. Proponowana kolejność realizacji — ✅ (0 G1, 1–14 modele).
+> 6. Modele bez potrzeby poprawiania — ✅ 12 bieżących ZATWIERDZONYCH (+12 archiwalnych).
+> 7. Funkcje interaktywne urządzeń — ✅ tabela w `AUDYT-CZESC2.md` (co ma działać w labie; stan: tylko TV gotowy).
+> 8. Architektura laboratorium i manifestu — ✅ istnieje i działa (`models-lab.html`, `lib/lab-zrzuty.js`, `models/biblioteka.json`).
+> - Masowych poprawek nie rozpoczęto; zatwierdzonych modeli nie zmieniano. Czekam na zatwierdzenie kolejności prac (Część 13).
 
 Na obecnym etapie wykonaj wyłącznie:
 

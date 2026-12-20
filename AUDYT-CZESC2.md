@@ -1,130 +1,158 @@
-# AUDYT CZĘŚCI 2 — wszystkie modele 3D ZŁOMOWNI
+# AUDYT CZĘŚCI 2 — pełny audyt A–E wszystkich modeli 3D ZŁOMOWNI
 
-Data: 2026-12-20. Źródło danych: `models/biblioteka.json` (stan, wersje, GLB) + `audit/blender-<id>.json` (pomiar Blendera 5.3.1 w tle, skrypt `tools/blender-check.py`) + zrzuty kontrolne `screenshots/<id>/*.png`.
+Data: 2026-12-20. Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`audit/audyt-<id>.json`, `audit/glb-<id>.json`, `audit/grupy-<id>.json`; skrypty `tools/blender-audyt.py`, `tools/blender-grupy.py`, `tools/blender-check.py`) i przegląd zrzutów kontrolnych `screenshots/<id>/*.png`. Inwentaryzacja: `INWENTARYZACJA.md`. Treść zadania i statusy: `ZADANIE-AUDYT-LAB.md`.
 
-## Metoda
+## Metoda i zakres
 
-- Blender 5.3.1 (`G:\blender\blender.exe`), tryb `--background --factory-startup --python tools/blender-check.py -- <glb> <json>` dla każdego z 38 plików GLB: import GLB, spawanie wierzchołków (eksport dzieli wierzchołki na szwach), triangulacja, liczba siatek/trójkątów/materiałów/obrazów, otwarte krawędzie (krawędź z 1 trójkątem), krawędzie >2 trójkątów, zdegenerowane trójkąty (pole ≈ 0), brak UV, wymiary w metrach.
-- Przegląd wizualny zrzutów kontrolnych (front-45 wszystkich modeli + widoki dodatkowe: bottom beczki, front/rear dronu, rear-45 auta, rear-45 drukarki, details czołgu, left-45 transformatora, interior płonącej beczki).
-- Zrzuty kontrolne: 533 PNG (1280×960), wszystkie `aktualne` (sha256 zgodny z GLB).
-
-## Kryteria statusów
-
-- **ZATWIERDZONY** — geometria domknięta (0 otwartych krawędzi na bryłach; dopuszczalne tylko płaszczyzny 2-trójkątne: ekrany, etykiety, osłony), 0 zdegenerowanych trójkątów, UV kompletne, brak zastrzeżeń wizualnych.
-- **DROBNE POPRAWKI** — konkretne, lokalne braki (otwarte krawędzie na bryłach, otwarte końce rur, brak UV na części siatek, luźne elementy, problem materiału). Model nadaje się do gry po poprawce.
-- **DO PRZEBUDOWY** — błędy wymagające przeprojektowania bryły. W tym audycie: brak takich modeli.
-- **STARA WERSJA (archiwum)** — historyczne pliki z `models/stare/` do porównania; nie są poprawiane.
+- **A. Geometria:** liczba siatek/trójkątów, wymiary vs opis, otwarte krawędzie (po spawaniu wierzchołków), krawędzie >2 trójkątów, zdegenerowane trójkąty (pole ≈ 0), zdublowane trójkąty w przestrzeni świata (z-fighting), grupy elementów nieprzytwierdzonych (odstęp > 6 mm od podłoża — skrypt `blender-grupy.py`, dokładne odległości).
+- **B. Normalne i widoczność:** spójność zwrotów ścianek w obrębie bryły (krawędź z 2 ściankami o tym samym kierunku = błąd), objętość ze znakiem dla brył zamkniętych (ujemna = normalne do środka), otwarte krawędzie na bryłach (brak kapsli/ścianek), ustawienia DoubleSide/BackSide w GLB. UWAGA: pełna kontrola „czy powierzchnia jest widoczna z właściwej strony” wymaga też oglądu 3D; tu opieram się na pomiarach + zrzutach.
+- **C. Kolizje i przenikanie:** pary obiektów o przecinających się trójkątach (BVH, liczba par), zdublowane trójkąty (z-fighting), odległości grup.
+- **D. Materiały i tekstury:** nazwy materiałów w GLB, alphaMode (BLEND/MASK), DoubleSide, unlit, obecność UV, rozciągnięcie UV (>25× mediany), tekstury osadzone w GLB vs zewnętrzne. depthWrite i side w r128 nie są zapisane w GLB — sprawdzane w laboratorium przy testach.
+- **E. Wygląd:** przegląd zrzutów kontrolnych (front-45 wszystkich modeli + widoki dodatkowe: bottom beczki, front/top dronu, rear-45 auta, rear-45 pralki i komputera, details czołgu, left-45 transformatora, interior płonącej beczki).
 
 ## Podsumowanie
 
-| Status | Liczba modeli |
-|---|---|
-| ZATWIERDZONY | 16 |
-| DROBNE POPRAWKI | 10 |
+| Status | Liczba |
+|---|---:|
+| ZATWIERDZONY | 12 |
+| DROBNE POPRAWKI | 14 |
 | DO PRZEBUDOWY | 0 |
 | STARA WERSJA (archiwum) | 12 |
 | **Razem** | **38** |
 
-Wszystkie 38 modeli sprawdzone w Blenderze: 0 odwróconych normalnych (brak wykrytych), 0 zdegenerowanych trójkątów, 0 krawędzi z >2 trójkątami. Brak UV: tylko płomienie `plonaca-beczka` (1 siatka) i 16 siatek w `auto`.
+Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0 brył z ujemną objętością. Niespójne zwroty ścianek: tylko `auto` (64). Zdublowane trójkąty: tylko `czolg` (96). Otwarte krawędzie: 14 modeli (głównie płaszczyzny 2-tri + radiatory, węże, koła, gąsienice, beczka).
 
-## Tabela audytu (38 modeli)
+## Tabela raportu (Część 4) — modele bieżące
 
-| # | ID | Kategoria | Wersja | Status | Siatki | Trójkąty | Mat. | Tex. | MB | Otwarte kraw. | Wymiary (m) | Uwagi |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | `telewizor` | elektronika | AV-2 | **ZATWIERDZONY** | 136 | 9690 | 16 | 11 | 1.23 | 156 | 0.837 × 0.395 × 1.061 | Audyt AV-2 zakończony (commit 4729a80). 156 otwartych krawędzi: 124 na płaszczyznach 2-tri (ekran, etykiety) + 32 na elementach listwy/siatki głośnika (Mesh_63, Mesh_17, Mesh_27) — zaakceptowane w audycie AV-2. Materiały mają nazwy AV2_*. |
-| 2 | `pralka` | AGD | v1 | **DROBNE POPRAWKI** | 35 | 7606 | 15 | 5 | 0.82 | 60 | 0.719 × 0.998 × 1.011 | Węże z tyłu mają otwarte końce (3 siatki po 16 otwartych krawędzi: Mesh_32–34) — widoczne otwarte rury w powietrzu. Do domknięcia/zakończenia złączkami. |
-| 3 | `lodowka` | AGD | v1 | **ZATWIERDZONY** | 34 | 2780 | 12 | 3 | 0.66 | 16 | 0.604 × 0.726 × 1.715 | 16 otwartych krawędzi = 4 płaszczyzny 2-tri (etykiety). 0 błędów geometrii. |
-| 4 | `kuchenka` | AGD | v1 | **ZATWIERDZONY** | 43 | 4824 | 11 | 1 | 0.56 | 0 | 0.6 × 0.627 × 1.072 | 0 otwartych krawędzi, 0 błędów geometrii. |
-| 5 | `beczka` | przedmioty | v1 | **DROBNE POPRAWKI** | 8 | 2274 | 5 | 2 | 0.61 | 60 | 0.62 × 0.62 × 0.898 | Brak dna beczki — widok bottom.png pokazuje otwór (Mesh_0: 56 otwartych krawędzi). W grze na ziemi niewidoczne, ale model nie jest domknięty. |
-| 6 | `skrzynia` | przedmioty | v1 | **ZATWIERDZONY** | 23 | 1372 | 5 | 1 | 0.68 | 0 | 0.824 × 0.537 × 0.609 | 0 otwartych krawędzi. Uwaga: details.png wypełnia cały kadr (zbliżenie okucia) — zgodne z przeznaczeniem widoku. |
-| 7 | `komputer` | elektronika | v1 | **DROBNE POPRAWKI** | 28 | 3934 | 8 | 4 | 0.76 | 84 | 0.569 × 0.668 × 0.545 | Mesh_16: 80 otwartych krawędzi / 768 tri (obudowa/ramka monitora — do sprawdzenia i domknięcia). |
-| 8 | `transformator` | maszyny | v1 | **DROBNE POPRAWKI** | 37 | 2652 | 8 | 2 | 1.27 | 108 | 1.64 × 0.74 × 1.78 | Radiatory: 3 siatki po 36 otwartych krawędzi (Mesh_24/27/30, 288 tri) — blachy żeber otwarte; z zewnątrz niewidoczne, do domknięcia. |
-| 9 | `auto` | pojazdy | v1 | **DROBNE POPRAWKI** | 198 | 31432 | 35 | 5 | 1.57 | 1512 | 4.475 × 1.834 × 1.632 | 1512 otwartych krawędzi (m.in. Mesh_130/147/164/181: po 72/648 — koła/błotniki) + 16 siatek bez UV. Wizualnie poprawny; domknąć koła/nadwozie i dodać UV. |
-| 10 | `czolg` | pojazdy | v1 | **DROBNE POPRAWKI** | 604 | 26508 | 14 | 4 | 3.74 | 1324 | 5.799 × 2.426 × 2.448 | 1324 otwarte krawędzie (koła/gąsienice, m.in. Mesh_48/62/76/90: 56/448), 604 siatki, 3,74 MB — domknąć i uprościć pod grę. Wizualnie dobry. |
-| 11 | `kontener-rdzawy` | kontenery | v1 | **ZATWIERDZONY** | 71 | 954 | 4 | 2 | 0.67 | 4 | 6.13 × 2.46 × 2.605 | 4 otwarte krawędzie = 1 płaszczyzna 2-tri. Wymiary i powtarzalność OK. |
-| 12 | `kontener-niebieski` | kontenery | v1 | **ZATWIERDZONY** | 71 | 954 | 4 | 2 | 0.68 | 4 | 6.13 × 2.46 × 2.605 | Jak kontener-rdzawy (ten sam builder, inny wariant tekstury). |
-| 13 | `kontener-zielony` | kontenery | v1 | **ZATWIERDZONY** | 71 | 954 | 4 | 2 | 0.68 | 4 | 6.13 × 2.46 × 2.605 | Jak kontener-rdzawy. |
-| 14 | `kontener-zolty` | kontenery | v1 | **ZATWIERDZONY** | 71 | 954 | 4 | 2 | 0.68 | 4 | 6.13 × 2.46 × 2.605 | Jak kontener-rdzawy. |
-| 15 | `reaktor` | maszyny | v1 | **ZATWIERDZONY** | 25 | 5490 | 5 | 1 | 0.30 | 4 | 1.56 × 1.56 × 2.31 | 4 otwarte krawędzie = płaszczyzna ekranu. Bottom po poprawce oświetlenia zrzutów OK. |
-| 16 | `prasa` | maszyny | v1 | **ZATWIERDZONY** | 70 | 5386 | 18 | 10 | 2.10 | 20 | 1.74 × 1.076 × 3.295 | 20 otwartych krawędzi = 5 płaszczyzn 2-tri (szyby/osłony). 0 błędów geometrii. |
-| 17 | `wieza` | maszyny | v1 | **ZATWIERDZONY** | 17 | 3728 | 9 | 1 | 0.84 | 0 | 1.5 × 1.541 × 3.89 | 0 otwartych krawędzi. |
-| 18 | `terminal` | elektronika | v1 | **DROBNE POPRAWKI** | 55 | 5934 | 18 | 8 | 2.06 | 92 | 0.92 × 0.848 × 1.455 | Mesh_40: 80 otwartych krawędzi / 768 tri (ramka/ekran — do sprawdzenia i domknięcia). |
-| 19 | `plonaca-beczka` | przedmioty | v1 | **DROBNE POPRAWKI** | 45 | 5120 | 20 | 14 | 1.43 | 416 | 0.646 × 0.62 × 1.902 | Płomienie: eksport r128 zapisał blending addytywny jako zwykły alpha-blend — w GLB i zrzutach ciemne płaszczyzny, 1 siatka bez UV (naprawa odłożona przez użytkownika). Mesh_0: 72 otwarte krawędzie / 1152 tri. |
-| 20 | `dron` | przedmioty | v1 | **DROBNE POPRAWKI** | 73 | 7784 | 16 | 1 | 0.71 | 0 | 0.555 × 0.574 × 0.266 | Luźne kule bez mocowania: 2 jasne pod silnikami i 2 szare przy belkach podwozia (front.png) — wyglądają na odłączone elementy. |
-| 21 | `ramie-kop3r` | maszyny | v1 | **ZATWIERDZONY** | 25 | 3676 | 4 | 0 | 0.28 | 0 | 1.456 × 0.78 × 1.392 | 0 otwartych krawędzi, 0 tekstur (materiały jednokolorowe) — OK. |
-| 22 | `blok-wiezy` | maszyny | v1 | **ZATWIERDZONY** | 8 | 528 | 3 | 1 | 0.60 | 0 | 0.7 × 0.715 × 0.636 | 0 otwartych krawędzi. |
-| 23 | `zlom` | przedmioty | v1 | **ZATWIERDZONY** | 15 | 524 | 7 | 3 | 1.32 | 0 | 0.313 × 0.307 × 0.125 | 0 otwartych krawędzi; 15 drobnych elementów na ziemi. |
-| 24 | `odlamek` | przedmioty | v1 | **ZATWIERDZONY** | 8 | 160 | 3 | 0 | 0.02 | 0 | 0.264 × 0.272 × 0.061 | 0 otwartych krawędzi; 8 odłamków przy ziemi. |
-| 25 | `pendrive` | przedmioty | v1 | **ZATWIERDZONY** | 16 | 2212 | 4 | 1 | 0.20 | 8 | 0.041 × 0.135 × 0.021 | 8 otwartych krawędzi = 2 płaszczyzny 2-tri. |
-| 26 | `stanowisko-komputer` | stanowiska | v1 | **DROBNE POPRAWKI** | 267 | 27444 | 40 | 13 | 6.59 | 168 | 1.995 × 0.839 × 1.328 | Waga 6,59 MB / 267 siatek / 40 materiałów (najcięższy w bibliotece) + Mesh_45: 80/768 i Mesh_254: 16/320 otwartych krawędzi. Do optymalizacji i domknięcia. |
-| 27 | `stary-telewizor` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 6 | 72 | 4 | 0 | 0.01 | 0 | 1.05 × 0.55 × 1.137 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 28 | `stary-pralka` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 7 | 172 | 5 | 0 | 0.02 | 0 | 0.85 × 0.83 × 0.97 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 29 | `stary-lodowka` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 7 | 84 | 5 | 0 | 0.01 | 0 | 0.85 × 0.805 × 1.81 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 30 | `stary-kuchenka` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 8 | 180 | 5 | 0 | 0.02 | 0 | 0.8 × 0.755 × 0.97 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 31 | `stary-beczka` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 4 | 192 | 3 | 0 | 0.01 | 0 | 0.86 × 0.86 × 0.975 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 32 | `stary-skrzynia` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 6 | 72 | 5 | 0 | 0.01 | 0 | 1.04 × 1.03 × 0.9 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 33 | `stary-komputer` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 7 | 84 | 5 | 0 | 0.01 | 0 | 1.455 × 1.075 × 1.22 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 34 | `stary-transformator` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 13 | 276 | 7 | 2 | 1.12 | 0 | 1.26 × 1.52 × 1.925 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 35 | `stary-auto` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 16 | 448 | 6 | 1 | 0.58 | 0 | 2.5 × 1.62 × 1.62 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 36 | `stary-czolg` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 17 | 456 | 5 | 1 | 0.59 | 0 | 3.775 × 2.24 × 2.3 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 37 | `stary-kontenery` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 32 | 384 | 7 | 4 | 2.24 | 0 | 2.598 × 1.626 × 0.748 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
-| 38 | `stary-reaktor` | stare-wersje | stara | **STARA WERSJA (archiwum)** | 11 | 468 | 5 | 1 | 0.58 | 0 | 2.632 × 2.7 × 2.64 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| Model | Geometria | Normalne i prześwity | Materiały | Ogólna ocena | Status |
+|---|---|---|---|---|---|
+| `telewizor` | OK (9690 tri; 0 zdegenerowanych, 0 >2 ścianek). Otwarte 156: płaszczyzny 2-tri (ekran, etykiety) + Mesh_63/17/27 — listwa głośnika; zaakceptowane w audycie AV-2. Brak szczelin — 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; kapsel kaptura naprawiony w AV-2 (normalne na zewnątrz, brak prześwitu). | OK — 16 materiałów z nazwami AV2_*, 11 tekstur w GLB, 0 zewnętrznych; 1 BLEND (AV2_emissive_glow — poświata ekranu); bez DoubleSide. UV kompletne; 7 siatek z rozciągnięciem >25× mediany (płaskie płytki — do sprawdzenia przy okazji). | Wygląda jak telewizor CRT AV-2, proporcje zgodne z opisem (64×48, z anteną ~105 cm), materiały jak w rzeczywistości, detale logiczne. | **ZATWIERDZONY** |
+| `pralka` | Otwarte 60 (3 siatki węży po 16 — otwarte końce rur) + 1 grupa luźna; 0 zdegenerowanych, 0 >2. Wymiary 0,719×0,998×1,011 (opis 60×85 + węże). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 37 materiałów w GLB bez nazw (G1); 5 tekstur w GLB, 0 zewn.; 0 BLEND; UV kompletne; 3 siatki z rozciągnięciem UV. | Rozpoznawalna pralka automatyczna z panelem, szufladą i wężami; proporcje i materiały poprawne. | **DROBNE POPRAWKI** |
+| `lodowka` | OK (2780 tri; otwarte 16 = 4 płaszczyzny 2-tri etykiet); 1 grupa, brak szczelin. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 12 materiałów bez nazw (G1); 3 tekstury w GLB; 0 BLEND; UV kompletne; 7 siatek z rozciągnięciem UV. | Rozpoznawalna lodówka, proporcje zgodne z opisem (60×170), materiały poprawne. | **ZATWIERDZONY** |
+| `kuchenka` | OK (4824 tri; 0 otwartych krawędzi, 0 zdegenerowanych); 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 11 materiałów bez nazw (G1); 1 tekstura w GLB; 0 BLEND; UV kompletne. | Rozpoznawalna kuchenka z płytą i pokrętłami; proporcje i materiały poprawne. | **ZATWIERDZONY** |
+| `beczka` | Otwarte 60: Mesh_0 56/672 — brak dna (widać otwór od spodu) + etykieta 2-tri. 0 zdegenerowanych. | OK — 0 niespójnych zwrotów, dodatnie objętości. Prześwit od spodu wynika z braku dna, nie z normalnych. | 5 materiałów bez nazw (G1); 2 tekstury w GLB; 0 BLEND; UV kompletne. | Rozpoznawalna beczka metalowa; od spodu otwarta; obręcze (Mesh_3/4, z 862–898 mm) i etykieta Mesh_7 w odstępie 11–18 mm od płaszcza. | **DROBNE POPRAWKI** |
+| `skrzynia` | 0 otwartych krawędzi, 0 zdegenerowanych. Elementy luźne: korpus (21 obiektów, 1348 tri) stoi na wys. 65–609 mm, a stopy (Mesh_0/1) na 0–50 mm — szczelina ok. 15 mm (dystans 18 mm). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 5 materiałów bez nazw (G1); 1 tekstura w GLB; 0 BLEND; UV kompletne. | Rozpoznawalna skrzynia z okuciami; proporcje zgodne z opisem (82×63×54). | **DROBNE POPRAWKI** |
+| `komputer` | Otwarte 84: Mesh_16 80/768 (obudowa/ramka monitora — do sprawdzenia i domknięcia) + płaszczyzna; 1 grupa luźna: Mesh_21+22 (334 tri, z 6–41 mm) 26 mm od bryły (mysz/podkładka?). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 8 materiałów bez nazw (G1); 4 tekstury w GLB; 0 BLEND; UV kompletne. | Rozpoznawalny stary komputer CRT z klawiaturą; proporcje poprawne, powierzchnie czytelne. | **DROBNE POPRAWKI** |
+| `transformator` | Otwarte 108: 3 radiatory Mesh_24/27/30 po 36/288 (blachy żeber) + płaszczyzny. Grupy luźne: korpus (13 obiektów, 1896 tri, z 100–1660 mm) 20 mm nad podstawą; 2×8 śrub (96 tri, z 250–1250 mm) 192 mm od podstawy; 3 pary izolatorów (180 tri, z 1665–1780 mm) 5 mm nad korpusem (nie połączone w grupie). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 8 materiałów bez nazw (G1); 2 tekstury w GLB; 0 BLEND; 12 siatek z rozciągnięciem UV (płytki/etykiety). | Rozpoznawalny transformator z radiatorami i izolatorami; proporcje zgodne z opisem (160×178×80). | **DROBNE POPRAWKI** |
+| `auto` | Otwarte 1512 (m.in. koła/błotniki Mesh_130/147/164/181 po 72/648); 0 zdegenerowanych; 16 grup nieprzytwierdzonych ≥ 9,5 mm (m.in. Mesh_122/123/124/81… po 216 tri — koła/światła?, płaszczyzny 2-tri). | 64 niespójne zwroty ścianek — część siatek ma odwrócone/nieregularne zwroty (do ustalenia i poprawy). | 35 materiałów bez nazw (G1); 5 tekstur w GLB; 8 BLEND unlit (światła: reflektory/pozycyjne — additive zapisany jako alpha-blend), 7 DoubleSide (szyby, czarne elementy); 16 siatek bez UV; 7 z rozciągnięciem UV. | Wygląda dobrze: wrak auta z szybami, kołami, lusterkami, tablicą; proporcje zgodne z opisem (450×168, z lusterkami 199, wys. 143/164). | **DROBNE POPRAWKI** |
+| `czolg` | Otwarte 1324 (koła/gąsienice, Mesh_48/62/76/90 po 56/448), 604 siatki, 3,74 MB; 38 grup nieprzytwierdzonych ≥ 21 mm (gąsienice: 2×26 obiektów, 2×87 obiektów, pojedyncze 12-tri). 96 zdublowanych trójkątów między Mesh_36 i Mesh_37 (z-fighting). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 14 materiałów bez nazw (G1); 4 tekstury w GLB; 1 BLEND (alpha=1, 2 siatki — szyba/peryskop), 1 DoubleSide (50 siatek — czarne elementy); UV kompletne. | Wygląda dobrze: czołg z wieżą, działem, gąsienicami, kamuflażem, numerem 317; proporcje zgodne z opisem (585×240, wys. 243). | **DROBNE POPRAWKI** |
+| `kontener-rdzawy` | OK — 954 tri; otwarte 4 = 1 płaszczyzna 2-tri; 1 grupa; wymiary 6,13×2,46×2,605 (opis 606×259×244). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 4 materiały bez nazw (G1); 2 tekstury w GLB; 0 BLEND; UV kompletne; 9 siatek z rozciągnięciem UV (panele). | Rozpoznawalny kontener 20 stóp, wariant rdzawy; dobrzy kandydaci — ten sam kod co pozostałe 3 warianty. | **ZATWIERDZONY** |
+| `kontener-niebieski` | OK — jak kontener-rdzawy (954 tri, otwarte 4 = płaszczyzna). | OK. | 4 mat. bez nazw (G1); 2 tekstury; 0 BLEND; UV OK. | Kontener 20 stóp, wariant niebieski — poprawny. | **ZATWIERDZONY** |
+| `kontener-zielony` | OK — jak kontener-rdzawy (954 tri, otwarte 4 = płaszczyzna). | OK. | 4 mat. bez nazw (G1); 2 tekstury; 0 BLEND; UV OK. | Kontener 20 stóp, wariant zielony — poprawny. | **ZATWIERDZONY** |
+| `kontener-zolty` | OK — jak kontener-rdzawy (954 tri, otwarte 4 = płaszczyzna). | OK. | 4 mat. bez nazw (G1); 2 tekstury; 0 BLEND; UV OK. | Kontener 20 stóp, wariant żółty — poprawny. | **ZATWIERDZONY** |
+| `reaktor` | OK — 5490 tri; otwarte 4 = płaszczyzna ekranu; 0 zdegenerowanych; 1 grupa; wymiary 1,56×1,56×2,31. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 5 materiałów bez nazw (G1); 1 tekstura w GLB; 0 BLEND; 1 unlit (ekran); UV OK. | Rozpoznawalny rdzeń reaktora (podstawa, zbiornik, pierścienie, kopuła, izotop); proporcje zgodne z opisem. | **ZATWIERDZONY** |
+| `prasa` | OK — 5386 tri; otwarte 20 = 5 płaszczyzn 2-tri (szyby/osłony); 0 zdegenerowanych; 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 18 materiałów bez nazw (G1); 10 tekstur w GLB; 0 BLEND; 1 unlit; UV OK; 6 siatek z rozciągnięciem UV. | Rozpoznawalna prasa z siłownikiem i prowadnicami; proporcje zgodne z opisem (174×330×108). | **ZATWIERDZONY** |
+| `wieza` | 0 otwartych krawędzi, 0 zdegenerowanych; 17 siatek; 1 grupa luźna: Mesh_16 (12 tri, z 25–165 mm) 29 mm od bryły. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 9 materiałów bez nazw (G1); 1 tekstura w GLB; 0 BLEND; 1 unlit; UV OK. | Rozpoznawalna wieża z bloków; proporcje zgodne z opisem (160×390×160). | **DROBNE POPRAWKI** |
+| `terminal` | Otwarte 92: Mesh_40 80/768 (ramka/ekran) + płaszczyzny; 7 grup luźnych: Mesh_45–50 (6 pierścieni po 12 tri, z 1373–1407 mm — antena/LED) 27 mm od bryły, Mesh_25 2-tri (etykieta) 7 mm. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 18 materiałów bez nazw (G1); 8 tekstur w GLB; 1 BLEND (alpha=1), 2 unlit (zielone ekrany); UV kompletne. | Rozpoznawalny terminal ZŁOM OS z klawiaturą, ekranem i żółtą klapką; proporcje zgodne z opisem (92×145×85). | **DROBNE POPRAWKI** |
+| `plonaca-beczka` | Otwarte 416: Mesh_0 72/1152 (beczka) + płomienie (13 siatek). 1 siatka bez UV (płomienie). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 20 materiałów bez nazw (G1); 14 tekstur w GLB; 13 BLEND + 14 DoubleSide unlit (płomienie — additive zapisany jako alpha-blend => ciemne płaszczyzny w GLB); UV: płomienie bez UV. | Rozpoznawalna płonąca beczka (beczka + języki ognia); w GLB płomienie wyglądają jak ciemne półprzezroczyste płaszczyzny. | **DROBNE POPRAWKI** |
+| `dron` | 0 otwartych krawędzi, 0 zdegenerowanych; 4 grupy luźne: Mesh_20/32/44/56 (po 80 tri, z 124–146 mm) — 4 mm od ramion/podwozia (białe kule pod silnikami + szare przy belkach). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 16 materiałów bez nazw (G1); 1 tekstura w GLB; 0 BLEND; 5 unlit; UV kompletne; 16 siatek z rozciągnięciem UV. | Rozpoznawalny dron z 4 śmigłami i kamerą; proporcje zgodne z opisem (57×55×27); luźne kule psują odbiór. | **DROBNE POPRAWKI** |
+| `ramie-kop3r` | 0 otwartych krawędzi, 0 zdegenerowanych; 1 grupa luźna: Mesh_9 (12 tri, z 318–383 mm) 23,5 mm od bryły. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 4 materiały bez nazw (G1); 0 tekstur (kolory stałe); 0 BLEND; UV kompletne. | Rozpoznawalne ramię robota KOP-3R ze szczypcami; proporcje zgodne z opisem (~135 cm, zasięg 110). | **DROBNE POPRAWKI** |
+| `blok-wiezy` | OK — 528 tri; 0 otwartych krawędzi; 1 grupa; wymiary 0,70×0,715×0,636. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 3 materiały bez nazw (G1); 1 tekstura w GLB; 0 BLEND; UV OK. | Rozpoznawalny blok wieży z okuciami; proporcje i materiały poprawne. | **ZATWIERDZONY** |
+| `zlom` | 0 otwartych krawędzi; 15 drobnych elementów; 2 grupy luźne: Mesh_13/14 (po 4 tri) 12–18 mm od podłoża. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 7 materiałów bez nazw (G1); 3 tekstury w GLB; 0 BLEND; UV OK. | Rozpoznawalny kawałek złomu — stos blach/śrub; proporcje zgodne z opisem (31×30 cm). | **DROBNE POPRAWKI** |
+| `odlamek` | OK — 160 tri; 0 otwartych krawędzi; odłamki leżą luźno przy ziemi (3 grupy w odstępach 10–29 mm — naturalny rozrzut). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 3 materiały bez nazw (G1); 0 tekstur; 1 BLEND (alpha 0,8, 4 siatki — odłamki jak szkło/przezroczysty materiał); 0 DoubleSide; UV kompletne. | Rozpoznawalne odłamki (kawałki rozbitej płyty); proporcje zgodne z opisem (25×22 cm). | **ZATWIERDZONY** |
+| `pendrive` | OK — 2212 tri; otwarte 8 = 2 płaszczyzny 2-tri; 1 grupa; wymiary 0,041×0,135×0,021 (opis 13,5×4,1×2,1 cm). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 4 materiały bez nazw (G1); 1 tekstura w GLB; 1 BLEND + 1 DoubleSide unlit (hologram/etykieta), UV OK. | Rozpoznawalny pendrive jako waluta Ƶ; proporcje zgodne z opisem. | **ZATWIERDZONY** |
+| `stanowisko-komputer` | Otwarte 168: Mesh_45 80/768, Mesh_254 16/320 + płaszczyzny; 5 grup luźnych: m.in. Mesh_256 (240 tri, z 268–400 mm) 12 mm, 115 obiektów (13848 tri, z 794–1147 mm) 1 mm, Mesh_98 (35 mm), etykiety 2-tri (87–95 mm); 6,59 MB, 267 siatek, 40 materiałów (najcięższy). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 40 materiałów bez nazw (G1); 13 tekstur w GLB; 1 BLEND + 1 DoubleSide unlit (8 siatek — ekrany), 6 unlit; UV kompletne; 41 siatek z rozciągnięciem UV. | Rozpoznawalne stanowisko warsztatowe (biurko, komputer, klawiatura, mysz, hub, narzędzia); proporcje zgodne z opisem (biurko 146×74, wys. 78). | **DROBNE POPRAWKI** |
 
-### Wykaz obiektów z otwartymi krawędziami na bryłach (bez płaszczyzn 2-tri)
+## Modele wymagające poprawek — problemy, przyczyna, naprawa, priorytet, zakres
 
-| ID | Obiekty (otwarte krawędzie / trójkąty) |
-|---|---|
-| `telewizor` | Mesh_63: 128/2016, Mesh_17: 8/440, Mesh_27: 8/440 |
-| `pralka` | Mesh_32: 16/960, Mesh_33: 16/800, Mesh_34: 16/800 |
-| `beczka` | Mesh_0: 56/672 |
-| `komputer` | Mesh_16: 80/768 |
-| `transformator` | Mesh_24: 36/288, Mesh_27: 36/288, Mesh_30: 36/288 |
-| `auto` | Mesh_130: 72/648, Mesh_147: 72/648, Mesh_164: 72/648, Mesh_181: 72/648, Mesh_10: 68/66, Mesh_11: 68/66, Mesh_18: 62/60, Mesh_19: 62/60 … (+32) |
-| `czolg` | Mesh_48: 56/448, Mesh_62: 56/448, Mesh_76: 56/448, Mesh_90: 56/448, Mesh_104: 56/448, Mesh_294: 56/448, Mesh_308: 56/448, Mesh_322: 56/448 … (+56) |
-| `terminal` | Mesh_40: 80/768 |
-| `plonaca-beczka` | Mesh_0: 72/1152, Mesh_1: 56/56, Mesh_32: 14/12, Mesh_33: 14/12, Mesh_34: 14/12, Mesh_35: 14/12, Mesh_36: 14/12, Mesh_37: 14/12 … (+16) |
-| `stanowisko-komputer` | Mesh_45: 80/768, Mesh_254: 16/320 |
+| Prio | Model | Wykryte problemy | Przyczyna | Proponowana naprawa | Przewidywany zakres prac |
+|---:|---|---|---|---|---|
+| 1 | `plonaca-beczka` | płomienie w GLB (alpha-blend zamiast additive, brak UV); Mesh_0 72/1152 otwartych krawędzi | eksport r128 traci AdditiveBlending; siatka beczki otwarta w 72 krawędziach | odłożone przez użytkownika (płomienie + animacja ognia w laboratorium); domknąć Mesh_0 | średni (materiał przezroczysty + animacja w labie) |
+| 2 | `auto` | 64 niespójne zwroty ścianek; 1512 otwartych krawędzi w kołach/nadwoziu; 16 siatek bez UV; 16 grup nieprzytwierdzonych; 8 BLEND unlit (światła ciemniejsze niż w oryginale) | eksport r128 traci blending addytywny (światła); część siatek otwarta lub z odwróconymi ściankami; szyby bez UV | naprawić zwroty (normals — sprawdzić w Blenderze, potem poprawka w kodzie), domknąć koła/nadwozie, dodać UV szybom, osadzić luźne elementy, poprawić światła (materiał/tekstura) | średni (kilka miejsc w `buildAuto` + eksport) |
+| 3 | `czolg` | z-fighting: Mesh_36/Mesh_37 (96 identycznych trójkątów); 1324 otwartych krawędzi (gąsienice/koła); 38 grup luźnych (gąsienice w odstępach ≥ 21 mm); 604 siatki = duża liczba wywołań (wydajność) | zdublowany element gąsienicy; luźne ogniwa gąsienic; płaszczyzny/otwarte siatki w kołach | usunąć zdublowane trójkąty Mesh_37, domknąć koła, połączyć ogniwa gąsienic z kołami, uprościć siatki (scalanie) przed grą | średni–duży (gąsienice + scalanie; bez przebudowy całości) |
+| 4 | `beczka` | brak dna beczki (otwór od spodu, Mesh_0); obręcze 11 mm i etykieta 18 mm od płaszcza | walec bez dolnej podstawy; obręcze o większym promieniu niż płaszcz | dodać dno (kołnierz) w Mesh_0; dosunąć obręcze i etykietę do płaszcza | mały (3 miejsca w kodzie) |
+| 5 | `pralka` | węże z tyłu mają otwarte końce (Mesh_32–34); pokrętło/panel Mesh_25 (12 tri, z 873–879 mm) nieprzytwierdzone — 16 mm od bryły | węże zbudowane z rur otwartych na końcach; element panelu zbudowany w odstępie od obudowy | domknąć końce węży (korki/złączki) i osadzić Mesh_25 na panelu | mały (2 miejsca w kodzie budowania pralki + eksport + zrzuty) |
+| 6 | `skrzynia` | korpus nie łączy się ze stopami — szczelina 15–18 mm | stopy zbudowane do wys. 50 mm, korpus zaczyna się od 65 mm | wydłużyć stopy lub obniżyć korpus o 15 mm; przy okazji sprawdzić zbliżenie details (wypełnia kadr) | mały |
+| 7 | `transformator` | korpus 20 mm nad podstawą; śruby 192 mm i izolatory w odstępie od korpusu; otwarte blachy radiatorów (niewidoczne z zewnątrz) | wymiary elementów w kodzie: korpus od 100 mm, podstawa do 100 mm; śruby/izolatory w odstępach | połączyć korpus z podstawą, osadzić śruby i izolatory w korpusie, domknąć blachy radiatorów | średni (kilka miejsc w kodzie) |
+| 8 | `stanowisko-komputer` | Mesh_45 80/768 i Mesh_254 16/320 otwarte; 5 grup luźnych (m.in. Mesh_256 12 mm, etykiety); waga 6,59 MB i 267 siatek (wydajność) | otwarte siatki elementów; drobne przedmioty na biurku 1–95 mm od podłoża; duplikacja drobnych elementów | domknąć Mesh_45/254, osadzić drobne elementy (Mesh_256, etykiety), uprościć/scalić drobnicę (mniej siatek), zmniejszyć liczbę tekstur | średni (optymalizacja + kilka poprawek geometrii) |
+| 9 | `dron` | 4 kule (po 80 tri) nieprzytwierdzone — 4 mm od ramion | kule zbudowane w odstępie od silników/belkę podwozia | osadzić kule w silnikach/belkach lub usunąć | mały |
+| 10 | `komputer` | Mesh_16: 80 otwartych krawędzi; Mesh_21/22 nieprzytwierdzone (26 mm) | do ustalenia w kodzie budowania komputera (otwarta ramka; osobny element przy podłożu) | domknąć Mesh_16, osadzić lub usunąć luźny element | mały |
+| 11 | `terminal` | Mesh_40 80/768 otwartych krawędzi; 6 pierścieni nad terminalem 27 mm od obudowy; luźna etykieta | do ustalenia w kodzie; pierścienie zbudowane nad obudową w odstępie | domknąć Mesh_40, osadzić pierścienie/antenę i etykietę | mały |
+| 12 | `ramie-kop3r` | Mesh_9 (12 tri) nieprzytwierdzone — 23,5 mm od bryły | element zbudowany poza ramieniem | osadzić lub usunąć Mesh_9 | mały |
+| 13 | `zlom` | 2 ścinki 4-tri wiszą 7–9 mm nad podłożem (Mesh_13/14) | elementy zbudowane nad poziomem 0 | opuścić ścinki na podłoże | mały |
+| 14 | `wieza` | Mesh_16 (12 tri) nieprzytwierdzone — 29 mm od bryły (blaszka/etykieta?) | element zbudowany poza obudową bloku | osadzić lub usunąć Mesh_16 | mały |
 
-## Ustalenia zbiorcze
+**G1 (globalny, priorytet 0):** nazwy materiałów w GLB — 37 modeli (wszystkie poza `telewizor`). Przyczyna: eksporter r128 nie zapisuje nazw materiałów bez `.name`. Skutek: `statystyki.materialow: 0` i pusta lista materiałów w labie. Naprawa: nazwy w builderach `katalog.html` + ponowny eksport + `update-manifest.mjs` + regeneracja zrzutów. Zakres: średni (systemowy, jeden raz).
 
-### G1. Materiały w GLB bez nazw (37 modeli: wszystkie poza `telewizor`)
+## Kolejność poprawek (proponowana — do zatwierdzenia)
 
-Eksporter GLTFExporter r128 nie zapisał nazw materiałów dla materiałów utworzonych w kodzie bez `.name` (w GLB `name: null`). Skutki:
-- `models/biblioteka.json` pokazuje `materialow: 0` i `materialy: []` dla tych modeli (Blender widzi 3–40 materiałów);
-- panel „Części” w laboratorium nie ma listy materiałów do przełączania dla tych modeli.
+0. **G1** — nazwy materiałów w GLB (37 modeli).
+1. **`plonaca-beczka`** — odłożone przez użytkownika (płomienie + animacja ognia w laboratorium); domknąć Mesh_0.
+2. **`auto`** — naprawić zwroty (normals — sprawdzić w Blenderze, potem poprawka w kodzie), domknąć koła/nadwozie, dodać UV szybom, osadzić luźne elementy, poprawić światła (materiał/tekstura).
+3. **`czolg`** — usunąć zdublowane trójkąty Mesh_37, domknąć koła, połączyć ogniwa gąsienic z kołami, uprościć siatki (scalanie) przed grą.
+4. **`beczka`** — dodać dno (kołnierz) w Mesh_0; dosunąć obręcze i etykietę do płaszcza.
+5. **`pralka`** — domknąć końce węży (korki/złączki) i osadzić Mesh_25 na panelu.
+6. **`skrzynia`** — wydłużyć stopy lub obniżyć korpus o 15 mm; przy okazji sprawdzić zbliżenie details (wypełnia kadr).
+7. **`transformator`** — połączyć korpus z podstawą, osadzić śruby i izolatory w korpusie, domknąć blachy radiatorów.
+8. **`stanowisko-komputer`** — domknąć Mesh_45/254, osadzić drobne elementy (Mesh_256, etykiety), uprościć/scalić drobnicę (mniej siatek), zmniejszyć liczbę tekstur.
+9. **`dron`** — osadzić kule w silnikach/belkach lub usunąć.
+10. **`komputer`** — domknąć Mesh_16, osadzić lub usunąć luźny element.
+11. **`terminal`** — domknąć Mesh_40, osadzić pierścienie/antenę i etykietę.
+12. **`ramie-kop3r`** — osadzić lub usunąć Mesh_9.
+13. **`zlom`** — opuścić ścinki na podłoże.
+14. **`wieza`** — osadzić lub usunąć Mesh_16.
 
-Naprawa: nadać nazwy materiałom w builderach `katalog.html` (lub w eksporcie), ponownie wyeksportować GLB, uruchomić `bun tools/update-manifest.mjs` (stare zrzuty staną się `aktualne: false`) i wygenerować zrzuty ponownie. To jedna zmiana w kodzie dla wszystkich modeli, bez zmian geometrii.
+Kolejność wg priorytetów z Części 6: najpierw widoczność/normalne (`auto` — 64 niespójne zwroty, `plonaca-beczka` — płomienie), potem z-fighting (`czolg`), potem otwarte bryły i szczeliny (`beczka`, `pralka`, `skrzynia`, `transformator`), potem wydajność (`stanowisko-komputer`, `czolg`), na końcu drobne osadzenia elementów.
 
-### G2. Płonąca beczka — płomienie (odłożone przez użytkownika)
+## Modele, których nie trzeba poprawiać (12)
 
-AdditiveBlending z r128 jest eksportowany jako zwykły alpha-blend (`alphaMode: BLEND`, `KHR_materials_unlit`). W GLB i w zrzutach płomienie wyglądają jak ciemne półprzezroczyste płaszczyzny. W widoku `interior.png` są ukrywane. Do naprawy razem z animacją ognia w laboratorium (później).
+`telewizor`, `lodowka`, `kuchenka`, `kontener-rdzawy`, `kontener-niebieski`, `kontener-zielony`, `kontener-zolty`, `reaktor`, `prasa`, `blok-wiezy`, `odlamek`, `pendrive`.
+Pozostałe 12 modeli to archiwalne `stare-wersje` (nie poprawiamy).
 
-### G3. Zrzuty kontrolne — obserwacje
+## Modele archiwalne (12) — nie poprawiamy
 
-- Wszystkie 533 pliki PNG mają 1280×960, pochodzą z tych samych GLB (sha256 w manifeście = plik na dysku).
-- `reaktor/bottom.png`: po rozjaśnieniu dolnego światła zrzut pokazuje ciemny spód podstawy (wcześniej zlewał się z tłem).
-- `skrzynia/details.png`: zbliżenie wypełnia cały kadr — poprawne dla widoku detali.
+| Model | Siatki | Trójkąty | Otwarte kraw. | Uwaga |
+|---|---:|---:|---:|---|
+| `stary-telewizor` | 6 | 72 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-pralka` | 7 | 172 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-lodowka` | 7 | 84 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-kuchenka` | 8 | 180 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-beczka` | 4 | 192 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-skrzynia` | 6 | 72 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-komputer` | 7 | 84 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-transformator` | 13 | 276 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-auto` | 16 | 448 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-czolg` | 17 | 456 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-kontenery` | 32 | 384 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
+| `stary-reaktor` | 11 | 468 | 0 | Historyczna wersja z JUNK_DEFS — archiwum do porównania, nie poprawiamy. |
 
-## Kolejność poprawek
+## Funkcje interaktywne urządzeń (Część 13 pkt 7 — do zatwierdzenia)
 
-1. **G1 — nazwy materiałów w GLB (37 modeli)** — jedna poprawka systemowa w eksporcie; odblokowuje statystyki i panel części w labie. Wymaga ponownego eksportu GLB i regeneracji zrzutów.
-2. **`plonaca-beczka`** (priorytet 2) — płomienie w GLB (alpha-blend zamiast additive) + 1 siatka bez UV + Mesh_0 72/1152 otwartych krawędzi (płomienie — odłożone przez użytkownika).
-3. **`beczka`** (priorytet 3) — brak dna beczki (widok bottom.png pokazuje otwór); Mesh_0 56 otwartych krawędzi.
-4. **`pralka`** (priorytet 4) — otwarte końce węży z tyłu (Mesh_32–34 po 16 otwartych krawędzi).
-5. **`auto`** (priorytet 5) — 1512 otwartych krawędzi (koła/błotniki/nadwozie) + 16 siatek bez UV.
-6. **`czolg`** (priorytet 6) — 1324 otwarte krawędzie (koła/gąsienice), 604 siatki, 3,74 MB — domknąć i uprościć.
-7. **`stanowisko-komputer`** (priorytet 6) — 6,59 MB / 267 siatek / 40 materiałów + Mesh_45 80/768 i Mesh_254 16/320 otwartych krawędzi — optymalizacja i domknięcie.
-8. **`dron`** (priorytet 7) — luźne kule bez mocowania (2 jasne pod silnikami, 2 szare przy belkach podwozia).
-9. **`komputer`** (priorytet 8) — Mesh_16 80/768 otwartych krawędzi (obudowa/ramka monitora).
-10. **`terminal`** (priorytet 9) — Mesh_40 80/768 otwartych krawędzi (ramka/ekran).
-11. **`transformator`** (priorytet 10) — radiatory: 3 siatki po 36 otwartych krawędzi (Mesh_24/27/30) — blachy żeber do domknięcia.
-12. **Pozostałe drobiazgi przy okazji** — np. `details` skrzyni, ewentualne UV w `auto`, nazwy w starych wersjach (nie dotyczy archiwum).
+| Model | Stan w grze | Funkcje do testowania w laboratorium | Stan w labie |
+|---|---|---|---|
+| `telewizor` | — (gra v2 nie ma TV AV-2) | zasilanie, 3 kanały, jasność, reakcja ekranu, poświata | ✅ działa |
+| `pralka` | — | otwieranie drzwi/szuflady (opcjonalnie — do decyzji) | ⬜ propozycja |
+| `lodowka` | — | otwieranie drzwi (opcjonalnie — do decyzji) | ⬜ propozycja |
+| `kuchenka` | — | otwieranie drzwiczek piekarnika (opcjonalnie — do decyzji) | ⬜ propozycja |
+| `beczka` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `skrzynia` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `komputer` | zaplanowane (interakcje: zasilanie, złom-os, pendrive) | zasilanie, ZŁOM OS (ekran, okna, zakładki), podłączanie/odłączanie pendrive, komunikaty | ⬜ planowane — odłożone |
+| `transformator` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `auto` | — | koła/kierownica (opcjonalnie) | ⬜ propozycja |
+| `czolg` | — | obrót wieży/koła (opcjonalnie) | ⬜ propozycja |
+| `kontener-rdzawy` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `kontener-niebieski` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `kontener-zielony` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `kontener-zolty` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `reaktor` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `prasa` | zaplanowane (cykl-pracy, predkosc) | start/stop, pełny cykl, prędkość, ruch tłoka/prowadnic, kolizje ruchomych części | ⬜ planowane |
+| `wieza` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `terminal` | zaplanowane (zasilanie, złom-os) | zasilanie, ZŁOM OS, reakcja ekranu | ⬜ planowane |
+| `plonaca-beczka` | zaplanowane (ogien) | języki ognia, iskry, drgające światło | ⬜ odłożone przez użytkownika |
+| `dron` | zaplanowane (smigla) | obrót śmigieł | ⬜ planowane |
+| `ramie-kop3r` | zaplanowane (ruch-ramienia) | ruch ramienia i szczypiec | ⬜ planowane |
+| `blok-wiezy` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `zlom` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `odlamek` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `pendrive` | — (waluta) | rozpadanie się (odłożone); podpięcie w komputerze | ⬜ odłożone przez użytkownika |
+| `stanowisko-komputer` | — (nie podłączone) | jak komputer + hub USB | ⬜ planowane |
 
-Dla każdej poprawki obowiązuje procedura: zmiana w kodzie źródłowym (`katalog.html`) → eksport GLB → kontrola w Blenderze (`tools/blender-check.py`) → `bun tools/update-manifest.mjs` + `bun tools/lab-save.mjs` → regeneracja zrzutów (stare staną się `aktualne: false` przed regeneracją) → wpis wyniku w tym raporcie.
+Modeli bez żadnych interakcji (bo konstrukcja nie wymaga): kontenery ×4, reaktor, wieża, blok-wiezy, skrzynia, beczka, złom, odłamek, transformator.
 
-## Zgodność źródeł
 
-- Gra `index.html` — nie zmieniana (korzysta ze starych modeli).
-- Katalog (`katalog.html`) i laboratorium (`models-lab.html`) — te same pliki GLB z manifestu; zrzuty powstają z plików z manifestu.
-- Blender importował dokładnie te same pliki GLB (ścieżki z manifestu), bez własnej wersji modeli.
-- Statusy w manifeście ustawione według audytu: `zatwierdzony` / `drobne-poprawki`; stare wersje bez zmian (`stara-wersja`).
+## Uwagi końcowe do audytu (ograniczenia)
+
+- Przecięcia parzyste (C) występują w każdym modelu złożonym z wielu stykających się brył (od 1 do 548 par) — to normalne dla modeli składanych; jako błąd zgłaszam tylko zdublowane trójkąty (z-fighting: `czolg`).
+- „Grupy luźne” to elementy w odległości > 6 mm od grupy dotykającej podłoża (dokładny pomiar wierzchołek–siatka). Mogą to być świadome odstępy (etykiety 2-tri, płomienie) lub błędy (kule drona, korpus skrzyni). W tabelach wymieniam je z opisem.
+- depthWrite/transparent w Three.js r128: GLB nie przechowuje depthWrite; do sprawdzenia w laboratorium przy testach L.
+- Pełna weryfikacja wizualna „każdy widok każdego modelu” nie została wykonana dla wszystkich 533 zrzutów — przejrzane zostały `front-45` wszystkich modeli i wybrane widoki dodatkowe. Pozostałe widoki są dostępne w galeriach; przy poprawkach każdy model będzie oglądany w pełnym zestawie.

@@ -1,0 +1,42 @@
+{
+ "plik": "odlamek-v1.glb",
+ "min_z_mm": -5.7,
+ "grupy": 7,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_1",
+    "Mesh_3"
+   ],
+   "n": 2,
+   "tris": 56,
+   "minz_mm": 4.5,
+   "maxz_mm": 15.5,
+   "grounded": false,
+   "dist_to_ground_mm": 23.8
+  },
+  {
+   "obj": [
+    "Mesh_2"
+   ],
+   "n": 1,
+   "tris": 44,
+   "minz_mm": 7.0,
+   "maxz_mm": 23.0,
+   "grounded": false,
+   "dist_to_ground_mm": 9.8
+  },
+  {
+   "obj": [
+    "Mesh_0"
+   ],
+   "n": 1,
+   "tris": 44,
+   "minz_mm": 19.4,
+   "maxz_mm": 48.0,
+   "grounded": false,
+   "dist_to_ground_mm": 29.4
+  }
+ ],
+ "grupy_przytwierdzone": 4
+}

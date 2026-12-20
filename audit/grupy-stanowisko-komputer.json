@@ -1,0 +1,72 @@
+{
+ "plik": "stanowisko-komputer-v1.glb",
+ "min_z_mm": 0.0,
+ "grupy": 6,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_256"
+   ],
+   "n": 1,
+   "tris": 240,
+   "minz_mm": 268.1,
+   "maxz_mm": 399.9,
+   "grounded": false,
+   "dist_to_ground_mm": 11.8
+  },
+  {
+   "obj": [
+    "Mesh_73",
+    "Mesh_74",
+    "Mesh_75",
+    "Mesh_76",
+    "Mesh_77",
+    "Mesh_78",
+    "Mesh_79",
+    "Mesh_80",
+    "Mesh_81",
+    "Mesh_82"
+   ],
+   "n": 115,
+   "tris": 13848,
+   "minz_mm": 794.0,
+   "maxz_mm": 1147.3,
+   "grounded": false,
+   "dist_to_ground_mm": 1.0
+  },
+  {
+   "obj": [
+    "Mesh_98"
+   ],
+   "n": 1,
+   "tris": 12,
+   "minz_mm": 828.5,
+   "maxz_mm": 835.5,
+   "grounded": false,
+   "dist_to_ground_mm": 35.5
+  },
+  {
+   "obj": [
+    "Mesh_100"
+   ],
+   "n": 1,
+   "tris": 2,
+   "minz_mm": 880.0,
+   "maxz_mm": 952.0,
+   "grounded": false,
+   "dist_to_ground_mm": 87.0
+  },
+  {
+   "obj": [
+    "Mesh_99"
+   ],
+   "n": 1,
+   "tris": 2,
+   "minz_mm": 888.0,
+   "maxz_mm": 944.0,
+   "grounded": false,
+   "dist_to_ground_mm": 95.0
+  }
+ ],
+ "grupy_przytwierdzone": 1
+}

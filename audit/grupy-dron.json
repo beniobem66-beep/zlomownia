@@ -1,0 +1,52 @@
+{
+ "plik": "dron-v1.glb",
+ "min_z_mm": 7.6,
+ "grupy": 7,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_20"
+   ],
+   "n": 1,
+   "tris": 80,
+   "minz_mm": 124.0,
+   "maxz_mm": 146.0,
+   "grounded": false,
+   "dist_to_ground_mm": 4.0
+  },
+  {
+   "obj": [
+    "Mesh_32"
+   ],
+   "n": 1,
+   "tris": 80,
+   "minz_mm": 124.0,
+   "maxz_mm": 146.0,
+   "grounded": false,
+   "dist_to_ground_mm": 4.0
+  },
+  {
+   "obj": [
+    "Mesh_44"
+   ],
+   "n": 1,
+   "tris": 80,
+   "minz_mm": 124.0,
+   "maxz_mm": 146.0,
+   "grounded": false,
+   "dist_to_ground_mm": 4.0
+  },
+  {
+   "obj": [
+    "Mesh_56"
+   ],
+   "n": 1,
+   "tris": 80,
+   "minz_mm": 124.0,
+   "maxz_mm": 146.0,
+   "grounded": false,
+   "dist_to_ground_mm": 4.0
+  }
+ ],
+ "grupy_przytwierdzone": 3
+}

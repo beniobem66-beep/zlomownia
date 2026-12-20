@@ -1,0 +1,31 @@
+{
+ "plik": "beczka-v1.glb",
+ "min_z_mm": -0.5,
+ "grupy": 3,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_7"
+   ],
+   "n": 1,
+   "tris": 2,
+   "minz_mm": 350.0,
+   "maxz_mm": 550.0,
+   "grounded": false,
+   "dist_to_ground_mm": 18.1
+  },
+  {
+   "obj": [
+    "Mesh_3",
+    "Mesh_4"
+   ],
+   "n": 2,
+   "tris": 144,
+   "minz_mm": 862.0,
+   "maxz_mm": 897.5,
+   "grounded": false,
+   "dist_to_ground_mm": 11.1
+  }
+ ],
+ "grupy_przytwierdzone": 1
+}
