@@ -138,3 +138,14 @@ Uwagi techniczne:
 - Tył: zwężający się kaptur kineskopu (`loftMesh` z zaokrąglonych przekrojów) z matowym, przykurzonym plastikiem (`tvRearTex`, UV z ustalonym obwodem bazowym — bez smug), tabliczka znamionowa (`tvLabelTex`) i 2 śruby. **Przewód zasilający całkowicie usunięty** (geometria, wtyczka, materiały; telewizor „bezprzewodowy”).
 - Sprawdzone: przód, tył, oba boki, góra, zbliżenie ekranu i panelu sterowania; brak błędów konsoli; brak przenikania widocznego w kadrach.
 - Zrzuty: `katalog-tv-v3.png` (3/4), `katalog-tv-v3-przod.png`, `katalog-tv-v3-ekran.png`, `katalog-tv-v3-tyl.png`, `katalog-tv-v3-bok.png`, `katalog-tv-v3-sterowanie.png`. Stary `katalog-tv-v2f.png` usunięty (jest w historii git i w kopii zip).
+
+## Telewizor CRT v4 — audyt, poprawki, GLB i podgląd 3D
+- Tylna obudowa: usunięto wpuszczoną ramkę (powodowała „wklśnięcie”); kaptur kineskopu (`loftMesh`, 10 przekrojów, 32 punkty obwodu) startuje teraz z tylnej ściany obudowy (wąski szew na obwodzie) i łagodnie zwęża się do płaskiej ścianki 23,6 × 16,4 cm z tabliczką (9 × 5,2 cm) i 2 śrubami. UV z ustalonym obwodem bazowym, kapsel próbkuje środek faktury.
+- Rama i panel: rama ekranu 53 × 40 cm (x −0,330..0,220, y 0,112..0,532), panel sterowania x 0,228..0,326 — 8 mm odstępu, brak przenikania i szczelin; elementy panelu przeliczone względem osi `PX = 0,277`; ramka nie wychodzi ponad obudowę (0,532 < 0,538).
+- Boki: zamiast doklejonej ciemnej płytki — pokrywa serwisowa z tego samego tworzywa co obudowa (4 mm wypukłości, zaokrąglone krawędzie) z 2 śrubami; nad nią 4 szczeliny wentylacyjne.
+- Nogi: 4 szt. (bez duplikatów) w punktach (±0,245; 0,040) i (±0,245; −0,090), z kołnierzem montażowym wpuszczonym w spód obudowy, chromowanym pierścieniem, stożkiem i gumową stopką; L=0.
+- Wymiary: 64 × 48 cm, z anteną ok. 105 cm, głębokość ok. 38 cm.
+- GLB: `models/telewizor-av1.glb` (1,26 MB, 120 siatek, 9488 trójkątów, 16 materiałów, 10 tekstur osadzonych, bez zewnętrznych URI) — wyeksportowany z `NEW_DEFS.tv` przez `GLTFExporter` r128 (bezpośrednio z przeglądarki, ten sam kod co katalog).
+- Podgląd: `tv-3d.html` (Three.js r128 + `lib/GLTFLoader.js` + `lib/OrbitControls.js`): obrót 360°, zoom, przesuwanie, widoki Przód/Tył/Lewy bok/Prawy bok/Góra/Dół, oświetlenie WŁ/WYŁ, materiały WŁ/WYŁ (tryb geometrii `MeshNormalMaterial`), siatka WŁ/WYŁ, auto-obrót, reset. Wczytuje dokładnie `models/telewizor-av1.glb`.
+- Zrzuty: `tv-v4-*.png` (+ `tv-zrzuty.html` — katalog zrzutów). Stare `katalog-tv-v3*.png` usunięte (są w historii git).
+- Kontrola: przód, tył, lewy/prawy bok, góra, dół (nogi), zbliżenie sterowania, zbliżenie tyłu, przejście przód–tył, siatka 3/4 i tył; brak błędów konsoli; liczba siatek i trójkątów w podglądzie = eksport (120 / 9488).

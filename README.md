@@ -46,9 +46,24 @@ asteroid-miner.html   osobny plik: prototyp clickera „Asteroid Miner”
 server.js             prosty serwer statyczny (Bun, 127.0.0.1:8137)
 PLAN.md               plan zmian i notatki z prac (ustalenia, co zrobione)
 lib/three.min.js      Three.js r128 (MIT)
+lib/GLTFLoader.js     loader GLB (Three.js r128, MIT)
+lib/OrbitControls.js  sterowanie kamerą (Three.js r128, MIT)
 lib/tex/              tekstury zdjęciowe CC0 (Poly Haven) + SOURCES.md (źródła, autorzy, licencje)
+tv-3d.html            interaktywny podgląd 3D telewizora CRT „AV-1” (model z models/telewizor-av1.glb)
+tv-zrzuty.html        katalog zrzutów kontrolnych telewizora (widoki, siatka)
+models/telewizor-av1.glb  telewizor CRT wyeksportowany z katalogu (GLB 2.0, tekstury w środku)
 *.png                 zrzuty modeli i arkusze zbiorcze (dokumentacja graficzna)
 ```
+
+## Telewizor CRT „AV-1” — podgląd 3D i zrzuty
+
+- podgląd 3D (online, GitHub Pages): <https://beniobem66-beep.github.io/zlomownia/tv-3d.html>
+- plik GLB: <https://beniobem66-beep.github.io/zlomownia/models/telewizor-av1.glb>
+- zrzuty kontrolne: <https://beniobem66-beep.github.io/zlomownia/tv-zrzuty.html>
+- źródło modelu: `katalog.html`, `NEW_DEFS.tv` (ten sam builder tworzy telewizor w katalogu i plik GLB)
+
+Podgląd 3D: obrót (LPM), zoom (kółko), przesuwanie (PPM / Shift+LPM), widoki
+przód/tył/boki/góra/dół, wyłączanie oświetlenia i materiałów (tryb geometrii) oraz siatka.
 
 ## Zasoby i licencje
 

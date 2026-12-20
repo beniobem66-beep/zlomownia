@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZŁOMOWNIA — Telewizor CRT AV-1 (podgląd 3D)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #17191c; color: #e6e1d3; font: 13px/1.45 "Segoe UI", Arial, sans-serif; overflow: hidden; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+  #top { position: fixed; left: 0; right: 0; top: 0; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: linear-gradient(#121417ee, #121417aa 70%, #12141700); pointer-events: none; }
+  #top > * { pointer-events: auto; }
+  #top h1 { margin: 0 10px 0 0; font-size: 15px; font-weight: 600; letter-spacing: 0.4px; }
+  #top h1 small { font-weight: 400; opacity: 0.65; font-size: 12px; margin-left: 6px; }
+  .grp { display: flex; gap: 4px; align-items: center; padding: 3px; background: #23262bcc; border: 1px solid #3a3f4688; border-radius: 6px; }
+  .grp span.lbl { opacity: 0.6; padding: 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  button { background: #2e3238; color: #e6e1d3; border: 1px solid #454b54; border-radius: 4px; padding: 4px 9px; font: inherit; cursor: pointer; }
+  button:hover { background: #3b4149; }
+  button.on { background: #5d6f4a; border-color: #8aa36c; }
+  button.off { background: #5a3a34; border-color: #9a5c4f; }
+  #hint { position: fixed; left: 14px; bottom: 12px; background: #121417cc; border: 1px solid #3a3f4688; border-radius: 6px; padding: 8px 11px; max-width: 560px; }
+  #hint b { color: #fff; }
+  #hint a { color: #9fc7ff; }
+  #status { position: fixed; right: 14px; bottom: 12px; background: #121417cc; border: 1px solid #3a3f4688; border-radius: 6px; padding: 8px 11px; text-align: right; opacity: 0.9; }
+  #err { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #3a1f1c; border: 1px solid #9a5c4f; padding: 14px 18px; border-radius: 8px; display: none; max-width: 420px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="top">
+  <h1>Telewizor CRT „AV-1” <small>model z katalogu ZŁOMOWNIA — plik GLB po poprawkach</small></h1>
+  <div class="grp"><span class="lbl">Widok</span>
+    <button data-view="front">Przód</button>
+    <button data-view="back">Tył</button>
+    <button data-view="left">Lewy bok</button>
+    <button data-view="right">Prawy bok</button>
+    <button data-view="top">Góra</button>
+    <button data-view="bottom">Dół</button>
+  </div>
+  <div class="grp"><span class="lbl">Podgląd</span>
+    <button id="b-lights" class="on">Oświetlenie: WŁ</button>
+    <button id="b-mats" class="on">Materiały: WŁ</button>
+    <button id="b-wire">Siatka: WYŁ</button>
+    <button id="b-auto">Auto-obrót: WYŁ</button>
+    <button id="b-reset">Reset</button>
+  </div>
+</div>
+
+<div id="hint">
+  <b>Obracanie:</b> lewy przycisk myszy • <b>Przybliżanie:</b> kółko myszy • <b>Przesuwanie:</b> prawy przycisk myszy lub Shift + lewy<br>
+  Plik modelu: <a href="models/telewizor-av1.glb" download>models/telewizor-av1.glb</a> (pobierz) •
+  <a href="models/telewizor-av1.glb" target="_blank">bezpośredni link</a> •
+  <a href="tv-zrzuty.html">katalog zrzutów kontrolnych</a>
+</div>
+<div id="status">wczytywanie modelu…</div>
+<div id="err"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  var statusEl = document.getElementById('status');
+  var errEl = document.getElementById('err');
+  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  app.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1b1d21);
+  var camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.02, 60);
+  camera.position.set(1.2, 0.9, 1.6);
+
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 0.25;
+  controls.maxDistance = 9;
+  controls.autoRotateSpeed = 1.6;
+
+  // światła
+  var hemi = new THREE.HemisphereLight(0xfff3e0, 0x33353b, 0.75); scene.add(hemi);
+  var key = new THREE.DirectionalLight(0xfff1dc, 1.15); key.position.set(2.4, 3.4, 2.6); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.camera.near = 0.2; key.shadow.camera.far = 12;
+  key.shadow.camera.left = -1.8; key.shadow.camera.right = 1.8; key.shadow.camera.top = 1.8; key.shadow.camera.bottom = -1.8; key.shadow.bias = -0.0006;
+  scene.add(key);
+  var fill = new THREE.DirectionalLight(0xbfd4ff, 0.45); fill.position.set(-2.6, 1.6, -2.2); scene.add(fill);
+  var rim = new THREE.DirectionalLight(0xffe8c8, 0.35); rim.position.set(-1.2, 2.2, 2.4); scene.add(rim);
+  var lights = [hemi, key, fill, rim];
+
+  // podłoga (delikatny cień, tylko orientacyjnie)
+  var floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshStandardMaterial({ color: 0x2a2d31, roughness: 0.95, metalness: 0.0 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = 0.0; floor.receiveShadow = true; scene.add(floor);
+
+  var model = null, center = new THREE.Vector3(0, 0.55, -0.06), fitDist = 2.2;
+  var origMats = new Map(); // mesh -> material
+  var geoMat = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide });
+  var state = { lights: true, materials: true, wire: false, auto: false };
+
+  function setStatus() {
+    var info = '';
+    if (model) {
+      var tri = 0, meshes = 0;
+      model.traverse(function (o) { if (o.isMesh) { meshes++; var g = o.geometry; tri += g.index ? g.index.count / 3 : g.attributes.position.count / 3; } });
+      info = meshes + ' siatek • ' + Math.round(tri) + ' trójkątów • GLB';
+    }
+    statusEl.innerHTML = info + '<br>oświetlenie: ' + (state.lights ? 'WŁ' : 'WYŁ') + ' • materiały: ' + (state.materials ? 'WŁ' : 'WYŁ (geometria)') + ' • siatka: ' + (state.wire ? 'WŁ' : 'WYŁ');
+  }
+  function showErr(msg) { errEl.style.display = 'block'; errEl.textContent = msg; }
+
+  function applyModes() {
+    lights.forEach(function (l) { l.visible = state.lights; });
+    floor.visible = state.lights;
+    origMats.forEach(function (m, mesh) {
+      var use = state.materials ? m : geoMat;
+      mesh.material = use;
+      (Array.isArray(use) ? use : [use]).forEach(function (mm) { mm.wireframe = state.wire; });
+    });
+    // materiały oryginalne też przełączamy, żeby siatka działała po powrocie
+    var seen = new Set();
+    origMats.forEach(function (m) { (Array.isArray(m) ? m : [m]).forEach(function (mm) { if (!seen.has(mm)) { seen.add(mm); mm.wireframe = state.wire; } }); });
+    controls.autoRotate = state.auto;
+    document.getElementById('b-lights').textContent = 'Oświetlenie: ' + (state.lights ? 'WŁ' : 'WYŁ');
+    document.getElementById('b-lights').className = state.lights ? 'on' : 'off';
+    document.getElementById('b-mats').textContent = 'Materiały: ' + (state.materials ? 'WŁ' : 'WYŁ');
+    document.getElementById('b-mats').className = state.materials ? 'on' : 'off';
+    document.getElementById('b-wire').textContent = 'Siatka: ' + (state.wire ? 'WŁ' : 'WYŁ');
+    document.getElementById('b-wire').className = state.wire ? 'on' : '';
+    document.getElementById('b-auto').textContent = 'Auto-obrót: ' + (state.auto ? 'WŁ' : 'WYŁ');
+    document.getElementById('b-auto').className = state.auto ? 'on' : '';
+    setStatus();
+  }
+
+  function setView(name, instant) {
+    var d = fitDist;
+    var offs = {
+      front: [0, 0.08, 1], back: [0, 0.08, -1], left: [-1, 0.08, 0], right: [1, 0.08, 0],
+      top: [0, 1, 0.02], bottom: [0, -1, 0.02]
+    };
+    var o = offs[name] || offs.front;
+    var v = new THREE.Vector3(o[0], o[1], o[2]).normalize().multiplyScalar(d);
+    camera.position.copy(center).add(v);
+    controls.target.copy(center);
+    controls.update();
+  }
+
+  document.querySelectorAll('button[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+  });
+  document.getElementById('b-lights').addEventListener('click', function () { state.lights = !state.lights; applyModes(); });
+  document.getElementById('b-mats').addEventListener('click', function () { state.materials = !state.materials; applyModes(); });
+  document.getElementById('b-wire').addEventListener('click', function () { state.wire = !state.wire; applyModes(); });
+  document.getElementById('b-auto').addEventListener('click', function () { state.auto = !state.auto; applyModes(); });
+  document.getElementById('b-reset').addEventListener('click', function () {
+    state.lights = true; state.materials = true; state.wire = false; state.auto = false;
+    applyModes(); setView('front');
+  });
+
+  var loader = new THREE.GLTFLoader();
+  loader.load('models/telewizor-av1.glb', function (gltf) {
+    model = gltf.scene;
+    model.updateMatrixWorld(true);
+    var box = new THREE.Box3().setFromObject(model);
+    box.getCenter(center);
+    var size = box.getSize(new THREE.Vector3());
+    var maxDim = Math.max(size.x, size.y, size.z);
+    fitDist = maxDim * 1.92 * Math.max(1, 0.95 / Math.max(camera.aspect, 0.3));
+    controls.maxDistance = fitDist * 4;
+    model.traverse(function (o) {
+      if (o.isMesh) {
+        o.castShadow = true; o.receiveShadow = true;
+        origMats.set(o, o.material);
+        var ms = Array.isArray(o.material) ? o.material : [o.material];
+        ms.forEach(function (m) { if (m && m.transparent && m.blending === THREE.AdditiveBlending) { o.castShadow = false; o.renderOrder = 6; } });
+      }
+    });
+    scene.add(model);
+    // kamera startowa: 3/4 przód z lekkim profilem
+    var v = new THREE.Vector3(0.52, 0.22, 0.83).normalize().multiplyScalar(fitDist);
+    camera.position.copy(center).add(v);
+    controls.target.copy(center);
+    controls.update();
+    applyModes();
+    statusEl.style.opacity = '0.9';
+  }, undefined, function (e) {
+    statusEl.textContent = 'błąd wczytywania';
+    showErr('Nie udało się wczytać models/telewizor-av1.glb. Otwórz stronę przez http(s), nie z pliku lokalnego. ' + (e && e.message ? e.message : ''));
+  });
+
+  window.addEventListener('resize', function () {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  (function loop() {
+    requestAnimationFrame(loop);
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+  window.__tvViewer = { get model() { return model; }, camera: camera, controls: controls, state: state, applyModes: applyModes, setView: setView, scene: scene, renderer: renderer, origMats: origMats };
+})();
+</script>
+</body>
+</html>

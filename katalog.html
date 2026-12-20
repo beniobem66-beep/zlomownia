@@ -693,7 +693,7 @@ function tvLabelTex() {
 
 const NEW_DEFS = {
   tv: { name: 'Telewizor', build(g) {
-      // STARY TELEWIZOR CRT „AV-1” (64 × 48 cm, z anteną ok. 105 cm, głębokość ok. 37 cm) — bez przewodu zasilającego
+      // STARY TELEWIZOR CRT „AV-1” (64 × 48 cm, z anteną ok. 105 cm, głębokość ok. 38 cm) — bez przewodu zasilającego
       const mShell = new THREE.MeshStandardMaterial({ map: tvShellTex('#a89e88'), roughness: 0.58, metalness: 0.05 });
       const mRear = new THREE.MeshStandardMaterial({ map: tvRearTex(), roughness: 0.64, metalness: 0.06 });
       const mBezel = new THREE.MeshStandardMaterial({ map: tvShellTex('#3b3833'), roughness: 0.52, metalness: 0.10 });
@@ -708,62 +708,73 @@ const NEW_DEFS = {
       const mScreen = new THREE.MeshStandardMaterial({ map: scrMap, emissive: 0xffffff, emissiveMap: scrMap, emissiveIntensity: 0.62, roughness: 0.14, metalness: 0.12 });
       const mGlow = new THREE.MeshBasicMaterial({ map: tvGlowTex(), transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
       const mGrille = new THREE.MeshStandardMaterial({ map: tvGrilleTex(), roughness: 0.60, metalness: 0.45 });
-      // nóżki: stożkowe, z gumową stopką i chromowanym pierścieniem
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-        const fx = sx * 0.235, fz = sz * 0.085 - 0.02;
-        cyl(0.022, 0.030, 0.050, 16, mDark, fx, 0.033, fz, g);
-        cyl(0.030, 0.030, 0.008, 16, mChrome, fx, 0.060, fz, g);
-        cyl(0.024, 0.024, 0.010, 16, mRubber, fx, 0.005, fz, g);
+      // nóżki (dokładnie 4, bez duplikatów): kołnierz montażowy wpuszczony w spód obudowy, chromowany pierścień, stożek, gumowa stopka
+      const legSpots = [[-0.245, 0.040], [0.245, 0.040], [-0.245, -0.090], [0.245, -0.090]];
+      for (const [fx, fz] of legSpots) {
+        cyl(0.034, 0.034, 0.012, 20, mDark, fx, 0.058, fz, g);
+        cyl(0.030, 0.030, 0.008, 20, mChrome, fx, 0.056, fz, g);
+        cyl(0.022, 0.030, 0.048, 18, mDark, fx, 0.031, fz, g);
+        cyl(0.024, 0.024, 0.014, 18, mRubber, fx, 0.007, fz, g);
       }
       // obudowa: zaokrąglona bryła z pożółkłego plastiku (64 × 48 cm, głębokość 20 cm + tył kineskopu)
       const cab = extrudeRR(0.64, 0.44, 0.045, 0.16, 0.018, mShell, 4);
       cab.position.set(0, 0.30, -0.03); g.add(cab);
-      // pionowe żebro na bokach obudowy (nie płaska bryła)
-      for (const sx of [-1, 1]) { const rib = extrudeRR(0.012, 0.24, 0.006, 0.08, 0.005, mRear, 2); rib.position.set(sx * 0.337, 0.255, -0.03); g.add(rib); }
-      // szczeliny wentylacyjne na bokach (nad żebrem)
-      for (const sx of [-1, 1]) for (let i = 0; i < 5; i++) box(0.004, 0.008, 0.075, mDark, sx * 0.339, 0.485 - i * 0.018, -0.035, g);
-      // tył kineskopu: zwężający się kaptur (loft z zaokrąglonych przekrojów)
+      // boki: wpuszczana pokrywa serwisowa z tego samego tworzywa co obudowa, mocowana 2 śrubami (część konstrukcji, nie doklejona płytka)
+      for (const sx of [-1, 1]) {
+        const cover = extrudeRR(0.012, 0.26, 0.014, 0.10, 0.006, mShell, 3);
+        cover.position.set(sx * 0.336, 0.255, -0.030); g.add(cover);
+        for (const dy of [-0.105, 0.105]) boltHead(g, sx * 0.3435, 0.255 + dy, -0.030, 0.006, 0.006, mChrome, 'x');
+        // szczeliny wentylacyjne nad pokrywą (wytłoczone w boku)
+        for (let i = 0; i < 4; i++) box(0.004, 0.008, 0.080, mDark, sx * 0.339, 0.435 + i * 0.018, -0.035, g);
+      }
+      // tył kineskopu: gładki kaptur startujący z tylnej ściany obudowy (tylko wąski szew na obwodzie, bez wklśniętej ramki) i łagodnie zwężający się ku płaskiej ściance
       function ringRR(w, h, r, seg) {
         const pts = [], q = Math.PI / 2, corners = [[w - r, h - r, 0], [-(w - r), h - r, q], [-(w - r), -(h - r), Math.PI], [w - r, -(h - r), 1.5 * Math.PI]];
         for (const [cx, cy, a0] of corners) for (let i = 0; i <= seg; i++) { const a = a0 + q * i / seg; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
         return pts;
       }
-      const rst = [ { x: 0.000, w: 0.292, h: 0.196, r: 0.050 }, { x: 0.030, w: 0.282, h: 0.188, r: 0.048 }, { x: 0.060, w: 0.245, h: 0.160, r: 0.042 }, { x: 0.090, w: 0.175, h: 0.118, r: 0.032 }, { x: 0.112, w: 0.120, h: 0.088, r: 0.026 }, { x: 0.125, w: 0.100, h: 0.074, r: 0.022 } ];
-      const rear = loftMesh(rst, st => ringRR(st.w, st.h, st.r, 5), mRear, { caps: true });
+      const rst = [
+        { x: 0.000, w: 0.318, h: 0.214, r: 0.046 }, { x: 0.015, w: 0.314, h: 0.211, r: 0.045 },
+        { x: 0.035, w: 0.303, h: 0.203, r: 0.043 }, { x: 0.058, w: 0.285, h: 0.190, r: 0.040 },
+        { x: 0.080, w: 0.262, h: 0.174, r: 0.037 }, { x: 0.100, w: 0.235, h: 0.156, r: 0.034 },
+        { x: 0.118, w: 0.204, h: 0.136, r: 0.030 }, { x: 0.132, w: 0.174, h: 0.118, r: 0.027 },
+        { x: 0.143, w: 0.142, h: 0.098, r: 0.024 }, { x: 0.150, w: 0.118, h: 0.082, r: 0.021 }
+      ];
+      const HOOD_BASE_Z = -0.124, HOOD_SX = 8, HOOD_D = 0.150;
+      const rear = loftMesh(rst, st => ringRR(st.w, st.h, st.r, HOOD_SX), mRear, { caps: true });
       // UV tyłu: stały obwód bazowy wzdłuż wszystkich przekrojów (brak skręcania/smug tekstury na zwężającym się kapturze)
       {
-        const M = 24, ring0 = ringRR(rst[0].w, rst[0].h, rst[0].r, 5), v0 = [0];
+        const ring0 = ringRR(rst[0].w, rst[0].h, rst[0].r, HOOD_SX), M = ring0.length, v0 = [0];
         for (let k = 1; k < M; k++) v0.push(v0[k - 1] + Math.hypot(ring0[k][0] - ring0[k - 1][0], ring0[k][1] - ring0[k - 1][1]));
         const uvA = rear.geometry.attributes.uv, vMax = v0[M - 1] + Math.hypot(ring0[0][0] - ring0[M - 1][0], ring0[0][1] - ring0[M - 1][1]);
-        for (let s = 0; s < rst.length; s++) for (let k = 0; k < M; k++) uvA.setXY(s * M + k, rst[s].x / 0.125, v0[k] / vMax);
-        uvA.needsUpdate = true;
-        // korekta UV czapek (płytka z tyłu): pełny obszar próbki, bez rozciągania do jednej kolumny
-        const cnt = uvA.count;
-        for (let i = rst.length * M; i < cnt; i++) uvA.setXY(i, 0.5, 0.5);
+        for (let s = 0; s < rst.length; s++) for (let k = 0; k < M; k++) uvA.setXY(s * M + k, rst[s].x / HOOD_D, v0[k] / vMax);
+        // płaska ścianka tylna (kapsel): pełny obszar próbki, bez rozciągania do jednej kolumny
+        for (let i = rst.length * M; i < uvA.count; i++) uvA.setXY(i, 0.5, 0.5);
         uvA.needsUpdate = true;
       }
-      rear.rotation.y = Math.PI / 2; rear.position.set(0, 0.312, -0.118); g.add(rear);
-      // tabliczka znamionowa i śruby na tyle
-      const rlab = new THREE.Mesh(new THREE.PlaneGeometry(0.085, 0.048), new THREE.MeshStandardMaterial({ map: tvLabelTex(), roughness: 0.72, metalness: 0.0 }));
-      rlab.rotation.y = Math.PI; rlab.position.set(0.010, 0.330, -0.2445); g.add(rlab);
-      for (const sx of [-1, 1]) boltHead(g, sx * 0.062, 0.272, -0.2445, 0.007, 0.006, mChrome, 'z');
+      rear.rotation.y = Math.PI / 2; rear.position.set(0, 0.300, HOOD_BASE_Z); g.add(rear);
+      // tabliczka znamionowa i 2 śruby mocujące na płaskiej tylnej ściance kaptura
+      const rlab = new THREE.Mesh(new THREE.PlaneGeometry(0.090, 0.052), new THREE.MeshStandardMaterial({ map: tvLabelTex(), roughness: 0.72, metalness: 0.0 }));
+      rlab.rotation.y = Math.PI; rlab.position.set(0, 0.322, -0.2752); g.add(rlab);
+      for (const sx of [-1, 1]) boltHead(g, sx * 0.086, 0.252, -0.2748, 0.007, 0.006, mChrome, 'z');
       // szczeliny wentylacyjne na górze obudowy
       for (let i = 0; i < 11; i++) box(0.010, 0.004, 0.15, mDark, -0.19 + i * 0.040, 0.5375, -0.035, g);
-      // ramka ekranu (ciemny plastik, wystaje przed obudowę) + zagłębienie kineskopu
-      const frame = extrudeFrame(0.52, 0.40, 0.045, 0.465, 0.345, 0.030, 0.028, 0.010, mBezel);
-      frame.position.set(-0.045, 0.325, 0.080); g.add(frame);
+      // ramka ekranu (ciemny plastik): x -0.330..0.220, y 0.112..0.532 — mieści się w obudowie i nie wchodzi na panel sterowania
+      const frame = extrudeFrame(0.530, 0.400, 0.040, 0.465, 0.345, 0.028, 0.028, 0.010, mBezel);
+      frame.position.set(-0.055, 0.322, 0.080); g.add(frame);
       // wybrzuszony kineskop 4:3 z obrazem (pasy testowe) — krawędzie schowane pod ramką
-      const scr = curvedPanel(0.467, 0.35, 0.030, 32, 24, mScreen);
-      scr.position.set(-0.045, 0.325, 0.076); g.add(scr);
+      const scr = curvedPanel(0.467, 0.350, 0.030, 36, 28, mScreen);
+      scr.position.set(-0.055, 0.322, 0.076); g.add(scr);
       // delikatna poświata ekranu (halo wokół kineskopu, additive)
-      const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.43), mGlow);
-      glow.position.set(-0.045, 0.325, 0.112); glow.renderOrder = 6; g.add(glow);
-      // panel sterowania po prawej: ciemniejsza płyta, kratka głośnika, gałki, przyciski, dioda, gniazdo
-      const panel = extrudeRR(0.105, 0.40, 0.020, 0.012, 0.006, mPanel, 2);
-      panel.position.set(0.268, 0.325, 0.070); g.add(panel);
-      const grPlate = extrudeRR(0.088, 0.155, 0.012, 0.010, 0.004, mDark, 2);
-      grPlate.position.set(0.268, 0.415, 0.078); g.add(grPlate);
-      const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.076, 0.138), mGrille); gr.position.set(0.268, 0.415, 0.0878); g.add(gr);
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.545, 0.43), mGlow);
+      glow.position.set(-0.055, 0.322, 0.112); glow.renderOrder = 6; g.add(glow);
+      // panel sterowania po prawej: x 0.228..0.326 (8 mm odstępu od ramy 0.220 — wyraźna granica, brak przenikania)
+      const PX = 0.277;
+      const panel = extrudeRR(0.098, 0.400, 0.020, 0.012, 0.006, mPanel, 2);
+      panel.position.set(PX, 0.322, 0.070); g.add(panel);
+      const grPlate = extrudeRR(0.084, 0.155, 0.012, 0.010, 0.004, mDark, 2);
+      grPlate.position.set(PX, 0.412, 0.076); g.add(grPlate);
+      const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.138), mGrille); gr.position.set(PX, 0.412, 0.0858); g.add(gr);
       // gałki: chromowany pierścień, radełkowana gałka, biały wskaźnik
       function knob(x, y, angle) {
         cyl(0.0235, 0.0235, 0.006, 24, mChrome, x, y, 0.086, g, Math.PI / 2, 0);
@@ -772,18 +783,18 @@ const NEW_DEFS = {
         for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; const rb = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.006, 0.022), mKnob); rb.position.set(x + Math.cos(a) * 0.0190, y + Math.sin(a) * 0.0190, 0.101); rb.rotation.z = a; g.add(rb); }
         const ptr = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.013, 0.004), mButton); ptr.position.set(x + Math.sin(angle) * 0.008, y + Math.cos(angle) * 0.008, 0.1152); ptr.rotation.z = -angle; g.add(ptr);
       }
-      knob(0.2455, 0.305, 0.5);
-      knob(0.2905, 0.305, -1.1);
+      knob(PX - 0.022, 0.300, 0.5);
+      knob(PX + 0.022, 0.300, -1.1);
       // rząd przycisków pod gałkami (jasny plastik w ciemnym gnieździe)
-      box(0.094, 0.024, 0.004, mDark, 0.268, 0.252, 0.077, g);
-      for (const bx of [0.236, 0.268, 0.300]) { box(0.026, 0.014, 0.010, mButton, bx, 0.252, 0.081, g); box(0.016, 0.003, 0.004, mDark, bx, 0.2455, 0.082, g); }
+      box(0.090, 0.024, 0.004, mDark, PX, 0.250, 0.0825, g);
+      for (const bx of [PX - 0.0285, PX, PX + 0.0285]) { box(0.024, 0.014, 0.010, mButton, bx, 0.250, 0.0865, g); box(0.014, 0.003, 0.004, mDark, bx, 0.2435, 0.0875, g); }
       // tabliczka z nazwą, dioda zasilania i gniazdo słuchawkowe
-      const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.020), new THREE.MeshStandardMaterial({ map: signTex('AV-1', 256, 72, '#e8e2d0', '#2b2824'), roughness: 0.5, metalness: 0.35 }));
-      badge.position.set(0.268, 0.212, 0.0825); g.add(badge);
-      cyl(0.0080, 0.0080, 0.005, 16, mChrome, 0.303, 0.180, 0.080, g, Math.PI / 2, 0);
-      cyl(0.0045, 0.0045, 0.005, 12, M2.led, 0.303, 0.180, 0.0825, g, Math.PI / 2, 0);
-      cyl(0.0075, 0.0075, 0.006, 16, mChrome, 0.233, 0.180, 0.080, g, Math.PI / 2, 0);
-      cyl(0.0042, 0.0042, 0.008, 12, mDark, 0.233, 0.180, 0.0805, g, Math.PI / 2, 0);
+      const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.020), new THREE.MeshStandardMaterial({ map: signTex('AV-1', 256, 72, '#e8e2d0', '#2b2824'), roughness: 0.5, metalness: 0.35 }));
+      badge.position.set(PX, 0.208, 0.0828); g.add(badge);
+      cyl(0.0080, 0.0080, 0.005, 16, mChrome, PX + 0.033, 0.178, 0.0825, g, Math.PI / 2, 0);
+      cyl(0.0045, 0.0045, 0.005, 12, M2.led, PX + 0.033, 0.178, 0.0850, g, Math.PI / 2, 0);
+      cyl(0.0075, 0.0075, 0.006, 16, mChrome, PX - 0.033, 0.178, 0.0825, g, Math.PI / 2, 0);
+      cyl(0.0042, 0.0042, 0.008, 12, mDark, PX - 0.033, 0.178, 0.0830, g, Math.PI / 2, 0);
       // dolna listwa z metalu szczotkowanego + śruby
       box(0.60, 0.014, 0.010, mBrushed, 0, 0.100, 0.070, g);
       for (const sx of [-1, 1]) boltHead(g, sx * 0.285, 0.100, 0.0755, 0.006, 0.006, mChrome, 'z');
@@ -2916,7 +2927,7 @@ const SETS = {
       }, labelY: 3.6 },
   ],
   nowe: [
-    { name: 'Telewizor', dims: 'Wymiary: ok. 64 × 48 cm (z anteną ok. 105 cm), głębokość ok. 37 cm. Stary CRT „AV-1”: wybrzuszony kineskop 4:3 (ok. 44 × 32 cm) z obrazem pasów testowych, osobne materiały obudowy, ramki, szkła i metalu. Bez przewodu zasilającego.', build: g => NEW_DEFS.tv.build(g), rot: [0, 0.35, 0] },
+    { name: 'Telewizor', dims: 'Wymiary: ok. 64 × 48 cm (z anteną ok. 105 cm), głębokość ok. 38 cm. Stary CRT „AV-1”: wybrzuszony kineskop 4:3 (ok. 44 × 32 cm) z obrazem pasów testowych, osobne materiały obudowy, ramki, szkła i metalu. Bez przewodu zasilającego.', build: g => NEW_DEFS.tv.build(g), rot: [0, 0.35, 0] },
     { name: 'Pralka', dims: 'Wymiary: ok. 60 × 85 cm, głębokość ok. 56 cm (z wężami z tyłu ok. 70 cm).', build: g => NEW_DEFS.pralka.build(g) },
     { name: 'Lodówka', dims: 'Wymiary: ok. 60 × 170 cm, głębokość ok. 65 cm.', build: g => NEW_DEFS.lodowka.build(g) },
     { name: 'Kuchenka', dims: 'Wymiary: ok. 60 × 93 cm (z tylną ścianką ok. 107 cm), głębokość ok. 56 cm.', build: buildKuchenka },
