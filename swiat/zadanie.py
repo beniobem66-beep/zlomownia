@@ -868,12 +868,12 @@ def strefa_1():
         plot_stary('Plot_stary_%d' % k, x, y, z0, kt + 70, dl=4.0)
 
 
-def stos_kontenerow(nazwa, x, y, kat, lista):
+def stos_kontenerow(nazwa, x, y, kat, lista, z0=0.17):
     a = math.radians(kat)
     for i, (dx, dy, poziom, plik, obr, roll) in enumerate(lista):
         wx = x + dx * math.cos(a) - dy * math.sin(a)
         wy = y + dx * math.sin(a) + dy * math.cos(a)
-        wstaw_model('%s_%d' % (nazwa, i), plik, wx, wy, 0.17 + poziom * 2.61, kat + obr, roll=math.radians(roll))
+        wstaw_model('%s_%d' % (nazwa, i), plik, wx, wy, z0 + poziom * 2.61, kat + obr, roll=math.radians(roll))
 
 
 strefa_1()
@@ -884,7 +884,99 @@ stos_kontenerow('Kontenery_A', 62 * math.cos(math.radians(70)), 62 * math.sin(ma
 stos_kontenerow('Kontenery_B', 63 * math.cos(math.radians(250)), 63 * math.sin(math.radians(250)), 110,
                  [(0, 0, 0, 'kontener-zielony-v1', 0, 0),
                   (0.15, 0.05, 1, 'kontener-rdzawy-v1', 3, 0)])
-strefa_smieci('S2', 73, 93, 35, 10, 18, 15, 1.1, 0.32)
+def strefa_2():
+    z0 = 0.32
+    haldy = []
+    for k in range(30):
+        x, y = losuj_xy(74, 92)
+        rr = rnd.uniform(2.2, 4.8)
+        hh = rnd.uniform(0.9, 2.2)
+        ob = halda('Halda_S2_%d' % k, rr, hh, rnd.choice((M_HALDA, M_HALDA2)), rnd.randint(1, 99999))
+        na_ziemi('Halda', ob, x, y, rnd.uniform(0, 6.28), z0=z0)
+        haldy.append((x, y, rr, hh))
+    # kontenery (2 stosy)
+    stos_kontenerow('Kontenery_S2A', 83 * math.cos(math.radians(40)), 83 * math.sin(math.radians(40)), 70,
+                     [(0, 0, 0, 'kontener-niebieski-v1', 0, 0),
+                      (0, 2.52, 0, 'kontener-zielony-v1', 3, 0),
+                      (0.0, 1.28, 1, 'kontener-rdzawy-v1', -1.5, 0)], z0=z0)
+    stos_kontenerow('Kontenery_S2B', 86 * math.cos(math.radians(210)), 86 * math.sin(math.radians(210)), 30,
+                     [(0, 0, 0, 'kontener-zolty-v1', 0, 0),
+                      (0.0, 0.05, 1, 'kontener-niebieski-v1', 2.0, 0)], z0=z0)
+    # transformatory
+    for k in range(5):
+        x, y = losuj_xy(75, 91)
+        wstaw_model('Transformator_S2_%d' % k, 'transformator-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.05, 0.05))
+    # AGD i elektronika
+    for k in range(6):
+        x, y = losuj_xy(74, 92)
+        wstaw_model('Kuchenka_S2_%d' % k, 'kuchenka-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.08, 0.08))
+    for k in range(7):
+        x, y = losuj_xy(74, 92)
+        wstaw_model('Komputer_S2_%d' % k, 'komputer-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.08, 0.08))
+    for k in range(7):
+        x, y = losuj_xy(74, 92)
+        wstaw_model('Pralka_S2_%d' % k, 'pralka-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.10, 0.10))
+    for k in range(4):
+        x, y = losuj_xy(74, 92)
+        wstaw_model('Lodowka_S2_%d' % k, 'lodowka-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.08, 0.08))
+    for k in range(9):
+        x, y = losuj_xy(74, 92)
+        wstaw_model('TV_S2_%d' % k, 'telewizor-av2', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.10, 0.10))
+    # beczki (2 plonace, 4 stoja, 2 leza)
+    for k in range(14):
+        x, y = losuj_xy(74, 92)
+        if k < 3:
+            wstaw_model('Beczka_S2_%d' % k, 'plonaca-beczka-v1', x, y, z0, rnd.uniform(0, 360))
+        elif k < 9:
+            wstaw_model('Beczka_S2_%d' % k, 'beczka-v1', x, y, z0, rnd.uniform(0, 360))
+        else:
+            roll = rnd.choice((math.pi / 2, -math.pi / 2))
+            wstaw_model('Beczka_S2_%d' % k, 'beczka-v1', x, y, z0 + 0.31, rnd.uniform(0, 360), roll=roll)
+    # skrzynie, palety, szpule, bariery, slupki, lampy
+    for k in range(5):
+        x, y = losuj_xy(74, 92)
+        wstaw_model('Skrzynia_S2_%d' % k, 'skrzynia-v1', x, y, z0, rnd.uniform(0, 360))
+    for k in range(7):
+        x, y = losuj_xy(74, 92)
+        paleta('Paleta_S2_%d' % k, x, y, z0, kat=rnd.uniform(0, 360))
+    for k in range(3):
+        x, y = losuj_xy(74, 92)
+        szpula('Szpula_S2_%d' % k, x, y, z0, kat=rnd.uniform(0, 360), lezaca=(k == 1))
+    for k, kt in enumerate((110, 155, 320)):
+        x, y = 78 * math.cos(math.radians(kt)), 78 * math.sin(math.radians(kt))
+        bariera('Bariera_S2_%d' % k, x, y, z0, kat=kt + 90)
+    for k, kt in enumerate((95, 250)):
+        x, y = 76 * math.cos(math.radians(kt)), 76 * math.sin(math.radians(kt))
+        lampa('Lampa_S2_%d' % k, x, y, z0, kat=kt)
+    # stosy i luzne opony, blachy, krzaki, stare ogrodzenia
+    for k in range(9):
+        x, y = losuj_xy(74, 92)
+        stos_opon('Stos_S2_%d' % k, x, y, z0, n=rnd.randint(2, 4), kat=rnd.uniform(0, 360))
+    for k in range(16):
+        x, y = losuj_xy(74, 92)
+        opona('Opona_S2_%d' % k, x, y, rnd.uniform(0.28, 0.36), rnd.uniform(0.17, 0.24), rnd.random() < 0.75, rnd.uniform(0, 6.28), z0=z0)
+    for k in range(16):
+        x, y = losuj_xy(74, 92)
+        m = rnd.choice((M_RDZA, M_PLAMA, M_DACH))
+        ob = box('Blacha_S2_%d' % k, -0.7, -0.5, 0.0, 0.7, 0.5, 0.05, m)
+        ob.location = (x, y, z0 + 0.02)
+        ob.rotation_euler = (rnd.uniform(-0.2, 0.2), rnd.uniform(-0.2, 0.2), rnd.uniform(0, 6.28))
+    for k in range(22):
+        x, y = losuj_xy(72, 93)
+        krzak('Krzak_S2_%d' % k, x, y, z0, rnd.uniform(0, 360), rnd.uniform(0.6, 1.2))
+    for k, (r, kt) in enumerate(((77, 85), (88, 265), (82, 170))):
+        x, y = r * math.cos(math.radians(kt)), r * math.sin(math.radians(kt))
+        plot_stary('Plot_stary_S2_%d' % k, x, y, z0, kt + 80, dl=4.0)
+    # 2 auta (jedno na boku)
+    for k in range(3):
+        x, y = losuj_xy(76, 90)
+        if k == 1:
+            wstaw_model('Auto_S2_%d' % k, 'auto-v1', x, y, z0 + 0.92, rnd.uniform(0, 360), roll=math.pi / 2)
+        else:
+            wstaw_model('Auto_S2_%d' % k, 'auto-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.05, 0.05))
+
+
+strefa_2()
 strefa_smieci('S3', 98, 118, 30, 8, 20, 12, 1.2, 0.47)
 strefa_smieci('S4', 124, 148, 28, 6, 12, 10, 1.7, 0.62)
 
