@@ -1,0 +1,61 @@
+{
+ "plik": "krzak-v1.glb",
+ "bajtow": 9472,
+ "obiekty": 6,
+ "materialy": 1,
+ "obrazy": 0,
+ "trojkaty": 100,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 0,
+ "C_przeciecia_top": [],
+ "D_uv_outliers": [],
+ "D_bez_uv": 6,
+ "wiszace": [
+  {
+   "nazwa": "Krzak_galaz",
+   "trojkaty": 16,
+   "min_z_mm": 445.7,
+   "mat": "Krzak"
+  },
+  {
+   "nazwa": "Krzak_galaz.001",
+   "trojkaty": 16,
+   "min_z_mm": 184.3,
+   "mat": "Krzak"
+  },
+  {
+   "nazwa": "Krzak_galaz.002",
+   "trojkaty": 16,
+   "min_z_mm": 210.5,
+   "mat": "Krzak"
+  },
+  {
+   "nazwa": "Krzak_galaz.003",
+   "trojkaty": 16,
+   "min_z_mm": 254.8,
+   "mat": "Krzak"
+  },
+  {
+   "nazwa": "Krzak_galaz.004",
+   "trojkaty": 16,
+   "min_z_mm": 469.0,
+   "mat": "Krzak"
+  }
+ ],
+ "grupy_wiszace": 5,
+ "wymiary": [
+  0.911,
+  1.299,
+  0.919
+ ],
+ "min_z": 0.0
+}

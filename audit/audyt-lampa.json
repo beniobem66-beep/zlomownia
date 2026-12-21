@@ -1,0 +1,59 @@
+{
+ "plik": "lampa-v1.glb",
+ "bajtow": 8256,
+ "obiekty": 5,
+ "materialy": 4,
+ "obrazy": 0,
+ "trojkaty": 92,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 4,
+ "C_przeciecia_top": [
+  {
+   "a": "Lampa_maszt",
+   "b": "Lampa_stopa",
+   "par_trojkatow": 50,
+   "mat_a": "Stal",
+   "mat_b": "Beton"
+  },
+  {
+   "a": "Lampa_maszt",
+   "b": "Lampa_ramie",
+   "par_trojkatow": 20,
+   "mat_a": "Stal",
+   "mat_b": "Stal"
+  },
+  {
+   "a": "Lampa_oprawa",
+   "b": "Lampa_ramie",
+   "par_trojkatow": 12,
+   "mat_a": "Dach",
+   "mat_b": "Stal"
+  },
+  {
+   "a": "Lampa_oprawa",
+   "b": "Lampa_swiatlo",
+   "par_trojkatow": 10,
+   "mat_a": "Dach",
+   "mat_b": "Lampa_swiatlo"
+  }
+ ],
+ "D_uv_outliers": [],
+ "D_bez_uv": 5,
+ "wiszace": [],
+ "grupy_wiszace": 0,
+ "wymiary": [
+  1.63,
+  0.56,
+  6.0
+ ],
+ "min_z": 0.0
+}

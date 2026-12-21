@@ -1,0 +1,39 @@
+{
+ "plik": "halda-v1.glb",
+ "bajtow": 1612,
+ "obiekty": 1,
+ "materialy": 1,
+ "obrazy": 0,
+ "trojkaty": 7,
+ "A_otwarte_krawedzie": 7,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [
+  {
+   "nazwa": "Halda_S1_0",
+   "otwarte": 7,
+   "trojkaty": 7,
+   "materialy": [
+    "Halda"
+   ]
+  }
+ ],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 0,
+ "C_przeciecia_top": [],
+ "D_uv_outliers": [],
+ "D_bez_uv": 1,
+ "wiszace": [],
+ "grupy_wiszace": 0,
+ "wymiary": [
+  5.348,
+  6.184,
+  0.88
+ ],
+ "min_z": 0.0
+}

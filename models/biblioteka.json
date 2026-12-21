@@ -1,6 +1,6 @@
 {
  "wersja": 1,
- "aktualizacja": "2026-12-20",
+ "aktualizacja": "2026-12-21",
  "zrodlo": "models/biblioteka.json — jedyny centralny manifest laboratorium 3D ZŁOMOWNIA",
  "statusy": {
   "zatwierdzony": "ZATWIERDZONY",
@@ -2484,6 +2484,598 @@
     },
     "bledy": [],
     "galeria": "models-lab.html#id=stary-reaktor&view=galeria"
+   }
+  },
+  {
+   "id": "opona",
+   "nazwa": "Opona złomowa",
+   "kategoria": "przedmioty",
+   "opis": "Stara opona z bieżnikiem, felgą, piastą i 5 otworami na śruby. Średnica ok. 0,6 m. Model z mapy świata (Blender).",
+   "glb": "models/opona-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/opona-v1.png",
+   "skalaPodgladu": 2,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 9,
+    "trojkatow": 7388,
+    "materialow": 3,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 395424,
+    "materialy": [
+     "Felga",
+     "Opona",
+     "Pekniecie"
+    ],
+    "sha256": "a18f5582a0de0b3034fb13d00473bc2a20e1e9be39281c4d1efab00d02b75b40"
+   },
+   "zrzuty": {
+    "id": "opona",
+    "nazwa": "Opona złomowa",
+    "wersja": "v1",
+    "sha256": "a18f5582a0de0b3034fb13d00473bc2a20e1e9be39281c4d1efab00d02b75b40",
+    "data": "2026-12-21 17:11",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/opona/front.png",
+     "rear": "screenshots/opona/rear.png",
+     "left": "screenshots/opona/left.png",
+     "right": "screenshots/opona/right.png",
+     "top": "screenshots/opona/top.png",
+     "bottom": "screenshots/opona/bottom.png",
+     "front-45": "screenshots/opona/front-45.png",
+     "rear-45": "screenshots/opona/rear-45.png",
+     "left-45": "screenshots/opona/left-45.png",
+     "right-45": "screenshots/opona/right-45.png",
+     "details": "screenshots/opona/details.png",
+     "wireframe": "screenshots/opona/wireframe.png",
+     "normals": "screenshots/opona/normals.png",
+     "materials": "screenshots/opona/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=opona&view=galeria"
+   }
+  },
+  {
+   "id": "stos-opon",
+   "nazwa": "Stos opon",
+   "kategoria": "przedmioty",
+   "opis": "Stos 4 starych opon jedna na drugiej, lekko przesuniętych. Model z mapy świata (Blender).",
+   "glb": "models/stos-opon-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/stos-opon-v1.png",
+   "skalaPodgladu": 1.5,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 27,
+    "trojkatow": 22164,
+    "materialow": 3,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 1096580,
+    "materialy": [
+     "Felga",
+     "Opona",
+     "Pekniecie"
+    ],
+    "sha256": "34087df015b5f6526ef761bf428a6e0ba71400d842548291c1a38db6cbb95bb1"
+   },
+   "zrzuty": {
+    "id": "stos-opon",
+    "nazwa": "Stos opon",
+    "wersja": "v1",
+    "sha256": "34087df015b5f6526ef761bf428a6e0ba71400d842548291c1a38db6cbb95bb1",
+    "data": "2026-12-21 17:11",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stos-opon/front.png",
+     "rear": "screenshots/stos-opon/rear.png",
+     "left": "screenshots/stos-opon/left.png",
+     "right": "screenshots/stos-opon/right.png",
+     "top": "screenshots/stos-opon/top.png",
+     "bottom": "screenshots/stos-opon/bottom.png",
+     "front-45": "screenshots/stos-opon/front-45.png",
+     "rear-45": "screenshots/stos-opon/rear-45.png",
+     "left-45": "screenshots/stos-opon/left-45.png",
+     "right-45": "screenshots/stos-opon/right-45.png",
+     "details": "screenshots/stos-opon/details.png",
+     "wireframe": "screenshots/stos-opon/wireframe.png",
+     "normals": "screenshots/stos-opon/normals.png",
+     "materials": "screenshots/stos-opon/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stos-opon&view=galeria"
+   }
+  },
+  {
+   "id": "paleta",
+   "nazwa": "Paleta drewniana",
+   "kategoria": "przedmioty",
+   "opis": "Drewniana paleta 1,2 × 0,8 m: 5 desek górnych, 3 klocki, 3 deski dolne. Model z mapy świata (Blender).",
+   "glb": "models/paleta-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/paleta-v1.png",
+   "skalaPodgladu": 1.5,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 17,
+    "trojkatow": 204,
+    "materialow": 1,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 19248,
+    "materialy": [
+     "Drewno_jasne"
+    ],
+    "sha256": "4de40afec780babe5024121815d47b100720f9f19ab878b46be6fc742fb0bfad"
+   },
+   "zrzuty": {
+    "id": "paleta",
+    "nazwa": "Paleta drewniana",
+    "wersja": "v1",
+    "sha256": "4de40afec780babe5024121815d47b100720f9f19ab878b46be6fc742fb0bfad",
+    "data": "2026-12-21 17:11",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/paleta/front.png",
+     "rear": "screenshots/paleta/rear.png",
+     "left": "screenshots/paleta/left.png",
+     "right": "screenshots/paleta/right.png",
+     "top": "screenshots/paleta/top.png",
+     "bottom": "screenshots/paleta/bottom.png",
+     "front-45": "screenshots/paleta/front-45.png",
+     "rear-45": "screenshots/paleta/rear-45.png",
+     "left-45": "screenshots/paleta/left-45.png",
+     "right-45": "screenshots/paleta/right-45.png",
+     "details": "screenshots/paleta/details.png",
+     "wireframe": "screenshots/paleta/wireframe.png",
+     "normals": "screenshots/paleta/normals.png",
+     "materials": "screenshots/paleta/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=paleta&view=galeria"
+   }
+  },
+  {
+   "id": "lampa",
+   "nazwa": "Maszt oświetleniowy",
+   "kategoria": "maszyny",
+   "opis": "Słup oświetleniowy 6 m: betonowa stopa, maszt, ramię, oprawa z jasnym panelem. Model z mapy świata (Blender).",
+   "glb": "models/lampa-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/lampa-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 5,
+    "trojkatow": 92,
+    "materialow": 4,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 8256,
+    "materialy": [
+     "Stal",
+     "Dach",
+     "Beton",
+     "Lampa_swiatlo"
+    ],
+    "sha256": "5ce9be0b762c7ef20d979469a83c41e2b94e3e707a65595d4906769b36e5c633"
+   },
+   "zrzuty": {
+    "id": "lampa",
+    "nazwa": "Maszt oświetleniowy",
+    "wersja": "v1",
+    "sha256": "5ce9be0b762c7ef20d979469a83c41e2b94e3e707a65595d4906769b36e5c633",
+    "data": "2026-12-21 17:11",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/lampa/front.png",
+     "rear": "screenshots/lampa/rear.png",
+     "left": "screenshots/lampa/left.png",
+     "right": "screenshots/lampa/right.png",
+     "top": "screenshots/lampa/top.png",
+     "bottom": "screenshots/lampa/bottom.png",
+     "front-45": "screenshots/lampa/front-45.png",
+     "rear-45": "screenshots/lampa/rear-45.png",
+     "left-45": "screenshots/lampa/left-45.png",
+     "right-45": "screenshots/lampa/right-45.png",
+     "details": "screenshots/lampa/details.png",
+     "wireframe": "screenshots/lampa/wireframe.png",
+     "normals": "screenshots/lampa/normals.png",
+     "materials": "screenshots/lampa/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=lampa&view=galeria"
+   }
+  },
+  {
+   "id": "slupek",
+   "nazwa": "Słupek ochronny",
+   "kategoria": "przedmioty",
+   "opis": "Żółty słupek ochronny 0,9 m z czarnym pasem i stalową nasadką. Model z mapy świata (Blender).",
+   "glb": "models/slupek-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/slupek-v1.png",
+   "skalaPodgladu": 2,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 3,
+    "trojkatow": 132,
+    "materialow": 3,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 8024,
+    "materialy": [
+     "Zolty",
+     "Stal",
+     "Pekniecie"
+    ],
+    "sha256": "3d9155a2ca68edff7868f26fa2753217ca5b13823a8772cda0b2021474d63afa"
+   },
+   "zrzuty": {
+    "id": "slupek",
+    "nazwa": "Słupek ochronny",
+    "wersja": "v1",
+    "sha256": "3d9155a2ca68edff7868f26fa2753217ca5b13823a8772cda0b2021474d63afa",
+    "data": "2026-12-21 17:12",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/slupek/front.png",
+     "rear": "screenshots/slupek/rear.png",
+     "left": "screenshots/slupek/left.png",
+     "right": "screenshots/slupek/right.png",
+     "top": "screenshots/slupek/top.png",
+     "bottom": "screenshots/slupek/bottom.png",
+     "front-45": "screenshots/slupek/front-45.png",
+     "rear-45": "screenshots/slupek/rear-45.png",
+     "left-45": "screenshots/slupek/left-45.png",
+     "right-45": "screenshots/slupek/right-45.png",
+     "details": "screenshots/slupek/details.png",
+     "wireframe": "screenshots/slupek/wireframe.png",
+     "normals": "screenshots/slupek/normals.png",
+     "materials": "screenshots/slupek/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=slupek&view=galeria"
+   }
+  },
+  {
+   "id": "bariera",
+   "nazwa": "Bariera betonowa",
+   "kategoria": "przedmioty",
+   "opis": "Bariera betonowa 1,8 m (profil jersey). Model z mapy świata (Blender).",
+   "glb": "models/bariera-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/bariera-v1.png",
+   "skalaPodgladu": 1.5,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 20,
+    "materialow": 1,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2120,
+    "materialy": [
+     "Beton"
+    ],
+    "sha256": "0a4a3a6df1088ddbab90ecff71cbdc5c37428b48ad9ac91230e7b13f9a9f154a"
+   },
+   "zrzuty": {
+    "id": "bariera",
+    "nazwa": "Bariera betonowa",
+    "wersja": "v1",
+    "sha256": "0a4a3a6df1088ddbab90ecff71cbdc5c37428b48ad9ac91230e7b13f9a9f154a",
+    "data": "2026-12-21 17:12",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/bariera/front.png",
+     "rear": "screenshots/bariera/rear.png",
+     "left": "screenshots/bariera/left.png",
+     "right": "screenshots/bariera/right.png",
+     "top": "screenshots/bariera/top.png",
+     "bottom": "screenshots/bariera/bottom.png",
+     "front-45": "screenshots/bariera/front-45.png",
+     "rear-45": "screenshots/bariera/rear-45.png",
+     "left-45": "screenshots/bariera/left-45.png",
+     "right-45": "screenshots/bariera/right-45.png",
+     "details": "screenshots/bariera/details.png",
+     "wireframe": "screenshots/bariera/wireframe.png",
+     "normals": "screenshots/bariera/normals.png",
+     "materials": "screenshots/bariera/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=bariera&view=galeria"
+   }
+  },
+  {
+   "id": "szpula",
+   "nazwa": "Szpula kablowa",
+   "kategoria": "przedmioty",
+   "opis": "Drewniana szpula kablowa: dwie tarcze i rdzeń, ok. 1,2 m średnicy. Model z mapy świata (Blender).",
+   "glb": "models/szpula-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/szpula-v1.png",
+   "skalaPodgladu": 1.5,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 3,
+    "trojkatow": 292,
+    "materialow": 2,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 14716,
+    "materialy": [
+     "Drewno",
+     "Drewno_jasne"
+    ],
+    "sha256": "d957318abe7c26e18a324de1cabd7a62095e170d67192aee1b7066302371c7f9"
+   },
+   "zrzuty": {
+    "id": "szpula",
+    "nazwa": "Szpula kablowa",
+    "wersja": "v1",
+    "sha256": "d957318abe7c26e18a324de1cabd7a62095e170d67192aee1b7066302371c7f9",
+    "data": "2026-12-21 17:12",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/szpula/front.png",
+     "rear": "screenshots/szpula/rear.png",
+     "left": "screenshots/szpula/left.png",
+     "right": "screenshots/szpula/right.png",
+     "top": "screenshots/szpula/top.png",
+     "bottom": "screenshots/szpula/bottom.png",
+     "front-45": "screenshots/szpula/front-45.png",
+     "rear-45": "screenshots/szpula/rear-45.png",
+     "left-45": "screenshots/szpula/left-45.png",
+     "right-45": "screenshots/szpula/right-45.png",
+     "details": "screenshots/szpula/details.png",
+     "wireframe": "screenshots/szpula/wireframe.png",
+     "normals": "screenshots/szpula/normals.png",
+     "materials": "screenshots/szpula/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=szpula&view=galeria"
+   }
+  },
+  {
+   "id": "krzak",
+   "nazwa": "Uschnięty krzak",
+   "kategoria": "przedmioty",
+   "opis": "Uschnięty krzak: pień i 5 gałęzi. Model z mapy świata (Blender).",
+   "glb": "models/krzak-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/krzak-v1.png",
+   "skalaPodgladu": 2,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 6,
+    "trojkatow": 100,
+    "materialow": 1,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 9472,
+    "materialy": [
+     "Krzak"
+    ],
+    "sha256": "76a21bca683e6319fa9585cd6f46618f6a6883fe6469b6683bb4fbc981c0a02e"
+   },
+   "zrzuty": {
+    "id": "krzak",
+    "nazwa": "Uschnięty krzak",
+    "wersja": "v1",
+    "sha256": "76a21bca683e6319fa9585cd6f46618f6a6883fe6469b6683bb4fbc981c0a02e",
+    "data": "2026-12-21 17:12",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/krzak/front.png",
+     "rear": "screenshots/krzak/rear.png",
+     "left": "screenshots/krzak/left.png",
+     "right": "screenshots/krzak/right.png",
+     "top": "screenshots/krzak/top.png",
+     "bottom": "screenshots/krzak/bottom.png",
+     "front-45": "screenshots/krzak/front-45.png",
+     "rear-45": "screenshots/krzak/rear-45.png",
+     "left-45": "screenshots/krzak/left-45.png",
+     "right-45": "screenshots/krzak/right-45.png",
+     "details": "screenshots/krzak/details.png",
+     "wireframe": "screenshots/krzak/wireframe.png",
+     "normals": "screenshots/krzak/normals.png",
+     "materials": "screenshots/krzak/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=krzak&view=galeria"
+   }
+  },
+  {
+   "id": "halda",
+   "nazwa": "Hałda złomu",
+   "kategoria": "przedmioty",
+   "opis": "Nieregularna hałda złomu (stożek z 7–11 boków). Model z mapy świata (Blender).",
+   "glb": "models/halda-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/halda-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 7,
+    "materialow": 1,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 1612,
+    "materialy": [
+     "Halda"
+    ],
+    "sha256": "7183f005bc974b9f53ec094cf577a12da25ee4f2f1cb596f1bbf7b65f736e766"
+   },
+   "zrzuty": {
+    "id": "halda",
+    "nazwa": "Hałda złomu",
+    "wersja": "v1",
+    "sha256": "7183f005bc974b9f53ec094cf577a12da25ee4f2f1cb596f1bbf7b65f736e766",
+    "data": "2026-12-21 17:12",
+    "status": "czesciowy",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/halda/front.png",
+     "rear": "screenshots/halda/rear.png",
+     "left": "screenshots/halda/left.png",
+     "right": "screenshots/halda/right.png",
+     "top": "screenshots/halda/top.png",
+     "bottom": "screenshots/halda/bottom.png",
+     "front-45": "screenshots/halda/front-45.png",
+     "rear-45": "screenshots/halda/rear-45.png",
+     "left-45": "screenshots/halda/left-45.png",
+     "right-45": "screenshots/halda/right-45.png",
+     "details": "screenshots/halda/details.png",
+     "normals": "screenshots/halda/normals.png",
+     "materials": "screenshots/halda/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [
+     "wireframe: obraz pusty (pokrycie 0.92%)"
+    ],
+    "galeria": "models-lab.html#id=halda&view=galeria"
+   }
+  },
+  {
+   "id": "plot-stary",
+   "nazwa": "Stare ogrodzenie",
+   "kategoria": "przedmioty",
+   "opis": "Odcinek starego ogrodzenia 4 m: 3 słupki i 2 szczeble. Model z mapy świata (Blender).",
+   "glb": "models/plot-stary-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/plot-stary-v1.png",
+   "skalaPodgladu": 1.5,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 5,
+    "trojkatow": 108,
+    "materialow": 1,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 8184,
+    "materialy": [
+     "Rdza"
+    ],
+    "sha256": "a5a6fd6c0a61833d54665e5e4503e276924395d680dc09fc7ab3fe8901a69c41"
+   },
+   "zrzuty": {
+    "id": "plot-stary",
+    "nazwa": "Stare ogrodzenie",
+    "wersja": "v1",
+    "sha256": "a5a6fd6c0a61833d54665e5e4503e276924395d680dc09fc7ab3fe8901a69c41",
+    "data": "2026-12-21 17:12",
+    "status": "czesciowy",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/plot-stary/front.png",
+     "rear": "screenshots/plot-stary/rear.png",
+     "left": "screenshots/plot-stary/left.png",
+     "right": "screenshots/plot-stary/right.png",
+     "front-45": "screenshots/plot-stary/front-45.png",
+     "rear-45": "screenshots/plot-stary/rear-45.png",
+     "left-45": "screenshots/plot-stary/left-45.png",
+     "right-45": "screenshots/plot-stary/right-45.png",
+     "details": "screenshots/plot-stary/details.png",
+     "wireframe": "screenshots/plot-stary/wireframe.png",
+     "normals": "screenshots/plot-stary/normals.png",
+     "materials": "screenshots/plot-stary/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [
+     "top: obraz pusty (pokrycie 0.86%)",
+     "bottom: obraz pusty (pokrycie 0.88%)"
+    ],
+    "galeria": "models-lab.html#id=plot-stary&view=galeria"
    }
   }
  ]

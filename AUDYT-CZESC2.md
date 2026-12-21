@@ -1,6 +1,6 @@
 # AUDYT CZĘŚCI 2 — pełny audyt A–E wszystkich modeli 3D ZŁOMOWNI
 
-Data: 2026-12-20. Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`audit/audyt-<id>.json`, `audit/glb-<id>.json`, `audit/grupy-<id>.json`; skrypty `tools/blender-audyt.py`, `tools/blender-grupy.py`, `tools/blender-check.py`) i przegląd zrzutów kontrolnych `screenshots/<id>/*.png`. Inwentaryzacja: `INWENTARYZACJA.md`. Treść zadania i statusy: `ZADANIE-AUDYT-LAB.md`.
+Data: 2026-12-21. Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`audit/audyt-<id>.json`, `audit/glb-<id>.json`, `audit/grupy-<id>.json`; skrypty `tools/blender-audyt.py`, `tools/blender-grupy.py`, `tools/blender-check.py`) i przegląd zrzutów kontrolnych `screenshots/<id>/*.png`. Inwentaryzacja: `INWENTARYZACJA.md`. Treść zadania i statusy: `ZADANIE-AUDYT-LAB.md`.
 
 ## Metoda i zakres
 

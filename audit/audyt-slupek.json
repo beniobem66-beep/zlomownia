@@ -1,0 +1,45 @@
+{
+ "plik": "slupek-v1.glb",
+ "bajtow": 8024,
+ "obiekty": 3,
+ "materialy": 3,
+ "obrazy": 0,
+ "trojkaty": 132,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 2,
+ "C_przeciecia_top": [
+  {
+   "a": "Slupek",
+   "b": "Slupek_pas",
+   "par_trojkatow": 84,
+   "mat_a": "Zolty",
+   "mat_b": "Pekniecie"
+  },
+  {
+   "a": "Slupek",
+   "b": "Slupek_cap",
+   "par_trojkatow": 24,
+   "mat_a": "Zolty",
+   "mat_b": "Stal"
+  }
+ ],
+ "D_uv_outliers": [],
+ "D_bez_uv": 3,
+ "wiszace": [],
+ "grupy_wiszace": 0,
+ "wymiary": [
+  0.17,
+  0.17,
+  0.89
+ ],
+ "min_z": 0.0
+}

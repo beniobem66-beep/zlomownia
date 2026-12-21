@@ -1,0 +1,38 @@
+{
+ "plik": "szpula-v1.glb",
+ "bajtow": 14716,
+ "obiekty": 3,
+ "materialy": 2,
+ "obrazy": 0,
+ "trojkaty": 292,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 1,
+ "C_przeciecia_top": [
+  {
+   "a": "Szpula_rdzen",
+   "b": "Szpula_tarcza",
+   "par_trojkatow": 34,
+   "mat_a": "Drewno",
+   "mat_b": "Drewno_jasne"
+  }
+ ],
+ "D_uv_outliers": [],
+ "D_bez_uv": 3,
+ "wiszace": [],
+ "grupy_wiszace": 0,
+ "wymiary": [
+  1.411,
+  1.101,
+  1.24
+ ],
+ "min_z": -0.62
+}

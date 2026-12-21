@@ -1,0 +1,19 @@
+{
+ "plik": "paleta-v1.glb",
+ "min_z_mm": 0.0,
+ "grupy": 4,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Deska.002"
+   ],
+   "n": 1,
+   "tris": 12,
+   "minz_mm": 100.0,
+   "maxz_mm": 130.0,
+   "grounded": false,
+   "dist_to_ground_mm": 30.0
+  }
+ ],
+ "grupy_przytwierdzone": 3
+}

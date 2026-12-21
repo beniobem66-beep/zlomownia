@@ -1,0 +1,101 @@
+{
+ "plik": "stos-opon-v1.glb",
+ "bajtow": 1096580,
+ "obiekty": 27,
+ "materialy": 3,
+ "obrazy": 0,
+ "trojkaty": 22164,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 26,
+ "C_przeciecia_top": [
+  {
+   "a": "Stos_S1_0_t1_guma",
+   "b": "Stos_S1_0_t2_guma",
+   "par_trojkatow": 4392,
+   "mat_a": "Opona",
+   "mat_b": "Opona"
+  },
+  {
+   "a": "Stos_S1_0_t0_guma",
+   "b": "Stos_S1_0_t1_guma",
+   "par_trojkatow": 3880,
+   "mat_a": "Opona",
+   "mat_b": "Opona"
+  },
+  {
+   "a": "Stos_S1_0_t0_guma",
+   "b": "Stos_S1_0_t0_rant",
+   "par_trojkatow": 688,
+   "mat_a": "Opona",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Stos_S1_0_t1_guma",
+   "b": "Stos_S1_0_t1_rant",
+   "par_trojkatow": 688,
+   "mat_a": "Opona",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Stos_S1_0_t2_guma",
+   "b": "Stos_S1_0_t2_rant",
+   "par_trojkatow": 688,
+   "mat_a": "Opona",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Stos_S1_0_t0_felga",
+   "b": "Stos_S1_0_t0_rant",
+   "par_trojkatow": 219,
+   "mat_a": "Felga",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Stos_S1_0_t1_felga",
+   "b": "Stos_S1_0_t1_rant",
+   "par_trojkatow": 216,
+   "mat_a": "Felga",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Stos_S1_0_t2_felga",
+   "b": "Stos_S1_0_t2_rant",
+   "par_trojkatow": 209,
+   "mat_a": "Felga",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Stos_S1_0_t0_felga",
+   "b": "Stos_S1_0_t0_piasta",
+   "par_trojkatow": 76,
+   "mat_a": "Felga",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Stos_S1_0_t1_felga",
+   "b": "Stos_S1_0_t1_piasta",
+   "par_trojkatow": 76,
+   "mat_a": "Felga",
+   "mat_b": "Felga"
+  }
+ ],
+ "D_uv_outliers": [],
+ "D_bez_uv": 27,
+ "wiszace": [],
+ "grupy_wiszace": 0,
+ "wymiary": [
+  0.665,
+  0.688,
+  0.568
+ ],
+ "min_z": -0.004
+}

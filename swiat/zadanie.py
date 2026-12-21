@@ -1,0 +1,1089 @@
+import bpy, math, random, os
+from mathutils import Matrix
+
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o, do_unlink=True)
+for m in list(bpy.data.materials):
+    bpy.data.materials.remove(m)
+try:
+    _SZABLONY.clear()
+except NameError:
+    pass
+for _me in list(bpy.data.meshes):
+    if _me.users == 0:
+        bpy.data.meshes.remove(_me)
+for _im in list(bpy.data.images):
+    if _im.users == 0 and _im.name not in ('Render Result', 'Viewer Node'):
+        bpy.data.images.remove(_im)
+
+
+def mat(nazwa, kolor, rough=0.9, metal=0.0):
+    m = bpy.data.materials.new(nazwa)
+    m.use_nodes = True
+    b = m.node_tree.nodes.get('Principled BSDF')
+    b.inputs['Base Color'].default_value = (*kolor, 1.0)
+    b.inputs['Roughness'].default_value = rough
+    b.inputs['Metallic'].default_value = metal
+    m.diffuse_color = (*kolor, 1.0)
+    return m
+
+
+def nowy(nazwa, verts, faces, material):
+    me = bpy.data.meshes.new(nazwa)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new(nazwa, me)
+    bpy.context.collection.objects.link(ob)
+    ob.data.materials.append(material)
+    return ob
+
+
+def pierscien_plaski(nazwa, r0, r1, material, z=0.02, seg=160):
+    verts = []
+    faces = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        c, s = math.cos(a), math.sin(a)
+        verts += [(r0 * c, r0 * s, z), (r1 * c, r1 * s, z)]
+    for i in range(seg):
+        j = (i + 1) % seg
+        faces.append((2 * i, 2 * j, 2 * j + 1, 2 * i + 1))
+    return nowy(nazwa, verts, faces, material)
+
+
+def plot(nazwa, r, grubosc, wysokosc, material, z=0.0, seg=160):
+    r0, r1 = r - grubosc / 2, r + grubosc / 2
+    verts = []
+    faces = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        c, s = math.cos(a), math.sin(a)
+        verts += [(r0 * c, r0 * s, z), (r1 * c, r1 * s, z),
+                  (r1 * c, r1 * s, z + wysokosc), (r0 * c, r0 * s, z + wysokosc)]
+    for i in range(seg):
+        j = (i + 1) % seg
+        a, b, c, d = 4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3
+        e, f, g, h = 4 * j, 4 * j + 1, 4 * j + 2, 4 * j + 3
+        faces += [(a, e, f, b), (b, f, g, c), (c, g, h, d), (a, b, c, d), (e, h, g, f)]
+    return nowy(nazwa, verts, faces, material)
+
+
+def plot_ring(prefix, r, grubosc, wysokosc, material, segmenty=90, z=0.05):
+    e = bpy.data.objects.new(prefix, None)
+    bpy.context.collection.objects.link(e)
+    e.location = (0, 0, z)
+    dl = 2 * math.pi * r / segmenty * 1.08
+    for i in range(segmenty):
+        a = 2 * math.pi * i / segmenty
+        ob = box('Plot_seg', -dl / 2, -grubosc / 2, 0.0, dl / 2, grubosc / 2, wysokosc, material)
+        ob.location = (r * math.cos(a), r * math.sin(a), 0.0)
+        ob.rotation_euler = (0, 0, a + math.pi / 2)
+        ob.parent = e
+    return e
+
+
+def box(nazwa, x0, y0, z0, x1, y1, z1, material):
+    verts = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
+             (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    return nowy(nazwa, verts, faces, material)
+
+
+def grupa(nazwa, x, y, kat):
+    e = bpy.data.objects.new(nazwa, None)
+    bpy.context.collection.objects.link(e)
+    e.location = (x, y, 0.75)
+    e.rotation_euler = (0, 0, math.radians(kat))
+    return e
+
+
+def dodaj(e, ob):
+    ob.parent = e
+    return ob
+
+
+def dach(e, L, Wd, H, h, material, okap=0.5):
+    x0, x1 = -L / 2 - okap, L / 2 + okap
+    y0, y1 = -Wd / 2 - okap, Wd / 2 + okap
+    zp = H + h
+    verts = [(x0, y0, H), (x1, y0, H), (x1, y1, H), (x0, y1, H),
+             (x0, 0, zp), (x1, 0, zp)]
+    faces = [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5)]
+    return dodaj(e, nowy('Dach', verts, faces, material))
+
+
+M_BETON = mat('Beton', (0.50, 0.50, 0.48), rough=0.95)
+M_CEGLA = mat('Cegla', (0.42, 0.22, 0.16), rough=0.9)
+M_BLACHA = mat('Blacha', (0.52, 0.54, 0.55), rough=0.5, metal=0.6)
+M_DACH = mat('Dach', (0.16, 0.17, 0.19), rough=0.7)
+M_BRAMA = mat('Brama', (0.20, 0.26, 0.32), rough=0.5, metal=0.5)
+M_OKNO = mat('Okno', (0.05, 0.08, 0.10), rough=0.15, metal=0.3)
+M_RDZA = mat('Rdza', (0.30, 0.16, 0.09), rough=0.95)
+M_PEKN = mat('Pekniecie', (0.05, 0.045, 0.04), rough=1.0)
+M_PLAMA = mat('Plama', (0.36, 0.35, 0.33), rough=0.95)
+M_OPONA = mat('Opona', (0.07, 0.07, 0.075), rough=0.95)
+M_BECZKA = mat('Beczka', (0.35, 0.18, 0.10), rough=0.75, metal=0.3)
+M_FELGA = mat('Felga', (0.45, 0.45, 0.46), rough=0.5, metal=0.7)
+M_STAL = mat('Stal', (0.38, 0.39, 0.42), rough=0.55, metal=0.7)
+M_ZOLTY = mat('Zolty', (0.78, 0.62, 0.10), rough=0.6)
+M_LAMPA = mat('Lampa_swiatlo', (1.0, 0.93, 0.72), rough=0.3)
+M_DREWNO2 = mat('Drewno_jasne', (0.48, 0.35, 0.20), rough=0.85)
+M_BECZKA2 = mat('Beczka_niebieska', (0.18, 0.26, 0.34), rough=0.6, metal=0.4)
+M_BECZKA3 = mat('Beczka_zielona', (0.28, 0.33, 0.22), rough=0.6, metal=0.4)
+M_BECZKA_WEW = mat('Beczka_wew', (0.12, 0.09, 0.07), rough=0.9, metal=0.2)
+M_PRALKA = mat('Pralka', (0.78, 0.78, 0.76), rough=0.45)
+M_LODOWKA = mat('Lodowka', (0.82, 0.80, 0.74), rough=0.4)
+M_TV = mat('TV', (0.14, 0.12, 0.10), rough=0.5)
+M_KRZAK = mat('Krzak', (0.28, 0.20, 0.12), rough=0.95)
+M_WRAK1 = mat('Wrak_rdzawy', (0.35, 0.18, 0.12), rough=0.9, metal=0.2)
+M_WRAK2 = mat('Wrak_niebieski', (0.25, 0.30, 0.32), rough=0.8, metal=0.3)
+M_HALDA = mat('Halda', (0.27, 0.23, 0.19), rough=0.95)
+M_HALDA2 = mat('Halda_rdza', (0.35, 0.22, 0.13), rough=0.95)
+
+
+def walec(nazwa, r, h, material, seg=12, r2=None):
+    if r2 is None:
+        r2 = r
+    verts = []
+    for z, rr in ((0, r), (h, r2)):
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            verts.append((rr * math.cos(a), rr * math.sin(a), z))
+    faces = []
+    for i in range(seg):
+        j = (i + 1) % seg
+        faces.append((i, j, seg + j, seg + i))
+    faces.append(tuple(range(seg - 1, -1, -1)))
+    faces.append(tuple(range(seg, 2 * seg)))
+    return nowy(nazwa, verts, faces, material)
+
+
+def torus(nazwa, R, r, material, seg=14, bok=8):
+    verts = []
+    faces = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        for j in range(bok):
+            b = 2 * math.pi * j / bok
+            rr = R + r * math.cos(b)
+            verts.append((rr * math.cos(a), rr * math.sin(a), r * math.sin(b)))
+    for i in range(seg):
+        for j in range(bok):
+            i2 = (i + 1) % seg
+            j2 = (j + 1) % bok
+            faces.append((i * bok + j, i2 * bok + j, i2 * bok + j2, i * bok + j2))
+    return nowy(nazwa, verts, faces, material)
+
+
+def halda(nazwa, r, h, material, seed):
+    rr_ = random.Random(seed)
+    n = rr_.randint(7, 11)
+    verts = []
+    for i in range(n):
+        a = 2 * math.pi * i / n + rr_.uniform(-0.15, 0.15)
+        rad = r * rr_.uniform(0.75, 1.15)
+        verts.append((rad * math.cos(a), rad * math.sin(a), 0))
+    verts.append((rr_.uniform(-0.2, 0.2) * r, rr_.uniform(-0.2, 0.2) * r, h))
+    faces = [(i, (i + 1) % n, n) for i in range(n)]
+    return nowy(nazwa, verts, faces, material)
+
+
+def opona_mesh(nazwa, material, R, szer, seg=144):
+    h = szer / 2.0
+    rin = R * 0.585
+    profil = [
+        (rin, -h * 0.55, 0),
+        (rin + 0.012, -h * 0.80, 0),
+        (rin + 0.05, -h * 0.92, 0),
+        (rin + 0.085, -h * 0.86, 0),
+        (R - 0.11, -h * 1.00, 0),
+        (R - 0.08, -h * 1.04, 0),
+        (R - 0.055, -h * 0.99, 0),
+        (R - 0.028, -h * 0.90, 0),
+        (R - 0.003, -h * 0.74, 0),
+        (R, -h * 0.62, 1),
+        (R, -h * 0.32, 1),
+        (R, 0.0, 1),
+        (R, h * 0.32, 1),
+        (R, h * 0.62, 1),
+        (R - 0.003, h * 0.74, 0),
+        (R - 0.028, h * 0.90, 0),
+        (R - 0.055, h * 0.99, 0),
+        (R - 0.08, h * 1.04, 0),
+        (R - 0.11, h * 1.00, 0),
+        (rin + 0.085, h * 0.86, 0),
+        (rin + 0.05, h * 0.92, 0),
+        (rin + 0.012, h * 0.80, 0),
+        (rin, h * 0.55, 0),
+    ]
+    n = len(profil)
+    verts = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        pat = i % 8
+        if pat == 0:
+            rowek = 0.030
+        elif pat == 4:
+            rowek = 0.016
+        else:
+            rowek = 0.0
+        for (pr, pz, tp) in profil:
+            if tp == 1:
+                rr = R - rowek
+                if abs(pz) < h * 0.36:
+                    rr -= 0.012
+            else:
+                rr = pr
+            verts.append((rr * math.cos(a), rr * math.sin(a), pz))
+    faces = []
+    for i in range(seg):
+        i2 = (i + 1) % seg
+        for j in range(n):
+            j2 = (j + 1) % n
+            faces.append((i * n + j, i2 * n + j, i2 * n + j2, i * n + j2))
+    return nowy(nazwa, verts, faces, material)
+
+
+def opona(nazwa, x, y, R, szer, lezaca, kat, z0=0.17):
+    e = bpy.data.objects.new(nazwa, None)
+    bpy.context.collection.objects.link(e)
+    h = szer / 2.0
+    if lezaca:
+        e.location = (x, y, z0 + h)
+        e.rotation_euler = (0, 0, kat)
+    else:
+        e.location = (x, y, z0 + R)
+        e.rotation_euler = (math.radians(90), 0, kat)
+    guma = opona_mesh(nazwa + '_guma', M_OPONA, R, szer)
+    guma.parent = e
+    rin = R * 0.585
+    felga = walec(nazwa + '_felga', rin * 0.99, 0.10, M_FELGA, seg=28)
+    felga.location = (0, 0, -0.05)
+    felga.parent = e
+    rant = torus(nazwa + '_rant', rin * 0.94, 0.022, M_FELGA, seg=28, bok=8)
+    rant.parent = e
+    piasta = walec(nazwa + '_piasta', rin * 0.40, 0.16, M_FELGA, seg=18)
+    piasta.location = (0, 0, -0.08)
+    piasta.parent = e
+    for i in range(5):
+        a = 2 * math.pi * i / 5
+        otw = walec(nazwa + '_otwor', rin * 0.12, 0.128, M_PEKN, seg=8)
+        otw.location = (rin * 0.65 * math.cos(a), rin * 0.65 * math.sin(a), -0.064)
+        otw.parent = e
+    return e
+
+
+def nowy_kat(nazwa, x, y, z0, kat=0.0):
+    e = bpy.data.objects.new(nazwa, None)
+    bpy.context.collection.objects.link(e)
+    e.location = (x, y, z0)
+    e.rotation_euler = (0, 0, math.radians(kat))
+    return e
+
+
+def paleta(nazwa, x, y, z0, kat=0.0):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    for i in range(5):
+        by = -0.40 + i * 0.2
+        dodaj(e, box('Deska', -0.60, by - 0.075, 0.10, 0.60, by + 0.075, 0.13, M_DREWNO2))
+    for i in range(3):
+        bx = -0.50 + i * 0.5
+        for by in (-0.34, 0.0, 0.34):
+            dodaj(e, box('Klocek', bx - 0.07, by - 0.08, 0.0, bx + 0.07, by + 0.08, 0.10, M_DREWNO2))
+    for i in range(3):
+        by = -0.36 + i * 0.36
+        dodaj(e, box('Deska_dol', -0.60, by - 0.075, 0.0, 0.60, by + 0.075, 0.025, M_DREWNO2))
+    return e
+
+
+def skrzynia_drewniana(nazwa, x, y, z0, kat=0.0, L=1.2, Wd=0.8, H=0.8):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, box('Skrzynia', -L / 2 + 0.04, -Wd / 2 + 0.04, 0.0, L / 2 - 0.04, Wd / 2 - 0.04, H, M_DREWNO2))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cx, cy = sx * (L / 2 - 0.05), sy * (Wd / 2 - 0.05)
+            dodaj(e, box('Listwa', cx - 0.06, cy - 0.06, 0, cx + 0.06, cy + 0.06, H + 0.02, M_DREWNO))
+    for zb in (0.06, H - 0.12):
+        dodaj(e, box('Ramka', -L / 2, -Wd / 2 - 0.015, zb, L / 2, -Wd / 2 + 0.05, zb + 0.08, M_DREWNO))
+        dodaj(e, box('Ramka', -L / 2, Wd / 2 - 0.05, zb, L / 2, Wd / 2 + 0.015, zb + 0.08, M_DREWNO))
+        dodaj(e, box('Ramka', -L / 2 - 0.015, -Wd / 2, zb, -L / 2 + 0.05, Wd / 2, zb + 0.08, M_DREWNO))
+        dodaj(e, box('Ramka', L / 2 - 0.05, -Wd / 2, zb, L / 2 + 0.015, Wd / 2, zb + 0.08, M_DREWNO))
+    for i in range(3):
+        bx = -L / 2 + 0.2 + i * ((L - 0.4) / 2)
+        dodaj(e, box('Deska_gora', bx - 0.09, -Wd / 2 - 0.01, H, bx + 0.09, Wd / 2 + 0.01, H + 0.025, M_DREWNO2))
+    return e
+
+
+def beczka_stalowa(nazwa, x, y, z0, kat=0.0, kolor=None, przewrocona=False):
+    if kolor is None:
+        kolor = rnd.choice((M_BECZKA, M_BECZKA2, M_BECZKA3))
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    if przewrocona:
+        e.rotation_euler = (math.radians(90), 0, math.radians(kat))
+        e.location = (x, y, z0 + 0.30)
+    R = 0.29
+    H = 0.88
+    dodaj(e, walec('Beczka_korpus', R, H, kolor, seg=24))
+    for zz in (0.02, 0.29, 0.56, H - 0.06):
+        ob = dodaj(e, walec('Beczka_obrecza', R + 0.012, 0.045, kolor, seg=24))
+        ob.location = (0, 0, zz)
+    d = dodaj(e, walec('Beczka_wieko', R - 0.012, 0.02, M_BECZKA_WEW, seg=24))
+    d.location = (0, 0, H - 0.03)
+    for (kx, ky) in ((0.16, 0.05), (-0.14, -0.10)):
+        k = dodaj(e, walec('Beczka_korek', 0.028, 0.022, M_STAL, seg=10))
+        k.location = (kx, ky, H - 0.02)
+    return e
+
+
+def szpula(nazwa, x, y, z0, kat=0.0, lezaca=False):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    R = 0.62
+    szer = 0.72
+    if lezaca:
+        e.rotation_euler = (math.radians(90), 0, math.radians(kat))
+        e.location = (x, y, z0 + R)
+    for zz in (0, szer - 0.06):
+        t = dodaj(e, walec('Szpula_tarcza', R, 0.06, M_DREWNO2, seg=28))
+        t.location = (0, 0, zz)
+    rd = dodaj(e, walec('Szpula_rdzen', 0.30, szer - 0.12, M_DREWNO, seg=20))
+    rd.location = (0, 0, 0.06)
+    return e
+
+
+def bariera(nazwa, x, y, z0, kat=0.0, dl=1.8):
+    profil = [(-0.30, 0.0), (0.30, 0.0), (0.13, 0.28), (0.11, 0.82), (-0.11, 0.82), (-0.13, 0.28)]
+    n = len(profil)
+    verts = []
+    for s in (-dl / 2, dl / 2):
+        for (py, pz) in profil:
+            verts.append((s, py, pz))
+    faces = []
+    for j in range(n):
+        j2 = (j + 1) % n
+        faces.append((j, j2, n + j2, n + j))
+    faces.append(tuple(range(n - 1, -1, -1)))
+    faces.append(tuple(range(n, 2 * n)))
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, nowy(nazwa + '_bet', verts, faces, M_BETON))
+    return e
+
+
+def slupek(nazwa, x, y, z0, kat=0.0):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, walec('Slupek', 0.07, 0.85, M_ZOLTY, seg=12))
+    pas = dodaj(e, walec('Slupek_pas', 0.075, 0.10, M_PEKN, seg=12))
+    pas.location = (0, 0, 0.55)
+    cap = dodaj(e, walec('Slupek_cap', 0.085, 0.04, M_STAL, seg=12))
+    cap.location = (0, 0, 0.85)
+    return e
+
+
+def lampa(nazwa, x, y, z0, kat=0.0, h=6.0):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, box('Lampa_stopa', -0.28, -0.28, 0, 0.28, 0.28, 0.22, M_BETON))
+    dodaj(e, walec('Lampa_maszt', 0.085, h, M_STAL, seg=12, r2=0.06))
+    dodaj(e, box('Lampa_ramie', -0.04, -0.04, h - 0.10, 1.0, 0.04, h - 0.02, M_STAL))
+    dodaj(e, box('Lampa_oprawa', 0.85, -0.16, h - 0.18, 1.35, 0.16, h - 0.02, M_DACH))
+    dodaj(e, box('Lampa_swiatlo', 0.90, -0.12, h - 0.21, 1.30, 0.12, h - 0.17, M_LAMPA))
+    return e
+
+
+def stos_opon(nazwa, x, y, z0, n=4, kat=0.0, R=0.33, szer=0.20):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    for i in range(n):
+        dx = rnd.uniform(-0.025, 0.025)
+        dy = rnd.uniform(-0.025, 0.025)
+        t = opona(nazwa + '_t%d' % i, dx, dy, R, szer, True, rnd.uniform(0, 6.28), z0=i * szer * 0.90)
+        t.parent = e
+    return e
+
+
+def wrak_auta(nazwa, x, y, z0, kat, kolor):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, box('Wrak_nadwozie', -2.1, -0.85, 0.45, 2.1, 0.85, 0.95, kolor))
+    dodaj(e, box('Wrak_maska', 1.25, -0.80, 0.88, 2.15, 0.80, 0.99, kolor))
+    dodaj(e, box('Wrak_kabina', -1.25, -0.76, 0.95, 0.75, 0.76, 1.32, kolor))
+    dodaj(e, box('Wrak_dach', -1.15, -0.68, 1.32, 0.45, 0.68, 1.40, kolor))
+    dodaj(e, box('Wrak_szyba', 0.76, -0.66, 1.00, 0.80, 0.66, 1.30, M_OKNO))
+    dodaj(e, box('Wrak_szyba', -1.30, -0.66, 1.00, -1.25, 0.66, 1.30, M_OKNO))
+    for sy in (-1, 1):
+        dodaj(e, box('Wrak_szyba', -1.05, sy * 0.76 - 0.02, 1.00, 0.55, sy * 0.76 + 0.02, 1.28, M_OKNO))
+    for (cx, cy) in ((-1.35, -0.72), (1.35, -0.72), (-1.35, 0.72), (1.35, 0.72)):
+        dodaj(e, box('Bloczek', cx - 0.16, cy - 0.16, 0.0, cx + 0.16, cy + 0.16, 0.45, M_BETON))
+    return e
+
+
+def pralka_stara(nazwa, x, y, z0, kat=0.0):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, box('Pralka_korpus', -0.30, -0.28, 0.0, 0.30, 0.28, 0.85, M_PRALKA))
+    dodaj(e, box('Pralka_panel', -0.30, -0.295, 0.72, 0.30, -0.27, 0.85, M_DACH))
+    d = torus('Pralka_drzwi', 0.19, 0.035, M_FELGA, seg=20, bok=8)
+    d.rotation_euler = (math.radians(90), 0, 0)
+    d.location = (0, -0.29, 0.40)
+    d.parent = e
+    s = walec('Pralka_szyba', 0.14, 0.02, M_OKNO, seg=20)
+    s.rotation_euler = (math.radians(90), 0, 0)
+    s.location = (0, -0.30, 0.40)
+    s.parent = e
+    return e
+
+
+def lodowka_stara(nazwa, x, y, z0, kat=0.0):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, box('Lodowka_korpus', -0.30, -0.30, 0.0, 0.30, 0.32, 1.62, M_LODOWKA))
+    dodaj(e, box('Lodowka_szczelina', -0.30, -0.306, 0.78, 0.30, -0.295, 0.83, M_PEKN))
+    dodaj(e, box('Lodowka_uchwyt', 0.20, -0.36, 0.95, 0.24, -0.30, 1.25, M_STAL))
+    dodaj(e, box('Lodowka_uchwyt', 0.20, -0.36, 0.30, 0.24, -0.30, 0.62, M_STAL))
+    return e
+
+
+def telewizor_stary(nazwa, x, y, z0, kat=0.0):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, box('TV_obudowa', -0.32, -0.22, 0.0, 0.32, 0.22, 0.42, M_TV))
+    dodaj(e, box('TV_ekran', -0.24, -0.235, 0.08, 0.16, -0.215, 0.34, M_OKNO))
+    dodaj(e, box('TV_panel', 0.20, -0.235, 0.10, 0.29, -0.22, 0.34, M_BECZKA_WEW))
+    return e
+
+
+def krzak(nazwa, x, y, z0, kat=0.0, skala=1.0):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, walec('Krzak_pien', 0.035, 0.5, M_KRZAK, seg=6, r2=0.02))
+    for k in range(5):
+        a = rnd.uniform(0, 6.28)
+        b = dodaj(e, walec('Krzak_galaz', 0.02, rnd.uniform(0.4, 0.8), M_KRZAK, seg=5, r2=0.008))
+        b.location = (rnd.uniform(-0.1, 0.1), rnd.uniform(-0.1, 0.1), rnd.uniform(0.15, 0.45))
+        b.rotation_euler = (rnd.uniform(0.5, 1.1), 0, a)
+    e.scale = (skala, skala, skala)
+    return e
+
+
+def plot_stary(nazwa, x, y, z0, kat=0.0, dl=4.0):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    for i in range(3):
+        px = -dl / 2 + i * (dl / 2)
+        p = dodaj(e, walec('Plot_slupek', 0.06, 1.5, M_RDZA, seg=8))
+        p.location = (px, 0, 0)
+    dodaj(e, box('Plot_sztacheta', -dl / 2, -0.025, 0.55, dl / 2, 0.025, 0.72, M_RDZA))
+    dodaj(e, box('Plot_sztacheta', -dl / 2, -0.025, 1.15, dl / 2, 0.025, 1.32, M_RDZA))
+    return e
+
+
+_GLB_KAT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models'))
+_SZABLONY = {}
+
+
+def _kolor_podgladu(m):
+    if m is None or not m.use_nodes:
+        return
+    b = m.node_tree.nodes.get('Principled BSDF')
+    if b is None:
+        return
+    wej = b.inputs['Base Color']
+    r = g = bl = None
+    if wej.is_linked:
+        nd = wej.links[0].from_node
+        if nd.type == 'TEX_IMAGE' and nd.image is not None:
+            try:
+                pik = nd.image.pixels[:]
+                n = len(pik)
+                krok = max(4, ((n // 4) // 3000) * 4)
+                sr = sg = sb = 0.0
+                cnt = 0
+                for i in range(0, n - 3, krok):
+                    sr += pik[i]
+                    sg += pik[i + 1]
+                    sb += pik[i + 2]
+                    cnt += 1
+                if cnt:
+                    r, g, bl = sr / cnt, sg / cnt, sb / cnt
+            except Exception:
+                pass
+    if r is None:
+        w = wej.default_value
+        r, g, bl = w[0], w[1], w[2]
+    m.diffuse_color = (min(1.0, r), min(1.0, g), min(1.0, bl), 1.0)
+
+
+def wczytaj_glb(plik):
+    if plik in _SZABLONY:
+        return _SZABLONY[plik]
+    przed = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(_GLB_KAT, plik + '.glb'))
+    nowe = [o for o in bpy.data.objects if o not in przed]
+    mac = {o: o.matrix_world.copy() for o in nowe if o.type == 'MESH'}
+    for o in list(nowe):
+        if o.type != 'MESH':
+            bpy.data.objects.remove(o, do_unlink=True)
+    meshe = list(mac.keys())
+    for o in meshe:
+        o.data.transform(mac[o])
+        o.matrix_world = Matrix.Identity(4)
+        o.hide_set(True)
+        o.hide_render = True
+        for ms in o.data.materials:
+            _kolor_podgladu(ms)
+    _SZABLONY[plik] = meshe
+    return meshe
+
+
+def wstaw_model(nazwa, plik, x, y, z, kat=0.0, roll=0.0, pitch=0.0, skala=1.0):
+    e = bpy.data.objects.new(nazwa, None)
+    bpy.context.collection.objects.link(e)
+    e.location = (x, y, z)
+    e.rotation_euler = (pitch, roll, math.radians(kat))
+    e.scale = (skala, skala, skala)
+    for t in wczytaj_glb(plik):
+        n = t.copy()
+        bpy.context.collection.objects.link(n)
+        n.parent = e
+        n.hide_render = False
+        try:
+            n.hide_set(False)
+        except Exception:
+            pass
+    return e
+
+
+def pekniecie(e, nazwa, x0, z0, dl, y_off, material, seed=1):
+    rr_ = random.Random(seed)
+    n = 7
+    pts = [(x0, z0)]
+    for i in range(n):
+        pts.append((pts[-1][0] + rr_.uniform(-0.16, 0.16), pts[-1][1] + dl / n))
+    verts = []
+    faces = []
+    w = 0.035
+    for (px, pz) in pts:
+        verts += [(px - w, y_off, pz), (px + w, y_off, pz)]
+    for i in range(len(pts) - 1):
+        a = 2 * i
+        faces.append((a, a + 1, a + 3, a + 2))
+    return dodaj(e, nowy(nazwa, verts, faces, material))
+
+
+def dekoruj(e, L, Wd, H, seed):
+    rr_ = random.Random(seed)
+    for strona in (-1, 1):
+        yoff = strona * (Wd / 2 + 0.025)
+        for k in range(4):
+            sx = rr_.uniform(-L / 2 + 1.0, L / 2 - 1.0)
+            w = rr_.uniform(0.25, 0.7)
+            h = rr_.uniform(0.8, min(2.6, H - 0.6))
+            z0 = rr_.choice((0.45, 0.45, H - h - 0.3))
+            dodaj(e, box('Rdza', sx - w / 2, yoff - 0.02, z0, sx + w / 2, yoff + 0.02, z0 + h, M_RDZA))
+        px = rr_.uniform(-L / 2 + 2.0, L / 2 - 2.0)
+        pw = rr_.uniform(1.0, 2.2)
+        ph = rr_.uniform(0.8, 1.8)
+        dodaj(e, box('Plama', px - pw / 2, yoff - 0.015, 0.5, px + pw / 2, yoff + 0.015, 0.5 + ph, M_PLAMA))
+        for k in range(2):
+            cx = rr_.uniform(-L / 2 + 1.0, L / 2 - 1.0)
+            pekniecie(e, 'Pekniecie', cx, 0.5, rr_.uniform(1.5, H - 1.2), yoff, M_PEKN, rr_.randint(1, 9999))
+    for strona in (-1, 1):
+        xoff = strona * (L / 2 + 0.03)
+        for k in range(2):
+            sy = rr_.uniform(-Wd / 2 + 0.8, Wd / 2 - 0.8)
+            w = rr_.uniform(0.6, 1.4)
+            h = rr_.uniform(0.5, 1.2)
+            z0 = rr_.uniform(0.9, max(1.0, H - h - 0.8))
+            dodaj(e, box('Rdza_bok', xoff - 0.02, sy - w / 2, z0, xoff + 0.02, sy + w / 2, z0 + h, M_RDZA))
+
+
+def budynek(nazwa, L, Wd, H, h_dachu, sciana, x, y, kat, bramy=1, okna=True):
+    e = grupa(nazwa, x, y, kat)
+    # cokol z betonu
+    dodaj(e, box(nazwa + '_cokol', -L / 2 - 0.25, -Wd / 2 - 0.25, 0, L / 2 + 0.25, Wd / 2 + 0.25, 0.45, M_BETON))
+    # sciany
+    dodaj(e, box(nazwa + '_sciany', -L / 2, -Wd / 2, 0.45, L / 2, Wd / 2, H, sciana))
+    # dach
+    dach(e, L, Wd, H, h_dachu, M_DACH)
+    # bramy wjazdowe z przodu (front = -Y)
+    szer = 4.2
+    odstep = 6.0
+    for i in range(bramy):
+        bx = (i - (bramy - 1) / 2) * odstep
+        b = dodaj(e, box('Brama', bx - szer / 2, -Wd / 2 - 0.10, 0.45, bx + szer / 2, -Wd / 2 + 0.05, 4.0, M_BRAMA))
+        b.name = 'Brama_' + nazwa + '_%d' % i
+    # pas okien po bokach
+    if okna:
+        for strona in (-1, 1):
+            for i in range(max(1, int((L - 4) / 5))):
+                wx = -L / 2 + 3.0 + i * 5.0
+                if wx > L / 2 - 3.5:
+                    continue
+                dodaj(e, box(nazwa + '_okno', wx - 1.0, strona * (Wd / 2) - 0.06, 2.2,
+                             wx + 1.0, strona * (Wd / 2) + 0.06, 3.4, M_OKNO))
+    dekoruj(e, L, Wd, H, int(abs(x * 13 + y * 7)) + 5)
+    return e
+
+
+# ================= MAPA =================
+# teren
+ziemia = mat('Ziemia', (0.20, 0.17, 0.13))
+nowy('Teren', [(-200, -200, 0), (200, -200, 0), (200, 200, 0), (-200, 200, 0)], [(0, 1, 2, 3)], ziemia)
+
+BAZA_R = 45
+# strefy (piercienie wokol bazy)
+strefy = [
+    ('Strefa 1 Plytkie zlomowisko', BAZA_R, 70, (0.33, 0.28, 0.22)),
+    ('Strefa 2 Stare osiedle', 70, 95, (0.28, 0.31, 0.24)),
+    ('Strefa 3 Strefa wojskowa', 95, 120, (0.24, 0.29, 0.21)),
+    ('Strefa 4 Glebiny', 120, 150, (0.18, 0.20, 0.22)),
+]
+for i, (n, r0, r1, kol) in enumerate(strefy):
+    pierscien_plaski(n, r0, r1, mat(n, kol), z=0.15 + 0.15 * i)
+
+# centralna baza
+pierscien_plaski('Baza', 0, BAZA_R, mat('Baza', (0.42, 0.47, 0.33)), z=0.75)
+pierscien_plaski('Plac', 0, 19, M_BETON, z=0.80)
+
+# ogrodzenia miedzy strefami i granica mapy
+ogrodzenie = mat('Ogrodzenie', (0.55, 0.56, 0.58), rough=0.5, metal=0.8)
+for r in (BAZA_R, 70, 95, 120):
+    plot_ring('Plot r=%d' % r, r, 0.4, 2.0, ogrodzenie)
+plot_ring('Granica mapy', 150, 0.7, 2.6, mat('Granica', (0.35, 0.35, 0.36), rough=0.6, metal=0.5))
+
+# ================= CENTRALNA BAZA =================
+# ulica pierscieniowa wokol placu (beton, r 19..23)
+pierscien_plaski('Ulica', 19, 23, mat('Ulica', (0.33, 0.33, 0.32), rough=0.9), z=0.85)
+
+# ============ START GRY: tylko 2 obiekty ============
+# 1. Punkt obslugi (terminal ZLOM OS + sklep) — maly budynek przy placu
+budynek('Punkt obslugi', 9, 6, 3.6, 1.4, M_BLACHA, 0, 27, -90, bramy=1)
+
+# 2. Wiata pieca — otwarty dach na slupach + piec z kominem
+w = grupa('Wiata pieca', 22, -14, 110)
+for sx, sy in ((-4, -2.5), (4, -2.5), (4, 2.5), (-4, 2.5)):
+    dodaj(w, box('Slup', sx - 0.15, sy - 0.15, 0, sx + 0.15, sy + 0.15, 4.0, M_BLACHA))
+dodaj(w, box('Wiata_dach', -5, -3.5, 4.0, 5, 3.5,4.3, M_DACH))
+dodaj(w, box('Piec', -1.5, -1.2, 0, 1.5, 1.2, 2.2, mat('Piec', (0.25, 0.24, 0.23), rough=0.8, metal=0.4)))
+dodaj(w, box('Komin', 0.4, -0.4, 2.2, 1.1, 0.4, 6.5, mat('Komin', (0.30, 0.28, 0.26))))
+
+# ============ BUDYNKI ZAMKNIETE (widoczne od startu, otwieraja sie z postepem) ============
+M_DREWNO = mat('Drewno', (0.35, 0.24, 0.14), rough=0.85)
+
+
+def zabij_deskami(e, Wd, bramy=1):
+    szer = 4.2
+    odstep = 6.0
+    for i in range(bramy):
+        bx = (i - (bramy - 1) / 2) * odstep
+        for k, zz in enumerate((1.1, 2.1, 3.0)):
+            od = 0.16 + 0.05 * k
+            ob = dodaj(e, box('Deska', bx - szer / 2 - 0.4, -Wd / 2 - od, zz - 0.12,
+                              bx + szer / 2 + 0.4, -Wd / 2 - od + 0.1, zz + 0.12, M_DREWNO))
+            ob.name = 'Deski_' + e.name + '_%d_%d' % (i, k)
+
+
+# Strefa 2 (Lv 3): Warsztat — drzewko technologiczne
+e_war = budynek('Warsztat (zamkniety)', 14, 9, 5.5, 2.2, M_CEGLA, -28, 15, 62, bramy=1)
+zabij_deskami(e_war, 9, 1)
+# Strefa 3 (Lv 5): Garaz — drony
+e_gar = budynek('Garaz (zamkniety)', 12, 9, 5.0, 2.2, M_BLACHA, -20, -30, 146, bramy=2)
+zabij_deskami(e_gar, 9, 2)
+# Strefa 4 (Lv 7): Magazyn — przechowywanie i sprzedaz hurtowa
+e_mag = budynek('Magazyn (zamkniety)', 18, 11, 7.0, 2.6, M_BLACHA, 21, 20, -46, bramy=2)
+zabij_deskami(e_mag, 11, 2)
+
+
+# ============ SYSTEM OTWIERANIA BRAMY PO ODBLOKOWANIU ============
+# Kazdy budynek ma wlasna animacje: deski opadaja w dol, brama jedzie w gore (30 klatek).
+def odblokuj(budynek, klatka, czas=30):
+    for ob in bpy.data.objects:
+        if ob.name.startswith('Deski_' + budynek.name):
+            ob.keyframe_insert('location', frame=klatka - 1)
+            ob.location.z = -3.5
+            ob.keyframe_insert('location', frame=klatka + czas)
+            ob.location.z = 0.0
+        elif ob.name.startswith('Brama_' + budynek.name):
+            ob.keyframe_insert('location', frame=klatka - 1)
+            ob.location.z = 3.6
+            ob.keyframe_insert('location', frame=klatka + czas)
+            ob.location.z = 0.0
+
+
+odblokuj(e_war, 40)   # Strefa 2
+odblokuj(e_gar, 100)  # Strefa 3
+odblokuj(e_mag, 160)  # Strefa 4
+bpy.context.scene.frame_start = 1
+bpy.context.scene.frame_end = 200
+bpy.context.scene.frame_set(1)
+
+# ================= DEKORACJE MAPY (zlomowisko) =================
+rnd = random.Random(20261221)
+
+
+def na_ziemi(nazwa, ob, x, y, kat=0.0, skala=1.0, z0=0.17):
+    ob.location = (x, y, z0)
+    ob.rotation_euler = (0, 0, kat)
+    if skala != 1.0:
+        ob.scale = (skala, skala, skala)
+    return ob
+
+
+def losuj_xy(r0, r1):
+    a = rnd.uniform(0, 2 * math.pi)
+    rr = math.sqrt(rnd.uniform(r0 * r0, r1 * r1))
+    return rr * math.cos(a), rr * math.sin(a)
+
+
+def strefa_smieci(nazwa, r0, r1, ile_hald, ile_opon, ile_beczek, ile_blach, rozmiar=1.0, z0=0.17):
+    for k in range(ile_hald):
+        x, y = losuj_xy(r0, r1)
+        rr = rnd.uniform(1.2, 3.6) * rozmiar
+        hh = rnd.uniform(0.5, 1.7) * rozmiar
+        m = rnd.choice((M_HALDA, M_HALDA, M_HALDA2))
+        ob = halda('Halda_%s_%d' % (nazwa, k), rr, hh, m, rnd.randint(1, 99999))
+        na_ziemi('Halda', ob, x, y, rnd.uniform(0, 6.28), z0=z0)
+    for k in range(ile_opon):
+        x, y = losuj_xy(r0, r1)
+        R = rnd.uniform(0.28, 0.36)
+        szer = rnd.uniform(0.17, 0.24)
+        opona('Opona_%s_%d' % (nazwa, k), x, y, R, szer, rnd.random() < 0.75, rnd.uniform(0, 6.28), z0=z0)
+    for k in range(ile_beczek):
+        x, y = losuj_xy(r0, r1)
+        ob = walec('Beczka_%s_%d' % (nazwa, k), 0.30, 0.90, M_BECZKA)
+        ob.location = (x, y, z0)
+        ob.rotation_euler = (0, 0, rnd.uniform(0, 6.28))
+    for k in range(ile_blach):
+        x, y = losuj_xy(r0, r1)
+        m = rnd.choice((M_RDZA, M_PLAMA, M_DACH))
+        ob = box('Blacha_%s_%d' % (nazwa, k), -0.6, -0.4, 0, 0.6, 0.4, 0.06, m)
+        ob.location = (x, y, z0 + 0.02)
+        ob.rotation_euler = (rnd.uniform(-0.2, 0.2), rnd.uniform(-0.2, 0.2), rnd.uniform(0, 6.28))
+        s = rnd.uniform(0.6, 1.6)
+        ob.scale = (s, s, 1.0)
+
+
+def strefa_1():
+    z0 = 0.17
+    haldy = []
+    for k in range(14):
+        x, y = losuj_xy(50, 66)
+        rr = rnd.uniform(2.0, 4.5)
+        hh = rnd.uniform(0.8, 2.0)
+        ob = halda('Halda_S1_%d' % k, rr, hh, rnd.choice((M_HALDA, M_HALDA2)), rnd.randint(1, 99999))
+        na_ziemi('Halda', ob, x, y, rnd.uniform(0, 6.28), z0=z0)
+        haldy.append((x, y, rr, hh))
+    # auta — nasz model auto-v1 (jedno lezy na boku)
+    for k in range(4):
+        x, y = losuj_xy(52, 66)
+        if k == 3:
+            wstaw_model('Auto_%d' % k, 'auto-v1', x, y, z0 + 0.92, rnd.uniform(0, 360), roll=math.pi / 2)
+        else:
+            wstaw_model('Auto_%d' % k, 'auto-v1', x, y, z0, rnd.uniform(0, 360),
+                        roll=rnd.uniform(-0.06, 0.06), pitch=rnd.uniform(-0.05, 0.05))
+    # pralki — nasz model pralka-v1 (5 stoi, 2 leza, 2 na haldach)
+    for k in range(9):
+        if k < 5:
+            x, y = losuj_xy(49, 67)
+            wstaw_model('Pralka_%d' % k, 'pralka-v1', x, y, z0, rnd.uniform(0, 360),
+                        roll=rnd.uniform(-0.12, 0.12), pitch=rnd.uniform(-0.10, 0.10))
+        elif k < 7:
+            x, y = losuj_xy(49, 67)
+            if rnd.random() < 0.5:
+                roll, dz = math.pi / 2, 0.33
+            else:
+                roll, dz = -math.pi / 2, 0.67
+            wstaw_model('Pralka_%d' % k, 'pralka-v1', x, y, z0 + dz, rnd.uniform(0, 360), roll=roll)
+        else:
+            hx, hy, hr, hh = rnd.choice(haldy)
+            a = rnd.uniform(0, 6.28)
+            x, y = hx + math.cos(a) * hr * 0.35, hy + math.sin(a) * hr * 0.35
+            wstaw_model('Pralka_%d' % k, 'pralka-v1', x, y, z0 + hh * 0.55, rnd.uniform(0, 360),
+                        roll=rnd.uniform(-0.5, 0.5), pitch=rnd.uniform(-0.35, 0.35))
+    # lodowki — nasz model lodowka-v1 (3 stoja, 2 leza, 1 na haldzie)
+    for k in range(6):
+        if k < 3:
+            x, y = losuj_xy(49, 67)
+            wstaw_model('Lodowka_%d' % k, 'lodowka-v1', x, y, z0, rnd.uniform(0, 360),
+                        roll=rnd.uniform(-0.08, 0.08), pitch=rnd.uniform(-0.06, 0.06))
+        elif k < 5:
+            x, y = losuj_xy(49, 67)
+            if rnd.random() < 0.5:
+                roll, dz = math.pi / 2, 0.41
+            else:
+                roll, dz = -math.pi / 2, 0.31
+            wstaw_model('Lodowka_%d' % k, 'lodowka-v1', x, y, z0 + dz, rnd.uniform(0, 360), roll=roll)
+        else:
+            hx, hy, hr, hh = rnd.choice(haldy)
+            a = rnd.uniform(0, 6.28)
+            x, y = hx + math.cos(a) * hr * 0.30, hy + math.sin(a) * hr * 0.30
+            wstaw_model('Lodowka_%d' % k, 'lodowka-v1', x, y, z0 + hh * 0.62, rnd.uniform(0, 360),
+                        roll=rnd.uniform(-0.4, 0.4), pitch=rnd.uniform(-0.25, 0.25))
+    for k in range(10):
+        x, y = losuj_xy(49, 67)
+        if k < 7:
+            wstaw_model('TV_%d' % k, 'telewizor-av2', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.12, 0.12))
+        elif k == 7:
+            wstaw_model('TV_%d' % k, 'telewizor-av2', x, y, z0 + 0.28, rnd.uniform(0, 360), roll=-math.pi / 2)
+        else:
+            wstaw_model('TV_%d' % k, 'telewizor-av2', x, y, z0 + 0.12, rnd.uniform(0, 360), roll=math.pi / 2)
+    for k in range(9):
+        x, y = losuj_xy(49, 67)
+        stos_opon('Stos_S1_%d' % k, x, y, z0, n=rnd.randint(2, 5), kat=rnd.uniform(0, 360))
+    for k in range(16):
+        x, y = losuj_xy(49, 67)
+        opona('Opona_S1_%d' % k, x, y, rnd.uniform(0.28, 0.36), rnd.uniform(0.17, 0.24), rnd.random() < 0.75, rnd.uniform(0, 6.28), z0=z0)
+    for k in range(14):
+        x, y = losuj_xy(49, 67)
+        if k < 4:
+            wstaw_model('Beczka_S1_%d' % k, 'plonaca-beczka-v1', x, y, z0, rnd.uniform(0, 360))
+        elif k < 11:
+            wstaw_model('Beczka_S1_%d' % k, 'beczka-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.06, 0.06))
+        else:
+            roll = rnd.choice((math.pi / 2, -math.pi / 2))
+            wstaw_model('Beczka_S1_%d' % k, 'beczka-v1', x, y, z0 + 0.31, rnd.uniform(0, 360), roll=roll)
+    for k in range(5):
+        x, y = losuj_xy(50, 66)
+        paleta('Paleta_S1_%d' % k, x, y, z0, kat=rnd.uniform(0, 360))
+    for k in range(5):
+        x, y = losuj_xy(50, 66)
+        if k < 3:
+            wstaw_model('Skrzynia_S1_%d' % k, 'skrzynia-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.06, 0.06))
+        else:
+            roll = rnd.choice((math.pi / 2, -math.pi / 2))
+            dz = 0.28 if roll > 0 else 0.26
+            wstaw_model('Skrzynia_S1_%d' % k, 'skrzynia-v1', x, y, z0 + dz, rnd.uniform(0, 360), roll=roll)
+    for k in range(4):
+        x, y = losuj_xy(50, 66)
+        wstaw_model('Kuchenka_%d' % k, 'kuchenka-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.08, 0.08))
+    for k in range(4):
+        x, y = losuj_xy(50, 66)
+        wstaw_model('Komputer_%d' % k, 'komputer-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.08, 0.08))
+    wx, wy = 60 * math.cos(math.radians(120)), 60 * math.sin(math.radians(120))
+    wstaw_model('Transformator_0', 'transformator-v1', wx, wy, z0, 30)
+    for k in range(12):
+        x, y = losuj_xy(49, 67)
+        m = rnd.choice((M_RDZA, M_PLAMA, M_DACH))
+        ob = box('Blacha_S1_%d' % k, -0.7, -0.5, 0.0, 0.7, 0.5, 0.05, m)
+        ob.location = (x, y, z0 + 0.02)
+        ob.rotation_euler = (rnd.uniform(-0.2, 0.2), rnd.uniform(-0.2, 0.2), rnd.uniform(0, 6.28))
+        s = rnd.uniform(0.8, 1.8)
+        ob.scale = (s, s, 1.0)
+    for k in range(22):
+        x, y = losuj_xy(47.5, 68)
+        krzak('Krzak_S1_%d' % k, x, y, z0, rnd.uniform(0, 360), rnd.uniform(0.6, 1.3))
+    for k, (r, kt) in enumerate(((50.5, 25), (54, 165), (60, 285))):
+        x, y = r * math.cos(math.radians(kt)), r * math.sin(math.radians(kt))
+        plot_stary('Plot_stary_%d' % k, x, y, z0, kt + 70, dl=4.0)
+
+
+def stos_kontenerow(nazwa, x, y, kat, lista):
+    a = math.radians(kat)
+    for i, (dx, dy, poziom, plik, obr, roll) in enumerate(lista):
+        wx = x + dx * math.cos(a) - dy * math.sin(a)
+        wy = y + dx * math.sin(a) + dy * math.cos(a)
+        wstaw_model('%s_%d' % (nazwa, i), plik, wx, wy, 0.17 + poziom * 2.61, kat + obr, roll=math.radians(roll))
+
+
+strefa_1()
+stos_kontenerow('Kontenery_A', 62 * math.cos(math.radians(70)), 62 * math.sin(math.radians(70)), 25,
+                 [(0, 0, 0, 'kontener-rdzawy-v1', 0, 0),
+                  (0, 2.52, 0, 'kontener-niebieski-v1', 2, 0),
+                  (0.1, 1.28, 1, 'kontener-zolty-v1', -3, 0)])
+stos_kontenerow('Kontenery_B', 63 * math.cos(math.radians(250)), 63 * math.sin(math.radians(250)), 110,
+                 [(0, 0, 0, 'kontener-zielony-v1', 0, 0),
+                  (0.15, 0.05, 1, 'kontener-rdzawy-v1', 3, 0)])
+strefa_smieci('S2', 73, 93, 35, 10, 18, 15, 1.1, 0.32)
+strefa_smieci('S3', 98, 118, 30, 8, 20, 12, 1.2, 0.47)
+strefa_smieci('S4', 124, 148, 28, 6, 12, 10, 1.7, 0.62)
+
+# ================= DEKORACJE CENTRALNEJ BAZY =================
+def biegun(r, kat):
+    a = math.radians(kat)
+    return r * math.cos(a), r * math.sin(a)
+
+
+BZ = 0.75
+# maszty oswietleniowe wokol bazy (ramie w strone placu)
+for i, k in enumerate((0, 128, 180, 270, 315)):
+    x, y = biegun(24.5, k)
+    lampa('Lampa_%d' % i, x, y, BZ, kat=k + 180)
+# slupki przy placu
+for i, k in enumerate((45, 135, 225, 315)):
+    x, y = biegun(19.6, k)
+    slupek('Slupek_%d' % i, x, y, 0.80)
+# bariery betonowe przy ulicy
+for i, k in enumerate((248, 296)):
+    x, y = biegun(23.6, k)
+    bariera('Bariera_%d' % i, x, y, BZ, kat=k - 90)
+
+# palety i skrzynie przy Punkcie obslugi (po prawej stronie budynku)
+paleta('Paleta_0', 6.4, 27.6, BZ, kat=12)
+paleta('Paleta_1', 6.4, 27.6, BZ + 0.14, kat=5)
+skrzynia_drewniana('Skrzynia_0', 6.8, 30.2, BZ, kat=-8)
+skrzynia_drewniana('Skrzynia_1', 6.8, 30.2, BZ + 0.82, kat=4, L=1.0, Wd=0.7, H=0.6)
+# beczki i szpula kablowa po przeciwnej stronie placu
+bx, by = biegun(27, 200)
+wstaw_model('Beczka_b0', 'beczka-v1', bx, by, BZ)
+wstaw_model('Beczka_b1', 'beczka-v1', bx + 0.72, by + 0.10, BZ, kat=40)
+wstaw_model('Beczka_b2', 'beczka-v1', bx + 0.30, by + 0.62, BZ, kat=80)
+wstaw_model('Beczka_b3', 'plonaca-beczka-v1', bx + 1.10, by + 0.90, BZ, kat=25)
+szpula('Szpula_0', *biegun(28.5, 262), BZ, kat=20, lezaca=True)
+# stosy opon
+sx, sy = biegun(27, 350)
+stos_opon('Stos_opon_0', sx, sy, BZ, n=4, kat=15)
+sx, sy = biegun(30, 194)
+stos_opon('Stos_opon_1', sx, sy, BZ, n=3, kat=60)
+sx, sy = biegun(29, 300)
+stos_opon('Stos_opon_2', sx, sy, BZ, n=5, kat=110)
+# palety i skrzynie w drugim zakatku bazy
+paleta('Paleta_2', *biegun(30, 10), BZ, kat=35)
+skrzynia_drewniana('Skrzynia_2', *biegun(30.6, 6), BZ, kat=25)
+wstaw_model('Beczka_c0', 'beczka-v1', *biegun(29, 300), BZ, kat=15)
+wstaw_model('Beczka_c1', 'beczka-v1', *biegun(29.8, 303), BZ, kat=60)
+
+# ================= KAMERA I SWIATLO =================
+cam_d = bpy.data.cameras.new('Kamera')
+cam_d.lens = 35
+cam = bpy.data.objects.new('Kamera', cam_d)
+bpy.context.collection.objects.link(cam)
+cam.location = (0, -130, 95)
+cam.rotation_euler = (math.radians(53), 0, 0)
+bpy.context.scene.camera = cam
+
+sun_d = bpy.data.lights.new('Slonce', 'SUN')
+sun_d.energy = 3.0
+sun = bpy.data.objects.new('Slonce', sun_d)
+bpy.context.collection.objects.link(sun)
+sun.rotation_euler = (math.radians(50), math.radians(10), math.radians(35))
+
+# ================= WIDOK =================
+for w in bpy.context.window_manager.windows:
+    for a in w.screen.areas:
+        if a.type == 'VIEW_3D':
+            sp = a.spaces.active
+            sp.region_3d.view_perspective = 'PERSP'
+            sp.region_3d.view_location = (0, 0, 0)
+            sp.region_3d.view_distance = 230
+            sp.clip_start = 0.1
+            sp.shading.show_shadows = False
+            from mathutils import Euler
+            sp.region_3d.view_rotation = Euler((math.radians(52), 0, math.radians(35))).to_quaternion()
+            # podglad z bliska (gdy istnieje plik swiat/podglad.txt)
+            import os
+            if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'podglad.txt')):
+                cel = next((o for o in bpy.data.objects if o.name.startswith('Opona_S1_0')), None)
+                if cel is not None:
+                    sp.region_3d.view_location = cel.location
+                    sp.region_3d.view_distance = 3.0
+                    sp.region_3d.view_rotation = Euler((math.radians(58), 0, math.radians(30))).to_quaternion()
+                try:
+                    _tryb = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'podglad.txt')).read().strip()
+                except Exception:
+                    _tryb = '1'
+                if _tryb == '2':
+                    bpy.data.objects['Teren'].hide_set(True)
+                elif _tryb == '3':
+                    for _o in bpy.data.objects:
+                        if _o.name in ('Teren', 'Baza', 'Plac', 'Ulica') or _o.name.startswith('Strefa'):
+                            _o.hide_set(True)
+                elif _tryb == '4':
+                    for _o in bpy.data.objects:
+                        if not (_o.name.startswith('Opona_S1_0') or _o.name in ('Kamera', 'Slonce')):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '5':
+                    for _o in bpy.data.objects:
+                        if not ((_o.name in ('Teren', 'Baza', 'Strefa 1 Plytkie zlomowisko') or _o.name.startswith('Opona_S1_0')) or _o.name in ('Kamera', 'Slonce')):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '6':
+                    for _o in bpy.data.objects:
+                        if not (_o.name in ('Teren', 'Strefa 1 Plytkie zlomowisko', 'Kamera', 'Slonce') or _o.name.startswith(('Opona_S1_0', 'Halda', 'Krzak', 'Plot_stary', 'Blacha_S1'))):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '15':
+                    sp.clip_start = 0.01
+                elif _tryb == '16':
+                    sp.clip_start = 1.0
+                elif _tryb == '13':
+                    for _o in bpy.data.objects:
+                        if _o.name.startswith('Granica'):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '14':
+                    for _o in bpy.data.objects:
+                        if _o.name.startswith('Plot'):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '11':
+                    for _o in bpy.data.objects:
+                        if _o.name.startswith(('Plot', 'Granica')):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '12':
+                    for _o in bpy.data.objects:
+                        if _o.name.startswith(('Punkt obs', 'Wiata', 'Warsztat', 'Garaz', 'Magazyn', 'Dach', 'Rdza', 'Plama', 'Pekniecie', 'Brama_', 'Deski_', 'Slup', 'Piec', 'Komin')):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '10':
+                    _zle = ('Lampa', 'Slupek', 'Bariera', 'Szpula', 'Beczka_b', 'Beczka_c',
+                            'Paleta_0', 'Paleta_1', 'Paleta_2', 'Skrzynia_0', 'Skrzynia_1', 'Skrzynia_2')
+                    for _o in bpy.data.objects:
+                        if _o.name.startswith(_zle):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '9':
+                    _zle = ('Plot', 'Granica', 'Lampa', 'Slupek', 'Bariera', 'Szpula', 'Beczka_b', 'Beczka_c',
+                            'Paleta_0', 'Paleta_1', 'Paleta_2', 'Skrzynia_0', 'Skrzynia_1', 'Skrzynia_2',
+                            'Punkt obs', 'Wiata', 'Warsztat', 'Garaz', 'Magazyn', 'Dach', 'Rdza', 'Plama',
+                            'Pekniecie', 'Brama_', 'Deski_', 'Slup', 'Piec', 'Komin', 'Baza', 'Plac', 'Ulica')
+                    for _o in bpy.data.objects:
+                        if _o.name.startswith(_zle):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '8':
+                    for _o in bpy.data.objects:
+                        if ('_S2' in _o.name or '_S3' in _o.name or '_S4' in _o.name):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+                elif _tryb == '7':
+                    for _o in bpy.data.objects:
+                        if not (_o.name in ('Teren', 'Strefa 1 Plytkie zlomowisko', 'Kamera', 'Slonce') or _o.name.startswith(('Opona_S1_0', 'Pralka_', 'Lodowka_', 'Auto_', 'Beczka_S1', 'Paleta_S1', 'Skrzynia_S1', 'TV_', 'Stos_S1'))):
+                            try:
+                                _o.hide_set(True)
+                            except Exception:
+                                pass
+
+bpy.context.scene.frame_set(200)
+_otwarte = [ob.name for ob in bpy.data.objects if ob.name.startswith('Brama_') and ob.location.z > 3.0]
+_deski = [ob.name for ob in bpy.data.objects if ob.name.startswith('Deski_') and ob.location.z < -3.0]
+bpy.context.scene.frame_set(1)
+_duze = []
+for _ob in bpy.data.objects:
+    if _ob.type == 'MESH' and max(_ob.dimensions) > 20:
+        if _ob.name not in ('Teren', 'Baza', 'Plac', 'Ulica', 'Granica mapy') and not _ob.name.startswith('Plot') and not _ob.name.startswith('Strefa'):
+            _duze.append('%s(%s)' % (_ob.name, round(max(_ob.dimensions), 1)))
+swiat_log = 'obiektow: %d | po animacji bramy otwarte: %d, deski w dol: %d | duze: %s' % (
+    len(bpy.data.objects), len(_otwarte), len(_deski), ', '.join(_duze[:12]))
+_op = ''
+for _ww in bpy.context.window_manager.windows:
+    for _aa in _ww.screen.areas:
+        if _aa.type == 'VIEW_3D':
+            _sh = _aa.spaces.active.shading
+            _ov = _aa.spaces.active.overlay
+            _op = 'cienie=%s cavity=%s xray=%s podloga=%s obrys=%s' % (_sh.show_shadows, _sh.show_cavity, _sh.show_xray, _ov.show_floor, _sh.show_object_outline)
+if not os.environ.get('SWIAT_BEZ_ZAPISU'):
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'swiat.blend'))
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shading.txt'), 'w', encoding='utf-8').write(_op)

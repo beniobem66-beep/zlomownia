@@ -1,0 +1,108 @@
+{
+ "plik": "paleta-v1.glb",
+ "bajtow": 19248,
+ "obiekty": 17,
+ "materialy": 1,
+ "obrazy": 0,
+ "trojkaty": 204,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 21,
+ "C_przeciecia_top": [
+  {
+   "a": "Deska_dol",
+   "b": "Klocek",
+   "par_trojkatow": 17,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska_dol",
+   "b": "Klocek.003",
+   "par_trojkatow": 17,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska_dol",
+   "b": "Klocek.006",
+   "par_trojkatow": 17,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska_dol.002",
+   "b": "Klocek.002",
+   "par_trojkatow": 17,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska_dol.002",
+   "b": "Klocek.005",
+   "par_trojkatow": 17,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska_dol.002",
+   "b": "Klocek.008",
+   "par_trojkatow": 17,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska_dol.001",
+   "b": "Klocek.001",
+   "par_trojkatow": 16,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska_dol.001",
+   "b": "Klocek.004",
+   "par_trojkatow": 16,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska_dol.001",
+   "b": "Klocek.007",
+   "par_trojkatow": 16,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  },
+  {
+   "a": "Deska",
+   "b": "Klocek",
+   "par_trojkatow": 4,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Drewno_jasne"
+  }
+ ],
+ "D_uv_outliers": [],
+ "D_bez_uv": 17,
+ "wiszace": [
+  {
+   "nazwa": "Deska.002",
+   "trojkaty": 12,
+   "min_z_mm": 100.0,
+   "mat": "Drewno_jasne"
+  }
+ ],
+ "grupy_wiszace": 1,
+ "wymiary": [
+  1.492,
+  1.375,
+  0.13
+ ],
+ "min_z": 0.0
+}
