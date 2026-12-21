@@ -3148,6 +3148,251 @@
     "bledy": [],
     "galeria": "models-lab.html#id=opona-widlowa&view=galeria"
    }
+  },
+  {
+   "id": "opona-widlowa-zlom-1",
+   "nazwa": "Opona widłowa — przebita",
+   "kategoria": "przedmioty",
+   "opis": "Opona widłowa 200/50-10 ze złomu: spłaszczona (bez powietrza), gwóźdź wbity w klocek bieżnika, błoto i pył na bokach, ciemna stalowa felga. Opona spłaszczona (bez powietrza), wymiary 46,2 × 24,6 × 36,5 cm. Model proceduralny (katalog.html).",
+   "glb": "models/opona-widlowa-zlom-1-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/opona-widlowa-zlom-1-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 5,
+    "trojkatow": 16164,
+    "materialow": 5,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2540632,
+    "materialy": [
+     "ow_guma_opona",
+     "ow_bieznik_guma",
+     "ow_felga_stal",
+     "ow_zawor_guma",
+     "ow_gwodz_stal"
+    ],
+    "sha256": "3c38df8fbde17f43e593dd8605c76be0d6cca27103efc168c30984d2fb05c1a8"
+   },
+   "zrzuty": {
+    "id": "opona-widlowa-zlom-1",
+    "nazwa": "Opona widłowa — przebita",
+    "wersja": "v1",
+    "sha256": "3c38df8fbde17f43e593dd8605c76be0d6cca27103efc168c30984d2fb05c1a8",
+    "data": "2026-12-21 19:51",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/opona-widlowa-zlom-1/front.png",
+     "rear": "screenshots/opona-widlowa-zlom-1/rear.png",
+     "left": "screenshots/opona-widlowa-zlom-1/left.png",
+     "right": "screenshots/opona-widlowa-zlom-1/right.png",
+     "top": "screenshots/opona-widlowa-zlom-1/top.png",
+     "bottom": "screenshots/opona-widlowa-zlom-1/bottom.png",
+     "front-45": "screenshots/opona-widlowa-zlom-1/front-45.png",
+     "rear-45": "screenshots/opona-widlowa-zlom-1/rear-45.png",
+     "left-45": "screenshots/opona-widlowa-zlom-1/left-45.png",
+     "right-45": "screenshots/opona-widlowa-zlom-1/right-45.png",
+     "details": "screenshots/opona-widlowa-zlom-1/details.png",
+     "wireframe": "screenshots/opona-widlowa-zlom-1/wireframe.png",
+     "normals": "screenshots/opona-widlowa-zlom-1/normals.png",
+     "materials": "screenshots/opona-widlowa-zlom-1/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=opona-widlowa-zlom-1&view=galeria"
+   }
+  },
+  {
+   "id": "opona-widlowa-zlom-2",
+   "nazwa": "Opona widłowa — pęknięta",
+   "kategoria": "przedmioty",
+   "opis": "Opona widłowa 200/50-10 ze złomu: spłaszczona (bez powietrza), nacięty i pęknięty bok, brak 4 klocków bieżnika, błoto i pył. Opona spłaszczona (bez powietrza), wymiary 46,2 × 25,6 × 34,6 cm. Model proceduralny (katalog.html).",
+   "glb": "models/opona-widlowa-zlom-2-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/opona-widlowa-zlom-2-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 4,
+    "trojkatow": 15716,
+    "materialow": 4,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2509760,
+    "materialy": [
+     "ow_guma_opona",
+     "ow_bieznik_guma",
+     "ow_felga_stal",
+     "ow_zawor_guma"
+    ],
+    "sha256": "80f36065105c2ecdda7fbb0b14866dedcdc5e5bbdf51b74e39c6091a62080b28"
+   },
+   "zrzuty": {
+    "id": "opona-widlowa-zlom-2",
+    "nazwa": "Opona widłowa — pęknięta",
+    "wersja": "v1",
+    "sha256": "80f36065105c2ecdda7fbb0b14866dedcdc5e5bbdf51b74e39c6091a62080b28",
+    "data": "2026-12-21 19:51",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/opona-widlowa-zlom-2/front.png",
+     "rear": "screenshots/opona-widlowa-zlom-2/rear.png",
+     "left": "screenshots/opona-widlowa-zlom-2/left.png",
+     "right": "screenshots/opona-widlowa-zlom-2/right.png",
+     "top": "screenshots/opona-widlowa-zlom-2/top.png",
+     "bottom": "screenshots/opona-widlowa-zlom-2/bottom.png",
+     "front-45": "screenshots/opona-widlowa-zlom-2/front-45.png",
+     "rear-45": "screenshots/opona-widlowa-zlom-2/rear-45.png",
+     "left-45": "screenshots/opona-widlowa-zlom-2/left-45.png",
+     "right-45": "screenshots/opona-widlowa-zlom-2/right-45.png",
+     "details": "screenshots/opona-widlowa-zlom-2/details.png",
+     "wireframe": "screenshots/opona-widlowa-zlom-2/wireframe.png",
+     "normals": "screenshots/opona-widlowa-zlom-2/normals.png",
+     "materials": "screenshots/opona-widlowa-zlom-2/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=opona-widlowa-zlom-2&view=galeria"
+   }
+  },
+  {
+   "id": "opona-widlowa-zlom-3",
+   "nazwa": "Opona widłowa — starta",
+   "kategoria": "przedmioty",
+   "opis": "Opona widłowa 200/50-10 ze złomu: lekko spłaszczona, starty bieżnik (niskie klocki), wyblakły bok, pordzewiała felga, pył i błoto. Opona lekko spłaszczona, wymiary 43,9 × 23,2 × 37,8 cm. Model proceduralny (katalog.html).",
+   "glb": "models/opona-widlowa-zlom-3-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/opona-widlowa-zlom-3-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 4,
+    "trojkatow": 16084,
+    "materialow": 4,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2963980,
+    "materialy": [
+     "ow_guma_opona",
+     "ow_bieznik_guma",
+     "ow_felga_rdza",
+     "ow_zawor_guma"
+    ],
+    "sha256": "ef9ee38b3fd7af93a3490d715a7822407e3976a072ebea416175ae7d6fc068cb"
+   },
+   "zrzuty": {
+    "id": "opona-widlowa-zlom-3",
+    "nazwa": "Opona widłowa — starta",
+    "wersja": "v1",
+    "sha256": "ef9ee38b3fd7af93a3490d715a7822407e3976a072ebea416175ae7d6fc068cb",
+    "data": "2026-12-21 19:52",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/opona-widlowa-zlom-3/front.png",
+     "rear": "screenshots/opona-widlowa-zlom-3/rear.png",
+     "left": "screenshots/opona-widlowa-zlom-3/left.png",
+     "right": "screenshots/opona-widlowa-zlom-3/right.png",
+     "top": "screenshots/opona-widlowa-zlom-3/top.png",
+     "bottom": "screenshots/opona-widlowa-zlom-3/bottom.png",
+     "front-45": "screenshots/opona-widlowa-zlom-3/front-45.png",
+     "rear-45": "screenshots/opona-widlowa-zlom-3/rear-45.png",
+     "left-45": "screenshots/opona-widlowa-zlom-3/left-45.png",
+     "right-45": "screenshots/opona-widlowa-zlom-3/right-45.png",
+     "details": "screenshots/opona-widlowa-zlom-3/details.png",
+     "wireframe": "screenshots/opona-widlowa-zlom-3/wireframe.png",
+     "normals": "screenshots/opona-widlowa-zlom-3/normals.png",
+     "materials": "screenshots/opona-widlowa-zlom-3/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=opona-widlowa-zlom-3&view=galeria"
+   }
+  },
+  {
+   "id": "opona-widlowa-zlom-4",
+   "nazwa": "Opona widłowa — zardzewiała",
+   "kategoria": "przedmioty",
+   "opis": "Opona widłowa 200/50-10 ze złomu: mocno spłaszczona (bez powietrza), mocno zardzewiała felga, podarty bieżnik (brak 6 klocków), pęknięcie, błoto i pył. Opona mocno spłaszczona (bez powietrza), wymiary 46,1 × 26,3 × 33,3 cm. Model proceduralny (katalog.html).",
+   "glb": "models/opona-widlowa-zlom-4-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/opona-widlowa-zlom-4-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 4,
+    "trojkatow": 15532,
+    "materialow": 4,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2874952,
+    "materialy": [
+     "ow_guma_opona",
+     "ow_bieznik_guma",
+     "ow_felga_rdza",
+     "ow_zawor_guma"
+    ],
+    "sha256": "56c2eaadf4dd6ccad3700c502cbbc9df50de05aa3a682d1a53ea7e6b3b637774"
+   },
+   "zrzuty": {
+    "id": "opona-widlowa-zlom-4",
+    "nazwa": "Opona widłowa — zardzewiała",
+    "wersja": "v1",
+    "sha256": "56c2eaadf4dd6ccad3700c502cbbc9df50de05aa3a682d1a53ea7e6b3b637774",
+    "data": "2026-12-21 19:52",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/opona-widlowa-zlom-4/front.png",
+     "rear": "screenshots/opona-widlowa-zlom-4/rear.png",
+     "left": "screenshots/opona-widlowa-zlom-4/left.png",
+     "right": "screenshots/opona-widlowa-zlom-4/right.png",
+     "top": "screenshots/opona-widlowa-zlom-4/top.png",
+     "bottom": "screenshots/opona-widlowa-zlom-4/bottom.png",
+     "front-45": "screenshots/opona-widlowa-zlom-4/front-45.png",
+     "rear-45": "screenshots/opona-widlowa-zlom-4/rear-45.png",
+     "left-45": "screenshots/opona-widlowa-zlom-4/left-45.png",
+     "right-45": "screenshots/opona-widlowa-zlom-4/right-45.png",
+     "details": "screenshots/opona-widlowa-zlom-4/details.png",
+     "wireframe": "screenshots/opona-widlowa-zlom-4/wireframe.png",
+     "normals": "screenshots/opona-widlowa-zlom-4/normals.png",
+     "materials": "screenshots/opona-widlowa-zlom-4/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=opona-widlowa-zlom-4&view=galeria"
+   }
   }
  ]
 }

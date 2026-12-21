@@ -1,0 +1,65 @@
+{
+ "plik": "opona-widlowa-zlom-4-v1.glb",
+ "bajtow": 2874952,
+ "obiekty": 4,
+ "materialy": 4,
+ "obrazy": 3,
+ "trojkaty": 15532,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 4,
+ "C_przeciecia_top": [
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_1",
+   "par_trojkatow": 1906,
+   "mat_a": "ow_guma_opona",
+   "mat_b": "ow_bieznik_guma"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_2",
+   "par_trojkatow": 1080,
+   "mat_a": "ow_guma_opona",
+   "mat_b": "ow_felga_rdza"
+  },
+  {
+   "a": "Mesh_1",
+   "b": "Mesh_2",
+   "par_trojkatow": 62,
+   "mat_a": "ow_bieznik_guma",
+   "mat_b": "ow_felga_rdza"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_3",
+   "par_trojkatow": 52,
+   "mat_a": "ow_felga_rdza",
+   "mat_b": "ow_zawor_guma"
+  }
+ ],
+ "D_uv_outliers": [
+  {
+   "nazwa": "Mesh_2",
+   "powyzej_25x_mediany": 723,
+   "trojkaty": 8020
+  }
+ ],
+ "D_bez_uv": 0,
+ "wiszace": [],
+ "grupy_wiszace": 0,
+ "wymiary": [
+  0.461,
+  0.263,
+  0.333
+ ],
+ "min_z": 0.0
+}

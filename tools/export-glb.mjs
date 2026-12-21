@@ -24,6 +24,8 @@ const MODELS_LIST = [
   ['ramie-kop3r', 20, 'ramie-kop3r-v1.glb'], ['blok-wiezy', 21, 'blok-wiezy-v1.glb'], ['zlom', 22, 'zlom-v1.glb'],
   ['odlamek', 23, 'odlamek-v1.glb'], ['pendrive', 24, 'pendrive-v1.glb'], ['stanowisko-komputer', 25, 'stanowisko-komputer-v1.glb'],
   ['opona-widlowa', 26, 'opona-widlowa-v1.glb'],
+  ['opona-widlowa-zlom-1', 27, 'opona-widlowa-zlom-1-v1.glb'], ['opona-widlowa-zlom-2', 28, 'opona-widlowa-zlom-2-v1.glb'],
+  ['opona-widlowa-zlom-3', 29, 'opona-widlowa-zlom-3-v1.glb'], ['opona-widlowa-zlom-4', 30, 'opona-widlowa-zlom-4-v1.glb'],
 ];
 
 const args = process.argv.slice(2);

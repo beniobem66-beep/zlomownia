@@ -252,6 +252,38 @@ const OCENA = {
     mat: '4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_stal, ow_zawor_guma); 3 obrazy w GLB (tekstura boku z napisami, guma, stal), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV (723 trójkąty Mesh_2 z rozciągnięciem UV — płaskie powierzchnie tarczy/piasty).',
     e: 'Rozpoznawalna opona widłowa pełna 200/50-10 na czarnej feldze: bieżnik klockowy (2 rzędy po 20 ukośnych klocków), napisy ACHIEVER PLUS / 200/50-10 / QUICK na bokach, tarcza z 5 otworami, piasta i zawór. Model z referencji zdjęciowej (21.12.2026).',
     prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'opona-widlowa-zlom-1': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 16 164 tri, 5 siatek (dodatkowo gwóźdź); 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,462 × 0,246 × 0,365 m (opona spłaszczona k=0,17 — bez powietrza, wys. ok. 36,5 cm); stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po spłaszczeniu przeliczone.',
+    mat: '5 materiałów z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_stal, ow_zawor_guma, ow_gwodz_stal); 3 obrazy w GLB (tekstura boku z błotem, guma, stal), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV.',
+    e: 'Opona widłowa 200/50-10 ze złomu: spłaszczona (bez powietrza), wybrzuszone boki na dole, gwóźdź wbity w klocek bieżnika, błoto i pył na bokach, ciemna stalowa felga.',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'opona-widlowa-zlom-2': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 15 716 tri, 4 siatki; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,462 × 0,256 × 0,346 m (spłaszczona k=0,21 — bez powietrza); stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po spłaszczeniu przeliczone.',
+    mat: '4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_stal, ow_zawor_guma); 3 obrazy w GLB (tekstura boku z pęknięciem i błotem, guma, stal), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV.',
+    e: 'Opona widłowa ze złomu: spłaszczona, nacięty i pęknięty bok (nacięcie z odgałęzieniem), brak 4 klocków bieżnika, błoto i pył, ciemna stalowa felga.',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'opona-widlowa-zlom-3': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 16 084 tri, 4 siatki; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,439 × 0,232 × 0,378 m (lekko spłaszczona k=0,11, starte klocki — mniejsza średnica); stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po spłaszczeniu przeliczone.',
+    mat: '4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_rdza, ow_zawor_guma); 3 obrazy w GLB (tekstura boku wyblakła z pyłem, guma, rdza), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV.',
+    e: 'Opona widłowa ze złomu: starty bieżnik (niskie klocki), wyblakły bok, pordzewiała felga, pył i błoto.',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'opona-widlowa-zlom-4': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 15 532 tri, 4 siatki; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,461 × 0,263 × 0,333 m (mocno spłaszczona k=0,24 — bez powietrza); stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po spłaszczeniu przeliczone.',
+    mat: '4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_rdza, ow_zawor_guma); 3 obrazy w GLB (tekstura boku z pęknięciem i błotem, guma, rdza), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV.',
+    e: 'Opona widłowa ze złomu: mocno spłaszczona, mocno zardzewiała felga, podarty bieżnik (brak 6 klocków), pęknięcie boku, błoto i pył.',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
   }
 };
 
