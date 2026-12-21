@@ -1079,7 +1079,105 @@ def strefa_3():
 
 
 strefa_3()
-strefa_smieci('S4', 124, 148, 28, 6, 12, 10, 1.7, 0.62)
+def strefa_4():
+    z0 = 0.62
+    # reaktory (najglebsza strefa — ciezkie maszyny)
+    for k in range(2):
+        x, y = losuj_xy(128, 144)
+        wstaw_model('Reaktor_S4_%d' % k, 'reaktor-v1', x, y, z0, rnd.uniform(0, 360))
+    # wieze i ramie KOP-3R
+    for k, kt in enumerate((40, 220)):
+        x, y = 132 * math.cos(math.radians(kt)), 132 * math.sin(math.radians(kt))
+        wstaw_model('Wieza_S4_%d' % k, 'wieza-v1', x, y, z0, kt + 90)
+    x, y = losuj_xy(128, 142)
+    wstaw_model('Ramie_S4_0', 'ramie-kop3r-v1', x, y, z0, rnd.uniform(0, 360))
+    # prasy
+    for k in range(2):
+        x, y = losuj_xy(127, 143)
+        wstaw_model('Prasa_S4_%d' % k, 'prasa-v1', x, y, z0, rnd.uniform(0, 360))
+    # czolg (wrak)
+    for k in range(2):
+        x, y = losuj_xy(127, 143)
+        wstaw_model('Czolg_S4_%d' % k, 'czolg-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.05, 0.05))
+    for k in range(3):
+        x, y = losuj_xy(127, 143)
+        wstaw_model('Dron_S4_%d' % k, 'dron-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.1, 0.1))
+    # terminal, komputery, transformatory
+    x, y = losuj_xy(127, 143)
+    wstaw_model('Terminal_S4_0', 'terminal-v1', x, y, z0, rnd.uniform(0, 360))
+    for k in range(3):
+        x, y = losuj_xy(127, 143)
+        wstaw_model('Komputer_S4_%d' % k, 'komputer-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.08, 0.08))
+    for k in range(4):
+        x, y = losuj_xy(126, 142)
+        wstaw_model('Transformator_S4_%d' % k, 'transformator-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.05, 0.05))
+    # kontenery (3 stosy, wyzsze)
+    stos_kontenerow('Kontenery_S4A', 134 * math.cos(math.radians(100)), 134 * math.sin(math.radians(100)), 60,
+                     [(0, 0, 0, 'kontener-rdzawy-v1', 0, 0),
+                      (0, 2.52, 0, 'kontener-zolty-v1', 2, 0),
+                      (0.0, 1.28, 1, 'kontener-niebieski-v1', -2, 0),
+                      (0.05, 0.05, 2, 'kontener-zielony-v1', 3, 0)], z0=z0)
+    stos_kontenerow('Kontenery_S4B', 134 * math.cos(math.radians(280)), 134 * math.sin(math.radians(280)), 20,
+                     [(0, 0, 0, 'kontener-zielony-v1', 0, 0),
+                      (0.0, 0.05, 1, 'kontener-rdzawy-v1', 2.5, 0)], z0=z0)
+    stos_kontenerow('Kontenery_S4C', 138 * math.cos(math.radians(190)), 138 * math.sin(math.radians(190)), 110,
+                     [(0, 0, 0, 'kontener-niebieski-v1', 0, 0),
+                      (0.0, 0.05, 1, 'kontener-zolty-v1', -2.0, 0)], z0=z0)
+    # beczki (6 plonacych, 8 stoi, 6 lezy)
+    for k in range(28):
+        x, y = losuj_xy(126, 143)
+        if k < 8:
+            wstaw_model('Beczka_S4_%d' % k, 'plonaca-beczka-v1', x, y, z0, rnd.uniform(0, 360))
+        elif k < 20:
+            wstaw_model('Beczka_S4_%d' % k, 'beczka-v1', x, y, z0, rnd.uniform(0, 360))
+        else:
+            roll = rnd.choice((math.pi / 2, -math.pi / 2))
+            wstaw_model('Beczka_S4_%d' % k, 'beczka-v1', x, y, z0 + 0.31, rnd.uniform(0, 360), roll=roll)
+    # skrzynie, palety, szpule, bariery, lampy
+    for k in range(8):
+        x, y = losuj_xy(127, 143)
+        wstaw_model('Skrzynia_S4_%d' % k, 'skrzynia-v1', x, y, z0, rnd.uniform(0, 360))
+    for k in range(4):
+        x, y = losuj_xy(127, 143)
+        paleta('Paleta_S4_%d' % k, x, y, z0, kat=rnd.uniform(0, 360))
+    for k in range(2):
+        x, y = losuj_xy(127, 143)
+        szpula('Szpula_S4_%d' % k, x, y, z0, kat=rnd.uniform(0, 360), lezaca=(k == 1))
+    for k, kt in enumerate((70, 95, 205, 300)):
+        x, y = 125 * math.cos(math.radians(kt)), 125 * math.sin(math.radians(kt))
+        bariera('Bariera_S4_%d' % k, x, y, z0, kat=kt + 90)
+    for k, kt in enumerate((35, 150, 265)):
+        x, y = 127 * math.cos(math.radians(kt)), 127 * math.sin(math.radians(kt))
+        lampa('Lampa_S4_%d' % k, x, y, z0, kat=kt)
+    # stosy i luzne opony, blachy, krzaki, stare ogrodzenia
+    for k in range(8):
+        x, y = losuj_xy(126, 143)
+        stos_opon('Stos_S4_%d' % k, x, y, z0, n=rnd.randint(2, 4), kat=rnd.uniform(0, 360))
+    for k in range(10):
+        x, y = losuj_xy(126, 143)
+        opona('Opona_S4_%d' % k, x, y, rnd.uniform(0.28, 0.36), rnd.uniform(0.17, 0.24), rnd.random() < 0.75, rnd.uniform(0, 6.28), z0=z0)
+    for k in range(20):
+        x, y = losuj_xy(126, 143)
+        m = rnd.choice((M_RDZA, M_PLAMA, M_DACH))
+        ob = box('Blacha_S4_%d' % k, -0.7, -0.5, 0.0, 0.7, 0.5, 0.05, m)
+        ob.location = (x, y, z0 + 0.02)
+        ob.rotation_euler = (rnd.uniform(-0.2, 0.2), rnd.uniform(-0.2, 0.2), rnd.uniform(0, 6.28))
+    for k in range(20):
+        x, y = losuj_xy(126, 144)
+        krzak('Krzak_S4_%d' % k, x, y, z0, rnd.uniform(0, 360), rnd.uniform(0.6, 1.2))
+    for k, (r, kt) in enumerate(((129, 15), (140, 175))):
+        x, y = r * math.cos(math.radians(kt)), r * math.sin(math.radians(kt))
+        plot_stary('Plot_stary_S4_%d' % k, x, y, z0, kt + 80, dl=4.0)
+    # duze haldy
+    for k in range(48):
+        x, y = losuj_xy(126, 144)
+        rr = rnd.uniform(2.8, 5.5)
+        hh = rnd.uniform(1.2, 3.0)
+        ob = halda('Halda_S4_%d' % k, rr, hh, rnd.choice((M_HALDA, M_HALDA2)), rnd.randint(1, 99999))
+        na_ziemi('Halda', ob, x, y, rnd.uniform(0, 6.28), z0=z0)
+
+
+strefa_4()
 
 # ================= DEKORACJE CENTRALNEJ BAZY =================
 def biegun(r, kat):
