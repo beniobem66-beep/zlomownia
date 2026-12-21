@@ -1,0 +1,58 @@
+{
+ "plik": "opona-widlowa-v1.glb",
+ "bajtow": 2455504,
+ "obiekty": 4,
+ "materialy": 4,
+ "obrazy": 3,
+ "trojkaty": 16084,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 3,
+ "C_przeciecia_top": [
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_1",
+   "par_trojkatow": 2240,
+   "mat_a": "ow_guma_opona",
+   "mat_b": "ow_bieznik_guma"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_2",
+   "par_trojkatow": 1196,
+   "mat_a": "ow_guma_opona",
+   "mat_b": "ow_felga_stal"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_3",
+   "par_trojkatow": 52,
+   "mat_a": "ow_felga_stal",
+   "mat_b": "ow_zawor_guma"
+  }
+ ],
+ "D_uv_outliers": [
+  {
+   "nazwa": "Mesh_2",
+   "powyzej_25x_mediany": 723,
+   "trojkaty": 8020
+  }
+ ],
+ "D_bez_uv": 0,
+ "wiszace": [],
+ "grupy_wiszace": 0,
+ "wymiary": [
+  0.461,
+  0.206,
+  0.461
+ ],
+ "min_z": 0.0002
+}

@@ -14,11 +14,11 @@ Data: 2026-12-21. Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`a
 
 | Status | Liczba |
 |---|---:|
-| ZATWIERDZONY | 12 |
+| ZATWIERDZONY | 13 |
 | DROBNE POPRAWKI | 14 |
 | DO PRZEBUDOWY | 0 |
 | STARA WERSJA (archiwum) | 12 |
-| **Razem** | **38** |
+| **Razem** | **39** |
 
 Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0 brył z ujemną objętością. Niespójne zwroty ścianek: 0 (w `auto` naprawione 2026-12-20: było 64 — kapsle `loftMesh`). Zdublowane trójkąty: tylko `czolg` (96). Otwarte krawędzie: 14 modeli (głównie płaszczyzny 2-tri + radiatory, węże, koła, gąsienice, beczka).
 
@@ -88,6 +88,7 @@ Uwaga: opisy w kolumnach tabeli pochodzą z audytu Części 2 (stan przed pracam
 | `odlamek` | OK — 160 tri; 0 otwartych krawędzi; odłamki leżą luźno przy ziemi (3 grupy w odstępach 10–29 mm — naturalny rozrzut). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 3 materiały bez nazw (G1); 0 tekstur; 1 BLEND (alpha 0,8, 4 siatki — odłamki jak szkło/przezroczysty materiał); 0 DoubleSide; UV kompletne. | Rozpoznawalne odłamki (kawałki rozbitej płyty); proporcje zgodne z opisem (25×22 cm). | **ZATWIERDZONY** |
 | `pendrive` | OK — 2212 tri; otwarte 8 = 2 płaszczyzny 2-tri; 1 grupa; wymiary 0,041×0,135×0,021 (opis 13,5×4,1×2,1 cm). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 4 materiały bez nazw (G1); 1 tekstura w GLB; 1 BLEND + 1 DoubleSide unlit (hologram/etykieta), UV OK. | Rozpoznawalny pendrive jako waluta Ƶ; proporcje zgodne z opisem. | **ZATWIERDZONY** |
 | `stanowisko-komputer` | Otwarte 168: Mesh_45 80/768, Mesh_254 16/320 + płaszczyzny; 5 grup luźnych: m.in. Mesh_256 (240 tri, z 268–400 mm) 12 mm, 115 obiektów (13848 tri, z 794–1147 mm) 1 mm, Mesh_98 (35 mm), etykiety 2-tri (87–95 mm); 6,59 MB, 267 siatek, 40 materiałów (najcięższy). | OK — 0 niespójnych zwrotów, dodatnie objętości. | 40 materiałów bez nazw (G1); 13 tekstur w GLB; 1 BLEND + 1 DoubleSide unlit (8 siatek — ekrany), 6 unlit; UV kompletne; 41 siatek z rozciągnięciem UV. | Rozpoznawalne stanowisko warsztatowe (biurko, komputer, klawiatura, mysz, hub, narzędzia); proporcje zgodne z opisem (biurko 146×74, wys. 78). | **DROBNE POPRAWKI** |
+| `opona-widlowa` | OK — 16 084 tri, 4 siatki; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,461 × 0,206 × 0,461 m (opis: średnica 454 mm, szerokość 200 mm); stoi na podłożu (min_z 0,2 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; profil opony i felgi zamknięty. | 4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_stal, ow_zawor_guma); 3 obrazy w GLB (tekstura boku z napisami, guma, stal), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV (723 trójkąty Mesh_2 z rozciągnięciem UV — płaskie powierzchnie tarczy/piasty). | Rozpoznawalna opona widłowa pełna 200/50-10 na czarnej feldze: bieżnik klockowy (2 rzędy po 20 ukośnych klocków), napisy ACHIEVER PLUS / 200/50-10 / QUICK na bokach, tarcza z 5 otworami, piasta i zawór. Model z referencji zdjęciowej (21.12.2026). | **ZATWIERDZONY** |
 
 ## Modele wymagające poprawek — problemy, przyczyna, naprawa, priorytet, zakres
 
@@ -130,9 +131,9 @@ Uwaga: opisy w kolumnach tabeli pochodzą z audytu Części 2 (stan przed pracam
 
 Kolejność wg priorytetów z Części 6: najpierw widoczność/normalne (`auto` — zwroty naprawione, zostają koła/UV/światła; `plonaca-beczka` — płomienie), potem z-fighting (`czolg`), potem otwarte bryły i szczeliny (`beczka`, `pralka`, `skrzynia`, `transformator`), potem wydajność (`stanowisko-komputer`, `czolg`), na końcu drobne osadzenia elementów.
 
-## Modele, których nie trzeba poprawiać (12)
+## Modele, których nie trzeba poprawiać (13)
 
-`telewizor`, `lodowka`, `kuchenka`, `kontener-rdzawy`, `kontener-niebieski`, `kontener-zielony`, `kontener-zolty`, `reaktor`, `prasa`, `blok-wiezy`, `odlamek`, `pendrive`.
+`telewizor`, `lodowka`, `kuchenka`, `kontener-rdzawy`, `kontener-niebieski`, `kontener-zielony`, `kontener-zolty`, `reaktor`, `prasa`, `blok-wiezy`, `odlamek`, `pendrive`, `opona-widlowa`.
 Pozostałe 12 modeli to archiwalne `stare-wersje` (nie poprawiamy).
 
 ## Modele archiwalne (12) — nie poprawiamy
@@ -182,6 +183,7 @@ Pozostałe 12 modeli to archiwalne `stare-wersje` (nie poprawiamy).
 | `odlamek` | — | brak (przedmiot nie wymaga interakcji) | — |
 | `pendrive` | — (waluta) | rozpadanie się na cząstki; podpięcie w komputerze | ✅ działa (lab: rozpad na cząstki Ƶ; podpięcie w komputerze) |
 | `stanowisko-komputer` | — (nie podłączone) | jak komputer + hub USB | ✅ działa (lab: ZŁOM OS 4.2, zakładki, pendrive/hub) |
+| `opona-widlowa` | — | brak (przedmiot nie wymaga interakcji) | — |
 
 Modeli bez żadnych interakcji (bo konstrukcja nie wymaga): kontenery ×4, reaktor, wieża, blok-wiezy, beczka, złom, odłamek, transformator.
 

@@ -3026,6 +3026,112 @@ function buildKomputerS(g) {
   mergeByMaterial(g);
 }
 
+/* ── OPONA WIDŁOWA PEŁNA 200/50-10 (model z referencji zdjęciowej, 21.12.2026) ── */
+function owBokTex(yFromR) {
+  // bok opony: ciemna guma + obwodowe linie barku + napisy (ACHIEVER PLUS, 200/50-10, QUICK); płótno 1024 = cały obwód
+  const W = 1024, H = 1024, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  let sd = 4211; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = '#15171a'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 11000; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(0,0,0,' + (0.04 + rnd() * 0.10) + ')' : 'rgba(170,180,190,' + (0.015 + rnd() * 0.03) + ')'; g.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 2, 1 + rnd() * 2); }
+  function bok() {
+    const lin = (r, col, lw) => { const y = yFromR(r); g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); };
+    lin(0.2035, 'rgba(0,0,0,0.5)', 3); lin(0.205, 'rgba(150,160,170,0.10)', 1.5);
+    lin(0.147, 'rgba(0,0,0,0.32)', 2); lin(0.149, 'rgba(150,160,170,0.07)', 1.2);
+    for (let i = 0; i < 10; i++) { const x0 = rnd() * W, y0 = 560 + rnd() * 400, len = 30 + rnd() * 120; g.strokeStyle = 'rgba(200,208,215,' + (0.025 + rnd() * 0.035) + ')'; g.lineWidth = 1 + rnd() * 1.5; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + len, y0 + (rnd() - 0.5) * 10); g.stroke(); }
+    const txt = (s, x, r, font) => {
+      const y = yFromR(r);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = font;
+      g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillText(s, x + 1.5, y + 2.5);
+      g.fillStyle = '#3c4046'; g.fillText(s, x, y);
+      g.fillStyle = 'rgba(160,170,180,0.16)'; g.fillText(s, x - 1, y - 1.5);
+    };
+    txt('ACHIEVER PLUS', W * 0.25, 0.181, 'bold 46px Arial, sans-serif');
+    txt('200/50-10', W * 0.75, 0.178, 'bold 34px Arial, sans-serif');
+    txt('QUICK', W * 0.75, 0.160, 'bold 25px Arial, sans-serif');
+  }
+  bok();
+  g.save(); g.translate(W, H); g.rotate(Math.PI); bok(); g.restore();
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
+  return t;
+}
+
+function buildOponaWidlowaS(g) {
+  // Opona widłowa pełna QUICK 200/50-10 (czarna) na czarnej feldze 10":
+  // średnica zewn. 454 mm, szerokość 200 mm, bieżnik klockowy (2 rzędy ukośnych klocków, przesunięte),
+  // felga stalowa z kołnierzem, tarczą z 5 otworami na śruby, piastą i zaworem.
+  const R_OUT = 0.227;
+  // połowa profilu opony od stopki (y=+0.060) do korony (y=0)
+  const half = [
+    [0.1290, 0.0600], [0.1302, 0.0740], [0.1345, 0.0860], [0.1425, 0.0955], [0.1545, 0.1008],
+    [0.1700, 0.1030], [0.1850, 0.1008], [0.1960, 0.0955], [0.2038, 0.0880], [0.2085, 0.0780],
+    [0.2100, 0.0640], [0.2105, 0.0400], [0.2108, 0.0200], [0.2110, 0.0000],
+  ];
+  const sA = [0]; for (let i = 1; i < half.length; i++) sA.push(sA[i - 1] + Math.hypot(half[i][0] - half[i - 1][0], half[i][1] - half[i - 1][1]));
+  const S1 = sA[sA.length - 1];
+  function yFromR(r) {
+    let s = S1;
+    for (let i = 1; i < half.length; i++) if (r <= half[i][0] && r >= half[i - 1][0]) { const t = (r - half[i - 1][0]) / Math.max(1e-6, half[i][0] - half[i - 1][0]); s = sA[i - 1] + (sA[i] - sA[i - 1]) * t; break; }
+    return 1024 - 512 * (s / S1);
+  }
+  const mGuma = new THREE.MeshStandardMaterial({ map: owBokTex(yFromR), roughness: 0.93, metalness: 0.02 }); mGuma.name = 'ow_guma_opona';
+  const mBiez = tmat(TXM.rubber, 0x2b2d31, 0.95, 0.02); mBiez.name = 'ow_bieznik_guma';
+  const mFelga = tmat(TXM.steel, 0x30333a, 0.52, 0.5); mFelga.name = 'ow_felga_stal';
+  const mZawor = tmat(TXM.rubber, 0x1c1e21, 0.8, 0.15); mZawor.name = 'ow_zawor_guma';
+
+  const w = new THREE.Group();
+  // 1) guma opony: obrót zamkniętego profilu (stopka+ → wnętrze → stopka- → bok B → korona → bok A → stopka+)
+  const pts = [], vv = [];
+  const addP = (r, y, v) => { pts.push(new THREE.Vector2(r, y)); vv.push(v); };
+  addP(half[0][0], half[0][1], 0.0);
+  addP(half[0][0], -half[0][1], 1.0);
+  for (let j = 1; j < half.length; j++) addP(half[j][0], -half[j][1], 1 - 0.5 * sA[j] / S1);
+  for (let j = half.length - 2; j >= 1; j--) addP(half[j][0], half[j][1], 0.5 * sA[j] / S1);
+  addP(half[0][0], half[0][1], 0.0);
+  const TS = 80, tg = new THREE.LatheGeometry(pts, TS), uva = tg.attributes.uv, nP = pts.length;
+  for (let i = 0; i <= TS; i++) for (let j = 0; j < nP; j++) uva.setXY(i * nP + j, i / TS, vv[j]);
+  uva.needsUpdate = true;
+  w.add(new THREE.Mesh(tg, mGuma));
+  // 2) bieżnik: 2 rzędy po 20 klocków (ukośne, przesunięte o pół podziałki), klocki wtopione w barki
+  const NL = 20, TILT = 0.26, step = Math.PI * 2 / NL;
+  for (let i = 0; i < NL; i++) {
+    for (const side of [1, -1]) {
+      const phi = (i + (side < 0 ? 0.5 : 0)) * step;
+      const piv = new THREE.Object3D(); piv.rotation.y = phi; w.add(piv);
+      const tilt = new THREE.Object3D(); tilt.rotation.z = side * TILT; piv.add(tilt);
+      const lg = new THREE.ExtrudeGeometry(rrectShape(0.044, 0.074, 0.011), { depth: 0.012, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.005, bevelSegments: 1, curveSegments: 2 });
+      lg.translate(0, 0, -0.006);
+      const lug = new THREE.Mesh(lg, mBiez);
+      lug.position.set(0, side * 0.043, 0.216);
+      tilt.add(lug);
+    }
+  }
+  // 3) felga: pierścień z kołnierzami (obrót zamkniętego profilu)
+  const rimProf = [
+    [0.118, 0.050], [0.118, 0.060], [0.130, 0.060], [0.137, 0.062], [0.1405, 0.066], [0.1405, 0.070],
+    [0.136, 0.0735], [0.131, 0.072], [0.127, 0.066], [0.125, 0.056], [0.125, -0.056], [0.127, -0.066],
+    [0.131, -0.072], [0.136, -0.0735], [0.1405, -0.070], [0.1405, -0.066], [0.137, -0.062], [0.130, -0.060],
+    [0.118, -0.060], [0.118, -0.050],
+  ];
+  const rpts = rimProf.slice().reverse().map(p => new THREE.Vector2(p[0], p[1])); rpts.push(rpts[0].clone());
+  w.add(new THREE.Mesh(new THREE.LatheGeometry(rpts, 72), mFelga));
+  // 4) tarcza felgi z otworem centralnym i 5 otworami na śruby
+  const ds = new THREE.Shape(); ds.absarc(0, 0, 0.124, 0, Math.PI * 2, false);
+  const h0 = new THREE.Path(); h0.absarc(0, 0, 0.050, 0, Math.PI * 2, true); ds.holes.push(h0);
+  for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + Math.PI / 10; const h = new THREE.Path(); h.absarc(Math.cos(a) * 0.085, Math.sin(a) * 0.085, 0.0105, 0, Math.PI * 2, true); ds.holes.push(h); }
+  const dg = new THREE.ExtrudeGeometry(ds, { depth: 0.010, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0015, bevelSegments: 1, curveSegments: 40 });
+  const disc = new THREE.Mesh(dg, mFelga); disc.rotation.x = -Math.PI / 2; disc.position.y = 0.016; w.add(disc);
+  // 5) piasta: pierścień wokół otworu centralnego
+  const hubProf = [[0.050, 0.024], [0.050, 0.034], [0.053, 0.039], [0.064, 0.039], [0.069, 0.035], [0.069, 0.024]];
+  const hpts = hubProf.slice().reverse().map(p => new THREE.Vector2(p[0], p[1])); hpts.push(hpts[0].clone());
+  w.add(new THREE.Mesh(new THREE.LatheGeometry(hpts, 48), mFelga));
+  // 6) zawór
+  cyl(0.006, 0.007, 0.022, 12, mZawor, 0.098, 0.038, 0, w);
+  cyl(0.0075, 0.0075, 0.009, 12, mFelga, 0.098, 0.053, 0, w);
+
+  w.rotation.x = Math.PI / 2; w.position.y = 0.2305; g.add(w);
+  mergeByMaterial(g);
+}
+
 /* ── katalog ── */
 const SETS = {
   junk: [
@@ -3087,6 +3193,7 @@ const SETS = {
     { name: 'Odłamek', dims: 'Wymiary realne: ok. 25 × 22 cm. Podgląd powiększony ×3.', build: buildOdlamekR, scale: 3 },
     { name: 'Pendrive (waluta Ƶ)', dims: 'Wymiary realne: ok. 13,5 × 4,1 × 2,1 cm. Waluta gry: kredyty złomowe (znak Ƶ). Podgląd ×4. Po znalezieniu powoli rozpada się na cząstki (efekt Matrix) — od obu końców do środka.', build: buildPendriveS, scale: 4 },
     { name: 'Komputer z hubem USB — stanowisko', dims: 'Stanowisko warsztatowe: biurko ok. 146 × 74 cm, wysokość 78 cm. Komputer z systemem ZŁOM OS (zakładki: złom przerobiony, osiągnięcia, pendrive\'y, rewiry mapy, finanse), mysz obok klawiatury, duży hub USB (ok. 48 × 25 cm z pendrive\'ami) na szmacie, klucze, śrubokręty, skrzynka z narzędziami i złom na półce pod blatem.', build: buildKomputerS },
+    { name: 'Opona widłowa 200/50-10', dims: 'Wymiary: średnica zewn. ok. 45,4 cm (200/50-10), szerokość 20 cm, felga 10" (254 mm). Opona widłowa pełna na czarnej feldze stalowej: bieżnik klockowy (2 rzędy po 20 ukośnych klocków, przesunięte), napisy ACHIEVER PLUS / 200/50-10 / QUICK na bokach, tarcza felgi z 5 otworami na śruby i piastą. Model z referencji zdjęciowej (21.12.2026).', build: buildOponaWidlowaS },
   ],
 };
 

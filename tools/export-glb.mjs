@@ -23,6 +23,7 @@ const MODELS_LIST = [
   ['terminal', 17, 'terminal-v1.glb'], ['plonaca-beczka', 18, 'plonaca-beczka-v1.glb'], ['dron', 19, 'dron-v1.glb'],
   ['ramie-kop3r', 20, 'ramie-kop3r-v1.glb'], ['blok-wiezy', 21, 'blok-wiezy-v1.glb'], ['zlom', 22, 'zlom-v1.glb'],
   ['odlamek', 23, 'odlamek-v1.glb'], ['pendrive', 24, 'pendrive-v1.glb'], ['stanowisko-komputer', 25, 'stanowisko-komputer-v1.glb'],
+  ['opona-widlowa', 26, 'opona-widlowa-v1.glb'],
 ];
 
 const args = process.argv.slice(2);

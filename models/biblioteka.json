@@ -3087,6 +3087,67 @@
     ],
     "galeria": "models-lab.html#id=plot-stary&view=galeria"
    }
+  },
+  {
+   "id": "opona-widlowa",
+   "nazwa": "Opona widłowa 200/50-10",
+   "kategoria": "przedmioty",
+   "opis": "Opona widłowa pełna QUICK 200/50-10 (czarna) na czarnej feldze stalowej 10\": bieżnik klockowy (2 rzędy po 20 ukośnych klocków), napisy ACHIEVER PLUS / 200/50-10 / QUICK na bokach, tarcza felgi z 5 otworami na śruby, piasta i zawór. Średnica ok. 45 cm, szerokość 20 cm. Model proceduralny z referencji zdjęciowej (katalog.html).",
+   "glb": "models/opona-widlowa-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/opona-widlowa-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 4,
+    "trojkatow": 16084,
+    "materialow": 4,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2455504,
+    "materialy": [
+     "ow_guma_opona",
+     "ow_bieznik_guma",
+     "ow_felga_stal",
+     "ow_zawor_guma"
+    ],
+    "sha256": "df59b967153c1c511f3746e72c1be8813ed08933c26e187ab0f87b70ce35d8d0"
+   },
+   "zrzuty": {
+    "id": "opona-widlowa",
+    "nazwa": "Opona widłowa 200/50-10",
+    "wersja": "v1",
+    "sha256": "df59b967153c1c511f3746e72c1be8813ed08933c26e187ab0f87b70ce35d8d0",
+    "data": "2026-12-21 19:39",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/opona-widlowa/front.png",
+     "rear": "screenshots/opona-widlowa/rear.png",
+     "left": "screenshots/opona-widlowa/left.png",
+     "right": "screenshots/opona-widlowa/right.png",
+     "top": "screenshots/opona-widlowa/top.png",
+     "bottom": "screenshots/opona-widlowa/bottom.png",
+     "front-45": "screenshots/opona-widlowa/front-45.png",
+     "rear-45": "screenshots/opona-widlowa/rear-45.png",
+     "left-45": "screenshots/opona-widlowa/left-45.png",
+     "right-45": "screenshots/opona-widlowa/right-45.png",
+     "details": "screenshots/opona-widlowa/details.png",
+     "wireframe": "screenshots/opona-widlowa/wireframe.png",
+     "normals": "screenshots/opona-widlowa/normals.png",
+     "materials": "screenshots/opona-widlowa/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=opona-widlowa&view=galeria"
+   }
   }
  ]
 }

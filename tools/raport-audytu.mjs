@@ -244,6 +244,14 @@ const OCENA = {
     przyczyna: 'otwarte siatki elementów; drobne przedmioty na biurku 1–95 mm od podłoża; duplikacja drobnych elementów',
     naprawa: 'domknąć Mesh_45/254, osadzić drobne elementy (Mesh_256, etykiety), uprościć/scalić drobnicę (mniej siatek), zmniejszyć liczbę tekstur',
     zakres: 'średni (optymalizacja + kilka poprawek geometrii)'
+  },
+  'opona-widlowa': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 16 084 tri, 4 siatki; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,461 × 0,206 × 0,461 m (opis: średnica 454 mm, szerokość 200 mm); stoi na podłożu (min_z 0,2 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; profil opony i felgi zamknięty.',
+    mat: '4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_stal, ow_zawor_guma); 3 obrazy w GLB (tekstura boku z napisami, guma, stal), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV (723 trójkąty Mesh_2 z rozciągnięciem UV — płaskie powierzchnie tarczy/piasty).',
+    e: 'Rozpoznawalna opona widłowa pełna 200/50-10 na czarnej feldze: bieżnik klockowy (2 rzędy po 20 ukośnych klocków), napisy ACHIEVER PLUS / 200/50-10 / QUICK na bokach, tarcza z 5 otworami, piasta i zawór. Model z referencji zdjęciowej (21.12.2026).',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
   }
 };
 
