@@ -1,6 +1,8 @@
 import bpy, bmesh, math, random, os
 from mathutils import Matrix, Vector
 
+# 2026-12-21: przebudowa mapy po podmianie modelu auto-v1 (nowy wrak auta) w katalogu/laboratorium.
+
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 for m in list(bpy.data.materials):
