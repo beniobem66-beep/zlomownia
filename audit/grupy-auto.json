@@ -1,7 +1,39 @@
 {
  "plik": "auto-v1.glb",
  "min_z_mm": -0.0,
- "grupy": 1,
- "grupy_nie_przytwierdzone": [],
+ "grupy": 3,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Mesh_0",
+    "Mesh_1",
+    "Mesh_2",
+    "Mesh_3",
+    "Mesh_4",
+    "Mesh_5",
+    "Mesh_6",
+    "Mesh_8",
+    "Mesh_9",
+    "Mesh_10"
+   ],
+   "n": 32,
+   "tris": 72441,
+   "minz_mm": 92.0,
+   "maxz_mm": 1554.8,
+   "grounded": false,
+   "dist_to_ground_mm": 28.0
+  },
+  {
+   "obj": [
+    "Mesh_7"
+   ],
+   "n": 1,
+   "tris": 2,
+   "minz_mm": 926.0,
+   "maxz_mm": 984.0,
+   "grounded": false,
+   "dist_to_ground_mm": 757.9
+  }
+ ],
  "grupy_przytwierdzone": 1
 }

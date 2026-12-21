@@ -1,124 +1,124 @@
 {
  "plik": "auto-v1.glb",
- "bajtow": 4964148,
- "obiekty": 35,
- "materialy": 35,
- "obrazy": 8,
- "trojkaty": 32316,
- "A_otwarte_krawedzie": 1216,
- "A_krawedzie_ponad_2": 0,
+ "bajtow": 19857492,
+ "obiekty": 34,
+ "materialy": 34,
+ "obrazy": 29,
+ "trojkaty": 87803,
+ "A_otwarte_krawedzie": 4701,
+ "A_krawedzie_ponad_2": 2,
  "A_zdegenerowane": 0,
  "A_otwarte_bryly": [
   {
+   "nazwa": "Mesh_31",
+   "otwarte": 768,
+   "trojkaty": 15360,
+   "materialy": [
+    "M7_tire"
+   ]
+  },
+  {
    "nazwa": "Mesh_4",
-   "otwarte": 260,
-   "trojkaty": 252,
+   "otwarte": 764,
+   "trojkaty": 7296,
    "materialy": [
     "M7_trim"
    ]
   },
   {
-   "nazwa": "Mesh_26",
-   "otwarte": 256,
-   "trojkaty": 240,
-   "materialy": [
-    "M7_wheelWell"
-   ]
-  },
-  {
-   "nazwa": "Mesh_2",
-   "otwarte": 240,
-   "trojkaty": 928,
-   "materialy": [
-    "M7_glass"
-   ]
-  },
-  {
-   "nazwa": "Mesh_5",
-   "otwarte": 228,
-   "trojkaty": 208,
-   "materialy": [
-    "M7_seam"
-   ]
-  },
-  {
-   "nazwa": "Mesh_1",
-   "otwarte": 152,
-   "trojkaty": 3312,
+   "nazwa": "Mesh_10",
+   "otwarte": 710,
+   "trojkaty": 3708,
    "materialy": [
     "M7_paintDS"
    ]
   },
   {
    "nazwa": "Mesh_3",
-   "otwarte": 28,
-   "trojkaty": 48,
+   "otwarte": 444,
+   "trojkaty": 592,
    "materialy": [
-    "M7_bezelDS"
+    "M7_seam"
    ]
   },
   {
-   "nazwa": "Mesh_8",
-   "otwarte": 12,
-   "trojkaty": 1452,
+   "nazwa": "Mesh_11",
+   "otwarte": 368,
+   "trojkaty": 8032,
    "materialy": [
-    "M7_bumper"
+    "M7_wheelWell"
    ]
   },
   {
-   "nazwa": "Mesh_7",
-   "otwarte": 8,
-   "trojkaty": 4,
+   "nazwa": "Mesh_5",
+   "otwarte": 320,
+   "trojkaty": 5252,
    "materialy": [
-    "M7_mirrorGlass"
+    "M7_chromeDull"
+   ]
+  },
+  {
+   "nazwa": "Mesh_32",
+   "otwarte": 256,
+   "trojkaty": 1088,
+   "materialy": [
+    "M7_rimDark"
+   ]
+  },
+  {
+   "nazwa": "Mesh_9",
+   "otwarte": 241,
+   "trojkaty": 317,
+   "materialy": [
+    "M7_rust"
+   ]
+  },
+  {
+   "nazwa": "Mesh_14",
+   "otwarte": 164,
+   "trojkaty": 1040,
+   "materialy": [
+    "M7_glass"
+   ]
+  },
+  {
+   "nazwa": "Mesh_1",
+   "otwarte": 160,
+   "trojkaty": 1344,
+   "materialy": [
+    "M7_carPanelR"
+   ]
+  },
+  {
+   "nazwa": "Mesh_2",
+   "otwarte": 160,
+   "trojkaty": 1344,
+   "materialy": [
+    "M7_carPanelL"
+   ]
+  },
+  {
+   "nazwa": "Mesh_13",
+   "otwarte": 92,
+   "trojkaty": 1040,
+   "materialy": [
+    "M7_glassRear"
    ]
   },
   {
    "nazwa": "Mesh_16",
-   "otwarte": 4,
-   "trojkaty": 2,
+   "otwarte": 92,
+   "trojkaty": 1436,
    "materialy": [
-    "auto_mat_2"
+    "M7_hood"
    ]
   },
   {
-   "nazwa": "Mesh_17",
-   "otwarte": 4,
-   "trojkaty": 2,
+   "nazwa": "Mesh_12",
+   "otwarte": 82,
+   "trojkaty": 780,
    "materialy": [
-    "auto_mat_3"
-   ]
-  },
-  {
-   "nazwa": "Mesh_18",
-   "otwarte": 4,
-   "trojkaty": 2,
-   "materialy": [
-    "auto_mat_4"
-   ]
-  },
-  {
-   "nazwa": "Mesh_19",
-   "otwarte": 4,
-   "trojkaty": 2,
-   "materialy": [
-    "auto_mat_5"
-   ]
-  },
-  {
-   "nazwa": "Mesh_20",
-   "otwarte": 4,
-   "trojkaty": 2,
-   "materialy": [
-    "auto_mat_6"
-   ]
-  },
-  {
-   "nazwa": "Mesh_21",
-   "otwarte": 4,
-   "trojkaty": 2,
-   "materialy": [
-    "auto_mat_7"
+    "M7_glassWindshield"
    ]
   }
  ],
@@ -128,128 +128,221 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 52,
+ "C_przeciecia_par": 69,
  "C_przeciecia_top": [
   {
-   "a": "Mesh_31",
-   "b": "Mesh_33",
-   "par_trojkatow": 1936,
-   "mat_a": "M7_tire",
-   "mat_b": "M7_rim"
+   "a": "Mesh_0",
+   "b": "Mesh_11",
+   "par_trojkatow": 3206,
+   "mat_a": "M7_carPaint",
+   "mat_b": "M7_wheelWell"
   },
   {
    "a": "Mesh_32",
    "b": "Mesh_33",
-   "par_trojkatow": 1265,
+   "par_trojkatow": 1248,
    "mat_a": "M7_rimDark",
    "mat_b": "M7_rim"
   },
   {
    "a": "Mesh_0",
+   "b": "Mesh_4",
+   "par_trojkatow": 932,
+   "mat_a": "M7_carPaint",
+   "mat_b": "M7_trim"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_9",
+   "par_trojkatow": 885,
+   "mat_a": "M7_carPaint",
+   "mat_b": "M7_rust"
+  },
+  {
+   "a": "Mesh_0",
    "b": "Mesh_1",
-   "par_trojkatow": 1223,
+   "par_trojkatow": 839,
+   "mat_a": "M7_carPaint",
+   "mat_b": "M7_carPanelR"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_2",
+   "par_trojkatow": 798,
+   "mat_a": "M7_carPaint",
+   "mat_b": "M7_carPanelL"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_25",
+   "par_trojkatow": 698,
+   "mat_a": "M7_carPaint",
+   "mat_b": "M7_undercoat"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_10",
+   "par_trojkatow": 697,
    "mat_a": "M7_carPaint",
    "mat_b": "M7_paintDS"
   },
   {
-   "a": "Mesh_33",
-   "b": "Mesh_34",
-   "par_trojkatow": 928,
-   "mat_a": "M7_rim",
-   "mat_b": "M7_darkWell"
+   "a": "Mesh_5",
+   "b": "Mesh_19",
+   "par_trojkatow": 602,
+   "mat_a": "M7_chromeDull",
+   "mat_b": "M7_lamp"
   },
   {
-   "a": "Mesh_31",
-   "b": "Mesh_32",
-   "par_trojkatow": 880,
-   "mat_a": "M7_tire",
-   "mat_b": "M7_rimDark"
-  },
-  {
-   "a": "Mesh_0",
+   "a": "Mesh_25",
    "b": "Mesh_26",
-   "par_trojkatow": 708,
-   "mat_a": "M7_carPaint",
-   "mat_b": "M7_wheelWell"
-  },
-  {
-   "a": "Mesh_27",
-   "b": "Mesh_29",
-   "par_trojkatow": 576,
-   "mat_a": "M7_susp",
-   "mat_b": "M7_disc"
-  },
-  {
-   "a": "Mesh_0",
-   "b": "Mesh_8",
-   "par_trojkatow": 437,
-   "mat_a": "M7_carPaint",
-   "mat_b": "M7_bumper"
-  },
-  {
-   "a": "Mesh_28",
-   "b": "Mesh_31",
-   "par_trojkatow": 348,
-   "mat_a": "M7_suspSpring",
-   "mat_b": "M7_tire"
-  },
-  {
-   "a": "Mesh_1",
-   "b": "Mesh_28",
-   "par_trojkatow": 316,
-   "mat_a": "M7_paintDS",
-   "mat_b": "M7_suspSpring"
+   "par_trojkatow": 530,
+   "mat_a": "M7_undercoat",
+   "mat_b": "M7_susp"
   }
  ],
  "D_uv_outliers": [
   {
    "nazwa": "Mesh_0",
-   "powyzej_25x_mediany": 80,
-   "trojkaty": 9600
-  },
-  {
-   "nazwa": "Mesh_1",
-   "powyzej_25x_mediany": 192,
-   "trojkaty": 3312
+   "powyzej_25x_mediany": 8,
+   "trojkaty": 9760
   },
   {
    "nazwa": "Mesh_4",
-   "powyzej_25x_mediany": 120,
-   "trojkaty": 252
+   "powyzej_25x_mediany": 300,
+   "trojkaty": 7296
+  },
+  {
+   "nazwa": "Mesh_5",
+   "powyzej_25x_mediany": 944,
+   "trojkaty": 5252
   },
   {
    "nazwa": "Mesh_6",
-   "powyzej_25x_mediany": 64,
-   "trojkaty": 748
+   "powyzej_25x_mediany": 12,
+   "trojkaty": 1008
+  },
+  {
+   "nazwa": "Mesh_8",
+   "powyzej_25x_mediany": 4,
+   "trojkaty": 476
+  },
+  {
+   "nazwa": "Mesh_9",
+   "powyzej_25x_mediany": 92,
+   "trojkaty": 317
   },
   {
    "nazwa": "Mesh_11",
-   "powyzej_25x_mediany": 16,
-   "trojkaty": 220
+   "powyzej_25x_mediany": 668,
+   "trojkaty": 8032
   },
   {
-   "nazwa": "Mesh_24",
-   "powyzej_25x_mediany": 4,
-   "trojkaty": 120
+   "nazwa": "Mesh_16",
+   "powyzej_25x_mediany": 72,
+   "trojkaty": 1436
+  },
+  {
+   "nazwa": "Mesh_17",
+   "powyzej_25x_mediany": 256,
+   "trojkaty": 1600
   },
   {
    "nazwa": "Mesh_25",
-   "powyzej_25x_mediany": 16,
-   "trojkaty": 96
+   "powyzej_25x_mediany": 64,
+   "trojkaty": 516
   },
   {
    "nazwa": "Mesh_32",
-   "powyzej_25x_mediany": 384,
-   "trojkaty": 832
+   "powyzej_25x_mediany": 192,
+   "trojkaty": 1088
+  },
+  {
+   "nazwa": "Mesh_33",
+   "powyzej_25x_mediany": 344,
+   "trojkaty": 13680
   }
  ],
  "D_bez_uv": 0,
- "wiszace": [],
- "grupy_wiszace": 0,
+ "wiszace": [
+  {
+   "nazwa": "Mesh_0",
+   "trojkaty": 9760,
+   "min_z_mm": 245.0,
+   "mat": "M7_carPaint"
+  },
+  {
+   "nazwa": "Mesh_1",
+   "trojkaty": 1344,
+   "min_z_mm": 300.0,
+   "mat": "M7_carPanelR"
+  },
+  {
+   "nazwa": "Mesh_2",
+   "trojkaty": 1344,
+   "min_z_mm": 300.0,
+   "mat": "M7_carPanelL"
+  },
+  {
+   "nazwa": "Mesh_3",
+   "trojkaty": 592,
+   "min_z_mm": 296.0,
+   "mat": "M7_seam"
+  },
+  {
+   "nazwa": "Mesh_4",
+   "trojkaty": 7296,
+   "min_z_mm": 244.5,
+   "mat": "M7_trim"
+  },
+  {
+   "nazwa": "Mesh_5",
+   "trojkaty": 5252,
+   "min_z_mm": 498.0,
+   "mat": "M7_chromeDull"
+  },
+  {
+   "nazwa": "Mesh_6",
+   "trojkaty": 1008,
+   "min_z_mm": 866.5,
+   "mat": "M7_mirrorHousing"
+  },
+  {
+   "nazwa": "Mesh_7",
+   "trojkaty": 2,
+   "min_z_mm": 926.0,
+   "mat": "M7_mirrorGlass"
+  },
+  {
+   "nazwa": "Mesh_8",
+   "trojkaty": 476,
+   "min_z_mm": 236.5,
+   "mat": "M7_bareSteel"
+  },
+  {
+   "nazwa": "Mesh_9",
+   "trojkaty": 317,
+   "min_z_mm": 330.0,
+   "mat": "M7_rust"
+  },
+  {
+   "nazwa": "Mesh_10",
+   "trojkaty": 3708,
+   "min_z_mm": 881.5,
+   "mat": "M7_paintDS"
+  },
+  {
+   "nazwa": "Mesh_11",
+   "trojkaty": 8032,
+   "min_z_mm": 200.0,
+   "mat": "M7_wheelWell"
+  }
+ ],
+ "grupy_wiszace": 2,
  "wymiary": [
-  4.467,
-  1.834,
-  1.631
+  4.556,
+  1.855,
+  1.555
  ],
  "min_z": -0.0
 }
