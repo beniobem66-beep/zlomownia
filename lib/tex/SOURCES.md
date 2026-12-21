@@ -32,3 +32,26 @@ Zostają tylko tekstury, które nie są powierzchniami fotograficznymi:
 ekrany systemów (ZŁOM OS, prasa, terminal, ZŁOM-DOS), tablice rejestracyjne, znak waluty Ƶ,
 numer taktyczny czołgu, tabliczki, etykiety, klawiatura, cyfry pralki, bęben pralki
 (szyba), ogień i iskry, ziarna/znaki. Nie zależą od plików zewnętrznych.
+
+## Tekstury świata `swiat-*.jpg` (21.12.2026)
+
+Przetworzone pochodne plików Poly Haven (CC0, tabela wyżej) dla 10 modeli z mapy świata
+(`swiat/zadanie.py`): zmniejszone do 512 × 512 px, przyciemnione/zabarwione/nasączone
+(filtr jasność/kontrast/nasycenie + mnożnik koloru). Oryginały w tym katalogu bez zmian.
+
+| Plik | Źródło | Przetworzenie | Gdzie użyty |
+|---|---|---|---|
+| `swiat-drewno-jasne.jpg` | `wood-planks.jpg` | jasność 0,92, kontrast 1,05, nasycenie 0,85, ciepły odcień | paleta, tarcze i rdzeń szpuli |
+| `swiat-drewno-ciemne.jpg` | `desk-wood.jpg` | jasność 1,15 | rdzeń szpuli |
+| `swiat-drewno-stare.jpg` | `desk-wood.jpg` | nasycenie 0,35, kontrast 1,15, szary odcień | stare ogrodzenie |
+| `swiat-kora.jpg` | `desk-wood.jpg` | jasność 1,45, nasycenie 0,7, ciepły odcień | krzak |
+| `swiat-guma.jpg` | `rubber.jpg` | szarość, jasność 0,42, kontrast 1,2 | opony, kabel szpuli, opona w hałdzie |
+| `swiat-rdza.jpg` | `rust-metal.jpg` | jasność 0,82, kontrast 1,08 | blachy w hałdzie |
+| `swiat-rdza-ciemna.jpg` | `rust-metal.jpg` | jasność 0,55, nasycenie 0,65 | hałda (wariant rdzawy) |
+| `swiat-stal.jpg` | `metal-plate.jpg` | jasność 1,45, nasycenie 0,45 | stal: felgi, śruby, maszt, uchwyty, gwoździe |
+| `swiat-plama.jpg` | `metal-plate.jpg` | jasność 1,5, nasycenie 0,25, kontrast 0,9 | blachy w hałdzie |
+| `swiat-beton.jpg` | `barrel-steel.jpg` | szarość 0,12, jasność 0,85 | bariera, stopa masztu |
+| `swiat-ziemia.jpg` | `barrel-steel.jpg` | nasycenie 0,10, jasność 0,62, brązowy odcień | hałda (ziemia/żwir) |
+| `swiat-farba-zolta.jpg` | `plastic-worn.jpg` | szarość 0,15, żółty odcień | słupek |
+| `swiat-lampa.jpg` | `plastic-worn.jpg` | jasność 0,95, kontrast 0,85, ciepły odcień | panel światła lampy (z emisją) |
+| `swiat-ciemny.jpg` | `painted-metal.jpg` | szarość 0,2, jasność 0,38 | oprawa i skrzynka lampy, czarny pas słupka |

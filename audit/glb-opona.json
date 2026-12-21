@@ -8,13 +8,13 @@
  "alpha_polprzezroczyste_opaque": 0,
  "tekstury_zewn": 0,
  "atlas_bez_tekstur_material": 0,
- "braki_tekstur_materialow": 4,
+ "braki_tekstur_materialow": 0,
  "blend_nazwy": [],
- "tekstury_w_glb": 0,
+ "tekstury_w_glb": 3,
  "nazwy_materialow": [
-  "Felga",
+  "Felga_tex",
   "Opona",
-  "Pekniecie",
-  "Stal"
+  "Ciemny_tex",
+  "Stal_tex"
  ]
 }

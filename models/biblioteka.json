@@ -2490,7 +2490,7 @@
    "id": "opona",
    "nazwa": "Opona złomowa",
    "kategoria": "przedmioty",
-   "opis": "Stara opona z gładką gumą i skośnymi rowkami bieżnika, felgą z otworami i śrubami po obu stronach. Średnica ok. 0,6 m. Model z mapy świata (Blender).",
+   "opis": "Stara opona z gładką gumą i skośnymi rowkami bieżnika, felgą z otworami i śrubami po obu stronach. Średnica ok. 0,6 m. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/opona-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2505,23 +2505,23 @@
     "siatek": 7,
     "trojkatow": 11848,
     "materialow": 4,
-    "tekstur": 0,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 243692,
+    "bajtow": 436896,
     "materialy": [
-     "Felga",
+     "Felga_tex",
      "Opona",
-     "Pekniecie",
-     "Stal"
+     "Ciemny_tex",
+     "Stal_tex"
     ],
-    "sha256": "f8c33dce689ecf887d92966a058cd04ef56e09fbdf395b9861bba8dde3bfcac0"
+    "sha256": "bff7da78b21fdb4ce695c596d3c5699ee1e4456a37de1b910c57f015b69a68bd"
    },
    "zrzuty": {
     "id": "opona",
     "nazwa": "Opona złomowa",
     "wersja": "v1",
-    "sha256": "f8c33dce689ecf887d92966a058cd04ef56e09fbdf395b9861bba8dde3bfcac0",
-    "data": "2026-12-21 18:37",
+    "sha256": "bff7da78b21fdb4ce695c596d3c5699ee1e4456a37de1b910c57f015b69a68bd",
+    "data": "2026-12-21 19:03",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2551,7 +2551,7 @@
    "id": "stos-opon",
    "nazwa": "Stos opon",
    "kategoria": "przedmioty",
-   "opis": "Stos starych opon jedna na drugiej, lekko przesuniętych. Model z mapy świata (Blender).",
+   "opis": "Stos starych opon jedna na drugiej, lekko przesuniętych. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/stos-opon-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2566,23 +2566,23 @@
     "siatek": 21,
     "trojkatow": 35544,
     "materialow": 4,
-    "tekstur": 0,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 597244,
+    "bajtow": 917124,
     "materialy": [
-     "Felga",
+     "Felga_tex",
      "Opona",
-     "Pekniecie",
-     "Stal"
+     "Ciemny_tex",
+     "Stal_tex"
     ],
-    "sha256": "7d75112f5598027b550be136323dfb762d7ca850837545a6e41b99590f52acc8"
+    "sha256": "b5fa89b284da295b2d4120aa05a987b6c4f777f3f3a0238b8d3509c5ec6d6bfe"
    },
    "zrzuty": {
     "id": "stos-opon",
     "nazwa": "Stos opon",
     "wersja": "v1",
-    "sha256": "7d75112f5598027b550be136323dfb762d7ca850837545a6e41b99590f52acc8",
-    "data": "2026-12-21 18:37",
+    "sha256": "b5fa89b284da295b2d4120aa05a987b6c4f777f3f3a0238b8d3509c5ec6d6bfe",
+    "data": "2026-12-21 19:03",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2612,7 +2612,7 @@
    "id": "paleta",
    "nazwa": "Paleta drewniana",
    "kategoria": "przedmioty",
-   "opis": "Drewniana paleta 1,2 × 0,8 m: 5 desek górnych, 3 klocki, 3 deski dolne, zaokrąglone krawędzie, 15 gwoździ. Model z mapy świata (Blender).",
+   "opis": "Drewniana paleta 1,2 × 0,8 m: 5 desek górnych, 3 klocki, 3 deski dolne, zaokrąglone krawędzie, 15 gwoździ. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/paleta-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2627,21 +2627,21 @@
     "siatek": 18,
     "trojkatow": 2496,
     "materialow": 2,
-    "tekstur": 0,
+    "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 72952,
+    "bajtow": 234076,
     "materialy": [
-     "Drewno_jasne",
-     "Stal"
+     "Drewno_jasne_tex",
+     "Stal_tex"
     ],
-    "sha256": "f6aaf4cda81bb1a621c8aa0978c206e72ff3ca333589650bf54aea403603af6c"
+    "sha256": "0da7c38b60fa19900beb3ce5e55348e8b8c551a442b6fc384aa9c2321c991758"
    },
    "zrzuty": {
     "id": "paleta",
     "nazwa": "Paleta drewniana",
     "wersja": "v1",
-    "sha256": "f6aaf4cda81bb1a621c8aa0978c206e72ff3ca333589650bf54aea403603af6c",
-    "data": "2026-12-21 18:32",
+    "sha256": "0da7c38b60fa19900beb3ce5e55348e8b8c551a442b6fc384aa9c2321c991758",
+    "data": "2026-12-21 19:04",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2671,7 +2671,7 @@
    "id": "lampa",
    "nazwa": "Maszt oświetleniowy",
    "kategoria": "maszyny",
-   "opis": "Maszt oświetleniowy 6 m: zaokrąglona betonowa stopa, stożkowy maszt, wygięte ramię, zaokrąglona oprawa z jasnym panelem, skrzynka elektryczna. Model z mapy świata (Blender).",
+   "opis": "Maszt oświetleniowy 6 m: zaokrąglona betonowa stopa, stożkowy maszt, wygięte ramię, zaokrąglona oprawa z jasnym panelem, skrzynka elektryczna. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/lampa-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2686,23 +2686,23 @@
     "siatek": 8,
     "trojkatow": 1212,
     "materialow": 4,
-    "tekstur": 0,
+    "tekstur": 4,
     "zewnetrzneTekstury": 0,
-    "bajtow": 33856,
+    "bajtow": 251272,
     "materialy": [
-     "Stal",
-     "Dach",
-     "Beton",
+     "Stal_tex",
+     "Dach_tex",
+     "Beton_tex",
      "Lampa_swiatlo"
     ],
-    "sha256": "755709ee164719e218cbf1fca4e7987b6767381338147b2ab9028d205bbb5058"
+    "sha256": "a0d3efd089099bc996c714a40d55cab1fdb44ad55fc535c5d3b70c20ae688839"
    },
    "zrzuty": {
     "id": "lampa",
     "nazwa": "Maszt oświetleniowy",
     "wersja": "v1",
-    "sha256": "755709ee164719e218cbf1fca4e7987b6767381338147b2ab9028d205bbb5058",
-    "data": "2026-12-21 18:32",
+    "sha256": "a0d3efd089099bc996c714a40d55cab1fdb44ad55fc535c5d3b70c20ae688839",
+    "data": "2026-12-21 19:04",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2732,7 +2732,7 @@
    "id": "slupek",
    "nazwa": "Słupek ochronny",
    "kategoria": "przedmioty",
-   "opis": "Żółty słupek ochronny 0,9 m z zaokrągloną głowicą, czarnym pasem, stalową nasadką i stalową stopą. Model z mapy świata (Blender).",
+   "opis": "Żółty słupek ochronny 0,9 m z zaokrągloną głowicą, czarnym pasem, stalową nasadką i stalową stopą. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/slupek-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2747,22 +2747,22 @@
     "siatek": 4,
     "trojkatow": 1656,
     "materialow": 3,
-    "tekstur": 0,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 42104,
+    "bajtow": 189608,
     "materialy": [
      "Zolty",
-     "Stal",
-     "Pekniecie"
+     "Stal_tex",
+     "Ciemny_tex"
     ],
-    "sha256": "efbb8404caef7fa39282e202413bd56f0ac56a68af0cbf0c9569c9fec698e4ba"
+    "sha256": "44712d6e4afbb4d41aec878c02425013ea7ac48aad52f2634686198bf13dcb62"
    },
    "zrzuty": {
     "id": "slupek",
     "nazwa": "Słupek ochronny",
     "wersja": "v1",
-    "sha256": "efbb8404caef7fa39282e202413bd56f0ac56a68af0cbf0c9569c9fec698e4ba",
-    "data": "2026-12-21 18:33",
+    "sha256": "44712d6e4afbb4d41aec878c02425013ea7ac48aad52f2634686198bf13dcb62",
+    "data": "2026-12-21 19:04",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2792,7 +2792,7 @@
    "id": "bariera",
    "nazwa": "Bariera betonowa",
    "kategoria": "przedmioty",
-   "opis": "Bariera betonowa 1,8 m (profil jersey) z zaokrąglonymi krawędziami i dwoma stalowymi uchwytami. Model z mapy świata (Blender).",
+   "opis": "Bariera betonowa 1,8 m (profil jersey) z zaokrąglonymi krawędziami i dwoma stalowymi uchwytami. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/bariera-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2807,21 +2807,21 @@
     "siatek": 3,
     "trojkatow": 1404,
     "materialow": 2,
-    "tekstur": 0,
+    "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 24864,
+    "bajtow": 175584,
     "materialy": [
-     "Beton",
-     "Stal"
+     "Beton_tex",
+     "Stal_tex"
     ],
-    "sha256": "4c9cb3c3353ff9f358d5e21fe33492f7d92870605c0354aca7e9d2cba9b57f1c"
+    "sha256": "ca37e26246a3df83a082b550d4a7696c6a949b883307173119f3470b1b7f0023"
    },
    "zrzuty": {
     "id": "bariera",
     "nazwa": "Bariera betonowa",
     "wersja": "v1",
-    "sha256": "4c9cb3c3353ff9f358d5e21fe33492f7d92870605c0354aca7e9d2cba9b57f1c",
-    "data": "2026-12-21 18:33",
+    "sha256": "ca37e26246a3df83a082b550d4a7696c6a949b883307173119f3470b1b7f0023",
+    "data": "2026-12-21 19:04",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2851,7 +2851,7 @@
    "id": "szpula",
    "nazwa": "Szpula kablowa",
    "kategoria": "przedmioty",
-   "opis": "Drewniana szpula kablowa 1,2 m: dwie tarcze, rdzeń, owinięty kabel, stalowa oś, 6 śrub. Model z mapy świata (Blender).",
+   "opis": "Drewniana szpula kablowa 1,2 m: dwie tarcze, rdzeń, owinięty kabel, stalowa oś, 6 śrub. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/szpula-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2866,23 +2866,23 @@
     "siatek": 6,
     "trojkatow": 2248,
     "materialow": 4,
-    "tekstur": 0,
+    "tekstur": 4,
     "zewnetrzneTekstury": 0,
-    "bajtow": 56144,
+    "bajtow": 302856,
     "materialy": [
-     "Stal",
+     "Stal_tex",
      "Opona",
-     "Drewno",
-     "Drewno_jasne"
+     "Drewno_tex",
+     "Drewno_jasne_tex"
     ],
-    "sha256": "762415005477ed383f2186c8f5e79d88399b87edcb0cb1de89264809990a6483"
+    "sha256": "6a9f7236a807d3f2f0235ff12f489b487c4654bda72f7ac8a7c294e393b259a4"
    },
    "zrzuty": {
     "id": "szpula",
     "nazwa": "Szpula kablowa",
     "wersja": "v1",
-    "sha256": "762415005477ed383f2186c8f5e79d88399b87edcb0cb1de89264809990a6483",
-    "data": "2026-12-21 18:33",
+    "sha256": "6a9f7236a807d3f2f0235ff12f489b487c4654bda72f7ac8a7c294e393b259a4",
+    "data": "2026-12-21 19:05",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2912,7 +2912,7 @@
    "id": "krzak",
    "nazwa": "Uschnięty krzak",
    "kategoria": "przedmioty",
-   "opis": "Uschnięty krzak: wygięty pień, 9 głównych gałęzi i gałązki boczne wyrastające z pnia i gałęzi (jedna siatka). Model z mapy świata (Blender).",
+   "opis": "Uschnięty krzak: wygięty pień, 9 głównych gałęzi i gałązki boczne wyrastające z pnia i gałęzi (jedna siatka). Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/krzak-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2927,20 +2927,20 @@
     "siatek": 1,
     "trojkatow": 2608,
     "materialow": 1,
-    "tekstur": 0,
+    "tekstur": 1,
     "zewnetrzneTekstury": 0,
-    "bajtow": 69240,
+    "bajtow": 187628,
     "materialy": [
      "Krzak"
     ],
-    "sha256": "6da305956f3f3cf891a053bb61023bbcf61a0faa5a52eb7ed747878526942b6f"
+    "sha256": "1122934b9240b86c6726c19a5b26ac03bbfc9002b985be816f56c1895119a7c4"
    },
    "zrzuty": {
     "id": "krzak",
     "nazwa": "Uschnięty krzak",
     "wersja": "v1",
-    "sha256": "6da305956f3f3cf891a053bb61023bbcf61a0faa5a52eb7ed747878526942b6f",
-    "data": "2026-12-21 18:33",
+    "sha256": "1122934b9240b86c6726c19a5b26ac03bbfc9002b985be816f56c1895119a7c4",
+    "data": "2026-12-21 19:05",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2970,7 +2970,7 @@
    "id": "halda",
    "nazwa": "Hałda złomu",
    "kategoria": "przedmioty",
-   "opis": "Nieregularna, zaokrąglona hałda złomu z kawałkami blach, rur, bryłek i opon na zboczu. Model z mapy świata (Blender).",
+   "opis": "Nieregularna, zaokrąglona hałda złomu z kawałkami blach, rur, bryłek i opon na zboczu. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/halda-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -2985,24 +2985,24 @@
     "siatek": 10,
     "trojkatow": 1612,
     "materialow": 5,
-    "tekstur": 0,
+    "tekstur": 5,
     "zewnetrzneTekstury": 0,
-    "bajtow": 43988,
+    "bajtow": 409468,
     "materialy": [
-     "Drewno_jasne",
+     "Drewno_jasne_tex",
      "Halda_rdza",
-     "Rdza",
-     "Plama",
+     "Rdza_tex",
+     "Plama_tex",
      "Halda"
     ],
-    "sha256": "d590b8f05871be51a5e9caa0618311db1a2031d4a895a84125c7dead8fa6de61"
+    "sha256": "72056e12eefb9e3d348707dbc7c63ced87200874a72a5009ee6051a07d139034"
    },
    "zrzuty": {
     "id": "halda",
     "nazwa": "Hałda złomu",
     "wersja": "v1",
-    "sha256": "d590b8f05871be51a5e9caa0618311db1a2031d4a895a84125c7dead8fa6de61",
-    "data": "2026-12-21 18:33",
+    "sha256": "72056e12eefb9e3d348707dbc7c63ced87200874a72a5009ee6051a07d139034",
+    "data": "2026-12-21 19:05",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -3032,7 +3032,7 @@
    "id": "plot-stary",
    "nazwa": "Stare ogrodzenie",
    "kategoria": "przedmioty",
-   "opis": "Odcinek starego ogrodzenia 4 m: 3 okrągłe słupki, 2 szczeble i gwoździe. Model z mapy świata (Blender).",
+   "opis": "Odcinek starego ogrodzenia 4 m: 3 okrągłe słupki, 2 szczeble i gwoździe. Model z mapy świata (Blender). Tekstury 512 px z lib/tex (CC0, przetworzone).",
    "glb": "models/plot-stary-v1.glb",
    "wersja": "v1",
    "zapasowy": null,
@@ -3047,30 +3047,28 @@
     "siatek": 11,
     "trojkatow": 1632,
     "materialow": 2,
-    "tekstur": 0,
+    "tekstur": 2,
     "zewnetrzneTekstury": 0,
-    "bajtow": 41484,
+    "bajtow": 186132,
     "materialy": [
-     "Stal",
-     "Rdza"
+     "Stal_tex",
+     "Drewno_stare_tex"
     ],
-    "sha256": "e2d295c7642f1b1580ea40c163b7f69ea5f098c735ae7b9fa321e3e35af9c446"
+    "sha256": "e135b499605a959a77b716c0b897f68a51c0040ee2bfc1968a7a8baedb9d34a4"
    },
    "zrzuty": {
     "id": "plot-stary",
     "nazwa": "Stare ogrodzenie",
     "wersja": "v1",
-    "sha256": "e2d295c7642f1b1580ea40c163b7f69ea5f098c735ae7b9fa321e3e35af9c446",
-    "data": "2026-12-21 18:33",
-    "status": "ok",
+    "sha256": "e135b499605a959a77b716c0b897f68a51c0040ee2bfc1968a7a8baedb9d34a4",
+    "data": "2026-12-21 19:05",
+    "status": "czesciowy",
     "aktualne": true,
     "widoki": {
      "front": "screenshots/plot-stary/front.png",
      "rear": "screenshots/plot-stary/rear.png",
      "left": "screenshots/plot-stary/left.png",
      "right": "screenshots/plot-stary/right.png",
-     "top": "screenshots/plot-stary/top.png",
-     "bottom": "screenshots/plot-stary/bottom.png",
      "front-45": "screenshots/plot-stary/front-45.png",
      "rear-45": "screenshots/plot-stary/rear-45.png",
      "left-45": "screenshots/plot-stary/left-45.png",
@@ -3083,7 +3081,10 @@
     "niedostepne": {
      "interior": "model nie ma zaprojektowanego wnętrza"
     },
-    "bledy": [],
+    "bledy": [
+     "top: obraz pusty (pokrycie 0.97%)",
+     "bottom: obraz pusty (pokrycie 0.97%)"
+    ],
     "galeria": "models-lab.html#id=plot-stary&view=galeria"
    }
   }

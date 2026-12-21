@@ -1,9 +1,9 @@
 {
  "plik": "krzak-v1.glb",
- "bajtow": 69240,
+ "bajtow": 187628,
  "obiekty": 1,
  "materialy": 1,
- "obrazy": 0,
+ "obrazy": 1,
  "trojkaty": 2608,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
@@ -18,7 +18,7 @@
  "C_przeciecia_par": 0,
  "C_przeciecia_top": [],
  "D_uv_outliers": [],
- "D_bez_uv": 1,
+ "D_bez_uv": 0,
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [

@@ -1,9 +1,9 @@
 {
  "plik": "paleta-v1.glb",
- "bajtow": 72952,
+ "bajtow": 234076,
  "obiekty": 18,
  "materialy": 2,
- "obrazy": 0,
+ "obrazy": 2,
  "trojkaty": 2496,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
@@ -21,75 +21,75 @@
    "a": "Deska_dol.001",
    "b": "Klocek.001",
    "par_trojkatow": 78,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Drewno_jasne_tex"
   },
   {
    "a": "Deska_dol.001",
    "b": "Klocek.004",
    "par_trojkatow": 78,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Drewno_jasne_tex"
   },
   {
    "a": "Deska_dol.001",
    "b": "Klocek.007",
    "par_trojkatow": 78,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Drewno_jasne_tex"
   },
   {
    "a": "Deska",
    "b": "Paleta_gwozdz",
    "par_trojkatow": 74,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Stal"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Stal_tex"
   },
   {
    "a": "Deska.001",
    "b": "Paleta_gwozdz",
    "par_trojkatow": 74,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Stal"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Stal_tex"
   },
   {
    "a": "Deska.002",
    "b": "Paleta_gwozdz",
    "par_trojkatow": 74,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Stal"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Stal_tex"
   },
   {
    "a": "Deska.003",
    "b": "Paleta_gwozdz",
    "par_trojkatow": 74,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Stal"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Stal_tex"
   },
   {
    "a": "Deska.004",
    "b": "Paleta_gwozdz",
    "par_trojkatow": 74,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Stal"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Stal_tex"
   },
   {
    "a": "Deska_dol.002",
    "b": "Klocek.002",
    "par_trojkatow": 54,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Drewno_jasne_tex"
   },
   {
    "a": "Deska_dol.002",
    "b": "Klocek.005",
    "par_trojkatow": 54,
-   "mat_a": "Drewno_jasne",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Drewno_jasne_tex",
+   "mat_b": "Drewno_jasne_tex"
   }
  ],
  "D_uv_outliers": [],
- "D_bez_uv": 18,
+ "D_bez_uv": 0,
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [

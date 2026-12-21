@@ -1,9 +1,9 @@
 {
  "plik": "opona-v1.glb",
- "bajtow": 243692,
+ "bajtow": 436896,
  "obiekty": 7,
  "materialy": 4,
- "obrazy": 0,
+ "obrazy": 3,
  "trojkaty": 11848,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
@@ -22,60 +22,71 @@
    "b": "Opona_S1_0_rant",
    "par_trojkatow": 928,
    "mat_a": "Opona",
-   "mat_b": "Felga"
+   "mat_b": "Felga_tex"
   },
   {
    "a": "Opona_S1_0_guma",
    "b": "Opona_S1_0_rant.001",
    "par_trojkatow": 924,
    "mat_a": "Opona",
-   "mat_b": "Felga"
+   "mat_b": "Felga_tex"
   },
   {
    "a": "Opona_S1_0_felga",
    "b": "Opona_S1_0_rant",
    "par_trojkatow": 300,
-   "mat_a": "Felga",
-   "mat_b": "Felga"
+   "mat_a": "Felga_tex",
+   "mat_b": "Felga_tex"
   },
   {
    "a": "Opona_S1_0_felga",
    "b": "Opona_S1_0_rant.001",
    "par_trojkatow": 264,
-   "mat_a": "Felga",
-   "mat_b": "Felga"
+   "mat_a": "Felga_tex",
+   "mat_b": "Felga_tex"
   },
   {
    "a": "Opona_S1_0_felga",
    "b": "Opona_S1_0_sruby",
    "par_trojkatow": 152,
-   "mat_a": "Felga",
-   "mat_b": "Felga"
+   "mat_a": "Felga_tex",
+   "mat_b": "Felga_tex"
   },
   {
    "a": "Opona_S1_0_otwory",
    "b": "Opona_S1_0_rant",
    "par_trojkatow": 129,
-   "mat_a": "Pekniecie",
-   "mat_b": "Felga"
+   "mat_a": "Ciemny_tex",
+   "mat_b": "Felga_tex"
   },
   {
    "a": "Opona_S1_0_felga",
    "b": "Opona_S1_0_otwory",
    "par_trojkatow": 114,
-   "mat_a": "Felga",
-   "mat_b": "Pekniecie"
+   "mat_a": "Felga_tex",
+   "mat_b": "Ciemny_tex"
   },
   {
    "a": "Opona_S1_0_felga",
    "b": "Opona_S1_0_piasta",
    "par_trojkatow": 108,
-   "mat_a": "Felga",
-   "mat_b": "Stal"
+   "mat_a": "Felga_tex",
+   "mat_b": "Stal_tex"
   }
  ],
- "D_uv_outliers": [],
- "D_bez_uv": 7,
+ "D_uv_outliers": [
+  {
+   "nazwa": "Opona_S1_0_felga",
+   "powyzej_25x_mediany": 36,
+   "trojkaty": 432
+  },
+  {
+   "nazwa": "Opona_S1_0_piasta",
+   "powyzej_25x_mediany": 48,
+   "trojkaty": 144
+  }
+ ],
+ "D_bez_uv": 0,
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [

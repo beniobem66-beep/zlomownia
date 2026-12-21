@@ -1,9 +1,9 @@
 {
  "plik": "szpula-v1.glb",
- "bajtow": 56144,
+ "bajtow": 302856,
  "obiekty": 6,
  "materialy": 4,
- "obrazy": 0,
+ "obrazy": 4,
  "trojkaty": 2248,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
@@ -22,53 +22,59 @@
    "b": "Szpula_rdzen.007",
    "par_trojkatow": 197,
    "mat_a": "Opona",
-   "mat_b": "Drewno"
+   "mat_b": "Drewno_tex"
   },
   {
    "a": "Szpula_kabel.007",
    "b": "Szpula_os.007",
    "par_trojkatow": 148,
    "mat_a": "Opona",
-   "mat_b": "Stal"
+   "mat_b": "Stal_tex"
   },
   {
    "a": "Szpula_bolt.007",
    "b": "Szpula_tarcza.015",
    "par_trojkatow": 126,
-   "mat_a": "Stal",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_jasne_tex"
   },
   {
    "a": "Szpula_os.007",
    "b": "Szpula_rdzen.007",
    "par_trojkatow": 82,
-   "mat_a": "Stal",
-   "mat_b": "Drewno"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_tex"
   },
   {
    "a": "Szpula_os.007",
    "b": "Szpula_tarcza.014",
    "par_trojkatow": 80,
-   "mat_a": "Stal",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_jasne_tex"
   },
   {
    "a": "Szpula_os.007",
    "b": "Szpula_tarcza.015",
    "par_trojkatow": 80,
-   "mat_a": "Stal",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_jasne_tex"
   },
   {
    "a": "Szpula_rdzen.007",
    "b": "Szpula_tarcza.014",
    "par_trojkatow": 68,
-   "mat_a": "Drewno",
-   "mat_b": "Drewno_jasne"
+   "mat_a": "Drewno_tex",
+   "mat_b": "Drewno_jasne_tex"
   }
  ],
- "D_uv_outliers": [],
- "D_bez_uv": 6,
+ "D_uv_outliers": [
+  {
+   "nazwa": "Szpula_kabel.007",
+   "powyzej_25x_mediany": 72,
+   "trojkaty": 432
+  }
+ ],
+ "D_bez_uv": 0,
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [

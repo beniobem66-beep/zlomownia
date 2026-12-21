@@ -1,9 +1,9 @@
 {
  "plik": "plot-stary-v1.glb",
- "bajtow": 41484,
+ "bajtow": 186132,
  "obiekty": 11,
  "materialy": 2,
- "obrazy": 0,
+ "obrazy": 2,
  "trojkaty": 1632,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
@@ -21,75 +21,91 @@
    "a": "Plot_slupek.001",
    "b": "Plot_sztacheta",
    "par_trojkatow": 84,
-   "mat_a": "Rdza",
-   "mat_b": "Rdza"
+   "mat_a": "Drewno_stare_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_slupek.001",
    "b": "Plot_sztacheta.001",
    "par_trojkatow": 84,
-   "mat_a": "Rdza",
-   "mat_b": "Rdza"
+   "mat_a": "Drewno_stare_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_gwozdz.002",
    "b": "Plot_sztacheta",
    "par_trojkatow": 52,
-   "mat_a": "Stal",
-   "mat_b": "Rdza"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_gwozdz.003",
    "b": "Plot_sztacheta.001",
    "par_trojkatow": 52,
-   "mat_a": "Stal",
-   "mat_b": "Rdza"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_gwozdz",
    "b": "Plot_sztacheta",
    "par_trojkatow": 47,
-   "mat_a": "Stal",
-   "mat_b": "Rdza"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_gwozdz.004",
    "b": "Plot_sztacheta",
    "par_trojkatow": 47,
-   "mat_a": "Stal",
-   "mat_b": "Rdza"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_gwozdz.005",
    "b": "Plot_sztacheta.001",
    "par_trojkatow": 47,
-   "mat_a": "Stal",
-   "mat_b": "Rdza"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_gwozdz.001",
    "b": "Plot_sztacheta.001",
    "par_trojkatow": 46,
-   "mat_a": "Stal",
-   "mat_b": "Rdza"
+   "mat_a": "Stal_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_slupek",
    "b": "Plot_sztacheta",
    "par_trojkatow": 42,
-   "mat_a": "Rdza",
-   "mat_b": "Rdza"
+   "mat_a": "Drewno_stare_tex",
+   "mat_b": "Drewno_stare_tex"
   },
   {
    "a": "Plot_slupek",
    "b": "Plot_sztacheta.001",
    "par_trojkatow": 42,
-   "mat_a": "Rdza",
-   "mat_b": "Rdza"
+   "mat_a": "Drewno_stare_tex",
+   "mat_b": "Drewno_stare_tex"
   }
  ],
- "D_uv_outliers": [],
- "D_bez_uv": 11,
+ "D_uv_outliers": [
+  {
+   "nazwa": "Plot_slupek",
+   "powyzej_25x_mediany": 24,
+   "trojkaty": 384
+  },
+  {
+   "nazwa": "Plot_slupek.001",
+   "powyzej_25x_mediany": 24,
+   "trojkaty": 384
+  },
+  {
+   "nazwa": "Plot_slupek.002",
+   "powyzej_25x_mediany": 24,
+   "trojkaty": 384
+  }
+ ],
+ "D_bez_uv": 0,
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [

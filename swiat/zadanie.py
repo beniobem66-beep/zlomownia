@@ -9,6 +9,10 @@ try:
     _SZABLONY.clear()
 except NameError:
     pass
+try:
+    _TEKSTURY.clear()
+except NameError:
+    pass
 for _me in list(bpy.data.meshes):
     if _me.users == 0:
         bpy.data.meshes.remove(_me)
@@ -25,6 +29,38 @@ def mat(nazwa, kolor, rough=0.9, metal=0.0):
     b.inputs['Roughness'].default_value = rough
     b.inputs['Metallic'].default_value = metal
     m.diffuse_color = (*kolor, 1.0)
+    return m
+
+
+_TEKSTURY = {}
+
+
+def tekstura(plik):
+    if plik in _TEKSTURY:
+        return _TEKSTURY[plik]
+    sc = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib', 'tex', plik))
+    img = bpy.data.images.load(sc)
+    img.name = plik
+    img.pack()
+    _TEKSTURY[plik] = img
+    return img
+
+
+def mat_tex(nazwa, plik, rough=0.9, metal=0.0, podglad=(0.5, 0.5, 0.5), emisja=0.0):
+    m = bpy.data.materials.new(nazwa)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get('Principled BSDF')
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = tekstura(plik)
+    tex.location = (-360, 180)
+    nt.links.new(tex.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = rough
+    b.inputs['Metallic'].default_value = metal
+    if emisja > 0:
+        nt.links.new(tex.outputs['Color'], b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value = emisja
+    m.diffuse_color = (*podglad, 1.0)
     return m
 
 
@@ -121,12 +157,12 @@ M_OKNO = mat('Okno', (0.05, 0.08, 0.10), rough=0.15, metal=0.3)
 M_RDZA = mat('Rdza', (0.30, 0.16, 0.09), rough=0.95)
 M_PEKN = mat('Pekniecie', (0.05, 0.045, 0.04), rough=1.0)
 M_PLAMA = mat('Plama', (0.36, 0.35, 0.33), rough=0.95)
-M_OPONA = mat('Opona', (0.07, 0.07, 0.075), rough=0.95)
+M_OPONA = mat_tex('Opona', 'swiat-guma.jpg', rough=0.95, podglad=(0.07, 0.07, 0.075))
 M_BECZKA = mat('Beczka', (0.35, 0.18, 0.10), rough=0.75, metal=0.3)
 M_FELGA = mat('Felga', (0.45, 0.45, 0.46), rough=0.5, metal=0.7)
 M_STAL = mat('Stal', (0.38, 0.39, 0.42), rough=0.55, metal=0.7)
-M_ZOLTY = mat('Zolty', (0.78, 0.62, 0.10), rough=0.6)
-M_LAMPA = mat('Lampa_swiatlo', (1.0, 0.93, 0.72), rough=0.3)
+M_ZOLTY = mat_tex('Zolty', 'swiat-farba-zolta.jpg', rough=0.6, podglad=(0.78, 0.62, 0.10))
+M_LAMPA = mat_tex('Lampa_swiatlo', 'swiat-lampa.jpg', rough=0.3, podglad=(1.0, 0.93, 0.72), emisja=1.5)
 M_DREWNO2 = mat('Drewno_jasne', (0.48, 0.35, 0.20), rough=0.85)
 M_BECZKA2 = mat('Beczka_niebieska', (0.18, 0.26, 0.34), rough=0.6, metal=0.4)
 M_BECZKA3 = mat('Beczka_zielona', (0.28, 0.33, 0.22), rough=0.6, metal=0.4)
@@ -134,11 +170,21 @@ M_BECZKA_WEW = mat('Beczka_wew', (0.12, 0.09, 0.07), rough=0.9, metal=0.2)
 M_PRALKA = mat('Pralka', (0.78, 0.78, 0.76), rough=0.45)
 M_LODOWKA = mat('Lodowka', (0.82, 0.80, 0.74), rough=0.4)
 M_TV = mat('TV', (0.14, 0.12, 0.10), rough=0.5)
-M_KRZAK = mat('Krzak', (0.28, 0.20, 0.12), rough=0.95)
+M_KRZAK = mat_tex('Krzak', 'swiat-kora.jpg', rough=0.95, podglad=(0.28, 0.20, 0.12))
 M_WRAK1 = mat('Wrak_rdzawy', (0.35, 0.18, 0.12), rough=0.9, metal=0.2)
 M_WRAK2 = mat('Wrak_niebieski', (0.25, 0.30, 0.32), rough=0.8, metal=0.3)
-M_HALDA = mat('Halda', (0.27, 0.23, 0.19), rough=0.95)
-M_HALDA2 = mat('Halda_rdza', (0.35, 0.22, 0.13), rough=0.95)
+M_HALDA = mat_tex('Halda', 'swiat-ziemia.jpg', rough=0.95, podglad=(0.27, 0.23, 0.19))
+M_HALDA2 = mat_tex('Halda_rdza', 'swiat-rdza-ciemna.jpg', rough=0.95, podglad=(0.35, 0.22, 0.13))
+MT_STAL = mat_tex('Stal_tex', 'swiat-stal.jpg', rough=0.55, metal=0.7, podglad=(0.42, 0.43, 0.45))
+MT_FELGA = mat_tex('Felga_tex', 'swiat-stal.jpg', rough=0.5, metal=0.75, podglad=(0.52, 0.52, 0.54))
+MT_PEKN = mat_tex('Ciemny_tex', 'swiat-ciemny.jpg', rough=0.8, metal=0.2, podglad=(0.06, 0.055, 0.05))
+MT_DREWNO2 = mat_tex('Drewno_jasne_tex', 'swiat-drewno-jasne.jpg', rough=0.85, podglad=(0.5, 0.38, 0.24))
+MT_DREWNO = mat_tex('Drewno_tex', 'swiat-drewno-ciemne.jpg', rough=0.85, podglad=(0.32, 0.2, 0.12))
+MT_BETON = mat_tex('Beton_tex', 'swiat-beton.jpg', rough=0.95, podglad=(0.5, 0.5, 0.48))
+MT_RDZA = mat_tex('Rdza_tex', 'swiat-rdza.jpg', rough=0.95, podglad=(0.3, 0.16, 0.09))
+MT_PLAMA = mat_tex('Plama_tex', 'swiat-plama.jpg', rough=0.95, podglad=(0.36, 0.35, 0.33))
+MT_DACH = mat_tex('Dach_tex', 'swiat-ciemny.jpg', rough=0.7, metal=0.4, podglad=(0.16, 0.17, 0.19))
+MT_OGRODZENIE = mat_tex('Drewno_stare_tex', 'swiat-drewno-stare.jpg', rough=0.9, podglad=(0.3, 0.2, 0.14))
 
 
 def walec(nazwa, r, h, material, seg=12, r2=None):
@@ -197,6 +243,58 @@ def zaokraglij(ob, w=0.012, segmenty=2, kat=35.0):
         ob.data.update()
     bm.free()
     return wygladz(ob, kat)
+
+
+def nadaj_uv(ob, skala=1.0):
+    me = ob.data
+    if me.uv_layers or not me.polygons:
+        return
+    uvl = me.uv_layers.new(name='UVMap')
+    verts = me.vertices
+    for poly in me.polygons:
+        n = poly.normal
+        ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+        for li in poly.loop_indices:
+            v = verts[me.loops[li].vertex_index].co
+            if az >= ax and az >= ay:
+                u, w = v.x, v.y
+            elif ax >= ay:
+                u, w = v.y, v.z
+            else:
+                u, w = v.x, v.z
+            uvl.data[li].uv = (u / skala, w / skala)
+
+
+def uv_walcowa(ob, skala=1.0):
+    me = ob.data
+    if me.uv_layers or not me.polygons:
+        return
+    rmax = max((math.hypot(v.co.x, v.co.y) for v in me.vertices), default=1.0) or 1.0
+    powt = max(1, int(round(2 * math.pi * rmax / skala)))
+    uvl = me.uv_layers.new(name='UVMap')
+    verts = me.vertices
+    for poly in me.polygons:
+        us = []
+        for li in poly.loop_indices:
+            c = verts[me.loops[li].vertex_index].co
+            a = math.atan2(c.y, c.x)
+            us.append(((a / (2 * math.pi)) % 1.0) * powt)
+        if max(us) - min(us) > powt * 0.5:
+            us = [u + powt if u < powt * 0.5 else u for u in us]
+        for li, u in zip(poly.loop_indices, us):
+            c = verts[me.loops[li].vertex_index].co
+            uvl.data[li].uv = (u, c.z / skala)
+
+
+def uv_wszystkie(e, skala=1.0, walcowe=()):
+    for o in e.children_recursive:
+        if o.type != 'MESH':
+            continue
+        baza = o.name.split('.')[0]
+        if walcowe and baza.endswith(tuple(walcowe)):
+            uv_walcowa(o, skala)
+        else:
+            nadaj_uv(o, skala)
 
 
 def obrot(nazwa, profil, material, seg=32, kat=35.0):
@@ -349,7 +447,7 @@ def halda(nazwa, r, h, material, seed):
         s = rr_.uniform(0.14, 0.74)
         rad = promien(a, s)
         zz = wysokosc(a, s)
-        mat_b = rr_.choice((M_RDZA, M_HALDA2, M_PLAMA, M_DACH, M_DREWNO2))
+        mat_b = rr_.choice((MT_RDZA, M_HALDA2, MT_PLAMA, MT_DACH, MT_DREWNO2))
         typ = rr_.random()
         if typ < 0.50:
             L = rr_.uniform(0.45, 0.9)
@@ -369,6 +467,7 @@ def halda(nazwa, r, h, material, seed):
         bit.location = (rad * 0.90 * math.cos(a), rad * 0.90 * math.sin(a), zz + 0.02)
         bit.rotation_euler = (obr_x, -0.28, a + math.pi / 2 + rr_.uniform(-0.4, 0.4))
         bit.parent = e
+    uv_wszystkie(e, r * 0.6)
     return e
 
 
@@ -468,10 +567,10 @@ def opona(nazwa, x, y, R, szer, lezaca, kat, z0=0.17):
     dodaj(e, obrot(nazwa + '_felga', [
         (0.0, -0.060), (rin * 0.34, -0.062), (rin * 0.72, -0.040), (rin * 0.90, -0.034),
         (rin * 0.97, -0.044), (rin * 0.985, -0.060), (rin * 0.985, 0.055), (0.0, 0.055)],
-        M_FELGA, seg=36))
-    rant = dodaj(e, torus(nazwa + '_rant', rin * 0.95, 0.020, M_FELGA, seg=40, bok=12))
+        MT_FELGA, seg=36))
+    rant = dodaj(e, torus(nazwa + '_rant', rin * 0.95, 0.020, MT_FELGA, seg=40, bok=12))
     rant.location = (0, 0, -0.050)
-    rant2 = dodaj(e, torus(nazwa + '_rant', rin * 0.95, 0.020, M_FELGA, seg=40, bok=12))
+    rant2 = dodaj(e, torus(nazwa + '_rant', rin * 0.95, 0.020, MT_FELGA, seg=40, bok=12))
     rant2.location = (0, 0, 0.050)
     pkt_o = []
     pkt_s = []
@@ -480,11 +579,12 @@ def opona(nazwa, x, y, R, szer, lezaca, kat, z0=0.17):
         pkt_o.append((rin * 0.70 * math.cos(a), rin * 0.70 * math.sin(a), -0.056))
         a2 = 2 * math.pi * i / 5
         pkt_s.append((rin * 0.40 * math.cos(a2), rin * 0.40 * math.sin(a2), -0.060))
-    dodaj(e, dyski(nazwa + '_otwory', pkt_o, rin * 0.17, 0.016, M_PEKN, seg=18))
-    dodaj(e, dyski(nazwa + '_sruby', pkt_s, rin * 0.085, 0.036, M_FELGA, seg=10))
+    dodaj(e, dyski(nazwa + '_otwory', pkt_o, rin * 0.17, 0.016, MT_PEKN, seg=18))
+    dodaj(e, dyski(nazwa + '_sruby', pkt_s, rin * 0.085, 0.036, MT_FELGA, seg=10))
     dodaj(e, obrot(nazwa + '_piasta', [
         (0.0, -0.090), (rin * 0.24, -0.090), (rin * 0.28, -0.074), (rin * 0.28, 0.055), (0.0, 0.055)],
-        M_STAL, seg=24))
+        MT_STAL, seg=24))
+    uv_wszystkie(e, 0.35, ('_guma', '_felga', '_rant', '_piasta'))
     return e
 
 
@@ -500,20 +600,21 @@ def paleta(nazwa, x, y, z0, kat=0.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
     for i in range(5):
         by = -0.40 + i * 0.2
-        dodaj(e, zaokraglij(box('Deska', -0.60, by - 0.075, 0.10, 0.60, by + 0.075, 0.13, M_DREWNO2), 0.008, 2))
+        dodaj(e, zaokraglij(box('Deska', -0.60, by - 0.075, 0.10, 0.60, by + 0.075, 0.13, MT_DREWNO2), 0.008, 2))
     for i in range(3):
         bx = -0.50 + i * 0.5
         for by in (-0.34, 0.0, 0.34):
-            dodaj(e, zaokraglij(box('Klocek', bx - 0.07, by - 0.08, 0.0, bx + 0.07, by + 0.08, 0.10, M_DREWNO2), 0.012, 2))
+            dodaj(e, zaokraglij(box('Klocek', bx - 0.07, by - 0.08, 0.0, bx + 0.07, by + 0.08, 0.10, MT_DREWNO2), 0.012, 2))
     for i in range(3):
         by = -0.36 + i * 0.36
-        dodaj(e, zaokraglij(box('Deska_dol', -0.60, by - 0.075, 0.0, 0.60, by + 0.075, 0.025, M_DREWNO2), 0.008, 2))
+        dodaj(e, zaokraglij(box('Deska_dol', -0.60, by - 0.075, 0.0, 0.60, by + 0.075, 0.025, MT_DREWNO2), 0.008, 2))
     pkt = []
     for i in range(5):
         by = -0.40 + i * 0.2
         for bx in (-0.52, 0.0, 0.52):
             pkt.append((bx, by, 0.133))
-    dodaj(e, dyski('Paleta_gwozdz', pkt, 0.018, 0.014, M_STAL, seg=12))
+    dodaj(e, dyski('Paleta_gwozdz', pkt, 0.018, 0.014, MT_STAL, seg=12))
+    uv_wszystkie(e, 0.55)
     return e
 
 
@@ -564,11 +665,11 @@ def szpula(nazwa, x, y, z0, kat=0.0, lezaca=False):
         e.rotation_euler = (math.radians(90), 0, math.radians(kat))
         e.location = (x, y, z0 + R)
     for zz in (0, szer - 0.06):
-        t = dodaj(e, zaokraglij(walec('Szpula_tarcza', R, 0.06, M_DREWNO2, seg=48), 0.018, 2))
+        t = dodaj(e, zaokraglij(walec('Szpula_tarcza', R, 0.06, MT_DREWNO2, seg=48), 0.018, 2))
         t.location = (0, 0, zz)
-    rd = dodaj(e, zaokraglij(walec('Szpula_rdzen', 0.30, szer - 0.12, M_DREWNO, seg=32), 0.014, 2))
+    rd = dodaj(e, zaokraglij(walec('Szpula_rdzen', 0.30, szer - 0.12, MT_DREWNO, seg=32), 0.014, 2))
     rd.location = (0, 0, 0.06)
-    os_ = dodaj(e, walec('Szpula_os', 0.07, szer + 0.16, M_STAL, seg=20))
+    os_ = dodaj(e, walec('Szpula_os', 0.07, szer + 0.16, MT_STAL, seg=20))
     os_.location = (0, 0, -0.08)
     dodaj(e, obrot('Szpula_kabel', [
         (0.0, 0.12), (0.335, 0.12), (0.355, 0.135), (0.36, 0.16), (0.36, 0.50),
@@ -577,7 +678,8 @@ def szpula(nazwa, x, y, z0, kat=0.0, lezaca=False):
     for i in range(6):
         a = 2 * math.pi * i / 6 + 0.3
         pkt.append((0.45 * math.cos(a), 0.45 * math.sin(a), szer - 0.04))
-    dodaj(e, dyski('Szpula_bolt', pkt, 0.035, 0.05, M_STAL, seg=10))
+    dodaj(e, dyski('Szpula_bolt', pkt, 0.035, 0.05, MT_STAL, seg=10))
+    uv_wszystkie(e, 0.8, ('Szpula_kabel',))
     return e
 
 
@@ -596,12 +698,13 @@ def bariera(nazwa, x, y, z0, kat=0.0, dl=1.8):
     faces.append(tuple(range(n - 1, -1, -1)))
     faces.append(tuple(range(n, 2 * n)))
     e = nowy_kat(nazwa, x, y, z0, kat)
-    dodaj(e, zaokraglij(nowy(nazwa + '_bet', verts, faces, M_BETON), 0.03, 3))
+    dodaj(e, zaokraglij(nowy(nazwa + '_bet', verts, faces, MT_BETON), 0.03, 3))
     for sx in (-1, 1):
-        u = torus('Bariera_uchwyt', 0.085, 0.022, M_STAL, seg=24, bok=12)
+        u = torus('Bariera_uchwyt', 0.085, 0.022, MT_STAL, seg=24, bok=12)
         u.rotation_euler = (math.radians(90), 0, 0)
         u.location = (sx * (dl / 2 - 0.38), 0, 0.84)
         u.parent = e
+    uv_wszystkie(e, 0.7)
     return e
 
 
@@ -609,35 +712,37 @@ def slupek(nazwa, x, y, z0, kat=0.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
     dodaj(e, obrot('Slupek_stopa', [
         (0.0, 0.0), (0.13, 0.0), (0.138, 0.006), (0.138, 0.016), (0.126, 0.03),
-        (0.10, 0.036), (0.0, 0.036)], M_STAL, seg=36))
+        (0.10, 0.036), (0.0, 0.036)], MT_STAL, seg=36))
     dodaj(e, obrot('Slupek', [
         (0.0, 0.03), (0.070, 0.03), (0.074, 0.036), (0.074, 0.50), (0.074, 0.80),
         (0.074, 0.86), (0.068, 0.872), (0.050, 0.880), (0.025, 0.884), (0.0, 0.885)],
         M_ZOLTY, seg=36))
     dodaj(e, obrot('Slupek_pas', [
         (0.0, 0.50), (0.076, 0.50), (0.079, 0.506), (0.079, 0.624), (0.076, 0.63), (0.0, 0.63)],
-        M_PEKN, seg=36))
+        MT_PEKN, seg=36))
     dodaj(e, obrot('Slupek_cap', [
         (0.0, 0.78), (0.078, 0.78), (0.082, 0.787), (0.082, 0.84), (0.075, 0.855),
-        (0.055, 0.865), (0.028, 0.870), (0.0, 0.871)], M_STAL, seg=36))
+        (0.055, 0.865), (0.028, 0.870), (0.0, 0.871)], MT_STAL, seg=36))
+    uv_wszystkie(e, 0.4, ('Slupek', 'Slupek_pas', 'Slupek_cap'))
     return e
 
 
 def lampa(nazwa, x, y, z0, kat=0.0, h=6.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
-    dodaj(e, zaokraglij(box('Lampa_stopa', -0.30, -0.30, 0.0, 0.30, 0.30, 0.20, M_BETON), 0.035, 3))
+    dodaj(e, zaokraglij(box('Lampa_stopa', -0.30, -0.30, 0.0, 0.30, 0.30, 0.20, MT_BETON), 0.035, 3))
     dodaj(e, obrot('Lampa_kolnierz', [
         (0.0, 0.20), (0.15, 0.20), (0.15, 0.225), (0.135, 0.245), (0.09, 0.255), (0.0, 0.255)],
-        M_STAL, seg=28))
-    mast = dodaj(e, walec('Lampa_maszt', 0.090, h - 0.2, M_STAL, seg=28, r2=0.058))
+        MT_STAL, seg=28))
+    mast = dodaj(e, walec('Lampa_maszt', 0.090, h - 0.2, MT_STAL, seg=28, r2=0.058))
     mast.location = (0, 0, 0.2)
     dodaj(e, rurka('Lampa_ramie', krzywa((0.0, 0.0, h - 0.50), (0.0, 0.0, h + 0.10), (0.62, 0.0, h + 0.02), 7),
-                  [0.060, 0.056, 0.052, 0.048, 0.044, 0.041, 0.038], M_STAL, seg=14))
-    dodaj(e, zaokraglij(box('Lampa_oprawa', 0.52, -0.20, h - 0.14, 1.14, 0.20, h + 0.06, M_DACH), 0.06, 3))
+                  [0.060, 0.056, 0.052, 0.048, 0.044, 0.041, 0.038], MT_STAL, seg=14))
+    dodaj(e, zaokraglij(box('Lampa_oprawa', 0.52, -0.20, h - 0.14, 1.14, 0.20, h + 0.06, MT_DACH), 0.06, 3))
     dodaj(e, zaokraglij(box('Lampa_swiatlo', 0.58, -0.15, h - 0.175, 1.08, 0.15, h - 0.13, M_LAMPA), 0.02, 2))
-    dodaj(e, zaokraglij(box('Lampa_skrzynka', 0.02, -0.17, 0.82, 0.30, 0.17, 1.32, M_DACH), 0.025, 2))
+    dodaj(e, zaokraglij(box('Lampa_skrzynka', 0.02, -0.17, 0.82, 0.30, 0.17, 1.32, MT_DACH), 0.025, 2))
     dodaj(e, rurka('Lampa_wzmocnienie', krzywa((0.0, 0.0, h - 1.05), (0.10, 0.0, h - 0.45), (0.42, 0.0, h + 0.02), 5),
-                  0.018, M_STAL, seg=10))
+                  0.018, MT_STAL, seg=10))
+    uv_wszystkie(e, 1.0, ('Lampa_maszt', 'Lampa_kolnierz'))
     return e
 
 
@@ -744,6 +849,7 @@ def krzak(nazwa, x, y, z0, kat=0.0, skala=1.0):
                 w2 = (q2[0] + 0.85 * L2 * ux2, q2[1] + 0.85 * L2 * uy2, q2[2] + 0.50 * L2)
                 _rurka_do(verts, faces, krzywa(w0, w1, w2, 4), [0.010, 0.007, 0.005, 0.003], seg=5)
     dodaj(e, wygladz(nowy('Krzak_galezie', verts, faces, M_KRZAK), 65.0))
+    uv_wszystkie(e, 0.45)
     e.scale = (skala, skala, skala)
     return e
 
@@ -754,17 +860,18 @@ def plot_stary(nazwa, x, y, z0, kat=0.0, dl=4.0):
         px = -dl / 2 + i * (dl / 2)
         p = obrot('Plot_slupek', [
             (0.0, 0.0), (0.062, 0.0), (0.068, 0.008), (0.066, 0.03), (0.058, 0.055),
-            (0.055, 0.90), (0.058, 1.42), (0.052, 1.47), (0.032, 1.50), (0.0, 1.51)], M_RDZA, seg=24)
+            (0.055, 0.90), (0.058, 1.42), (0.052, 1.47), (0.032, 1.50), (0.0, 1.51)], MT_OGRODZENIE, seg=24)
         p.location = (px, 0, 0)
         dodaj(e, p)
-    dodaj(e, zaokraglij(box('Plot_sztacheta', -dl / 2, -0.03, 0.55, dl / 2, 0.03, 0.72, M_RDZA), 0.012, 2))
-    dodaj(e, zaokraglij(box('Plot_sztacheta', -dl / 2, -0.03, 1.15, dl / 2, 0.03, 1.32, M_RDZA), 0.012, 2))
+    dodaj(e, zaokraglij(box('Plot_sztacheta', -dl / 2, -0.03, 0.55, dl / 2, 0.03, 0.72, MT_OGRODZENIE), 0.012, 2))
+    dodaj(e, zaokraglij(box('Plot_sztacheta', -dl / 2, -0.03, 1.15, dl / 2, 0.03, 1.32, MT_OGRODZENIE), 0.012, 2))
     for i in range(3):
         px = -dl / 2 + i * (dl / 2)
         for pz in (0.55, 1.15):
-            gw = dodaj(e, walec('Plot_gwozdz', 0.014, 0.085, M_STAL, seg=12))
+            gw = dodaj(e, walec('Plot_gwozdz', 0.014, 0.085, MT_STAL, seg=12))
             gw.rotation_euler = (math.radians(90), 0, 0)
             gw.location = (px, 0.042, pz + 0.085)
+    uv_wszystkie(e, 0.6, ('Plot_slupek',))
     return e
 
 

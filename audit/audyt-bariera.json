@@ -1,9 +1,9 @@
 {
  "plik": "bariera-v1.glb",
- "bajtow": 24864,
+ "bajtow": 175584,
  "obiekty": 3,
  "materialy": 2,
- "obrazy": 0,
+ "obrazy": 2,
  "trojkaty": 1404,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
@@ -21,19 +21,19 @@
    "a": "Bariera_0_bet",
    "b": "Bariera_uchwyt.022",
    "par_trojkatow": 56,
-   "mat_a": "Beton",
-   "mat_b": "Stal"
+   "mat_a": "Beton_tex",
+   "mat_b": "Stal_tex"
   },
   {
    "a": "Bariera_0_bet",
    "b": "Bariera_uchwyt.023",
    "par_trojkatow": 56,
-   "mat_a": "Beton",
-   "mat_b": "Stal"
+   "mat_a": "Beton_tex",
+   "mat_b": "Stal_tex"
   }
  ],
  "D_uv_outliers": [],
- "D_bez_uv": 3,
+ "D_bez_uv": 0,
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [

@@ -8,12 +8,12 @@
  "alpha_polprzezroczyste_opaque": 0,
  "tekstury_zewn": 0,
  "atlas_bez_tekstur_material": 0,
- "braki_tekstur_materialow": 3,
+ "braki_tekstur_materialow": 0,
  "blend_nazwy": [],
- "tekstury_w_glb": 0,
+ "tekstury_w_glb": 3,
  "nazwy_materialow": [
   "Zolty",
-  "Stal",
-  "Pekniecie"
+  "Stal_tex",
+  "Ciemny_tex"
  ]
 }
