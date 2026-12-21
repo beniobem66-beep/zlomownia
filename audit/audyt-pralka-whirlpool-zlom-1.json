@@ -1,0 +1,108 @@
+{
+ "plik": "pralka-whirlpool-zlom-1-v1.glb",
+ "bajtow": 2446172,
+ "obiekty": 7,
+ "materialy": 7,
+ "obrazy": 5,
+ "trojkaty": 14220,
+ "A_otwarte_krawedzie": 0,
+ "A_krawedzie_ponad_2": 0,
+ "A_zdegenerowane": 0,
+ "A_otwarte_bryly": [],
+ "A_plaszczyzny": 0,
+ "B_niespojne_zwroty": 0,
+ "B_odwrocone_sciankowe": [],
+ "B_ujemna_objetosc": [],
+ "C_duplikaty_trojkatow": 0,
+ "C_duplikaty_przyklady": [],
+ "C_przeciecia_par": 8,
+ "C_przeciecia_top": [
+  {
+   "a": "Mesh_3",
+   "b": "Mesh_5",
+   "par_trojkatow": 817,
+   "mat_a": "pw_ramka_chrom",
+   "mat_b": "pw_czarny_plastik"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_3",
+   "par_trojkatow": 650,
+   "mat_a": "pw_korpus_emalia",
+   "mat_b": "pw_ramka_chrom"
+  },
+  {
+   "a": "Mesh_5",
+   "b": "Mesh_6",
+   "par_trojkatow": 464,
+   "mat_a": "pw_czarny_plastik",
+   "mat_b": "pw_szyba_beben"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_2",
+   "par_trojkatow": 174,
+   "mat_a": "pw_korpus_emalia",
+   "mat_b": "pw_korpus_emalia"
+  },
+  {
+   "a": "Mesh_2",
+   "b": "Mesh_5",
+   "par_trojkatow": 140,
+   "mat_a": "pw_korpus_emalia",
+   "mat_b": "pw_czarny_plastik"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_3",
+   "par_trojkatow": 74,
+   "mat_a": "pw_korpus_emalia",
+   "mat_b": "pw_ramka_chrom"
+  },
+  {
+   "a": "Mesh_4",
+   "b": "Mesh_5",
+   "par_trojkatow": 15,
+   "mat_a": "pw_pokretlo_metal",
+   "mat_b": "pw_czarny_plastik"
+  },
+  {
+   "a": "Mesh_0",
+   "b": "Mesh_1",
+   "par_trojkatow": 10,
+   "mat_a": "pw_korpus_emalia",
+   "mat_b": "pw_czarny_plastik"
+  }
+ ],
+ "D_uv_outliers": [
+  {
+   "nazwa": "Mesh_2",
+   "powyzej_25x_mediany": 312,
+   "trojkaty": 7744
+  },
+  {
+   "nazwa": "Mesh_3",
+   "powyzej_25x_mediany": 144,
+   "trojkaty": 3180
+  },
+  {
+   "nazwa": "Mesh_5",
+   "powyzej_25x_mediany": 176,
+   "trojkaty": 1720
+  },
+  {
+   "nazwa": "Mesh_6",
+   "powyzej_25x_mediany": 96,
+   "trojkaty": 1248
+  }
+ ],
+ "D_bez_uv": 0,
+ "wiszace": [],
+ "grupy_wiszace": 0,
+ "wymiary": [
+  0.6,
+  0.593,
+  0.869
+ ],
+ "min_z": -0.0
+}

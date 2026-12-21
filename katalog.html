@@ -3799,11 +3799,12 @@ function pwBodyTex(opt) {
     for (let i = 0; i < 18; i++) { const x = rnd() * S, y = rnd() * S, r = 30 + rnd() * 80; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(206,186,132,' + (0.20 * zolty) + ')'); gr.addColorStop(1, 'rgba(206,186,132,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); }
   }
   if (brud > 0) {
-    for (let i = 0; i < Math.round(70 * brud); i++) { const x = rnd() * S, y = rnd() * S, r = 3 + rnd() * 16; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(86,72,54,' + (0.35 + rnd() * 0.4) * brud + ')'); gr.addColorStop(1, 'rgba(86,72,54,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r, r * (0.5 + rnd() * 0.7), rnd() * 3, 0, 6.3); g.fill(); }
-    for (let i = 0; i < Math.round(22 * brud); i++) { const x = rnd() * S, y0 = rnd() * S, len = 20 + rnd() * 90; g.strokeStyle = 'rgba(82,68,52,' + (0.12 + rnd() * 0.25) * brud + ')'; g.lineWidth = 2 + rnd() * 5; g.beginPath(); g.moveTo(x, y0); g.lineTo(x + (rnd() - 0.5) * 14, y0 + len); g.stroke(); }
+    g.fillStyle = 'rgba(104,92,74,' + (0.13 * brud) + ')'; g.fillRect(0, 0, S, S);
+    for (let i = 0; i < Math.round(95 * brud); i++) { const x = rnd() * S, y = rnd() * S, r = 4 + rnd() * 20; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(86,72,54,' + (0.4 + rnd() * 0.45) * brud + ')'); gr.addColorStop(1, 'rgba(86,72,54,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r, r * (0.5 + rnd() * 0.7), rnd() * 3, 0, 6.3); g.fill(); }
+    for (let i = 0; i < Math.round(30 * brud); i++) { const x = rnd() * S, y0 = rnd() * S, len = 20 + rnd() * 100; g.strokeStyle = 'rgba(82,68,52,' + (0.15 + rnd() * 0.3) * brud + ')'; g.lineWidth = 2 + rnd() * 5; g.beginPath(); g.moveTo(x, y0); g.lineTo(x + (rnd() - 0.5) * 14, y0 + len); g.stroke(); }
   }
   if (rdza > 0) {
-    for (let i = 0; i < Math.round(28 * rdza); i++) { const x = rnd() * S, y0 = rnd() * S, len = 16 + rnd() * 80; const gr = g.createLinearGradient(0, y0, 0, y0 + len); gr.addColorStop(0, 'rgba(116,62,30,' + (0.5 * rdza) + ')'); gr.addColorStop(1, 'rgba(116,62,30,0)'); g.fillStyle = gr; g.fillRect(x, y0, 2 + rnd() * 5, len); }
+    for (let i = 0; i < Math.round(34 * rdza); i++) { const x = rnd() * S, y0 = rnd() * S, len = 16 + rnd() * 85; const gr = g.createLinearGradient(0, y0, 0, y0 + len); gr.addColorStop(0, 'rgba(116,62,30,' + (0.6 * rdza) + ')'); gr.addColorStop(1, 'rgba(116,62,30,0)'); g.fillStyle = gr; g.fillRect(x, y0, 2 + rnd() * 5, len); }
     for (let i = 0; i < Math.round(16 * rdza); i++) { const x = rnd() * S, y = rnd() * S, r = 2 + rnd() * 8; g.fillStyle = 'rgba(122,66,32,' + (0.35 + rnd() * 0.4) * rdza + ')'; g.beginPath(); g.ellipse(x, y, r, r * (0.6 + rnd() * 0.5), rnd() * 3, 0, 6.3); g.fill(); }
   }
   if (rysy > 0) for (let i = 0; i < Math.round(26 * rysy); i++) { const x = rnd() * S, y = rnd() * S, a = rnd() * 6.3, L = 12 + rnd() * 70; g.strokeStyle = rnd() < 0.5 ? 'rgba(70,70,68,0.35)' : 'rgba(255,255,255,0.4)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }
@@ -3834,9 +3835,9 @@ function pwPanelTex(opt) {
   g.strokeStyle = 'rgba(70,74,76,0.65)'; g.lineWidth = 2.5; g.stroke();
   g.fillStyle = 'rgba(52,56,60,0.55)'; pwRR(g, 96, 108, 204, 12, 6); g.fill();
   // etykiety programów wokół pokrętła (środek 512, 93)
-  const kx = 512, ky = 93, kr = 92;
-  const progs = [['Mieszane', -90], ['Białe', -62], ['Bawełniane', -36], ['Eco 40-60', -12], ['Sport', 10], ['Kolor', 32], ['Odwirow. parowe', 55], ['Wirowanie i wypompowanie', 90], ['Płukanie i wirowanie', 128], ["Szybki 30'", 158], ['20°C', 180], ['Wełniane', 205], ['Delikatne', 228], ['Syntetyczne', 248]];
-  g.fillStyle = '#3c4046'; g.font = 'bold 13px Arial, sans-serif';
+  const kx = 512, ky = 92, kr = 94;
+  const progs = [['Mieszane', -90], ['Białe', -63], ['Bawełniane', -37], ['Eco 40-60', -15], ['Sport', 8], ['Kolor', 30], ['Odwirow.', 53], ['Wirowanie', 77], ['Płukanie', 108], ["Szybki 30'", 137], ['20°C', 164], ['Wełniane', 192], ['Delikatne', 217], ['Syntetyczne', 243]];
+  g.fillStyle = '#3c4046'; g.font = 'bold 11px Arial, sans-serif';
   for (const [txt, deg] of progs) {
     const a = deg * Math.PI / 180; const x = kx + Math.cos(a) * kr, y = ky + Math.sin(a) * kr * 0.92;
     const ca = Math.cos(a); g.textAlign = ca > 0.35 ? 'left' : ca < -0.35 ? 'right' : 'center'; g.textBaseline = 'middle'; g.fillText(txt, x, y);
@@ -3932,19 +3933,41 @@ function pwSmoothNormals(geo) {
   n.needsUpdate = true;
 }
 function pwDome(R, bulge, matr, segR, segA) {
-  // wybrzuszona szyba drzwi (czapka sfery) z UV płaskim — tekstura bębna widziana od przodu
+  // wybrzuszona szyba drzwi (czapka sfery) z UV płaskim — tekstura bębna widziana od przodu; tylna płaszczyzna zamyka bryłę
   const pos = [0, 0, bulge], uv = [0.5, 0.5], idx = [];
   for (let k = 1; k <= segR; k++) {
     const rr = R * k / segR, z = bulge * (1 - (rr / R) * (rr / R));
     for (let a = 0; a < segA; a++) { const ph = a / segA * Math.PI * 2; const x = Math.cos(ph) * rr, y = Math.sin(ph) * rr; pos.push(x, y, z); uv.push(0.5 + x / (2 * R), 0.5 + y / (2 * R)); }
   }
+  const back = -0.004;
+  for (let a = 0; a < segA; a++) { const ph = a / segA * Math.PI * 2; const x = Math.cos(ph) * R, y = Math.sin(ph) * R; pos.push(x, y, back); uv.push(0.5 + x / (2 * R), 0.5 + y / (2 * R)); }
+  pos.push(0, 0, back); uv.push(0.5, 0.5);
+  const bRing = 1 + segA * segR, bC = bRing + segA, fRim = 1 + (segR - 1) * segA;
   for (let a = 0; a < segA; a++) idx.push(0, 1 + a, 1 + (a + 1) % segA);
   for (let k = 1; k < segR; k++) { const r0 = 1 + (k - 1) * segA, r1 = 1 + k * segA; for (let a = 0; a < segA; a++) { const a2 = (a + 1) % segA; idx.push(r0 + a, r1 + a, r0 + a2); idx.push(r0 + a2, r1 + a, r1 + a2); } }
+  for (let a = 0; a < segA; a++) {
+    const a2 = (a + 1) % segA;
+    idx.push(fRim + a, bRing + a, bRing + a2); idx.push(fRim + a, bRing + a2, fRim + a2);
+    idx.push(bC, bRing + a2, bRing + a);
+  }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(idx); geo.computeVertexNormals();
   return new THREE.Mesh(geo, matr);
+}
+function pwRoundedBox(w, h, d, r, mat, sx, sy, sz) {
+  // zaokrąglone pudełko z gęstą siatką (wgniecenia mają się na czym odkształcać)
+  const geo = new THREE.BoxGeometry(w, h, d, sx, sy, sz).toNonIndexed();
+  const p = geo.attributes.position, hx = w / 2, hy = h / 2, hz = d / 2, ax = hx - r, ay = hy - r, az = hz - r;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const qx = Math.max(-ax, Math.min(ax, x)), qy = Math.max(-ay, Math.min(ay, y)), qz = Math.max(-az, Math.min(az, z));
+    let vx = x - qx, vy = y - qy, vz = z - qz; const l = Math.hypot(vx, vy, vz);
+    if (l > 1e-9) { vx /= l; vy /= l; vz /= l; p.setXYZ(i, qx + vx * r, qy + vy * r, qz + vz * r); }
+  }
+  geo.computeVertexNormals(); pwSmoothNormals(geo);
+  return new THREE.Mesh(geo, mat);
 }
 
 function buildPralkaZ(g, opt) {
@@ -3957,18 +3980,19 @@ function buildPralkaZ(g, opt) {
   const mPanel = new THREE.MeshStandardMaterial({ map: pwPanelTex(opt), roughness: 0.42, metalness: 0.10 }); mPanel.name = 'pw_panel_sterowania';
   const mDisp = new THREE.MeshStandardMaterial({ map: pwDisplayTex(opt), roughness: 0.10, metalness: 0.45, emissive: opt.dispZepsuty ? 0x05080a : 0x0e3440, emissiveIntensity: opt.dispZepsuty ? 0.2 : 0.55 }); mDisp.name = 'pw_wyswietlacz';
   const mGlass = new THREE.MeshStandardMaterial({ map: pwGlassTex(opt), roughness: 0.07, metalness: 0.55, emissive: 0x0b1418, emissiveIntensity: 0.35 }); mGlass.name = 'pw_szyba_beben';
-  const mChrome = tmat(TXM.steel, 0xd8dde2, 0.24, 0.88); mChrome.name = 'pw_ramka_chrom';
+  const wt = Math.min(1, (opt.rdza || 0) * 0.45 + (opt.brud || 0) * 0.25);
+  const mChrome = new THREE.MeshStandardMaterial({ color: new THREE.Color(0xdfe4e8).lerp(new THREE.Color(0x8a7c66), wt), roughness: 0.26 + 0.22 * wt, metalness: 0.42 - 0.18 * wt }); mChrome.name = 'pw_ramka_chrom';
   const mDark = tmat(TXM.paint, 0x1c1f24, 0.34, 0.22); mDark.name = 'pw_czarny_plastik';
-  const mKnob = tmat(TXM.steel, 0xc6cbd0, 0.28, 0.85); mKnob.name = 'pw_pokretlo_metal';
+  const mKnob = new THREE.MeshStandardMaterial({ color: new THREE.Color(0xd9dee2).lerp(new THREE.Color(0x8f8471), wt), roughness: 0.26 + 0.2 * wt, metalness: 0.46 - 0.18 * wt }); mKnob.name = 'pw_pokretlo_metal';
 
-  // 1) korpus z zaokrąglonymi krawędziami (60 × 85 × 55 cm)
-  const body = extrudeRR(W - 0.018, H - 0.018, 0.024, D - 0.018, 0.009, mBody, 3); body.position.set(0, H / 2, 0); g.add(body);
+  // 1) korpus z zaokrąglonymi krawędziami (60 × 85 × 55 cm), gęsta siatka pod wgniecenia
+  const body = pwRoundedBox(W, H, D, 0.036, mBody, 20, 28, 18); body.position.set(0, H / 2, 0); g.add(body);
   // 2) wieko (płyta górna)
-  const lid = extrudeRR(W - 0.014, D - 0.014, 0.026, 0.020, 0.007, mBody, 3); lid.rotation.x = -Math.PI / 2; lid.position.set(0, H + 0.002, 0); g.add(lid);
+  const lid = pwRoundedBox(W - 0.008, 0.030, D - 0.008, 0.010, mBody, 20, 4, 18); lid.position.set(0, H + 0.004, 0); g.add(lid);
   // 3) górny pas sterowania (przód z nadrukiem) + wyświetlacz + pokrętło
   const stripMats = [mBody, mBody, mBody, mBody, mPanel, mBody];
   const strip = new THREE.Mesh(new THREE.BoxGeometry(0.592, 0.132, 0.014), stripMats); strip.position.set(0, 0.778, FZ + 0.001); g.add(strip);
-  const disp = new THREE.Mesh(new THREE.BoxGeometry(0.120, 0.056, 0.004), [mDark, mDark, mDark, mDark, mDisp, mDark]); disp.position.set(0.138, 0.795, FZ + 0.008); g.add(disp);
+  const disp = new THREE.Mesh(new THREE.BoxGeometry(0.120, 0.056, 0.004), [mDark, mDark, mDark, mDark, mDisp, mDark]); disp.position.set(0.146, 0.795, FZ + 0.008); g.add(disp);
   cyl(0.041, 0.041, 0.003, 36, mChrome, 0, 0.790, FZ + 0.009, g, Math.PI / 2, 0);
   cyl(0.034, 0.036, 0.020, 36, mKnob, 0, 0.790, FZ + 0.022, g, Math.PI / 2, 0);
   cyl(0.028, 0.034, 0.005, 36, mKnob, 0, 0.790, FZ + 0.034, g, Math.PI / 2, 0);
@@ -3985,18 +4009,18 @@ function buildPralkaZ(g, opt) {
     const inG = new THREE.ExtrudeGeometry(inS, { depth: 0.016, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.004, bevelSegments: 1, curveSegments: 48 }); inG.translate(0, 0, -0.008);
     const inRing = new THREE.Mesh(inG, mDark); inRing.position.set(0, DY, FZ + 0.016); g.add(inRing);
     const dome = pwDome(0.170, 0.020, mGlass, 12, 48); dome.position.set(0, DY, FZ + 0.022); g.add(dome);
-    const hdl = extrudeRR(0.030, 0.062, 0.013, 0.014, 0.005, mChrome, 2); hdl.position.set(0.208, DY, FZ + 0.018); g.add(hdl);
+    const hdl = extrudeRR(0.036, 0.076, 0.015, 0.022, 0.006, mChrome, 2); hdl.position.set(0.212, DY, FZ + 0.026); g.add(hdl);
   } else {
-    const mGuma = tmat(TXM.rubber, 0x24272b, 0.9, 0.05); mGuma.name = 'pw_uszczelka_guma';
-    const mDrum = new THREE.MeshStandardMaterial({ map: pwDrumTex(), roughness: 0.5, metalness: 0.45, emissive: 0x06090c, emissiveIntensity: 0.3 }); mDrum.name = 'pw_wnetrze_bebna';
+    const mGuma = tmat(TXM.rubber, 0x3d4146, 0.9, 0.05); mGuma.name = 'pw_uszczelka_guma';
+    const mDrum = new THREE.MeshStandardMaterial({ map: pwDrumTex(), roughness: 0.5, metalness: 0.3, emissive: 0x0a1016, emissiveIntensity: 0.35 }); mDrum.name = 'pw_wnetrze_bebna';
     const gkS = new THREE.Shape(); gkS.absarc(0, 0, 0.228, 0, Math.PI * 2, false);
     const gkH = new THREE.Path(); gkH.absarc(0, 0, 0.170, 0, Math.PI * 2, true); gkS.holes.push(gkH);
     const gkG = new THREE.ExtrudeGeometry(gkS, { depth: 0.020, bevelEnabled: true, bevelThickness: 0.007, bevelSize: 0.006, bevelSegments: 1, curveSegments: 48 }); gkG.translate(0, 0, -0.010);
     const gasket = new THREE.Mesh(gkG, mGuma); gasket.position.set(0, DY, FZ + 0.008); g.add(gasket);
-    const cavity = new THREE.Mesh(new THREE.CircleGeometry(0.172, 48), mDrum); cavity.position.set(0, DY, FZ + 0.001); g.add(cavity);
+    const cavity = new THREE.Mesh(new THREE.CylinderGeometry(0.172, 0.172, 0.006, 48), mDrum); cavity.rotation.x = Math.PI / 2; cavity.position.set(0, DY, FZ + 0.002); g.add(cavity);
   }
-  // 5) linia cokołu
-  box(0.56, 0.007, 0.003, mDark, 0, 0.056, FZ + 0.001, g);
+  // 5) linia cokołu (gęsta siatka — ugina się razem z wgnieceniami przodu)
+  const cok = pwRoundedBox(0.56, 0.007, 0.003, 0.001, mDark, 20, 1, 1); cok.position.set(0, 0.056, FZ + 0.001); g.add(cok);
 
   mergeByMaterial(g);
 
@@ -4036,14 +4060,14 @@ function buildPralkaZ(g, opt) {
 function buildPralkaWhirlpoolS(g) { return buildPralkaZ(g, {}); }
 // Wersje „ze złomu” — brudna, wgnieciona, zmiażdżona, rozbita (bez drzwi)
 const PW_ZLOM = {
-  'zlom-1': { brud: 1.0, zolty: 0.55, rdza: 0.5, rysy: 0.7 },
-  'zlom-2': { brud: 0.75, zolty: 0.4, rdza: 0.45, rysy: 0.5,
-    wgniecenia: [[0, 0.872, 0.02, 0, -1, 0, 0.032, 0.15], [-0.305, 0.46, 0.04, 1, 0, 0, 0.036, 0.15], [0.305, 0.30, -0.06, -1, 0, 0, 0.028, 0.15], [-0.17, 0.17, 0.30, 0, 0, -1, 0.024, 0.10]] },
-  'zlom-3': { brud: 0.85, zolty: 0.35, rdza: 0.55, rysy: 0.6, pekniecie: 1, dispZepsuty: true,
-    zgniot: { od: 0.30, k: 0.42, shear: 0.16, bulge: 0.16 },
-    wgniecenia: [[-0.30, 0.45, 0.0, 1, 0, 0, 0.05, 0.16], [0.24, 0.50, 0.33, 0, -0.3, -1, 0.035, 0.10]] },
-  'zlom-4': { brud: 0.85, zolty: 0.45, rdza: 0.8, rysy: 0.6, bezDrzwi: true,
-    wgniecenia: [[0, 0.872, -0.05, 0, -1, 0, 0.045, 0.17], [0.305, 0.40, 0.05, -1, 0, 0, 0.05, 0.15], [-0.20, 0.20, 0.30, 0, 0, -1, 0.03, 0.10]] },
+  'zlom-1': { brud: 1.0, zolty: 0.75, rdza: 0.7, rysy: 0.7 },
+  'zlom-2': { brud: 0.85, zolty: 0.55, rdza: 0.6, rysy: 0.55,
+    wgniecenia: [[0.02, 0.87, 0.03, 0, 1, 0, 0.05, 0.14], [-0.30, 0.50, 0.05, -1, 0, 0, 0.055, 0.11], [0.30, 0.28, -0.05, 1, 0, 0, 0.04, 0.10], [0.30, 0.60, -0.08, 1, 0, 0, 0.04, 0.11], [-0.16, 0.13, 0.275, 0, 0, 1, 0.03, 0.08]] },
+  'zlom-3': { brud: 0.9, zolty: 0.5, rdza: 0.65, rysy: 0.6, pekniecie: 1, dispZepsuty: true,
+    zgniot: { od: 0.30, k: 0.42, shear: 0.08, bulge: 0.14 },
+    wgniecenia: [[-0.30, 0.42, 0.0, -1, 0, 0, 0.06, 0.12], [0.30, 0.40, -0.10, 1, 0, 0, 0.055, 0.11], [0.0, 0.53, -0.08, 0, 1, 0, 0.04, 0.12]] },
+  'zlom-4': { brud: 0.9, zolty: 0.6, rdza: 1.0, rysy: 0.6, bezDrzwi: true,
+    wgniecenia: [[0.0, 0.87, -0.03, 0, 1, 0, 0.05, 0.15], [0.30, 0.42, 0.05, 1, 0, 0, 0.06, 0.11], [-0.22, 0.15, 0.275, 0, 0, 1, 0.035, 0.09]] },
 };
 function buildPralkaZlomS(g, k) { return buildPralkaZ(g, PW_ZLOM[k]); }
 
@@ -4113,11 +4137,11 @@ const SETS = {
     { name: 'Opona widłowa — pęknięta', dims: 'Opona spłaszczona (bez powietrza): 46,2 × 25,6 × 34,6 cm. Wersja ze złomu: nacięty i pęknięty bok, brak 4 klocków bieżnika, błoto i pył, ciemna stalowa felga.', build: g => buildOponaZlomS(g, 'zlom-2') },
     { name: 'Opona widłowa — starta', dims: 'Opona lekko spłaszczona: 43,9 × 23,2 × 37,8 cm. Wersja ze złomu: starty bieżnik (niskie klocki), wyblakły bok, pordzewiała felga, pył i błoto.', build: g => buildOponaZlomS(g, 'zlom-3') },
     { name: 'Opona widłowa — zardzewiała', dims: 'Opona mocno spłaszczona (bez powietrza): 46,1 × 26,3 × 33,3 cm. Wersja ze złomu: mocno zardzewiała felga, podarty bieżnik (brak 6 klocków), pęknięcie, błoto i pył.', build: g => buildOponaZlomS(g, 'zlom-4') },
-    { name: 'Pralka Whirlpool FreshCare 8 kg', dims: 'Wymiary: ok. 60 × 55 × 87 cm (szer. × gł. × wys.). Pralka ładowana od przodu, biały połysk: górny pas sterowania (logo Whirlpool, wnęka dozownika, etykiety programów, srebrne pokrętło, czarny wyświetlacz 1:20, plakietki FreshCare+ i 6, napis „PRALKA PAROWA SILNIK INDUKCYJNY 8 kg”), duże okrągłe drzwi z chromowanym pierścieniem, czarną oprawą i wybrzuszoną szybą z widocznym bębnem, uchwyt, linia cokołu. Model z referencji zdjęciowej (21.12.2026).', build: buildPralkaWhirlpoolS },
-    { name: 'Pralka Whirlpool — brudna', dims: 'Wymiary: ok. 60 × 55 × 87 cm. Wersja ze złomu: pożółkła emalia, błoto, zacieki rdzy, rysy, przybrudzony panel i szyba drzwi.', build: g => buildPralkaZlomS(g, 'zlom-1') },
-    { name: 'Pralka Whirlpool — wgnieciona', dims: 'Wymiary: ok. 60 × 55 × 87 cm (wgniecenia). Wersja ze złomu: wgnieciona góra, boki i przód, pożółkły, brudny korpus z zaciekami rdzy i rysami.', build: g => buildPralkaZlomS(g, 'zlom-2') },
-    { name: 'Pralka Whirlpool — zmiażdżona', dims: 'Wymiary: ok. 60 × 55 × 62 cm (zgnieciona góra). Wersja ze złomu: zgnieciona i przesunięta góra korpusu, wybrzuszony bok, wgniecenia, pęknięty panel, zbity (wyłączony) wyświetlacz, brud i rdza.', build: g => buildPralkaZlomS(g, 'zlom-3') },
-    { name: 'Pralka Whirlpool — rozbita', dims: 'Wymiary: ok. 60 × 55 × 87 cm. Wersja ze złomu: wyrwane drzwi (otwarty bęben z uszczelką), wgnieciona góra i bok, brud, rdza i rysy.', build: g => buildPralkaZlomS(g, 'zlom-4') },
+    { name: 'Pralka Whirlpool FreshCare 8 kg', dims: 'Wymiary: 60 × 59 × 87 cm (szer. × gł. × wys.; głębokość z drzwiami). Pralka ładowana od przodu, biały połysk: górny pas sterowania (logo Whirlpool, wnęka dozownika, etykiety programów, srebrne pokrętło, czarny wyświetlacz 1:20, plakietki FreshCare+ i 6, napis „PRALKA PAROWA SILNIK INDUKCYJNY 8 kg”), duże okrągłe drzwi z chromowanym pierścieniem, czarną oprawą i wybrzuszoną szybą z widocznym bębnem, uchwyt, linia cokołu. Model z referencji zdjęciowej (21.12.2026).', build: buildPralkaWhirlpoolS },
+    { name: 'Pralka Whirlpool — brudna', dims: 'Wymiary: 60 × 59 × 87 cm. Wersja ze złomu: pożółkła emalia, błoto, zacieki rdzy, rysy, przybrudzony panel i szyba drzwi.', build: g => buildPralkaZlomS(g, 'zlom-1') },
+    { name: 'Pralka Whirlpool — wgnieciona', dims: 'Wymiary: 60 × 59 × 87 cm (wgniecenia). Wersja ze złomu: wgnieciona góra, boki i przód, pożółkły, brudny korpus z zaciekami rdzy i rysami.', build: g => buildPralkaZlomS(g, 'zlom-2') },
+    { name: 'Pralka Whirlpool — zmiażdżona', dims: 'Wymiary: 66 × 67 × 54 cm (zgnieciona góra, wybrzuszony korpus). Wersja ze złomu: zgnieciona i przesunięta góra korpusu, wybrzuszony bok, wgniecenia, pęknięty panel, zbity (wyłączony) wyświetlacz, brud i rdza.', build: g => buildPralkaZlomS(g, 'zlom-3') },
+    { name: 'Pralka Whirlpool — rozbita', dims: 'Wymiary: 60 × 59 × 87 cm. Wersja ze złomu: wyrwane drzwi (otwarty bęben z uszczelką), wgnieciona góra i bok, brud, rdza i rysy.', build: g => buildPralkaZlomS(g, 'zlom-4') },
   ],
 };
 

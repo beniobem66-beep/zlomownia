@@ -284,6 +284,47 @@ const OCENA = {
     mat: '4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_rdza, ow_zawor_guma); 3 obrazy w GLB (tekstura boku z pęknięciem i błotem, guma, rdza), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV.',
     e: 'Opona widłowa ze złomu: mocno spłaszczona, mocno zardzewiała felga, podarty bieżnik (brak 6 klocków), pęknięcie boku, błoto i pył.',
     prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'pralka-whirlpool': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 14 220 tri, 7 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,600 × 0,593 × 0,869 m (opis 60 × 59 × 87 cm); stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; korpus z zaokrąglonymi krawędziami na gęstej siatce (normalne wygładzone), szyba drzwi zamknięta od tyłu.',
+    mat: '7 materiałów z nazwami (pw_korpus_emalia, pw_panel_sterowania, pw_czarny_plastik, pw_wyswietlacz, pw_ramka_chrom, pw_pokretlo_metal, pw_szyba_beben); 5 obrazów w GLB (emalia, panel z nadrukiem, wyświetlacz, szyba z bębnem, plastik), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (chrom, pokrętło — jednolity kolor), 0 siatek bez UV; 4 siatki z rozciągnięciem UV (pierścień drzwi, uchwyt).',
+    e: 'Rozpoznawalna pralka Whirlpool FreshCare 8 kg z referencji: biały korpus, górny pas sterowania (logo Whirlpool, wnęka dozownika, etykiety programów wokół srebrnego pokrętła, czarny wyświetlacz 1:20, plakietki FreshCare+ i 6, napis „PRALKA PAROWA SILNIK INDUKCYJNY 8 kg”), okrągłe drzwi z jasnym pierścieniem, czarną oprawą, wybrzuszoną szybą z widocznym bębnem i uchwytem, linia cokołu. Model z referencji zdjęciowej (21.12.2026).',
+    prob: 'brak (ograniczenie: szyba nieprzezroczysta — bęben namalowany na teksturze, brak prawdziwego wnętrza)',
+    przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'pralka-whirlpool-zlom-1': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 14 220 tri, 7 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,600 × 0,593 × 0,869 m; stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości.',
+    mat: '7 materiałów z nazwami; 5 obrazów w GLB (emalia pożółkła z błotem, zaciekami rdzy i rysami, przybrudzony panel i szyba, wyświetlacz, plastik), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (przybrudzony chrom, pokrętło), 0 siatek bez UV.',
+    e: 'Pralka Whirlpool ze złomu — brudna: pożółkła emalia, błoto, zacieki rdzy i rysy, przybrudzony panel i szyba drzwi, matowiony chrom.',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'pralka-whirlpool-zlom-2': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 14 220 tri, 7 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,600 × 0,593 × 0,869 m (wgniecenia nie zmieniają obrysu); stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po odkształceniu przeliczone (wgniecenia Gaussa na gęstej siatce korpusu i wieka).',
+    mat: '7 materiałów z nazwami; 5 obrazów w GLB (emalia pożółkła z błotem, rdzą i rysami, przybrudzony panel i szyba, wyświetlacz, plastik), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (chrom, pokrętło), 0 siatek bez UV.',
+    e: 'Pralka Whirlpool ze złomu — wgnieciona: wgnieciona góra, lewy i prawy bok oraz przód, pożółkły, brudny korpus z zaciekami rdzy i rysami.',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'pralka-whirlpool-zlom-3': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 14 220 tri, 7 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,656 × 0,671 × 0,539 m (zgnieciona góra: wysokość 54 cm, wybrzuszony korpus); stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po zgnieceniu i wgnieceniach przeliczone.',
+    mat: '7 materiałów z nazwami; 5 obrazów w GLB (emalia z błotem i rdzą, panel z pęknięciem, zbity wyświetlacz, szyba z pęknięciem, plastik), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (chrom, pokrętło), 0 siatek bez UV.',
+    e: 'Pralka Whirlpool ze złomu — zmiażdżona: zgnieciona i przesunięta góra korpusu, wybrzuszony korpus, wgniecenia boków i góry, pęknięty panel, zbity (wyłączony) wyświetlacz, pęknięta szyba, brud i rdza.',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
+  },
+  'pralka-whirlpool-zlom-4': {
+    st: 'Z', prio: 0,
+    geo: 'OK — 10 120 tri, 8 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,600 × 0,588 × 0,869 m; stoi na podłożu (min_z 0,0 mm). 1 grupa.',
+    norm: 'OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po odkształceniu przeliczone.',
+    mat: '8 materiałów z nazwami (dodatkowo pw_uszczelka_guma, pw_wnetrze_bebna); 6 obrazów w GLB (emalia, panel, wyświetlacz, plastik, guma, wnętrze bębna), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (chrom, pokrętło), 0 siatek bez UV.',
+    e: 'Pralka Whirlpool ze złomu — rozbita: wyrwane drzwi (otwarty bęben z uszczelką), wgnieciona góra, prawy bok i przód, pożółkła emalia z błotem, rdzą i rysami.',
+    prob: 'brak', przyczyna: '—', naprawa: '—', zakres: 'brak'
   }
 };
 

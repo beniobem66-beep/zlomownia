@@ -1,0 +1,24 @@
+{
+ "materialy": 8,
+ "bez_nazwy": 0,
+ "blend": 0,
+ "mask": 0,
+ "doubleSided": 0,
+ "unlit": 0,
+ "alpha_polprzezroczyste_opaque": 0,
+ "tekstury_zewn": 0,
+ "atlas_bez_tekstur_material": 0,
+ "braki_tekstur_materialow": 2,
+ "blend_nazwy": [],
+ "tekstury_w_glb": 6,
+ "nazwy_materialow": [
+  "pw_korpus_emalia",
+  "pw_panel_sterowania",
+  "pw_czarny_plastik",
+  "pw_wyswietlacz",
+  "pw_ramka_chrom",
+  "pw_pokretlo_metal",
+  "pw_uszczelka_guma",
+  "pw_wnetrze_bebna"
+ ]
+}

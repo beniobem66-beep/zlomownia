@@ -3392,6 +3392,327 @@
     "bledy": [],
     "galeria": "models-lab.html#id=opona-widlowa-zlom-4&view=galeria"
    }
+  },
+  {
+   "id": "pralka-whirlpool",
+   "nazwa": "Pralka Whirlpool FreshCare 8 kg",
+   "kategoria": "przedmioty",
+   "opis": "Pralka Whirlpool FFB 8258 BSV PL FreshCare 8 kg (ładowana od przodu): biały korpus 60 × 59 × 87 cm, górny pas sterowania (logo Whirlpool, wnęka dozownika, etykiety programów wokół srebrnego pokrętła, czarny wyświetlacz 1:20, plakietki FreshCare+ i 6, napis „PRALKA PAROWA SILNIK INDUKCYJNY 8 kg”), okrągłe drzwi z chromowanym pierścieniem, czarną oprawą i wybrzuszoną szybą z widocznym bębnem, uchwyt i linia cokołu. Model proceduralny z referencji zdjęciowej (katalog.html).",
+   "glb": "models/pralka-whirlpool-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/pralka-whirlpool-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 7,
+    "trojkatow": 14220,
+    "materialow": 7,
+    "tekstur": 5,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2092028,
+    "materialy": [
+     "pw_korpus_emalia",
+     "pw_panel_sterowania",
+     "pw_czarny_plastik",
+     "pw_wyswietlacz",
+     "pw_ramka_chrom",
+     "pw_pokretlo_metal",
+     "pw_szyba_beben"
+    ],
+    "sha256": "68a1849a4f486b1522bc862d6cf8712f16c74e3ee4f3b3de268f089e437354d7"
+   },
+   "zrzuty": {
+    "id": "pralka-whirlpool",
+    "nazwa": "Pralka Whirlpool FreshCare 8 kg",
+    "wersja": "v1",
+    "sha256": "68a1849a4f486b1522bc862d6cf8712f16c74e3ee4f3b3de268f089e437354d7",
+    "data": "2026-12-21 20:32",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/pralka-whirlpool/front.png",
+     "rear": "screenshots/pralka-whirlpool/rear.png",
+     "left": "screenshots/pralka-whirlpool/left.png",
+     "right": "screenshots/pralka-whirlpool/right.png",
+     "top": "screenshots/pralka-whirlpool/top.png",
+     "bottom": "screenshots/pralka-whirlpool/bottom.png",
+     "front-45": "screenshots/pralka-whirlpool/front-45.png",
+     "rear-45": "screenshots/pralka-whirlpool/rear-45.png",
+     "left-45": "screenshots/pralka-whirlpool/left-45.png",
+     "right-45": "screenshots/pralka-whirlpool/right-45.png",
+     "details": "screenshots/pralka-whirlpool/details.png",
+     "wireframe": "screenshots/pralka-whirlpool/wireframe.png",
+     "normals": "screenshots/pralka-whirlpool/normals.png",
+     "materials": "screenshots/pralka-whirlpool/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=pralka-whirlpool&view=galeria"
+   }
+  },
+  {
+   "id": "pralka-whirlpool-zlom-1",
+   "nazwa": "Pralka Whirlpool — brudna",
+   "kategoria": "przedmioty",
+   "opis": "Pralka Whirlpool FreshCare 8 kg ze złomu — brudna: pożółkła emalia, błoto, zacieki rdzy i rysy na korpusie i panelu, przybrudzona szyba drzwi. Wymiary 60 × 59 × 87 cm. Model proceduralny (katalog.html).",
+   "glb": "models/pralka-whirlpool-zlom-1-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/pralka-whirlpool-zlom-1-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 7,
+    "trojkatow": 14220,
+    "materialow": 7,
+    "tekstur": 5,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2446172,
+    "materialy": [
+     "pw_korpus_emalia",
+     "pw_panel_sterowania",
+     "pw_czarny_plastik",
+     "pw_wyswietlacz",
+     "pw_ramka_chrom",
+     "pw_pokretlo_metal",
+     "pw_szyba_beben"
+    ],
+    "sha256": "0230a4ea589976e9ccb5f65683dd4de1f89d7eac3aaf09ae4ea5d6a950102d79"
+   },
+   "zrzuty": {
+    "id": "pralka-whirlpool-zlom-1",
+    "nazwa": "Pralka Whirlpool — brudna",
+    "wersja": "v1",
+    "sha256": "0230a4ea589976e9ccb5f65683dd4de1f89d7eac3aaf09ae4ea5d6a950102d79",
+    "data": "2026-12-21 20:33",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/pralka-whirlpool-zlom-1/front.png",
+     "rear": "screenshots/pralka-whirlpool-zlom-1/rear.png",
+     "left": "screenshots/pralka-whirlpool-zlom-1/left.png",
+     "right": "screenshots/pralka-whirlpool-zlom-1/right.png",
+     "top": "screenshots/pralka-whirlpool-zlom-1/top.png",
+     "bottom": "screenshots/pralka-whirlpool-zlom-1/bottom.png",
+     "front-45": "screenshots/pralka-whirlpool-zlom-1/front-45.png",
+     "rear-45": "screenshots/pralka-whirlpool-zlom-1/rear-45.png",
+     "left-45": "screenshots/pralka-whirlpool-zlom-1/left-45.png",
+     "right-45": "screenshots/pralka-whirlpool-zlom-1/right-45.png",
+     "details": "screenshots/pralka-whirlpool-zlom-1/details.png",
+     "wireframe": "screenshots/pralka-whirlpool-zlom-1/wireframe.png",
+     "normals": "screenshots/pralka-whirlpool-zlom-1/normals.png",
+     "materials": "screenshots/pralka-whirlpool-zlom-1/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=pralka-whirlpool-zlom-1&view=galeria"
+   }
+  },
+  {
+   "id": "pralka-whirlpool-zlom-2",
+   "nazwa": "Pralka Whirlpool — wgnieciona",
+   "kategoria": "przedmioty",
+   "opis": "Pralka Whirlpool FreshCare 8 kg ze złomu — wgnieciona: wgnieciona góra, lewy i prawy bok oraz przód, pożółkły, brudny korpus z zaciekami rdzy i rysami. Wymiary 60 × 59 × 87 cm. Model proceduralny (katalog.html).",
+   "glb": "models/pralka-whirlpool-zlom-2-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/pralka-whirlpool-zlom-2-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 7,
+    "trojkatow": 14220,
+    "materialow": 7,
+    "tekstur": 5,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2417036,
+    "materialy": [
+     "pw_korpus_emalia",
+     "pw_panel_sterowania",
+     "pw_czarny_plastik",
+     "pw_wyswietlacz",
+     "pw_ramka_chrom",
+     "pw_pokretlo_metal",
+     "pw_szyba_beben"
+    ],
+    "sha256": "a916a2704c06ebdcc496a42e709dd5b1679da4280d6f71f0f740ac37e9e40823"
+   },
+   "zrzuty": {
+    "id": "pralka-whirlpool-zlom-2",
+    "nazwa": "Pralka Whirlpool — wgnieciona",
+    "wersja": "v1",
+    "sha256": "a916a2704c06ebdcc496a42e709dd5b1679da4280d6f71f0f740ac37e9e40823",
+    "data": "2026-12-21 20:33",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/pralka-whirlpool-zlom-2/front.png",
+     "rear": "screenshots/pralka-whirlpool-zlom-2/rear.png",
+     "left": "screenshots/pralka-whirlpool-zlom-2/left.png",
+     "right": "screenshots/pralka-whirlpool-zlom-2/right.png",
+     "top": "screenshots/pralka-whirlpool-zlom-2/top.png",
+     "bottom": "screenshots/pralka-whirlpool-zlom-2/bottom.png",
+     "front-45": "screenshots/pralka-whirlpool-zlom-2/front-45.png",
+     "rear-45": "screenshots/pralka-whirlpool-zlom-2/rear-45.png",
+     "left-45": "screenshots/pralka-whirlpool-zlom-2/left-45.png",
+     "right-45": "screenshots/pralka-whirlpool-zlom-2/right-45.png",
+     "details": "screenshots/pralka-whirlpool-zlom-2/details.png",
+     "wireframe": "screenshots/pralka-whirlpool-zlom-2/wireframe.png",
+     "normals": "screenshots/pralka-whirlpool-zlom-2/normals.png",
+     "materials": "screenshots/pralka-whirlpool-zlom-2/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=pralka-whirlpool-zlom-2&view=galeria"
+   }
+  },
+  {
+   "id": "pralka-whirlpool-zlom-3",
+   "nazwa": "Pralka Whirlpool — zmiażdżona",
+   "kategoria": "przedmioty",
+   "opis": "Pralka Whirlpool FreshCare 8 kg ze złomu — zmiażdżona: zgnieciona i przesunięta góra korpusu (wysokość 54 cm), wybrzuszony korpus, wgniecenia boków i góry, pęknięty panel sterowania, zbity (wyłączony) wyświetlacz, brud i rdza. Wymiary 66 × 67 × 54 cm. Model proceduralny (katalog.html).",
+   "glb": "models/pralka-whirlpool-zlom-3-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/pralka-whirlpool-zlom-3-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 7,
+    "trojkatow": 14220,
+    "materialow": 7,
+    "tekstur": 5,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2450732,
+    "materialy": [
+     "pw_korpus_emalia",
+     "pw_panel_sterowania",
+     "pw_czarny_plastik",
+     "pw_wyswietlacz",
+     "pw_ramka_chrom",
+     "pw_pokretlo_metal",
+     "pw_szyba_beben"
+    ],
+    "sha256": "ac422a1494d1fd343509490618efe8498d611487081e984373df48b35679ca88"
+   },
+   "zrzuty": {
+    "id": "pralka-whirlpool-zlom-3",
+    "nazwa": "Pralka Whirlpool — zmiażdżona",
+    "wersja": "v1",
+    "sha256": "ac422a1494d1fd343509490618efe8498d611487081e984373df48b35679ca88",
+    "data": "2026-12-21 20:33",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/pralka-whirlpool-zlom-3/front.png",
+     "rear": "screenshots/pralka-whirlpool-zlom-3/rear.png",
+     "left": "screenshots/pralka-whirlpool-zlom-3/left.png",
+     "right": "screenshots/pralka-whirlpool-zlom-3/right.png",
+     "top": "screenshots/pralka-whirlpool-zlom-3/top.png",
+     "bottom": "screenshots/pralka-whirlpool-zlom-3/bottom.png",
+     "front-45": "screenshots/pralka-whirlpool-zlom-3/front-45.png",
+     "rear-45": "screenshots/pralka-whirlpool-zlom-3/rear-45.png",
+     "left-45": "screenshots/pralka-whirlpool-zlom-3/left-45.png",
+     "right-45": "screenshots/pralka-whirlpool-zlom-3/right-45.png",
+     "details": "screenshots/pralka-whirlpool-zlom-3/details.png",
+     "wireframe": "screenshots/pralka-whirlpool-zlom-3/wireframe.png",
+     "normals": "screenshots/pralka-whirlpool-zlom-3/normals.png",
+     "materials": "screenshots/pralka-whirlpool-zlom-3/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=pralka-whirlpool-zlom-3&view=galeria"
+   }
+  },
+  {
+   "id": "pralka-whirlpool-zlom-4",
+   "nazwa": "Pralka Whirlpool — rozbita",
+   "kategoria": "przedmioty",
+   "opis": "Pralka Whirlpool FreshCare 8 kg ze złomu — rozbita: wyrwane drzwi (otwarty bęben z uszczelką), wgnieciona góra, prawy bok i przód, pożółkła emalia, brud, rdza i rysy. Wymiary 60 × 59 × 87 cm. Model proceduralny (katalog.html).",
+   "glb": "models/pralka-whirlpool-zlom-4-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/pralka-whirlpool-zlom-4-v1.png",
+   "skalaPodgladu": 1.6,
+   "status": "zatwierdzony",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 8,
+    "trojkatow": 10120,
+    "materialow": 8,
+    "tekstur": 6,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2080628,
+    "materialy": [
+     "pw_korpus_emalia",
+     "pw_panel_sterowania",
+     "pw_czarny_plastik",
+     "pw_wyswietlacz",
+     "pw_ramka_chrom",
+     "pw_pokretlo_metal",
+     "pw_uszczelka_guma",
+     "pw_wnetrze_bebna"
+    ],
+    "sha256": "ae197d11f5ac34f6bd3ae7dccf75cea8336706a70b6b85632b8a3bc979c72467"
+   },
+   "zrzuty": {
+    "id": "pralka-whirlpool-zlom-4",
+    "nazwa": "Pralka Whirlpool — rozbita",
+    "wersja": "v1",
+    "sha256": "ae197d11f5ac34f6bd3ae7dccf75cea8336706a70b6b85632b8a3bc979c72467",
+    "data": "2026-12-21 20:33",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/pralka-whirlpool-zlom-4/front.png",
+     "rear": "screenshots/pralka-whirlpool-zlom-4/rear.png",
+     "left": "screenshots/pralka-whirlpool-zlom-4/left.png",
+     "right": "screenshots/pralka-whirlpool-zlom-4/right.png",
+     "top": "screenshots/pralka-whirlpool-zlom-4/top.png",
+     "bottom": "screenshots/pralka-whirlpool-zlom-4/bottom.png",
+     "front-45": "screenshots/pralka-whirlpool-zlom-4/front-45.png",
+     "rear-45": "screenshots/pralka-whirlpool-zlom-4/rear-45.png",
+     "left-45": "screenshots/pralka-whirlpool-zlom-4/left-45.png",
+     "right-45": "screenshots/pralka-whirlpool-zlom-4/right-45.png",
+     "details": "screenshots/pralka-whirlpool-zlom-4/details.png",
+     "wireframe": "screenshots/pralka-whirlpool-zlom-4/wireframe.png",
+     "normals": "screenshots/pralka-whirlpool-zlom-4/normals.png",
+     "materials": "screenshots/pralka-whirlpool-zlom-4/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=pralka-whirlpool-zlom-4&view=galeria"
+   }
   }
  ]
 }

@@ -26,6 +26,9 @@ const MODELS_LIST = [
   ['opona-widlowa', 26, 'opona-widlowa-v1.glb'],
   ['opona-widlowa-zlom-1', 27, 'opona-widlowa-zlom-1-v1.glb'], ['opona-widlowa-zlom-2', 28, 'opona-widlowa-zlom-2-v1.glb'],
   ['opona-widlowa-zlom-3', 29, 'opona-widlowa-zlom-3-v1.glb'], ['opona-widlowa-zlom-4', 30, 'opona-widlowa-zlom-4-v1.glb'],
+  ['pralka-whirlpool', 31, 'pralka-whirlpool-v1.glb'],
+  ['pralka-whirlpool-zlom-1', 32, 'pralka-whirlpool-zlom-1-v1.glb'], ['pralka-whirlpool-zlom-2', 33, 'pralka-whirlpool-zlom-2-v1.glb'],
+  ['pralka-whirlpool-zlom-3', 34, 'pralka-whirlpool-zlom-3-v1.glb'], ['pralka-whirlpool-zlom-4', 35, 'pralka-whirlpool-zlom-4-v1.glb'],
 ];
 
 const args = process.argv.slice(2);

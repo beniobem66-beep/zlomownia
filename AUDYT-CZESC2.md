@@ -14,11 +14,11 @@ Data: 2026-12-21. Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`a
 
 | Status | Liczba |
 |---|---:|
-| ZATWIERDZONY | 17 |
+| ZATWIERDZONY | 22 |
 | DROBNE POPRAWKI | 14 |
 | DO PRZEBUDOWY | 0 |
 | STARA WERSJA (archiwum) | 12 |
-| **Razem** | **43** |
+| **Razem** | **48** |
 
 Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0 brył z ujemną objętością. Niespójne zwroty ścianek: 0 (w `auto` naprawione 2026-12-20: było 64 — kapsle `loftMesh`). Zdublowane trójkąty: tylko `czolg` (96). Otwarte krawędzie: 14 modeli (głównie płaszczyzny 2-tri + radiatory, węże, koła, gąsienice, beczka).
 
@@ -93,6 +93,11 @@ Uwaga: opisy w kolumnach tabeli pochodzą z audytu Części 2 (stan przed pracam
 | `opona-widlowa-zlom-2` | OK — 15 716 tri, 4 siatki; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,462 × 0,256 × 0,346 m (spłaszczona k=0,21 — bez powietrza); stoi na podłożu (min_z 0,0 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po spłaszczeniu przeliczone. | 4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_stal, ow_zawor_guma); 3 obrazy w GLB (tekstura boku z pęknięciem i błotem, guma, stal), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV. | Opona widłowa ze złomu: spłaszczona, nacięty i pęknięty bok (nacięcie z odgałęzieniem), brak 4 klocków bieżnika, błoto i pył, ciemna stalowa felga. | **ZATWIERDZONY** |
 | `opona-widlowa-zlom-3` | OK — 16 084 tri, 4 siatki; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,439 × 0,232 × 0,378 m (lekko spłaszczona k=0,11, starte klocki — mniejsza średnica); stoi na podłożu (min_z 0,0 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po spłaszczeniu przeliczone. | 4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_rdza, ow_zawor_guma); 3 obrazy w GLB (tekstura boku wyblakła z pyłem, guma, rdza), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV. | Opona widłowa ze złomu: starty bieżnik (niskie klocki), wyblakły bok, pordzewiała felga, pył i błoto. | **ZATWIERDZONY** |
 | `opona-widlowa-zlom-4` | OK — 15 532 tri, 4 siatki; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,461 × 0,263 × 0,333 m (mocno spłaszczona k=0,24 — bez powietrza); stoi na podłożu (min_z 0,0 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po spłaszczeniu przeliczone. | 4 materiały z nazwami (ow_guma_opona, ow_bieznik_guma, ow_felga_rdza, ow_zawor_guma); 3 obrazy w GLB (tekstura boku z pęknięciem i błotem, guma, rdza), 0 zewnętrznych; 0 BLEND, 0 unlit; 0 siatek bez UV. | Opona widłowa ze złomu: mocno spłaszczona, mocno zardzewiała felga, podarty bieżnik (brak 6 klocków), pęknięcie boku, błoto i pył. | **ZATWIERDZONY** |
+| `pralka-whirlpool` | OK — 14 220 tri, 7 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,600 × 0,593 × 0,869 m (opis 60 × 59 × 87 cm); stoi na podłożu (min_z 0,0 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; korpus z zaokrąglonymi krawędziami na gęstej siatce (normalne wygładzone), szyba drzwi zamknięta od tyłu. | 7 materiałów z nazwami (pw_korpus_emalia, pw_panel_sterowania, pw_czarny_plastik, pw_wyswietlacz, pw_ramka_chrom, pw_pokretlo_metal, pw_szyba_beben); 5 obrazów w GLB (emalia, panel z nadrukiem, wyświetlacz, szyba z bębnem, plastik), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (chrom, pokrętło — jednolity kolor), 0 siatek bez UV; 4 siatki z rozciągnięciem UV (pierścień drzwi, uchwyt). | Rozpoznawalna pralka Whirlpool FreshCare 8 kg z referencji: biały korpus, górny pas sterowania (logo Whirlpool, wnęka dozownika, etykiety programów wokół srebrnego pokrętła, czarny wyświetlacz 1:20, plakietki FreshCare+ i 6, napis „PRALKA PAROWA SILNIK INDUKCYJNY 8 kg”), okrągłe drzwi z jasnym pierścieniem, czarną oprawą, wybrzuszoną szybą z widocznym bębnem i uchwytem, linia cokołu. Model z referencji zdjęciowej (21.12.2026). | **ZATWIERDZONY** |
+| `pralka-whirlpool-zlom-1` | OK — 14 220 tri, 7 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,600 × 0,593 × 0,869 m; stoi na podłożu (min_z 0,0 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości. | 7 materiałów z nazwami; 5 obrazów w GLB (emalia pożółkła z błotem, zaciekami rdzy i rysami, przybrudzony panel i szyba, wyświetlacz, plastik), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (przybrudzony chrom, pokrętło), 0 siatek bez UV. | Pralka Whirlpool ze złomu — brudna: pożółkła emalia, błoto, zacieki rdzy i rysy, przybrudzony panel i szyba drzwi, matowiony chrom. | **ZATWIERDZONY** |
+| `pralka-whirlpool-zlom-2` | OK — 14 220 tri, 7 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,600 × 0,593 × 0,869 m (wgniecenia nie zmieniają obrysu); stoi na podłożu (min_z 0,0 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po odkształceniu przeliczone (wgniecenia Gaussa na gęstej siatce korpusu i wieka). | 7 materiałów z nazwami; 5 obrazów w GLB (emalia pożółkła z błotem, rdzą i rysami, przybrudzony panel i szyba, wyświetlacz, plastik), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (chrom, pokrętło), 0 siatek bez UV. | Pralka Whirlpool ze złomu — wgnieciona: wgnieciona góra, lewy i prawy bok oraz przód, pożółkły, brudny korpus z zaciekami rdzy i rysami. | **ZATWIERDZONY** |
+| `pralka-whirlpool-zlom-3` | OK — 14 220 tri, 7 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,656 × 0,671 × 0,539 m (zgnieciona góra: wysokość 54 cm, wybrzuszony korpus); stoi na podłożu (min_z 0,0 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po zgnieceniu i wgnieceniach przeliczone. | 7 materiałów z nazwami; 5 obrazów w GLB (emalia z błotem i rdzą, panel z pęknięciem, zbity wyświetlacz, szyba z pęknięciem, plastik), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (chrom, pokrętło), 0 siatek bez UV. | Pralka Whirlpool ze złomu — zmiażdżona: zgnieciona i przesunięta góra korpusu, wybrzuszony korpus, wgniecenia boków i góry, pęknięty panel, zbity (wyłączony) wyświetlacz, pęknięta szyba, brud i rdza. | **ZATWIERDZONY** |
+| `pralka-whirlpool-zlom-4` | OK — 10 120 tri, 8 siatek; 0 otwartych krawędzi, 0 zdegenerowanych, 0 krawędzi >2. Wymiary 0,600 × 0,588 × 0,869 m; stoi na podłożu (min_z 0,0 mm). 1 grupa. | OK — 0 niespójnych zwrotów, dodatnie objętości; normalne po odkształceniu przeliczone. | 8 materiałów z nazwami (dodatkowo pw_uszczelka_guma, pw_wnetrze_bebna); 6 obrazów w GLB (emalia, panel, wyświetlacz, plastik, guma, wnętrze bębna), 0 zewnętrznych; 0 BLEND, 0 unlit; 2 materiały bez tekstury (chrom, pokrętło), 0 siatek bez UV. | Pralka Whirlpool ze złomu — rozbita: wyrwane drzwi (otwarty bęben z uszczelką), wgnieciona góra, prawy bok i przód, pożółkła emalia z błotem, rdzą i rysami. | **ZATWIERDZONY** |
 
 ## Modele wymagające poprawek — problemy, przyczyna, naprawa, priorytet, zakres
 
@@ -135,9 +140,9 @@ Uwaga: opisy w kolumnach tabeli pochodzą z audytu Części 2 (stan przed pracam
 
 Kolejność wg priorytetów z Części 6: najpierw widoczność/normalne (`auto` — zwroty naprawione, zostają koła/UV/światła; `plonaca-beczka` — płomienie), potem z-fighting (`czolg`), potem otwarte bryły i szczeliny (`beczka`, `pralka`, `skrzynia`, `transformator`), potem wydajność (`stanowisko-komputer`, `czolg`), na końcu drobne osadzenia elementów.
 
-## Modele, których nie trzeba poprawiać (17)
+## Modele, których nie trzeba poprawiać (22)
 
-`telewizor`, `lodowka`, `kuchenka`, `kontener-rdzawy`, `kontener-niebieski`, `kontener-zielony`, `kontener-zolty`, `reaktor`, `prasa`, `blok-wiezy`, `odlamek`, `pendrive`, `opona-widlowa`, `opona-widlowa-zlom-1`, `opona-widlowa-zlom-2`, `opona-widlowa-zlom-3`, `opona-widlowa-zlom-4`.
+`telewizor`, `lodowka`, `kuchenka`, `kontener-rdzawy`, `kontener-niebieski`, `kontener-zielony`, `kontener-zolty`, `reaktor`, `prasa`, `blok-wiezy`, `odlamek`, `pendrive`, `opona-widlowa`, `opona-widlowa-zlom-1`, `opona-widlowa-zlom-2`, `opona-widlowa-zlom-3`, `opona-widlowa-zlom-4`, `pralka-whirlpool`, `pralka-whirlpool-zlom-1`, `pralka-whirlpool-zlom-2`, `pralka-whirlpool-zlom-3`, `pralka-whirlpool-zlom-4`.
 Pozostałe 12 modeli to archiwalne `stare-wersje` (nie poprawiamy).
 
 ## Modele archiwalne (12) — nie poprawiamy
@@ -192,6 +197,11 @@ Pozostałe 12 modeli to archiwalne `stare-wersje` (nie poprawiamy).
 | `opona-widlowa-zlom-2` | — | brak (przedmiot nie wymaga interakcji) | — |
 | `opona-widlowa-zlom-3` | — | brak (przedmiot nie wymaga interakcji) | — |
 | `opona-widlowa-zlom-4` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `pralka-whirlpool` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `pralka-whirlpool-zlom-1` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `pralka-whirlpool-zlom-2` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `pralka-whirlpool-zlom-3` | — | brak (przedmiot nie wymaga interakcji) | — |
+| `pralka-whirlpool-zlom-4` | — | brak (przedmiot nie wymaga interakcji) | — |
 
 Modeli bez żadnych interakcji (bo konstrukcja nie wymaga): kontenery ×4, reaktor, wieża, blok-wiezy, beczka, złom, odłamek, transformator.
 
