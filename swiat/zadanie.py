@@ -741,9 +741,13 @@ def strefa_smieci(nazwa, r0, r1, ile_hald, ile_opon, ile_beczek, ile_blach, rozm
         opona('Opona_%s_%d' % (nazwa, k), x, y, R, szer, rnd.random() < 0.75, rnd.uniform(0, 6.28), z0=z0)
     for k in range(ile_beczek):
         x, y = losuj_xy(r0, r1)
-        ob = walec('Beczka_%s_%d' % (nazwa, k), 0.30, 0.90, M_BECZKA)
-        ob.location = (x, y, z0)
-        ob.rotation_euler = (0, 0, rnd.uniform(0, 6.28))
+        if k % 5 == 0:
+            wstaw_model('Beczka_%s_%d' % (nazwa, k), 'plonaca-beczka-v1', x, y, z0, rnd.uniform(0, 360))
+        elif k % 5 == 4:
+            roll = rnd.choice((math.pi / 2, -math.pi / 2))
+            wstaw_model('Beczka_%s_%d' % (nazwa, k), 'beczka-v1', x, y, z0 + 0.31, rnd.uniform(0, 360), roll=roll)
+        else:
+            wstaw_model('Beczka_%s_%d' % (nazwa, k), 'beczka-v1', x, y, z0, rnd.uniform(0, 360))
     for k in range(ile_blach):
         x, y = losuj_xy(r0, r1)
         m = rnd.choice((M_RDZA, M_PLAMA, M_DACH))
@@ -977,7 +981,104 @@ def strefa_2():
 
 
 strefa_2()
-strefa_smieci('S3', 98, 118, 30, 8, 20, 12, 1.2, 0.47)
+
+
+def strefa_3():
+    z0 = 0.47
+    # czolgi (wraki)
+    for k in range(2):
+        x, y = losuj_xy(100, 116)
+        wstaw_model('Czolg_S3_%d' % k, 'czolg-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.04, 0.04))
+    # wieze obserwacyjne
+    for k, kt in enumerate((60, 235)):
+        x, y = 107 * math.cos(math.radians(kt)), 107 * math.sin(math.radians(kt))
+        wstaw_model('Wieza_S3_%d' % k, 'wieza-v1', x, y, z0, kt + 90)
+    # ramie KOP-3R (wrak sprzetu wojskowego)
+    x, y = losuj_xy(101, 110)
+    wstaw_model('Ramie_S3_0', 'ramie-kop3r-v1', x, y, z0, rnd.uniform(0, 360))
+    # drony
+    for k in range(2):
+        x, y = losuj_xy(100, 117)
+        wstaw_model('Dron_S3_%d' % k, 'dron-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.12, 0.12))
+    # terminale i komputery
+    for k in range(2):
+        x, y = losuj_xy(100, 116)
+        wstaw_model('Terminal_S3_%d' % k, 'terminal-v1', x, y, z0, rnd.uniform(0, 360))
+    for k in range(4):
+        x, y = losuj_xy(100, 117)
+        wstaw_model('Komputer_S3_%d' % k, 'komputer-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.08, 0.08))
+    # transformatory
+    for k in range(4):
+        x, y = losuj_xy(99, 116)
+        wstaw_model('Transformator_S3_%d' % k, 'transformator-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.05, 0.05))
+    # kontenery (2 stosy)
+    stos_kontenerow('Kontenery_S3A', 109 * math.cos(math.radians(130)), 109 * math.sin(math.radians(130)), 70,
+                     [(0, 0, 0, 'kontener-zielony-v1', 0, 0),
+                      (0, 2.52, 0, 'kontener-rdzawy-v1', 2, 0),
+                      (0.0, 1.28, 1, 'kontener-zolty-v1', -2, 0)], z0=z0)
+    stos_kontenerow('Kontenery_S3B', 110 * math.cos(math.radians(300)), 110 * math.sin(math.radians(300)), 25,
+                     [(0, 0, 0, 'kontener-rdzawy-v1', 0, 0),
+                      (0.0, 0.05, 1, 'kontener-zielony-v1', 2.5, 0)], z0=z0)
+    # beczki (4 plonace, 8 stoja, 6 lezy)
+    for k in range(18):
+        x, y = losuj_xy(99, 117)
+        if k < 4:
+            wstaw_model('Beczka_S3_%d' % k, 'plonaca-beczka-v1', x, y, z0, rnd.uniform(0, 360))
+        elif k < 12:
+            wstaw_model('Beczka_S3_%d' % k, 'beczka-v1', x, y, z0, rnd.uniform(0, 360))
+        else:
+            roll = rnd.choice((math.pi / 2, -math.pi / 2))
+            wstaw_model('Beczka_S3_%d' % k, 'beczka-v1', x, y, z0 + 0.31, rnd.uniform(0, 360), roll=roll)
+    # skrzynie, palety, szpule, bariery, slupki, lampy
+    for k in range(7):
+        x, y = losuj_xy(100, 117)
+        wstaw_model('Skrzynia_S3_%d' % k, 'skrzynia-v1', x, y, z0, rnd.uniform(0, 360))
+    for k in range(5):
+        x, y = losuj_xy(100, 117)
+        paleta('Paleta_S3_%d' % k, x, y, z0, kat=rnd.uniform(0, 360))
+    for k in range(2):
+        x, y = losuj_xy(100, 116)
+        szpula('Szpula_S3_%d' % k, x, y, z0, kat=rnd.uniform(0, 360), lezaca=(k == 1))
+    for k, kt in enumerate((40, 65, 90, 200)):
+        x, y = 99 * math.cos(math.radians(kt)), 99 * math.sin(math.radians(kt))
+        bariera('Bariera_S3_%d' % k, x, y, z0, kat=kt + 90)
+    for k, kt in enumerate((20, 145, 265)):
+        x, y = 101 * math.cos(math.radians(kt)), 101 * math.sin(math.radians(kt))
+        lampa('Lampa_S3_%d' % k, x, y, z0, kat=kt)
+    # stosy i luzne opony, blachy, krzaki, stare ogrodzenia, auta
+    for k in range(7):
+        x, y = losuj_xy(99, 117)
+        stos_opon('Stos_S3_%d' % k, x, y, z0, n=rnd.randint(2, 4), kat=rnd.uniform(0, 360))
+    for k in range(10):
+        x, y = losuj_xy(99, 117)
+        opona('Opona_S3_%d' % k, x, y, rnd.uniform(0.28, 0.36), rnd.uniform(0.17, 0.24), rnd.random() < 0.75, rnd.uniform(0, 6.28), z0=z0)
+    for k in range(14):
+        x, y = losuj_xy(99, 117)
+        m = rnd.choice((M_RDZA, M_PLAMA, M_DACH))
+        ob = box('Blacha_S3_%d' % k, -0.7, -0.5, 0.0, 0.7, 0.5, 0.05, m)
+        ob.location = (x, y, z0 + 0.02)
+        ob.rotation_euler = (rnd.uniform(-0.2, 0.2), rnd.uniform(-0.2, 0.2), rnd.uniform(0, 6.28))
+    for k in range(18):
+        x, y = losuj_xy(98, 118)
+        krzak('Krzak_S3_%d' % k, x, y, z0, rnd.uniform(0, 360), rnd.uniform(0.6, 1.2))
+    for k, (r, kt) in enumerate(((102, 15), (113, 185), (106, 275))):
+        x, y = r * math.cos(math.radians(kt)), r * math.sin(math.radians(kt))
+        plot_stary('Plot_stary_S3_%d' % k, x, y, z0, kt + 80, dl=4.0)
+    for k in range(2):
+        x, y = losuj_xy(101, 115)
+        if k == 1:
+            wstaw_model('Auto_S3_%d' % k, 'auto-v1', x, y, z0 + 0.92, rnd.uniform(0, 360), roll=math.pi / 2)
+        else:
+            wstaw_model('Auto_S3_%d' % k, 'auto-v1', x, y, z0, rnd.uniform(0, 360), roll=rnd.uniform(-0.05, 0.05))
+    for k in range(26):
+        x, y = losuj_xy(99, 117)
+        rr = rnd.uniform(2.2, 5.0)
+        hh = rnd.uniform(0.9, 2.4)
+        ob = halda('Halda_S3_%d' % k, rr, hh, rnd.choice((M_HALDA, M_HALDA2)), rnd.randint(1, 99999))
+        na_ziemi('Halda', ob, x, y, rnd.uniform(0, 6.28), z0=z0)
+
+
+strefa_3()
 strefa_smieci('S4', 124, 148, 28, 6, 12, 10, 1.7, 0.62)
 
 # ================= DEKORACJE CENTRALNEJ BAZY =================
