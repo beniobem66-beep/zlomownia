@@ -1151,7 +1151,7 @@
     $('#h-glb').textContent = meta.glb; $('#h-glb').href = meta.glb;
     renderInfo(meta);
     disposeModel();
-    var url = meta.glb + '?v=' + encodeURIComponent(meta.wersja) + '-' + encodeURIComponent(S.manifest.aktualizacja);
+    var url = meta.glb + '?v=' + encodeURIComponent(meta.wersja) + '-' + encodeURIComponent((meta.statystyki && meta.statystyki.sha256) ? meta.statystyki.sha256.slice(0, 12) : S.manifest.aktualizacja);
     loader.load(url, function (gltf) {
       if (token !== S.token) { gltf.scene && gltf.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); return; }
       var model = gltf.scene;
@@ -1235,7 +1235,7 @@
     var list = $('#list'); list.innerHTML = '';
     arr.forEach(function (m) {
       var el = document.createElement('div'); el.className = 'card'; el.setAttribute('data-id', m.id);
-      el.innerHTML = '<img loading="lazy" src="' + ESC(m.mini) + '?v=' + encodeURIComponent(S.manifest.aktualizacja) + '" alt=""><div class="t"><b>' + ESC(m.nazwa) + '</b><span>' + ESC(m.kategoria) + ' • ' + ESC(m.wersja) + ' • ' + (m.statystyki ? (m.statystyki.trojkatow / 1000).toFixed(1) + ' tys. trójkątów' : '') + '</span><span class="badge b-' + ESC(m.status) + '">' + ESC(S.manifest.statusy[m.status] || m.status) + '</span></div>';
+      el.innerHTML = '<img loading="lazy" src="' + ESC(m.mini) + '?v=' + encodeURIComponent((m.statystyki && m.statystyki.sha256) ? m.statystyki.sha256.slice(0, 12) : S.manifest.aktualizacja) + '" alt=""><div class="t"><b>' + ESC(m.nazwa) + '</b><span>' + ESC(m.kategoria) + ' • ' + ESC(m.wersja) + ' • ' + (m.statystyki ? (m.statystyki.trojkatow / 1000).toFixed(1) + ' tys. trójkątów' : '') + '</span><span class="badge b-' + ESC(m.status) + '">' + ESC(S.manifest.statusy[m.status] || m.status) + '</span></div>';
       el.addEventListener('click', function () { loadModel(m); });
       list.appendChild(el);
     });
