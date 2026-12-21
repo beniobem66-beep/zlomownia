@@ -1,14 +1,15 @@
 {
  "plik": "krzak-v1.glb",
  "min_z_mm": 0.0,
- "grupy": 6,
+ "grupy": 7,
  "grupy_nie_przytwierdzone": [
   {
    "obj": [
-    "Krzak_galaz.001"
+    "Krzak_galaz.001",
+    "Krzak_galaz.006"
    ],
-   "n": 1,
-   "tris": 16,
+   "n": 2,
+   "tris": 32,
    "minz_mm": 184.3,
    "maxz_mm": 919.3,
    "grounded": false,
@@ -38,6 +39,29 @@
   },
   {
    "obj": [
+    "Krzak_galaz.005"
+   ],
+   "n": 1,
+   "tris": 16,
+   "minz_mm": 329.9,
+   "maxz_mm": 1094.3,
+   "grounded": false,
+   "dist_to_ground_mm": 23.7
+  },
+  {
+   "obj": [
+    "Krzak_galaz.004",
+    "Krzak_galaz.007"
+   ],
+   "n": 2,
+   "tris": 32,
+   "minz_mm": 354.3,
+   "maxz_mm": 856.5,
+   "grounded": false,
+   "dist_to_ground_mm": 16.1
+  },
+  {
+   "obj": [
     "Krzak_galaz"
    ],
    "n": 1,
@@ -46,17 +70,6 @@
    "maxz_mm": 800.7,
    "grounded": false,
    "dist_to_ground_mm": 55.0
-  },
-  {
-   "obj": [
-    "Krzak_galaz.004"
-   ],
-   "n": 1,
-   "tris": 16,
-   "minz_mm": 469.0,
-   "maxz_mm": 856.5,
-   "grounded": false,
-   "dist_to_ground_mm": 16.1
   }
  ],
  "grupy_przytwierdzone": 1

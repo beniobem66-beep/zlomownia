@@ -2622,23 +2622,24 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 17,
-    "trojkatow": 204,
-    "materialow": 1,
+    "siatek": 32,
+    "trojkatow": 504,
+    "materialow": 2,
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
-    "bajtow": 19248,
+    "bajtow": 41456,
     "materialy": [
-     "Drewno_jasne"
+     "Drewno_jasne",
+     "Stal"
     ],
-    "sha256": "4de40afec780babe5024121815d47b100720f9f19ab878b46be6fc742fb0bfad"
+    "sha256": "a31bc0eeb567c28e42c09f06af3c3a567de0bb443ba65be7b83c8403c494c974"
    },
    "zrzuty": {
     "id": "paleta",
     "nazwa": "Paleta drewniana",
     "wersja": "v1",
-    "sha256": "4de40afec780babe5024121815d47b100720f9f19ab878b46be6fc742fb0bfad",
-    "data": "2026-12-21 17:11",
+    "sha256": "a31bc0eeb567c28e42c09f06af3c3a567de0bb443ba65be7b83c8403c494c974",
+    "data": "2026-12-21 18:04",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2680,26 +2681,26 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 5,
-    "trojkatow": 92,
+    "siatek": 7,
+    "trojkatow": 116,
     "materialow": 4,
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
-    "bajtow": 8256,
+    "bajtow": 10540,
     "materialy": [
      "Stal",
      "Dach",
      "Beton",
      "Lampa_swiatlo"
     ],
-    "sha256": "5ce9be0b762c7ef20d979469a83c41e2b94e3e707a65595d4906769b36e5c633"
+    "sha256": "ee80781dc995e3fc86144936e612a65ddf896aa28dc5d87fead160cde17a0108"
    },
    "zrzuty": {
     "id": "lampa",
     "nazwa": "Maszt oświetleniowy",
     "wersja": "v1",
-    "sha256": "5ce9be0b762c7ef20d979469a83c41e2b94e3e707a65595d4906769b36e5c633",
-    "data": "2026-12-21 17:11",
+    "sha256": "ee80781dc995e3fc86144936e612a65ddf896aa28dc5d87fead160cde17a0108",
+    "data": "2026-12-21 18:04",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2741,25 +2742,25 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 3,
-    "trojkatow": 132,
+    "siatek": 4,
+    "trojkatow": 176,
     "materialow": 3,
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
-    "bajtow": 8024,
+    "bajtow": 10264,
     "materialy": [
      "Zolty",
      "Stal",
      "Pekniecie"
     ],
-    "sha256": "3d9155a2ca68edff7868f26fa2753217ca5b13823a8772cda0b2021474d63afa"
+    "sha256": "27e7afc213d8d9a36b70df943e1b7c297aa29fa123404038f46b063f1aea0122"
    },
    "zrzuty": {
     "id": "slupek",
     "nazwa": "Słupek ochronny",
     "wersja": "v1",
-    "sha256": "3d9155a2ca68edff7868f26fa2753217ca5b13823a8772cda0b2021474d63afa",
-    "data": "2026-12-21 17:12",
+    "sha256": "27e7afc213d8d9a36b70df943e1b7c297aa29fa123404038f46b063f1aea0122",
+    "data": "2026-12-21 18:05",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2801,23 +2802,24 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 1,
-    "trojkatow": 20,
-    "materialow": 1,
+    "siatek": 3,
+    "trojkatow": 308,
+    "materialow": 2,
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
-    "bajtow": 2120,
+    "bajtow": 16168,
     "materialy": [
-     "Beton"
+     "Beton",
+     "Stal"
     ],
-    "sha256": "0a4a3a6df1088ddbab90ecff71cbdc5c37428b48ad9ac91230e7b13f9a9f154a"
+    "sha256": "b6e54e63a2971d1d696f734b6a9e0541e9014be3f4bb41a852516aa43224b62b"
    },
    "zrzuty": {
     "id": "bariera",
     "nazwa": "Bariera betonowa",
     "wersja": "v1",
-    "sha256": "0a4a3a6df1088ddbab90ecff71cbdc5c37428b48ad9ac91230e7b13f9a9f154a",
-    "data": "2026-12-21 17:12",
+    "sha256": "b6e54e63a2971d1d696f734b6a9e0541e9014be3f4bb41a852516aa43224b62b",
+    "data": "2026-12-21 18:05",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2859,24 +2861,26 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 3,
-    "trojkatow": 292,
-    "materialow": 2,
+    "siatek": 11,
+    "trojkatow": 604,
+    "materialow": 4,
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
-    "bajtow": 14716,
+    "bajtow": 33636,
     "materialy": [
+     "Stal",
+     "Opona",
      "Drewno",
      "Drewno_jasne"
     ],
-    "sha256": "d957318abe7c26e18a324de1cabd7a62095e170d67192aee1b7066302371c7f9"
+    "sha256": "eaf314612b645e69b8616e9139f3edece2d7c8c3347c43d51b0b5d65d30dc614"
    },
    "zrzuty": {
     "id": "szpula",
     "nazwa": "Szpula kablowa",
     "wersja": "v1",
-    "sha256": "d957318abe7c26e18a324de1cabd7a62095e170d67192aee1b7066302371c7f9",
-    "data": "2026-12-21 17:12",
+    "sha256": "eaf314612b645e69b8616e9139f3edece2d7c8c3347c43d51b0b5d65d30dc614",
+    "data": "2026-12-21 18:05",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2918,23 +2922,23 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 6,
-    "trojkatow": 100,
+    "siatek": 9,
+    "trojkatow": 148,
     "materialow": 1,
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
-    "bajtow": 9472,
+    "bajtow": 13704,
     "materialy": [
      "Krzak"
     ],
-    "sha256": "76a21bca683e6319fa9585cd6f46618f6a6883fe6469b6683bb4fbc981c0a02e"
+    "sha256": "18cd2e4ac4023582ae3db9e05820b0ee49e94494496f9397a6236c99dd5c00c0"
    },
    "zrzuty": {
     "id": "krzak",
     "nazwa": "Uschnięty krzak",
     "wersja": "v1",
-    "sha256": "76a21bca683e6319fa9585cd6f46618f6a6883fe6469b6683bb4fbc981c0a02e",
-    "data": "2026-12-21 17:12",
+    "sha256": "18cd2e4ac4023582ae3db9e05820b0ee49e94494496f9397a6236c99dd5c00c0",
+    "data": "2026-12-21 18:05",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -2976,24 +2980,28 @@
    "interakcje": [],
    "animacje": [],
    "statystyki": {
-    "siatek": 1,
-    "trojkatow": 7,
-    "materialow": 1,
+    "siatek": 7,
+    "trojkatow": 79,
+    "materialow": 5,
     "tekstur": 0,
     "zewnetrzneTekstury": 0,
-    "bajtow": 1612,
+    "bajtow": 10316,
     "materialy": [
+     "Halda_rdza",
+     "Plama",
+     "Drewno_jasne",
+     "Rdza",
      "Halda"
     ],
-    "sha256": "7183f005bc974b9f53ec094cf577a12da25ee4f2f1cb596f1bbf7b65f736e766"
+    "sha256": "c2992a10613bb09735750725be8108e2a16ffea5c514bf76a9ad8f3569fbaf25"
    },
    "zrzuty": {
     "id": "halda",
     "nazwa": "Hałda złomu",
     "wersja": "v1",
-    "sha256": "7183f005bc974b9f53ec094cf577a12da25ee4f2f1cb596f1bbf7b65f736e766",
-    "data": "2026-12-21 17:12",
-    "status": "czesciowy",
+    "sha256": "c2992a10613bb09735750725be8108e2a16ffea5c514bf76a9ad8f3569fbaf25",
+    "data": "2026-12-21 18:05",
+    "status": "ok",
     "aktualne": true,
     "widoki": {
      "front": "screenshots/halda/front.png",
@@ -3007,15 +3015,14 @@
      "left-45": "screenshots/halda/left-45.png",
      "right-45": "screenshots/halda/right-45.png",
      "details": "screenshots/halda/details.png",
+     "wireframe": "screenshots/halda/wireframe.png",
      "normals": "screenshots/halda/normals.png",
      "materials": "screenshots/halda/materials.png"
     },
     "niedostepne": {
      "interior": "model nie ma zaprojektowanego wnętrza"
     },
-    "bledy": [
-     "wireframe: obraz pusty (pokrycie 0.92%)"
-    ],
+    "bledy": [],
     "galeria": "models-lab.html#id=halda&view=galeria"
    }
   },

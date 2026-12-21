@@ -185,7 +185,25 @@ def halda(nazwa, r, h, material, seed):
         verts.append((rad * math.cos(a), rad * math.sin(a), 0))
     verts.append((rr_.uniform(-0.2, 0.2) * r, rr_.uniform(-0.2, 0.2) * r, h))
     faces = [(i, (i + 1) % n, n) for i in range(n)]
-    return nowy(nazwa, verts, faces, material)
+    e = bpy.data.objects.new(nazwa, None)
+    bpy.context.collection.objects.link(e)
+    stozek = nowy(nazwa + '_stozek', verts, faces, material)
+    stozek.parent = e
+    # kawalki zlomu na zboczu
+    for i in range(rr_.randint(4, 7)):
+        a = rr_.uniform(0, 2 * math.pi)
+        f = rr_.uniform(0.25, 0.85)
+        rad = r * f
+        zz = h * (1 - f) - 0.08
+        mat_b = rr_.choice((M_RDZA, M_HALDA2, M_PLAMA, M_DACH, M_DREWNO2))
+        if rr_.random() < 0.55:
+            bit = box(nazwa + '_bit', -0.45, -0.32, -0.03, 0.45, 0.32, 0.03, mat_b)
+        else:
+            bit = box(nazwa + '_bit', -0.20, -0.16, 0.0, 0.20, 0.16, 0.30, mat_b)
+        bit.location = (rad * math.cos(a), rad * math.sin(a), zz)
+        bit.rotation_euler = (rr_.uniform(-0.6, 0.6), rr_.uniform(-0.6, 0.6), rr_.uniform(0, 6.28))
+        bit.parent = e
+    return e
 
 
 def opona_mesh(nazwa, material, R, szer, seg=144):
@@ -293,6 +311,11 @@ def paleta(nazwa, x, y, z0, kat=0.0):
     for i in range(3):
         by = -0.36 + i * 0.36
         dodaj(e, box('Deska_dol', -0.60, by - 0.075, 0.0, 0.60, by + 0.075, 0.025, M_DREWNO2))
+    for i in range(5):
+        by = -0.40 + i * 0.2
+        for bx in (-0.52, 0.0, 0.52):
+            gw = dodaj(e, walec('Paleta_gwozdz', 0.016, 0.012, M_STAL, seg=6))
+            gw.location = (bx, by, 0.125)
     return e
 
 
@@ -347,6 +370,14 @@ def szpula(nazwa, x, y, z0, kat=0.0, lezaca=False):
         t.location = (0, 0, zz)
     rd = dodaj(e, walec('Szpula_rdzen', 0.30, szer - 0.12, M_DREWNO, seg=20))
     rd.location = (0, 0, 0.06)
+    os_ = dodaj(e, walec('Szpula_os', 0.07, szer + 0.16, M_STAL, seg=14))
+    os_.location = (0, 0, -0.08)
+    kabel = dodaj(e, walec('Szpula_kabel', 0.36, szer - 0.26, M_OPONA, seg=24))
+    kabel.location = (0, 0, 0.13)
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        b = dodaj(e, walec('Szpula_bolt', 0.035, 0.03, M_STAL, seg=8))
+        b.location = (0.45 * math.cos(a), 0.45 * math.sin(a), szer - 0.05)
     return e
 
 
@@ -365,11 +396,17 @@ def bariera(nazwa, x, y, z0, kat=0.0, dl=1.8):
     faces.append(tuple(range(n, 2 * n)))
     e = nowy_kat(nazwa, x, y, z0, kat)
     dodaj(e, nowy(nazwa + '_bet', verts, faces, M_BETON))
+    for sx in (-1, 1):
+        u = torus('Bariera_uchwyt', 0.07, 0.02, M_STAL, seg=12, bok=6)
+        u.rotation_euler = (math.radians(90), 0, 0)
+        u.location = (sx * (dl / 2 - 0.35), 0, 0.86)
+        u.parent = e
     return e
 
 
 def slupek(nazwa, x, y, z0, kat=0.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
+    dodaj(e, walec('Slupek_stopa', 0.12, 0.02, M_STAL, seg=12))
     dodaj(e, walec('Slupek', 0.07, 0.85, M_ZOLTY, seg=12))
     pas = dodaj(e, walec('Slupek_pas', 0.075, 0.10, M_PEKN, seg=12))
     pas.location = (0, 0, 0.55)
@@ -385,6 +422,8 @@ def lampa(nazwa, x, y, z0, kat=0.0, h=6.0):
     dodaj(e, box('Lampa_ramie', -0.04, -0.04, h - 0.10, 1.0, 0.04, h - 0.02, M_STAL))
     dodaj(e, box('Lampa_oprawa', 0.85, -0.16, h - 0.18, 1.35, 0.16, h - 0.02, M_DACH))
     dodaj(e, box('Lampa_swiatlo', 0.90, -0.12, h - 0.21, 1.30, 0.12, h - 0.17, M_LAMPA))
+    dodaj(e, box('Lampa_skrzynka', 0.10, -0.14, 0.85, 0.32, 0.14, 1.30, M_DACH))
+    dodaj(e, box('Lampa_wzmocnienie', 0.05, -0.03, h - 0.55, 0.55, 0.03, h - 0.49, M_STAL))
     return e
 
 
@@ -448,7 +487,7 @@ def telewizor_stary(nazwa, x, y, z0, kat=0.0):
 def krzak(nazwa, x, y, z0, kat=0.0, skala=1.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
     dodaj(e, walec('Krzak_pien', 0.035, 0.5, M_KRZAK, seg=6, r2=0.02))
-    for k in range(5):
+    for k in range(8):
         a = rnd.uniform(0, 6.28)
         b = dodaj(e, walec('Krzak_galaz', 0.02, rnd.uniform(0.4, 0.8), M_KRZAK, seg=5, r2=0.008))
         b.location = (rnd.uniform(-0.1, 0.1), rnd.uniform(-0.1, 0.1), rnd.uniform(0.15, 0.45))

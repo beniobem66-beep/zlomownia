@@ -1,16 +1,16 @@
 {
  "plik": "halda-v1.glb",
- "bajtow": 1612,
- "obiekty": 1,
- "materialy": 1,
+ "bajtow": 10316,
+ "obiekty": 7,
+ "materialy": 5,
  "obrazy": 0,
- "trojkaty": 7,
+ "trojkaty": 79,
  "A_otwarte_krawedzie": 7,
  "A_krawedzie_ponad_2": 0,
  "A_zdegenerowane": 0,
  "A_otwarte_bryly": [
   {
-   "nazwa": "Halda_S1_0",
+   "nazwa": "Halda_S1_0_stozek",
    "otwarte": 7,
    "trojkaty": 7,
    "materialy": [
@@ -24,10 +24,53 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 0,
- "C_przeciecia_top": [],
+ "C_przeciecia_par": 6,
+ "C_przeciecia_top": [
+  {
+   "a": "Halda_S1_0_bit.005",
+   "b": "Halda_S1_0_stozek",
+   "par_trojkatow": 11,
+   "mat_a": "Rdza",
+   "mat_b": "Halda"
+  },
+  {
+   "a": "Halda_S1_0_bit.001",
+   "b": "Halda_S1_0_stozek",
+   "par_trojkatow": 10,
+   "mat_a": "Plama",
+   "mat_b": "Halda"
+  },
+  {
+   "a": "Halda_S1_0_bit.004",
+   "b": "Halda_S1_0_stozek",
+   "par_trojkatow": 10,
+   "mat_a": "Rdza",
+   "mat_b": "Halda"
+  },
+  {
+   "a": "Halda_S1_0_bit",
+   "b": "Halda_S1_0_stozek",
+   "par_trojkatow": 8,
+   "mat_a": "Halda_rdza",
+   "mat_b": "Halda"
+  },
+  {
+   "a": "Halda_S1_0_bit.003",
+   "b": "Halda_S1_0_stozek",
+   "par_trojkatow": 8,
+   "mat_a": "Plama",
+   "mat_b": "Halda"
+  },
+  {
+   "a": "Halda_S1_0_bit.002",
+   "b": "Halda_S1_0_stozek",
+   "par_trojkatow": 7,
+   "mat_a": "Drewno_jasne",
+   "mat_b": "Halda"
+  }
+ ],
  "D_uv_outliers": [],
- "D_bez_uv": 1,
+ "D_bez_uv": 7,
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [

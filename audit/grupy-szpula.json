@@ -1,7 +1,74 @@
 {
  "plik": "szpula-v1.glb",
  "min_z_mm": -620.0,
- "grupy": 1,
- "grupy_nie_przytwierdzone": [],
+ "grupy": 7,
+ "grupy_nie_przytwierdzone": [
+  {
+   "obj": [
+    "Szpula_bolt.046"
+   ],
+   "n": 1,
+   "tris": 28,
+   "minz_mm": -424.7,
+   "maxz_mm": -354.7,
+   "grounded": false,
+   "dist_to_ground_mm": 10.0
+  },
+  {
+   "obj": [
+    "Szpula_bolt.047"
+   ],
+   "n": 1,
+   "tris": 28,
+   "minz_mm": -424.7,
+   "maxz_mm": -354.7,
+   "grounded": false,
+   "dist_to_ground_mm": 10.0
+  },
+  {
+   "obj": [
+    "Szpula_bolt.042"
+   ],
+   "n": 1,
+   "tris": 28,
+   "minz_mm": -35.0,
+   "maxz_mm": 35.0,
+   "grounded": false,
+   "dist_to_ground_mm": 10.0
+  },
+  {
+   "obj": [
+    "Szpula_bolt.045"
+   ],
+   "n": 1,
+   "tris": 28,
+   "minz_mm": -35.0,
+   "maxz_mm": 35.0,
+   "grounded": false,
+   "dist_to_ground_mm": 10.0
+  },
+  {
+   "obj": [
+    "Szpula_bolt.043"
+   ],
+   "n": 1,
+   "tris": 28,
+   "minz_mm": 354.7,
+   "maxz_mm": 424.7,
+   "grounded": false,
+   "dist_to_ground_mm": 10.0
+  },
+  {
+   "obj": [
+    "Szpula_bolt.044"
+   ],
+   "n": 1,
+   "tris": 28,
+   "minz_mm": 354.7,
+   "maxz_mm": 424.7,
+   "grounded": false,
+   "dist_to_ground_mm": 10.0
+  }
+ ],
  "grupy_przytwierdzone": 1
 }
