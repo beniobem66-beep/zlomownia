@@ -1,10 +1,10 @@
 {
  "plik": "krzak-v1.glb",
- "bajtow": 13704,
- "obiekty": 9,
+ "bajtow": 69240,
+ "obiekty": 1,
  "materialy": 1,
  "obrazy": 0,
- "trojkaty": 148,
+ "trojkaty": 2608,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
  "A_zdegenerowane": 0,
@@ -15,80 +15,16 @@
  "B_ujemna_objetosc": [],
  "C_duplikaty_trojkatow": 0,
  "C_duplikaty_przyklady": [],
- "C_przeciecia_par": 2,
- "C_przeciecia_top": [
-  {
-   "a": "Krzak_galaz.004",
-   "b": "Krzak_galaz.007",
-   "par_trojkatow": 18,
-   "mat_a": "Krzak",
-   "mat_b": "Krzak"
-  },
-  {
-   "a": "Krzak_galaz.001",
-   "b": "Krzak_galaz.006",
-   "par_trojkatow": 10,
-   "mat_a": "Krzak",
-   "mat_b": "Krzak"
-  }
- ],
+ "C_przeciecia_par": 0,
+ "C_przeciecia_top": [],
  "D_uv_outliers": [],
- "D_bez_uv": 9,
- "wiszace": [
-  {
-   "nazwa": "Krzak_galaz",
-   "trojkaty": 16,
-   "min_z_mm": 445.7,
-   "mat": "Krzak"
-  },
-  {
-   "nazwa": "Krzak_galaz.001",
-   "trojkaty": 16,
-   "min_z_mm": 184.3,
-   "mat": "Krzak"
-  },
-  {
-   "nazwa": "Krzak_galaz.002",
-   "trojkaty": 16,
-   "min_z_mm": 210.5,
-   "mat": "Krzak"
-  },
-  {
-   "nazwa": "Krzak_galaz.003",
-   "trojkaty": 16,
-   "min_z_mm": 254.8,
-   "mat": "Krzak"
-  },
-  {
-   "nazwa": "Krzak_galaz.004",
-   "trojkaty": 16,
-   "min_z_mm": 469.0,
-   "mat": "Krzak"
-  },
-  {
-   "nazwa": "Krzak_galaz.005",
-   "trojkaty": 16,
-   "min_z_mm": 329.9,
-   "mat": "Krzak"
-  },
-  {
-   "nazwa": "Krzak_galaz.006",
-   "trojkaty": 16,
-   "min_z_mm": 250.6,
-   "mat": "Krzak"
-  },
-  {
-   "nazwa": "Krzak_galaz.007",
-   "trojkaty": 16,
-   "min_z_mm": 354.3,
-   "mat": "Krzak"
-  }
- ],
- "grupy_wiszace": 6,
+ "D_bez_uv": 1,
+ "wiszace": [],
+ "grupy_wiszace": 0,
  "wymiary": [
-  1.092,
-  1.299,
-  1.094
+  1.686,
+  1.773,
+  0.967
  ],
- "min_z": 0.0
+ "min_z": -0.0076
 }

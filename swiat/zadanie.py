@@ -1,5 +1,5 @@
-import bpy, math, random, os
-from mathutils import Matrix
+import bpy, bmesh, math, random, os
+from mathutils import Matrix, Vector
 
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
@@ -155,7 +155,7 @@ def walec(nazwa, r, h, material, seg=12, r2=None):
         faces.append((i, j, seg + j, seg + i))
     faces.append(tuple(range(seg - 1, -1, -1)))
     faces.append(tuple(range(seg, 2 * seg)))
-    return nowy(nazwa, verts, faces, material)
+    return wygladz(nowy(nazwa, verts, faces, material), 35.0)
 
 
 def torus(nazwa, R, r, material, seg=14, bok=8):
@@ -172,84 +172,274 @@ def torus(nazwa, R, r, material, seg=14, bok=8):
             i2 = (i + 1) % seg
             j2 = (j + 1) % bok
             faces.append((i * bok + j, i2 * bok + j, i2 * bok + j2, i * bok + j2))
-    return nowy(nazwa, verts, faces, material)
+    return wygladz(nowy(nazwa, verts, faces, material), 60.0)
+
+
+def wygladz(ob, kat=35.0):
+    me = ob.data
+    if me.polygons:
+        me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
+        if hasattr(me, 'set_sharp_from_angle'):
+            me.set_sharp_from_angle(angle=math.radians(kat))
+        me.update()
+    return ob
+
+
+def zaokraglij(ob, w=0.012, segmenty=2, kat=35.0):
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.edges.ensure_lookup_table()
+    kraw = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(25.0)]
+    if kraw:
+        bmesh.ops.bevel(bm, geom=kraw, offset=w, offset_type='OFFSET', segments=segmenty,
+                        profile=0.5, affect='EDGES', clamp_overlap=True)
+        bm.to_mesh(ob.data)
+        ob.data.update()
+    bm.free()
+    return wygladz(ob, kat)
+
+
+def obrot(nazwa, profil, material, seg=32, kat=35.0):
+    verts = []
+    faces = []
+    pierscienie = []
+    dol = gora = None
+    for idx, (r, z) in enumerate(profil):
+        if r <= 1e-6:
+            if idx == 0:
+                dol = len(verts)
+                verts.append((0.0, 0.0, z))
+            elif idx == len(profil) - 1:
+                gora = len(verts)
+                verts.append((0.0, 0.0, z))
+            continue
+        s = len(verts)
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            verts.append((r * math.cos(a), r * math.sin(a), z))
+        pierscienie.append(s)
+    for k in range(len(pierscienie) - 1):
+        s0, s1 = pierscienie[k], pierscienie[k + 1]
+        for i in range(seg):
+            i2 = (i + 1) % seg
+            faces.append((s0 + i, s0 + i2, s1 + i2, s1 + i))
+    if dol is not None and pierscienie:
+        s0 = pierscienie[0]
+        for i in range(seg):
+            i2 = (i + 1) % seg
+            faces.append((dol, s0 + i2, s0 + i))
+    if gora is not None and pierscienie:
+        s1 = pierscienie[-1]
+        for i in range(seg):
+            i2 = (i + 1) % seg
+            faces.append((s1 + i, s1 + i2, gora))
+    return wygladz(nowy(nazwa, verts, faces, material), kat)
+
+
+def _rurka_do(verts, faces, punkty, promienie, seg=8):
+    P = [Vector(p) for p in punkty]
+    n = len(P)
+    if isinstance(promienie, (int, float)):
+        promienie = [promienie] * n
+    start = len(verts)
+    u_prev = None
+    for i in range(n):
+        if i == 0:
+            t = P[1] - P[0]
+        elif i == n - 1:
+            t = P[-1] - P[-2]
+        else:
+            t = P[i + 1] - P[i - 1]
+        t.normalize()
+        if u_prev is None:
+            ref = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
+            u = t.cross(ref)
+        else:
+            u = u_prev - t * u_prev.dot(t)
+        if u.length < 1e-6:
+            ref = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
+            u = t.cross(ref)
+        u.normalize()
+        u_prev = u
+        v = t.cross(u)
+        rr = promienie[i]
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            p = P[i] + (u * math.cos(a) + v * math.sin(a)) * rr
+            verts.append(tuple(p))
+    for i in range(n - 1):
+        for k in range(seg):
+            k2 = (k + 1) % seg
+            faces.append((start + i * seg + k, start + i * seg + k2,
+                          start + (i + 1) * seg + k2, start + (i + 1) * seg + k))
+    faces.append(tuple(start + k for k in range(seg - 1, -1, -1)))
+    b0 = start + (n - 1) * seg
+    faces.append(tuple(b0 + k for k in range(seg)))
+
+
+def rurka(nazwa, punkty, promienie, material, seg=8, kat=60.0):
+    verts = []
+    faces = []
+    _rurka_do(verts, faces, punkty, promienie, seg)
+    return wygladz(nowy(nazwa, verts, faces, material), kat)
+
+
+def krzywa(p0, p1, p2, n=6):
+    out = []
+    for i in range(n):
+        t = i / (n - 1)
+        q = (1 - t) ** 2
+        r = 2 * (1 - t) * t
+        s = t * t
+        out.append((q * p0[0] + r * p1[0] + s * p2[0],
+                    q * p0[1] + r * p1[1] + s * p2[1],
+                    q * p0[2] + r * p1[2] + s * p2[2]))
+    return out
 
 
 def halda(nazwa, r, h, material, seed):
     rr_ = random.Random(seed)
-    n = rr_.randint(7, 11)
+    seg = 40
+    pierscienie = 9
+    a1, a2 = rr_.uniform(0.04, 0.11), rr_.uniform(0.03, 0.08)
+    p1, p2 = rr_.uniform(0, 6.28), rr_.uniform(0, 6.28)
+    ti = rr_.uniform(1.15, 1.45)
+
+    def promien(a, s):
+        garb = 0.10 * math.sin(6 * a + 9.0 * s + p1) * s * (1.0 - s) * 4.0
+        return r * (1.0 - s) ** 0.85 * (1.0 + a1 * math.sin(3 * a + p1) + a2 * math.sin(5 * a + p2) + garb)
+
+    def wysokosc(a, s):
+        return h * (1.0 - (1.0 - s) ** ti) * (1.0 + 0.05 * math.sin(2 * a + p2) + 0.06 * math.sin(4 * a + p1 + 3.0 * s) * s * (1.0 - s) * 4.0)
+
     verts = []
-    for i in range(n):
-        a = 2 * math.pi * i / n + rr_.uniform(-0.15, 0.15)
-        rad = r * rr_.uniform(0.75, 1.15)
-        verts.append((rad * math.cos(a), rad * math.sin(a), 0))
-    verts.append((rr_.uniform(-0.2, 0.2) * r, rr_.uniform(-0.2, 0.2) * r, h))
-    faces = [(i, (i + 1) % n, n) for i in range(n)]
+    faces = []
+    dol = len(verts)
+    verts.append((0.0, 0.0, 0.0))
+    pierscienie_idx = []
+    for j in range(pierscienie):
+        s = j / pierscienie
+        start = len(verts)
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            rad = promien(a, s)
+            verts.append((rad * math.cos(a), rad * math.sin(a), wysokosc(a, s)))
+        pierscienie_idx.append(start)
+    gora = len(verts)
+    verts.append((rr_.uniform(-0.04, 0.04) * r, rr_.uniform(-0.04, 0.04) * r, h))
+    for i in range(seg):
+        i2 = (i + 1) % seg
+        faces.append((dol, pierscienie_idx[0] + i2, pierscienie_idx[0] + i))
+    for k in range(pierscienie - 1):
+        s0, s1 = pierscienie_idx[k], pierscienie_idx[k + 1]
+        for i in range(seg):
+            i2 = (i + 1) % seg
+            faces.append((s0 + i, s0 + i2, s1 + i2, s1 + i))
+    s1 = pierscienie_idx[-1]
+    for i in range(seg):
+        i2 = (i + 1) % seg
+        faces.append((s1 + i, s1 + i2, gora))
     e = bpy.data.objects.new(nazwa, None)
     bpy.context.collection.objects.link(e)
-    stozek = nowy(nazwa + '_stozek', verts, faces, material)
+    stozek = wygladz(nowy(nazwa + '_stozek', verts, faces, material), 70.0)
     stozek.parent = e
-    # kawalki zlomu na zboczu
-    for i in range(rr_.randint(4, 7)):
+    # kawalki zlomu na zboczu (zaokraglone blachy, rury, bryly)
+    for k in range(rr_.randint(8, 12)):
         a = rr_.uniform(0, 2 * math.pi)
-        f = rr_.uniform(0.25, 0.85)
-        rad = r * f
-        zz = h * (1 - f) - 0.08
+        s = rr_.uniform(0.14, 0.74)
+        rad = promien(a, s)
+        zz = wysokosc(a, s)
         mat_b = rr_.choice((M_RDZA, M_HALDA2, M_PLAMA, M_DACH, M_DREWNO2))
-        if rr_.random() < 0.55:
-            bit = box(nazwa + '_bit', -0.45, -0.32, -0.03, 0.45, 0.32, 0.03, mat_b)
+        typ = rr_.random()
+        if typ < 0.50:
+            L = rr_.uniform(0.45, 0.9)
+            Wd = rr_.uniform(0.3, 0.55)
+            bit = zaokraglij(box(nazwa + '_bit', -L / 2, -Wd / 2, -0.025, L / 2, Wd / 2, 0.025, mat_b), 0.012, 2)
+            obr_x = rr_.uniform(-0.5, 0.5)
+        elif typ < 0.78:
+            Lr = rr_.uniform(0.7, 0.95)
+            bit = rurka(nazwa + '_rura', [(-Lr / 2, 0, 0), (0, 0.04, 0), (Lr / 2, 0, 0)], rr_.uniform(0.055, 0.08), mat_b, seg=14)
+            obr_x = rr_.uniform(-0.4, 0.4)
+        elif typ < 0.90:
+            bit = obrot(nazwa + '_bryla', [(0.0, -0.12), (0.18, -0.10), (0.24, 0.0), (0.16, 0.12), (0.0, 0.15)], mat_b, seg=16)
+            obr_x = 0.0
         else:
-            bit = box(nazwa + '_bit', -0.20, -0.16, 0.0, 0.20, 0.16, 0.30, mat_b)
-        bit.location = (rad * math.cos(a), rad * math.sin(a), zz)
-        bit.rotation_euler = (rr_.uniform(-0.6, 0.6), rr_.uniform(-0.6, 0.6), rr_.uniform(0, 6.28))
+            bit = torus(nazwa + '_opona', 0.27, 0.095, M_OPONA, seg=28, bok=12)
+            obr_x = rr_.uniform(-0.3, 0.3)
+        bit.location = (rad * 0.90 * math.cos(a), rad * 0.90 * math.sin(a), zz + 0.02)
+        bit.rotation_euler = (obr_x, -0.28, a + math.pi / 2 + rr_.uniform(-0.4, 0.4))
         bit.parent = e
     return e
 
 
-def opona_mesh(nazwa, material, R, szer, seg=144):
+def dyski(nazwa, punkty, r, h, material, seg=16, kat=40.0):
+    verts = []
+    faces = []
+    for (cx, cy, cz) in punkty:
+        s = len(verts)
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            x, y = r * math.cos(a), r * math.sin(a)
+            verts.append((cx + x, cy + y, cz - h / 2))
+            verts.append((cx + x, cy + y, cz + h / 2))
+        for i in range(seg):
+            i2 = (i + 1) % seg
+            faces.append((s + 2 * i, s + 2 * i2, s + 2 * i2 + 1, s + 2 * i + 1))
+        faces.append(tuple(s + 2 * i for i in range(seg - 1, -1, -1)))
+        faces.append(tuple(s + 2 * i + 1 for i in range(seg)))
+    return wygladz(nowy(nazwa, verts, faces, material), kat)
+
+
+def opona_mesh(nazwa, material, R, szer, seg=192):
     h = szer / 2.0
     rin = R * 0.585
     profil = [
         (rin, -h * 0.55, 0),
         (rin + 0.012, -h * 0.80, 0),
-        (rin + 0.05, -h * 0.92, 0),
-        (rin + 0.085, -h * 0.86, 0),
-        (R - 0.11, -h * 1.00, 0),
-        (R - 0.08, -h * 1.04, 0),
-        (R - 0.055, -h * 0.99, 0),
-        (R - 0.028, -h * 0.90, 0),
-        (R - 0.003, -h * 0.74, 0),
+        (rin + 0.05, -h * 0.94, 0),
+        (rin + 0.085, -h * 0.88, 0),
+        (R - 0.11, -h * 1.02, 0),
+        (R - 0.075, -h * 1.05, 0),
+        (R - 0.045, -h * 1.00, 0),
+        (R - 0.020, -h * 0.90, 0),
+        (R - 0.004, -h * 0.74, 0),
         (R, -h * 0.62, 1),
-        (R, -h * 0.32, 1),
+        (R, -h * 0.34, 1),
         (R, 0.0, 1),
-        (R, h * 0.32, 1),
+        (R, h * 0.34, 1),
         (R, h * 0.62, 1),
-        (R - 0.003, h * 0.74, 0),
-        (R - 0.028, h * 0.90, 0),
-        (R - 0.055, h * 0.99, 0),
-        (R - 0.08, h * 1.04, 0),
-        (R - 0.11, h * 1.00, 0),
-        (rin + 0.085, h * 0.86, 0),
-        (rin + 0.05, h * 0.92, 0),
+        (R - 0.004, h * 0.74, 0),
+        (R - 0.020, h * 0.90, 0),
+        (R - 0.045, h * 1.00, 0),
+        (R - 0.075, h * 1.05, 0),
+        (R - 0.11, h * 1.02, 0),
+        (rin + 0.085, h * 0.88, 0),
+        (rin + 0.05, h * 0.94, 0),
         (rin + 0.012, h * 0.80, 0),
         (rin, h * 0.55, 0),
     ]
+
+    def rowki(a, pz):
+        u = pz / h
+        # rowki gladko zanikaja na barkach, zeby opona byla okragla
+        bark = 1.0
+        if abs(u) > 0.44:
+            t = min(1.0, (abs(u) - 0.44) / 0.18)
+            bark = 1.0 - t * t * (3.0 - 2.0 * t)
+        # szerokie skosne rowki bieznika + dwie bruzdy obwodowe
+        g1 = max(0.0, math.cos(14 * a + 2.4 * u)) ** 8
+        g2 = math.exp(-((abs(u) - 0.5) / 0.11) ** 2)
+        g3 = math.exp(-(u / 0.10) ** 2) * 0.6
+        return bark * (0.017 * g1 + 0.010 * g2) + 0.006 * g3
+
     n = len(profil)
     verts = []
     for i in range(seg):
         a = 2 * math.pi * i / seg
-        pat = i % 8
-        if pat == 0:
-            rowek = 0.030
-        elif pat == 4:
-            rowek = 0.016
-        else:
-            rowek = 0.0
         for (pr, pz, tp) in profil:
             if tp == 1:
-                rr = R - rowek
-                if abs(pz) < h * 0.36:
-                    rr -= 0.012
+                u = pz / h
+                rr = R - 0.010 * u * u - rowki(a, pz)
             else:
                 rr = pr
             verts.append((rr * math.cos(a), rr * math.sin(a), pz))
@@ -259,7 +449,7 @@ def opona_mesh(nazwa, material, R, szer, seg=144):
         for j in range(n):
             j2 = (j + 1) % n
             faces.append((i * n + j, i2 * n + j, i2 * n + j2, i * n + j2))
-    return nowy(nazwa, verts, faces, material)
+    return wygladz(nowy(nazwa, verts, faces, material), 60.0)
 
 
 def opona(nazwa, x, y, R, szer, lezaca, kat, z0=0.17):
@@ -275,19 +465,26 @@ def opona(nazwa, x, y, R, szer, lezaca, kat, z0=0.17):
     guma = opona_mesh(nazwa + '_guma', M_OPONA, R, szer)
     guma.parent = e
     rin = R * 0.585
-    felga = walec(nazwa + '_felga', rin * 0.99, 0.10, M_FELGA, seg=28)
-    felga.location = (0, 0, -0.05)
-    felga.parent = e
-    rant = torus(nazwa + '_rant', rin * 0.94, 0.022, M_FELGA, seg=28, bok=8)
-    rant.parent = e
-    piasta = walec(nazwa + '_piasta', rin * 0.40, 0.16, M_FELGA, seg=18)
-    piasta.location = (0, 0, -0.08)
-    piasta.parent = e
+    dodaj(e, obrot(nazwa + '_felga', [
+        (0.0, -0.060), (rin * 0.34, -0.062), (rin * 0.72, -0.040), (rin * 0.90, -0.034),
+        (rin * 0.97, -0.044), (rin * 0.985, -0.060), (rin * 0.985, 0.055), (0.0, 0.055)],
+        M_FELGA, seg=36))
+    rant = dodaj(e, torus(nazwa + '_rant', rin * 0.95, 0.020, M_FELGA, seg=40, bok=12))
+    rant.location = (0, 0, -0.050)
+    rant2 = dodaj(e, torus(nazwa + '_rant', rin * 0.95, 0.020, M_FELGA, seg=40, bok=12))
+    rant2.location = (0, 0, 0.050)
+    pkt_o = []
+    pkt_s = []
     for i in range(5):
-        a = 2 * math.pi * i / 5
-        otw = walec(nazwa + '_otwor', rin * 0.12, 0.128, M_PEKN, seg=8)
-        otw.location = (rin * 0.65 * math.cos(a), rin * 0.65 * math.sin(a), -0.064)
-        otw.parent = e
+        a = 2 * math.pi * i / 5 + 0.3
+        pkt_o.append((rin * 0.70 * math.cos(a), rin * 0.70 * math.sin(a), -0.056))
+        a2 = 2 * math.pi * i / 5
+        pkt_s.append((rin * 0.40 * math.cos(a2), rin * 0.40 * math.sin(a2), -0.060))
+    dodaj(e, dyski(nazwa + '_otwory', pkt_o, rin * 0.17, 0.016, M_PEKN, seg=18))
+    dodaj(e, dyski(nazwa + '_sruby', pkt_s, rin * 0.085, 0.036, M_FELGA, seg=10))
+    dodaj(e, obrot(nazwa + '_piasta', [
+        (0.0, -0.090), (rin * 0.24, -0.090), (rin * 0.28, -0.074), (rin * 0.28, 0.055), (0.0, 0.055)],
+        M_STAL, seg=24))
     return e
 
 
@@ -303,19 +500,20 @@ def paleta(nazwa, x, y, z0, kat=0.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
     for i in range(5):
         by = -0.40 + i * 0.2
-        dodaj(e, box('Deska', -0.60, by - 0.075, 0.10, 0.60, by + 0.075, 0.13, M_DREWNO2))
+        dodaj(e, zaokraglij(box('Deska', -0.60, by - 0.075, 0.10, 0.60, by + 0.075, 0.13, M_DREWNO2), 0.008, 2))
     for i in range(3):
         bx = -0.50 + i * 0.5
         for by in (-0.34, 0.0, 0.34):
-            dodaj(e, box('Klocek', bx - 0.07, by - 0.08, 0.0, bx + 0.07, by + 0.08, 0.10, M_DREWNO2))
+            dodaj(e, zaokraglij(box('Klocek', bx - 0.07, by - 0.08, 0.0, bx + 0.07, by + 0.08, 0.10, M_DREWNO2), 0.012, 2))
     for i in range(3):
         by = -0.36 + i * 0.36
-        dodaj(e, box('Deska_dol', -0.60, by - 0.075, 0.0, 0.60, by + 0.075, 0.025, M_DREWNO2))
+        dodaj(e, zaokraglij(box('Deska_dol', -0.60, by - 0.075, 0.0, 0.60, by + 0.075, 0.025, M_DREWNO2), 0.008, 2))
+    pkt = []
     for i in range(5):
         by = -0.40 + i * 0.2
         for bx in (-0.52, 0.0, 0.52):
-            gw = dodaj(e, walec('Paleta_gwozdz', 0.016, 0.012, M_STAL, seg=6))
-            gw.location = (bx, by, 0.125)
+            pkt.append((bx, by, 0.133))
+    dodaj(e, dyski('Paleta_gwozdz', pkt, 0.018, 0.014, M_STAL, seg=12))
     return e
 
 
@@ -366,23 +564,26 @@ def szpula(nazwa, x, y, z0, kat=0.0, lezaca=False):
         e.rotation_euler = (math.radians(90), 0, math.radians(kat))
         e.location = (x, y, z0 + R)
     for zz in (0, szer - 0.06):
-        t = dodaj(e, walec('Szpula_tarcza', R, 0.06, M_DREWNO2, seg=28))
+        t = dodaj(e, zaokraglij(walec('Szpula_tarcza', R, 0.06, M_DREWNO2, seg=48), 0.018, 2))
         t.location = (0, 0, zz)
-    rd = dodaj(e, walec('Szpula_rdzen', 0.30, szer - 0.12, M_DREWNO, seg=20))
+    rd = dodaj(e, zaokraglij(walec('Szpula_rdzen', 0.30, szer - 0.12, M_DREWNO, seg=32), 0.014, 2))
     rd.location = (0, 0, 0.06)
-    os_ = dodaj(e, walec('Szpula_os', 0.07, szer + 0.16, M_STAL, seg=14))
+    os_ = dodaj(e, walec('Szpula_os', 0.07, szer + 0.16, M_STAL, seg=20))
     os_.location = (0, 0, -0.08)
-    kabel = dodaj(e, walec('Szpula_kabel', 0.36, szer - 0.26, M_OPONA, seg=24))
-    kabel.location = (0, 0, 0.13)
+    dodaj(e, obrot('Szpula_kabel', [
+        (0.0, 0.12), (0.335, 0.12), (0.355, 0.135), (0.36, 0.16), (0.36, 0.50),
+        (0.355, 0.525), (0.335, 0.54), (0.0, 0.54)], M_OPONA, seg=36))
+    pkt = []
     for i in range(6):
-        a = 2 * math.pi * i / 6
-        b = dodaj(e, walec('Szpula_bolt', 0.035, 0.03, M_STAL, seg=8))
-        b.location = (0.45 * math.cos(a), 0.45 * math.sin(a), szer - 0.05)
+        a = 2 * math.pi * i / 6 + 0.3
+        pkt.append((0.45 * math.cos(a), 0.45 * math.sin(a), szer - 0.04))
+    dodaj(e, dyski('Szpula_bolt', pkt, 0.035, 0.05, M_STAL, seg=10))
     return e
 
 
 def bariera(nazwa, x, y, z0, kat=0.0, dl=1.8):
-    profil = [(-0.30, 0.0), (0.30, 0.0), (0.13, 0.28), (0.11, 0.82), (-0.11, 0.82), (-0.13, 0.28)]
+    profil = [(-0.30, 0.0), (0.30, 0.0), (0.15, 0.24), (0.12, 0.34), (0.115, 0.78),
+              (-0.115, 0.78), (-0.12, 0.34), (-0.15, 0.24)]
     n = len(profil)
     verts = []
     for s in (-dl / 2, dl / 2):
@@ -395,35 +596,48 @@ def bariera(nazwa, x, y, z0, kat=0.0, dl=1.8):
     faces.append(tuple(range(n - 1, -1, -1)))
     faces.append(tuple(range(n, 2 * n)))
     e = nowy_kat(nazwa, x, y, z0, kat)
-    dodaj(e, nowy(nazwa + '_bet', verts, faces, M_BETON))
+    dodaj(e, zaokraglij(nowy(nazwa + '_bet', verts, faces, M_BETON), 0.03, 3))
     for sx in (-1, 1):
-        u = torus('Bariera_uchwyt', 0.07, 0.02, M_STAL, seg=12, bok=6)
+        u = torus('Bariera_uchwyt', 0.085, 0.022, M_STAL, seg=24, bok=12)
         u.rotation_euler = (math.radians(90), 0, 0)
-        u.location = (sx * (dl / 2 - 0.35), 0, 0.86)
+        u.location = (sx * (dl / 2 - 0.38), 0, 0.84)
         u.parent = e
     return e
 
 
 def slupek(nazwa, x, y, z0, kat=0.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
-    dodaj(e, walec('Slupek_stopa', 0.12, 0.02, M_STAL, seg=12))
-    dodaj(e, walec('Slupek', 0.07, 0.85, M_ZOLTY, seg=12))
-    pas = dodaj(e, walec('Slupek_pas', 0.075, 0.10, M_PEKN, seg=12))
-    pas.location = (0, 0, 0.55)
-    cap = dodaj(e, walec('Slupek_cap', 0.085, 0.04, M_STAL, seg=12))
-    cap.location = (0, 0, 0.85)
+    dodaj(e, obrot('Slupek_stopa', [
+        (0.0, 0.0), (0.13, 0.0), (0.138, 0.006), (0.138, 0.016), (0.126, 0.03),
+        (0.10, 0.036), (0.0, 0.036)], M_STAL, seg=36))
+    dodaj(e, obrot('Slupek', [
+        (0.0, 0.03), (0.070, 0.03), (0.074, 0.036), (0.074, 0.50), (0.074, 0.80),
+        (0.074, 0.86), (0.068, 0.872), (0.050, 0.880), (0.025, 0.884), (0.0, 0.885)],
+        M_ZOLTY, seg=36))
+    dodaj(e, obrot('Slupek_pas', [
+        (0.0, 0.50), (0.076, 0.50), (0.079, 0.506), (0.079, 0.624), (0.076, 0.63), (0.0, 0.63)],
+        M_PEKN, seg=36))
+    dodaj(e, obrot('Slupek_cap', [
+        (0.0, 0.78), (0.078, 0.78), (0.082, 0.787), (0.082, 0.84), (0.075, 0.855),
+        (0.055, 0.865), (0.028, 0.870), (0.0, 0.871)], M_STAL, seg=36))
     return e
 
 
 def lampa(nazwa, x, y, z0, kat=0.0, h=6.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
-    dodaj(e, box('Lampa_stopa', -0.28, -0.28, 0, 0.28, 0.28, 0.22, M_BETON))
-    dodaj(e, walec('Lampa_maszt', 0.085, h, M_STAL, seg=12, r2=0.06))
-    dodaj(e, box('Lampa_ramie', -0.04, -0.04, h - 0.10, 1.0, 0.04, h - 0.02, M_STAL))
-    dodaj(e, box('Lampa_oprawa', 0.85, -0.16, h - 0.18, 1.35, 0.16, h - 0.02, M_DACH))
-    dodaj(e, box('Lampa_swiatlo', 0.90, -0.12, h - 0.21, 1.30, 0.12, h - 0.17, M_LAMPA))
-    dodaj(e, box('Lampa_skrzynka', 0.10, -0.14, 0.85, 0.32, 0.14, 1.30, M_DACH))
-    dodaj(e, box('Lampa_wzmocnienie', 0.05, -0.03, h - 0.55, 0.55, 0.03, h - 0.49, M_STAL))
+    dodaj(e, zaokraglij(box('Lampa_stopa', -0.30, -0.30, 0.0, 0.30, 0.30, 0.20, M_BETON), 0.035, 3))
+    dodaj(e, obrot('Lampa_kolnierz', [
+        (0.0, 0.20), (0.15, 0.20), (0.15, 0.225), (0.135, 0.245), (0.09, 0.255), (0.0, 0.255)],
+        M_STAL, seg=28))
+    mast = dodaj(e, walec('Lampa_maszt', 0.090, h - 0.2, M_STAL, seg=28, r2=0.058))
+    mast.location = (0, 0, 0.2)
+    dodaj(e, rurka('Lampa_ramie', krzywa((0.0, 0.0, h - 0.50), (0.0, 0.0, h + 0.10), (0.62, 0.0, h + 0.02), 7),
+                  [0.060, 0.056, 0.052, 0.048, 0.044, 0.041, 0.038], M_STAL, seg=14))
+    dodaj(e, zaokraglij(box('Lampa_oprawa', 0.52, -0.20, h - 0.14, 1.14, 0.20, h + 0.06, M_DACH), 0.06, 3))
+    dodaj(e, zaokraglij(box('Lampa_swiatlo', 0.58, -0.15, h - 0.175, 1.08, 0.15, h - 0.13, M_LAMPA), 0.02, 2))
+    dodaj(e, zaokraglij(box('Lampa_skrzynka', 0.02, -0.17, 0.82, 0.30, 0.17, 1.32, M_DACH), 0.025, 2))
+    dodaj(e, rurka('Lampa_wzmocnienie', krzywa((0.0, 0.0, h - 1.05), (0.10, 0.0, h - 0.45), (0.42, 0.0, h + 0.02), 5),
+                  0.018, M_STAL, seg=10))
     return e
 
 
@@ -486,12 +700,50 @@ def telewizor_stary(nazwa, x, y, z0, kat=0.0):
 
 def krzak(nazwa, x, y, z0, kat=0.0, skala=1.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
-    dodaj(e, walec('Krzak_pien', 0.035, 0.5, M_KRZAK, seg=6, r2=0.02))
-    for k in range(8):
-        a = rnd.uniform(0, 6.28)
-        b = dodaj(e, walec('Krzak_galaz', 0.02, rnd.uniform(0.4, 0.8), M_KRZAK, seg=5, r2=0.008))
-        b.location = (rnd.uniform(-0.1, 0.1), rnd.uniform(-0.1, 0.1), rnd.uniform(0.15, 0.45))
-        b.rotation_euler = (rnd.uniform(0.5, 1.1), 0, a)
+    verts = []
+    faces = []
+    # krotki, wygiety pien
+    pien = [(0.0, 0.0, 0.0), (0.006, 0.002, 0.08), (0.014, 0.006, 0.17),
+            (0.022, 0.008, 0.26), (0.026, 0.006, 0.35), (0.024, 0.003, 0.43)]
+    _rurka_do(verts, faces, pien, [0.080, 0.070, 0.062, 0.054, 0.046, 0.038], seg=10)
+    # galezie glowne: kazda zaczyna sie w pniu i wygina na zewnatrz i do gory
+    lb = 9
+    for i in range(lb):
+        a = 2 * math.pi * i / lb + rnd.uniform(-0.28, 0.28)
+        zb = rnd.uniform(0.05, 0.38)
+        L = rnd.uniform(0.55, 1.0)
+        cx, cy = math.cos(a), math.sin(a)
+        p0 = (0.018 * cx, 0.018 * cy, zb)
+        p1 = (0.36 * L * cx, 0.36 * L * cy, zb + 0.24 * L)
+        p2 = (0.88 * L * cx, 0.88 * L * cy, zb + rnd.uniform(0.38, 0.60) * L)
+        pts = krzywa(p0, p1, p2, 6)
+        rad = [0.036 * (1.0 - 0.84 * k / 5) + 0.004 for k in range(6)]
+        _rurka_do(verts, faces, pts, rad, seg=8)
+        # galezie boczne: kazda zaczyna sie na galezi (w jej srodku), wiec ja dotyka
+        for m in range(rnd.randint(2, 3)):
+            k = rnd.randint(2, 4)
+            q = pts[k]
+            ab = a + rnd.choice((-1, 1)) * rnd.uniform(0.45, 1.2)
+            Lt = rnd.uniform(0.24, 0.42)
+            ux, uy = math.cos(ab), math.sin(ab)
+            r0 = (q[0], q[1], q[2])
+            r1 = (q[0] + 0.36 * Lt * ux, q[1] + 0.36 * Lt * uy, q[2] + 0.26 * Lt)
+            r2 = (q[0] + 0.82 * Lt * ux, q[1] + 0.82 * Lt * uy, q[2] + rnd.uniform(0.38, 0.55) * Lt)
+            tp = krzywa(r0, r1, r2, 5)
+            trad = [0.018 * (1.0 - 0.82 * kk / 4) + 0.003 for kk in range(5)]
+            _rurka_do(verts, faces, tp, trad, seg=6)
+            if rnd.random() < 0.5:
+                # drobna witka na koncu galezi bocznej
+                kk2 = rnd.randint(2, 3)
+                q2 = tp[kk2]
+                ab2 = ab + rnd.choice((-1, 1)) * rnd.uniform(0.4, 0.9)
+                L2 = rnd.uniform(0.14, 0.24)
+                ux2, uy2 = math.cos(ab2), math.sin(ab2)
+                w0 = (q2[0], q2[1], q2[2])
+                w1 = (q2[0] + 0.4 * L2 * ux2, q2[1] + 0.4 * L2 * uy2, q2[2] + 0.30 * L2)
+                w2 = (q2[0] + 0.85 * L2 * ux2, q2[1] + 0.85 * L2 * uy2, q2[2] + 0.50 * L2)
+                _rurka_do(verts, faces, krzywa(w0, w1, w2, 4), [0.010, 0.007, 0.005, 0.003], seg=5)
+    dodaj(e, wygladz(nowy('Krzak_galezie', verts, faces, M_KRZAK), 65.0))
     e.scale = (skala, skala, skala)
     return e
 
@@ -500,10 +752,19 @@ def plot_stary(nazwa, x, y, z0, kat=0.0, dl=4.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
     for i in range(3):
         px = -dl / 2 + i * (dl / 2)
-        p = dodaj(e, walec('Plot_slupek', 0.06, 1.5, M_RDZA, seg=8))
+        p = obrot('Plot_slupek', [
+            (0.0, 0.0), (0.062, 0.0), (0.068, 0.008), (0.066, 0.03), (0.058, 0.055),
+            (0.055, 0.90), (0.058, 1.42), (0.052, 1.47), (0.032, 1.50), (0.0, 1.51)], M_RDZA, seg=24)
         p.location = (px, 0, 0)
-    dodaj(e, box('Plot_sztacheta', -dl / 2, -0.025, 0.55, dl / 2, 0.025, 0.72, M_RDZA))
-    dodaj(e, box('Plot_sztacheta', -dl / 2, -0.025, 1.15, dl / 2, 0.025, 1.32, M_RDZA))
+        dodaj(e, p)
+    dodaj(e, zaokraglij(box('Plot_sztacheta', -dl / 2, -0.03, 0.55, dl / 2, 0.03, 0.72, M_RDZA), 0.012, 2))
+    dodaj(e, zaokraglij(box('Plot_sztacheta', -dl / 2, -0.03, 1.15, dl / 2, 0.03, 1.32, M_RDZA), 0.012, 2))
+    for i in range(3):
+        px = -dl / 2 + i * (dl / 2)
+        for pz in (0.55, 1.15):
+            gw = dodaj(e, walec('Plot_gwozdz', 0.014, 0.085, M_STAL, seg=12))
+            gw.rotation_euler = (math.radians(90), 0, 0)
+            gw.location = (px, 0.042, pz + 0.085)
     return e
 
 

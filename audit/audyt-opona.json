@@ -1,10 +1,10 @@
 {
  "plik": "opona-v1.glb",
- "bajtow": 395424,
- "obiekty": 9,
- "materialy": 3,
+ "bajtow": 243692,
+ "obiekty": 7,
+ "materialy": 4,
  "obrazy": 0,
- "trojkaty": 7388,
+ "trojkaty": 11848,
  "A_otwarte_krawedzie": 0,
  "A_krawedzie_ponad_2": 0,
  "A_zdegenerowane": 0,
@@ -20,68 +20,68 @@
   {
    "a": "Opona_S1_0_guma",
    "b": "Opona_S1_0_rant",
-   "par_trojkatow": 688,
+   "par_trojkatow": 928,
+   "mat_a": "Opona",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Opona_S1_0_guma",
+   "b": "Opona_S1_0_rant.001",
+   "par_trojkatow": 924,
    "mat_a": "Opona",
    "mat_b": "Felga"
   },
   {
    "a": "Opona_S1_0_felga",
    "b": "Opona_S1_0_rant",
-   "par_trojkatow": 196,
+   "par_trojkatow": 300,
    "mat_a": "Felga",
    "mat_b": "Felga"
+  },
+  {
+   "a": "Opona_S1_0_felga",
+   "b": "Opona_S1_0_rant.001",
+   "par_trojkatow": 264,
+   "mat_a": "Felga",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Opona_S1_0_felga",
+   "b": "Opona_S1_0_sruby",
+   "par_trojkatow": 152,
+   "mat_a": "Felga",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Opona_S1_0_otwory",
+   "b": "Opona_S1_0_rant",
+   "par_trojkatow": 129,
+   "mat_a": "Pekniecie",
+   "mat_b": "Felga"
+  },
+  {
+   "a": "Opona_S1_0_felga",
+   "b": "Opona_S1_0_otwory",
+   "par_trojkatow": 114,
+   "mat_a": "Felga",
+   "mat_b": "Pekniecie"
   },
   {
    "a": "Opona_S1_0_felga",
    "b": "Opona_S1_0_piasta",
-   "par_trojkatow": 76,
+   "par_trojkatow": 108,
    "mat_a": "Felga",
-   "mat_b": "Felga"
-  },
-  {
-   "a": "Opona_S1_0_felga",
-   "b": "Opona_S1_0_otwor.001",
-   "par_trojkatow": 38,
-   "mat_a": "Felga",
-   "mat_b": "Pekniecie"
-  },
-  {
-   "a": "Opona_S1_0_felga",
-   "b": "Opona_S1_0_otwor.003",
-   "par_trojkatow": 36,
-   "mat_a": "Felga",
-   "mat_b": "Pekniecie"
-  },
-  {
-   "a": "Opona_S1_0_felga",
-   "b": "Opona_S1_0_otwor",
-   "par_trojkatow": 34,
-   "mat_a": "Felga",
-   "mat_b": "Pekniecie"
-  },
-  {
-   "a": "Opona_S1_0_felga",
-   "b": "Opona_S1_0_otwor.002",
-   "par_trojkatow": 34,
-   "mat_a": "Felga",
-   "mat_b": "Pekniecie"
-  },
-  {
-   "a": "Opona_S1_0_felga",
-   "b": "Opona_S1_0_otwor.004",
-   "par_trojkatow": 34,
-   "mat_a": "Felga",
-   "mat_b": "Pekniecie"
+   "mat_b": "Stal"
   }
  ],
  "D_uv_outliers": [],
- "D_bez_uv": 9,
+ "D_bez_uv": 7,
  "wiszace": [],
  "grupy_wiszace": 0,
  "wymiary": [
-  0.592,
-  0.592,
-  0.215
+  0.588,
+  0.588,
+  0.217
  ],
- "min_z": -0.1077
+ "min_z": -0.1087
 }

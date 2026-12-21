@@ -1,22 +1,7 @@
 {
  "plik": "paleta-v1.glb",
  "min_z_mm": 0.0,
- "grupy": 4,
- "grupy_nie_przytwierdzone": [
-  {
-   "obj": [
-    "Deska.002",
-    "Paleta_gwozdz.006",
-    "Paleta_gwozdz.007",
-    "Paleta_gwozdz.008"
-   ],
-   "n": 4,
-   "tris": 72,
-   "minz_mm": 100.0,
-   "maxz_mm": 137.0,
-   "grounded": false,
-   "dist_to_ground_mm": 25.0
-  }
- ],
- "grupy_przytwierdzone": 3
+ "grupy": 1,
+ "grupy_nie_przytwierdzone": [],
+ "grupy_przytwierdzone": 1
 }

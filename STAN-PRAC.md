@@ -43,6 +43,7 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Strefa 1 (Płytkie złomowisko): nasze modele GLB — 4 auto-v1, 9 pralka-v1, 6 lodowka-v1, 10 telewizor-av2, 4 kuchenka-v1, 4 komputer-v1, 1 transformator-v1, skrzynia-v1, 4 plonaca-beczka-v1 + 10 beczka-v1, 2 stosy kontenerów (na sobie), do tego hałdy, opony, palety, blachy, krzaki, stare ogrodzenia (część leży, część na hałdach). Mapa ma 6048 obiektów.
 - `swiat/POPRAWKI.md` — lista poprawek auta (do zrobienia w `katalog.html`, `buildAutoS`).
 - Nowe modele z mapy dodane do laboratorium (21.12.2026): opona, stos-opon, paleta, lampa, slupek, bariera, szpula, krzak, halda, plot-stary (status OCZEKUJE NA AUDYT; zrzuty, pomiary, manifest, raporty).
+- Propsy z mapy — rundka 2 (21.12.2026): wszystkie 10 zaokrąglone i wygładzone (gładkie cieniowanie, bevel, obroty profili, wygięte gałęzie); krzak przerobiony — 9 gałęzi z pnia + gałęzie boczne, wszystko w jednej siatce. Świat po przebudowie: 15 282 obiekty (`swiat/log.txt`); standard laboratorium przeszło 48/48 modeli (test-labu 0 błędów).
 
 ## Pomysły (rozmowy 20.12.2026 — do ustalenia, NIE realizować bez polecenia)
 - **`WIZJA-SWIATA.md`** — pełna wizja świata użytkownika (15 rozdziałów): stylizowany realizm, 4 strefy z własną tożsamością, baza jako osada przemysłowa, sterty z warstwami, krajobraz za mapą w 3 planach, cykl dnia i nocy, pogoda, oczyszczanie stref 0–100% z zapisem, spójność modeli, wydajność r128, etapami bez przebudowy od zera. Status: pomysł; nic nie realizowane; bez „pracuj” nie ruszać `index.html`.

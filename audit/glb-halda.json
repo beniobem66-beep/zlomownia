@@ -12,10 +12,10 @@
  "blend_nazwy": [],
  "tekstury_w_glb": 0,
  "nazwy_materialow": [
-  "Halda_rdza",
-  "Plama",
   "Drewno_jasne",
+  "Halda_rdza",
   "Rdza",
+  "Plama",
   "Halda"
  ]
 }
