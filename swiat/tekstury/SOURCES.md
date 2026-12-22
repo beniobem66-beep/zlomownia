@@ -16,6 +16,19 @@ Pliki są wczytywane przez `tekstura_sw(...)` w `swiat/zadanie.py` i pakowane do
 | `portal-piercien2.png` | „Particle Pack” — `magic_01.png` (512×512, pierścień 5-kątny) | Kenney — tamże | CC0 | `Portal_*_piercien` — drugi wariant pierścienia (co drugi portal) |
 | `portal-wir.png` | „Particle Pack” — `light_02.png` (512×512, wirujące światło) | Kenney — tamże | CC0 | `Portal_*_wir` — środek portalu (wir, obracany w klatkach 1–78) |
 
+## Tekstury PBR 1K w `swiat/tekstury/pbr/` (ambientCG, CC0)
+
+Pobrane 22.12.2026 z https://ambientcg.com (pacżki JPG 1K). Użyte w `swiat/zadanie.py`
+(`mat_pbr`): materiały budynków, placu i hałd. Katalog = nazwa paczki ambientCG;
+pliki `_Color` (sRGB), `_Roughness`, `_Metalness` (gdy jest), `_NormalGL`.
+
+| Katalog | Zasób | Licencja | Materiał w świecie |
+|---|---|---|---|
+| `Concrete034_1K-JPG` | Concrete 034 (beton) | CC0 | `Beton` (plac, cokoły budynków) |
+| `CorrugatedSteel009_1K-JPG` | Corrugated Steel 009 (blacha fałdowana) | CC0 | `Blacha` (ściany punktu obsługi, garażu, magazynu, słupy wiaty) |
+| `PaintedPlaster017_1K-JPG` | Painted Plaster 017 (tynk malowany) | CC0 | `Cegla` (ściany warsztatu) |
+| `Rust004_1K-JPG` | Rust 004 (rdza) | CC0 | `Halda`, `Halda_rdza` (hałdy złomu) |
+
 Modele śmieci wylatujących z portali (`Smiec_*` w `swiat/zadanie.py`) to modele Poly Haven (CC0, 1k PBR)
 z biblioteki: `models/ph-worek-v1.glb`, `ph-puszka-v1.glb`, `ph-kanister-v1.glb`, `ph-puszka-oleju-v1.glb`,
 `ph-butla-v1.glb`, `ph-kosz-v1.glb`, `ph-opona-v1.glb`, `ph-felga-1-v1.glb` (źródła w `STAN-PRAC.md`, 22.12.2026).

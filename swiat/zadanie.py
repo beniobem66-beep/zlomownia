@@ -25,6 +25,10 @@ def _wymiary(klucz):
         'stos-opon': (0.45, 1.15),
         'opona-v1': (0.36, 0.24),
         'szpula-v1': (0.62, 1.05),
+        'ph-opona-v1': (0.34, 0.35),
+        'ph-bariera-betonowa-v1': (0.95, 0.85),
+        'ph-auto-przykryte-v1': (2.30, 1.75),
+        'ph-kosz-v1': (0.34, 1.00),
     }.get(klucz, (0.50, 0.90))
 
 
@@ -135,6 +139,63 @@ def mat_tex(nazwa, plik, rough=0.9, metal=0.0, podglad=(0.5, 0.5, 0.5), emisja=0
     return m
 
 
+# ===== Tekstury PBR 1K (ambientCG, CC0) — swiat/tekstury/pbr/<katalog>/ =====
+_PBR_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tekstury', 'pbr')
+
+
+def tekstura_pbr(plik):
+    if plik in _TEKSTURY:
+        return _TEKSTURY[plik]
+    img = bpy.data.images.load(plik)
+    img.name = os.path.basename(plik)
+    img.pack()
+    _TEKSTURY[plik] = img
+    return img
+
+
+def mat_pbr(nazwa, katalog, podglad=(0.5, 0.5, 0.5), rough=0.95, metal=0.0):
+    """Material PBR z teksturami 1K ambientCG (CC0): kolor, chropowatosc, metalicznosc, normalna.
+    Mapowanie po UV (siatki bez UV dostaja rzut pudelkowy w nadaj_uv_pbr)."""
+    m = bpy.data.materials.new(nazwa)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get('Principled BSDF')
+
+    def tex(sufiks, cs):
+        p = os.path.join(_PBR_DIR, katalog, katalog + sufiks)
+        if not os.path.exists(p):
+            return None
+        n = nt.nodes.new('ShaderNodeTexImage')
+        n.image = tekstura_pbr(p)
+        try:
+            n.image.colorspace_settings.name = cs
+        except Exception:
+            pass
+        n.location = (-420, 0)
+        return n
+
+    c = tex('_Color.jpg', 'sRGB')
+    if c:
+        nt.links.new(c.outputs['Color'], b.inputs['Base Color'])
+    r = tex('_Roughness.jpg', 'Non-Color')
+    if r:
+        nt.links.new(r.outputs['Color'], b.inputs['Roughness'])
+    else:
+        b.inputs['Roughness'].default_value = rough
+    me = tex('_Metalness.jpg', 'Non-Color')
+    if me:
+        nt.links.new(me.outputs['Color'], b.inputs['Metallic'])
+    else:
+        b.inputs['Metallic'].default_value = metal
+    nr = tex('_NormalGL.jpg', 'Non-Color')
+    if nr:
+        nm = nt.nodes.new('ShaderNodeNormalMap')
+        nt.links.new(nr.outputs['Color'], nm.inputs['Color'])
+        nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
+    m.diffuse_color = (*podglad, 1.0)
+    return m
+
+
 def nowy(nazwa, verts, faces, material):
     me = bpy.data.meshes.new(nazwa)
     me.from_pydata(verts, [], faces)
@@ -219,9 +280,10 @@ def dach(e, L, Wd, H, h, material, okap=0.5):
     return dodaj(e, nowy('Dach', verts, faces, material))
 
 
-M_BETON = mat('Beton', (0.50, 0.50, 0.48), rough=0.95)
-M_CEGLA = mat('Cegla', (0.42, 0.22, 0.16), rough=0.9)
-M_BLACHA = mat('Blacha', (0.52, 0.54, 0.55), rough=0.5, metal=0.6)
+# 22.12.2026: materialy budynkow i haldy na teksturach PBR 1K ambientCG (CC0) — przeniesione ze swiata testowego
+M_BETON = mat_pbr('Beton', 'Concrete034_1K-JPG', podglad=(0.50, 0.50, 0.48), rough=0.95)
+M_CEGLA = mat_pbr('Cegla', 'PaintedPlaster017_1K-JPG', podglad=(0.42, 0.22, 0.16), rough=0.9)
+M_BLACHA = mat_pbr('Blacha', 'CorrugatedSteel009_1K-JPG', podglad=(0.52, 0.54, 0.55), rough=0.5, metal=0.6)
 M_DACH = mat('Dach', (0.16, 0.17, 0.19), rough=0.7)
 M_BRAMA = mat('Brama', (0.20, 0.26, 0.32), rough=0.5, metal=0.5)
 M_OKNO = mat('Okno', (0.05, 0.08, 0.10), rough=0.15, metal=0.3)
@@ -247,8 +309,8 @@ M_TRAWA = mat('Trawa', (0.19, 0.37, 0.10), rough=0.95)
 M_TRAWA2 = mat('Trawa_mloda', (0.29, 0.45, 0.13), rough=0.95)
 M_WRAK1 = mat('Wrak_rdzawy', (0.35, 0.18, 0.12), rough=0.9, metal=0.2)
 M_WRAK2 = mat('Wrak_niebieski', (0.25, 0.30, 0.32), rough=0.8, metal=0.3)
-M_HALDA = mat_tex('Halda', 'swiat-ziemia.jpg', rough=0.95, podglad=(0.27, 0.23, 0.19))
-M_HALDA2 = mat_tex('Halda_rdza', 'swiat-rdza-ciemna.jpg', rough=0.95, podglad=(0.35, 0.22, 0.13))
+M_HALDA = mat_pbr('Halda', 'Rust004_1K-JPG', podglad=(0.27, 0.23, 0.19), rough=0.95)
+M_HALDA2 = mat_pbr('Halda_rdza', 'Rust004_1K-JPG', podglad=(0.35, 0.22, 0.13), rough=0.95)
 MT_STAL = mat_tex('Stal_tex', 'swiat-stal.jpg', rough=0.55, metal=0.7, podglad=(0.42, 0.43, 0.45))
 MT_FELGA = mat_tex('Felga_tex', 'swiat-stal.jpg', rough=0.5, metal=0.75, podglad=(0.52, 0.52, 0.54))
 MT_PEKN = mat_tex('Ciemny_tex', 'swiat-ciemny.jpg', rough=0.8, metal=0.2, podglad=(0.06, 0.055, 0.05))
@@ -626,40 +688,13 @@ def opona_mesh(nazwa, material, R, szer, seg=192):
 
 
 def opona(nazwa, x, y, R, szer, lezaca, kat, z0=0.17):
-    e = bpy.data.objects.new(nazwa, None)
-    bpy.context.collection.objects.link(e)
-    h = szer / 2.0
+    """Opona zamiast proceduralnej: skan Poly Haven ph-opona-v1 (CC0, 0,60 m srednicy, 2880 tri).
+    Skan stoi w pliku (kolo w XZ, os Y, srodek w (0,0,0)) — lezaca obracamy o 90 stopni wokol X."""
+    skala = max(0.5, (2.0 * R) / 0.60)
     if lezaca:
-        e.location = (x, y, z0 + h)
-        e.rotation_euler = (0, 0, kat)
-    else:
-        e.location = (x, y, z0 + R)
-        e.rotation_euler = (math.radians(90), 0, kat)
-    guma = opona_mesh(nazwa + '_guma', M_OPONA, R, szer)
-    guma.parent = e
-    rin = R * 0.585
-    dodaj(e, obrot(nazwa + '_felga', [
-        (0.0, -0.060), (rin * 0.34, -0.062), (rin * 0.72, -0.040), (rin * 0.90, -0.034),
-        (rin * 0.97, -0.044), (rin * 0.985, -0.060), (rin * 0.985, 0.055), (0.0, 0.055)],
-        MT_FELGA, seg=36))
-    rant = dodaj(e, torus(nazwa + '_rant', rin * 0.95, 0.020, MT_FELGA, seg=40, bok=12))
-    rant.location = (0, 0, -0.050)
-    rant2 = dodaj(e, torus(nazwa + '_rant', rin * 0.95, 0.020, MT_FELGA, seg=40, bok=12))
-    rant2.location = (0, 0, 0.050)
-    pkt_o = []
-    pkt_s = []
-    for i in range(5):
-        a = 2 * math.pi * i / 5 + 0.3
-        pkt_o.append((rin * 0.70 * math.cos(a), rin * 0.70 * math.sin(a), -0.056))
-        a2 = 2 * math.pi * i / 5
-        pkt_s.append((rin * 0.40 * math.cos(a2), rin * 0.40 * math.sin(a2), -0.060))
-    dodaj(e, dyski(nazwa + '_otwory', pkt_o, rin * 0.17, 0.016, MT_PEKN, seg=18))
-    dodaj(e, dyski(nazwa + '_sruby', pkt_s, rin * 0.085, 0.036, MT_FELGA, seg=10))
-    dodaj(e, obrot(nazwa + '_piasta', [
-        (0.0, -0.090), (rin * 0.24, -0.090), (rin * 0.28, -0.074), (rin * 0.28, 0.055), (0.0, 0.055)],
-        MT_STAL, seg=24))
-    uv_wszystkie(e, 0.35, ('_guma', '_felga', '_rant', '_piasta'))
-    return e
+        return wstaw_model(nazwa, 'ph-opona-v1', x, y, z0 + 0.08 * skala, math.degrees(kat),
+                           pitch=math.pi / 2, skala=skala, wolne=False)
+    return wstaw_model(nazwa, 'ph-opona-v1', x, y, z0 + R, math.degrees(kat), skala=skala, wolne=False)
 
 
 def nowy_kat(nazwa, x, y, z0, kat=0.0):
@@ -760,28 +795,8 @@ def szpula(nazwa, x, y, z0, kat=0.0, lezaca=False):
 
 
 def bariera(nazwa, x, y, z0, kat=0.0, dl=1.8):
-    profil = [(-0.30, 0.0), (0.30, 0.0), (0.15, 0.24), (0.12, 0.34), (0.115, 0.78),
-              (-0.115, 0.78), (-0.12, 0.34), (-0.15, 0.24)]
-    n = len(profil)
-    verts = []
-    for s in (-dl / 2, dl / 2):
-        for (py, pz) in profil:
-            verts.append((s, py, pz))
-    faces = []
-    for j in range(n):
-        j2 = (j + 1) % n
-        faces.append((j, j2, n + j2, n + j))
-    faces.append(tuple(range(n - 1, -1, -1)))
-    faces.append(tuple(range(n, 2 * n)))
-    e = nowy_kat(nazwa, x, y, z0, kat)
-    dodaj(e, zaokraglij(nowy(nazwa + '_bet', verts, faces, MT_BETON), 0.03, 3))
-    for sx in (-1, 1):
-        u = torus('Bariera_uchwyt', 0.085, 0.022, MT_STAL, seg=24, bok=12)
-        u.rotation_euler = (math.radians(90), 0, 0)
-        u.location = (sx * (dl / 2 - 0.38), 0, 0.84)
-        u.parent = e
-    uv_wszystkie(e, 0.7)
-    return e
+    """Bariera betonowa zamiast proceduralnej: skan Poly Haven ph-bariera-betonowa-v1 (CC0, 1,55 m)."""
+    return wstaw_model(nazwa, 'ph-bariera-betonowa-v1', x, y, z0 + 0.01, kat, wolne=False)
 
 
 def slupek(nazwa, x, y, z0, kat=0.0):
@@ -825,11 +840,12 @@ def lampa(nazwa, x, y, z0, kat=0.0, h=6.0):
 def stos_opon(nazwa, x, y, z0, n=4, kat=0.0, R=0.33, szer=0.20):
     x, y = zajmij(nazwa, 'stos-opon', x, y, z0)
     e = nowy_kat(nazwa, x, y, z0, kat)
+    sk = (2.0 * R) / 0.60
+    gr = 0.16 * sk * 0.95  # grubosc skanu ph-opona po przeskalowaniu
     for i in range(n):
         dx = rnd.uniform(-0.025, 0.025)
         dy = rnd.uniform(-0.025, 0.025)
-        t = opona(nazwa + '_t%d' % i, dx, dy, R, szer, True, rnd.uniform(0, 6.28), z0=i * szer * 0.90)
-        t.parent = e
+        opona(nazwa + '_t%d' % i, x + dx, y + dy, R, szer, True, rnd.uniform(0, 6.28), z0=z0 + i * gr)
     return e
 
 
@@ -1755,6 +1771,123 @@ paleta('Paleta_2', *biegun(30, 10), BZ, kat=35)
 skrzynia_drewniana('Skrzynia_2', *biegun(30.6, 6), BZ, kat=25)
 wstaw_model('Beczka_c0', 'beczka-v1', *biegun(29, 300), BZ, kat=15)
 wstaw_model('Beczka_c1', 'beczka-v1', *biegun(29.8, 303), BZ, kat=60)
+
+# ================= SKANY POLY HAVEN W SWIECIE (11 modeli, CC0, 1k PBR) =================
+# Przeniesione ze swiata testowego (swiat/test/scena_test.py): 30 skanow na halde Halda_S1_0
+# (strefa 1) + auto pod plandeka i bariera betonowa obok haldy. Opony i bariery w strefach sa
+# juz skanami (opona(), bariera() u gory) — procedura nie tworzy juz opon ani barier proceduralnych.
+# Tekstury PBR budynkow i hald: siatki bez UV dostaja rzut pudelkowy (nadaj_uv_pbr).
+
+
+def wstaw_skan(plik, x, y, z, kat=0.0, rx=0.0, skala=1.0, nazwa=None):
+    """Model z models/<plik>.glb na ziemi/haldzie: obrot, skala, stopka na wysokosci z (min Z po obrocie)."""
+    e = bpy.data.objects.new(nazwa or ('Skan_' + plik), None)
+    bpy.context.collection.objects.link(e)
+    e.rotation_euler = (rx, 0.0, math.radians(kat))
+    e.scale = (skala, skala, skala)
+    for t in wczytaj_glb(plik):
+        n = t.copy()
+        bpy.context.collection.objects.link(n)
+        n.parent = e
+        n.hide_render = False
+        try:
+            n.hide_set(False)
+        except Exception:
+            pass
+    bpy.context.view_layer.update()
+    mz = min((o.matrix_world @ Vector(c)).z for o in e.children if o.type == 'MESH' for c in o.bound_box)
+    e.location = (x, y, z - mz + 0.02)
+    return e
+
+
+def skany_halda_s1():
+    objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('Halda_S1_0')]
+    if not objs:
+        print('BRAK HALDY Halda_S1_0')
+        return 0
+    mn = Vector((1e9, 1e9, 1e9))
+    mx = Vector((-1e9, -1e9, -1e9))
+    for o in objs:
+        for c in o.bound_box:
+            w = o.matrix_world @ Vector(c)
+            mn.x = min(mn.x, w.x); mn.y = min(mn.y, w.y); mn.z = min(mn.z, w.z)
+            mx.x = max(mx.x, w.x); mx.y = max(mx.y, w.y); mx.z = max(mx.z, w.z)
+    hc = Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, 0))
+    hR = min(mx.x - mn.x, mx.y - mn.y) / 2.0
+    hbase, htop = mn.z, mx.z
+    print('HALDA_S1_0', [round(v, 2) for v in (hc.x, hc.y, hR, hbase, htop)])
+
+    def powierzchnia(x, y):
+        r = math.hypot(x - hc.x, y - hc.y)
+        if r >= hR:
+            return hbase
+        return hbase + (htop - hbase) * (1 - (r / hR) ** 2) ** 0.8
+
+    z0 = 0.17
+    ile = 0
+    for i, (plik, x, y, kat) in enumerate((
+            ('ph-auto-przykryte-v1', hc.x + hR * 0.05, hc.y - hR * 1.20, 35.0),
+            ('ph-bariera-betonowa-v1', hc.x - hR * 1.15, hc.y + hR * 0.25, 75.0))):
+        x, y = zajmij('Skan_duzy_%d' % i, plik, x, y, z0, 1.0)
+        wstaw_skan(plik, x, y, z0, kat=kat, skala=1.0, nazwa='Skan_duzy_%d' % i)
+        ile += 1
+
+    rr_ = random.Random(7)
+    uzyte = []
+
+    def na_haldzie(plik, skala=1.0, rx=0.0, wycinek=(0.0, 0.85)):
+        nonlocal ile
+        for _ in range(80):
+            a = rr_.uniform(0, 2 * math.pi)
+            r = hR * math.sqrt(rr_.uniform(wycinek[0] ** 2, wycinek[1] ** 2))
+            x = hc.x + r * math.cos(a)
+            y = hc.y + r * math.sin(a)
+            if all(math.hypot(x - ux, y - uy) > 0.55 * skala for ux, uy in uzyte):
+                uzyte.append((x, y))
+                wstaw_skan(plik, x, y, powierzchnia(x, y) + 0.03, kat=rr_.uniform(0, 360), rx=rx,
+                           skala=skala, nazwa='Skan_%d' % ile)
+                ile += 1
+                return
+        print('POMINIETO', plik)
+
+    for _ in range(7):
+        na_haldzie('ph-opona-v1', skala=rr_.uniform(0.85, 1.15), rx=rr_.choice((0.0, math.radians(90))))
+    for _ in range(5):
+        na_haldzie(rr_.choice(('ph-felga-1-v1', 'ph-felga-2-v1')), skala=1.0, rx=rr_.choice((0.0, math.radians(85))))
+    for _ in range(4):
+        na_haldzie('ph-worek-v1', skala=rr_.uniform(0.9, 1.2))
+    for _ in range(6):
+        na_haldzie('ph-puszka-v1', skala=rr_.uniform(1.2, 2.2))
+    for _ in range(2):
+        na_haldzie('ph-kanister-v1', skala=1.0)
+    for _ in range(2):
+        na_haldzie('ph-puszka-oleju-v1', skala=1.0)
+    for _ in range(2):
+        na_haldzie('ph-butla-v1', skala=1.0)
+    for _ in range(2):
+        na_haldzie('ph-kosz-v1', skala=rr_.uniform(0.45, 0.6), rx=math.radians(75))
+    print('SKANY_NA_HALDZIE', ile)
+    return ile
+
+
+skany_halda_s1()
+
+
+def nadaj_uv_pbr():
+    """Siatki z materialami PBR (budynki, plac, cokoly) nie mialy UV — rzut pudelkowy co 1,5 m."""
+    cel = (M_BETON, M_CEGLA, M_BLACHA, M_HALDA, M_HALDA2)
+    ile = 0
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or not o.data.materials or o.data.uv_layers:
+            continue
+        if any(m in cel for m in o.data.materials):
+            nadaj_uv(o, 1.5)
+            ile += 1
+    print('UV_PBR_SIATKI', ile)
+    return ile
+
+
+nadaj_uv_pbr()
 
 # ================= KAMERA I SWIATLO =================
 cam_d = bpy.data.cameras.new('Kamera')

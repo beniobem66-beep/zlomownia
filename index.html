@@ -882,24 +882,63 @@ for (const fd of FENCES_DEF) {
   }
 })();
 
-/* — Drobne sterty śmieci (dekoracja, bez kolizji) — */
+/* — Drobne sterty śmieci (dekoracja, bez kolizji): skany Poly Haven (CC0, 1k PBR) — */
+// Zamiast pudeł proceduralnych — realistyczne modele z labu: worki, puszki, kanistry, butle,
+// kosze, opony i felgi. Pozycje stert losowane tutaj, modele wstawia zbudujDekorSkany()
+// po wczytaniu GLB (instancje — kilka wywołań rysowania na model).
+const DEKOR_SKANY = ['ph-worek-v1', 'ph-worek-v1', 'ph-puszka-v1', 'ph-kanister-v1', 'ph-butla-v1',
+  'ph-puszka-oleju-v1', 'ph-puszka-v1', 'ph-kosz-v1', 'ph-opona-v1', 'ph-opona-v1', 'ph-felga-1-v1', 'ph-felga-2-v1'];
 (() => {
-  const props = [M.rust, TEXMAT.gray, M.dark, M.white, M.tire, M.brown, TEXMAT.blue, M.yellow];
+  world.dekor = [];
   for (let i = 0; i < 42; i++) {
     const a = Math.random() * Math.PI * 2, rr = 9 + Math.random() * 78;
     const cx = Math.cos(a) * rr, cz = Math.sin(a) * rr;
     if (Math.hypot(cx, cz - 0) < 8 && cz < 0) continue;
-    const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = Math.random() * 6;
     const n = 3 + Math.floor(Math.random() * 3);
+    const szt = [];
     for (let k = 0; k < n; k++) {
-      const w = 0.3 + Math.random() * 0.7, h = 0.12 + Math.random() * 0.35, d = 0.3 + Math.random() * 0.6;
-      const m = box(w, h, d, props[Math.floor(Math.random() * props.length)], (Math.random() - 0.5) * 1.6, h / 2, (Math.random() - 0.5) * 1.6, g);
-      m.rotation.y = Math.random() * 3; m.rotation.z = (Math.random() - 0.5) * 0.4;
-      m.castShadow = false;
+      szt.push({ plik: DEKOR_SKANY[Math.floor(Math.random() * DEKOR_SKANY.length)],
+        x: (Math.random() - 0.5) * 1.6, z: (Math.random() - 0.5) * 1.6,
+        ry: Math.random() * 6.28, skala: 0.85 + Math.random() * 0.45 });
     }
-    scene.add(g);
+    world.dekor.push({ x: cx, z: cz, szt });
   }
 })();
+function zbudujDekorSkany() {
+  if (world.dekorZbudowane || !world.dekor) return;
+  world.dekorZbudowane = true;
+  const po = new Map(); // plik → lista instancji
+  for (const d of world.dekor) for (const s of d.szt) {
+    if (!MODEL_PROTOS[s.plik]) continue;
+    let l = po.get(s.plik); if (!l) { l = []; po.set(s.plik, l); }
+    l.push({ x: d.x + s.x, z: d.z + s.z, ry: s.ry, skala: s.skala });
+  }
+  const dummy = new THREE.Object3D();
+  let sztuk = 0, wywolan = 0;
+  po.forEach((lista, plik) => {
+    const proto = MODEL_PROTOS[plik];
+    proto.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(proto);
+    const minY = bb.min.y;
+    proto.traverse(o => {
+      if (!o.isMesh || !o.geometry) return;
+      const im = new THREE.InstancedMesh(o.geometry, o.material, lista.length);
+      lista.forEach((s, i) => {
+        dummy.position.set(s.x, -minY * s.skala, s.z);
+        dummy.rotation.set(0, s.ry, 0);
+        dummy.scale.setScalar(s.skala);
+        dummy.updateMatrix();
+        dummy.matrix.premultiply(o.matrixWorld);
+        im.setMatrixAt(i, dummy.matrix);
+      });
+      im.instanceMatrix.needsUpdate = true;
+      im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
+      scene.add(im);
+      wywolan++; sztuk += lista.length;
+    });
+  });
+  world.dekorSztuk = sztuk; world.dekorWywolan = wywolan;
+}
 
 /* — Pyl unoszący się w powietrzu — */
 (() => {
@@ -967,6 +1006,7 @@ function wczytajModeleGry() {
     for (const k in GAME_MODELS) for (const f of GAME_MODELS[k]) if (!pliki.includes(f)) pliki.push(f);
     for (const f of ['halda-v1', 'zlom-v1', 'odlamek-v1']) if (!pliki.includes(f)) pliki.push(f); // modele hałd za granicą
     for (const f of WIEZOWCE.lista) if (!pliki.includes(f)) pliki.push(f); // ruiny wieżowców za granicą
+    for (const f of DEKOR_SKANY) if (!pliki.includes(f)) pliki.push(f); // skany Poly Haven (sterty śmieci)
     junkModelInfo.wszystkie = pliki.length;
     let zostalo = pliki.length;
     let koniec = false;
@@ -1538,6 +1578,7 @@ if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = 
 Promise.all([wczytajModeleGry(), wczytajSwiat(), wczytajPostac()]).then(() => {
   buildJunkWorld();
   zbudujHaldy();
+  zbudujDekorSkany();
   zbudujWiezowce();
   aktualizujSwiat();
   SWIAT.czas = Math.round(performance.now());

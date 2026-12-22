@@ -223,6 +223,29 @@ function startGame() {
             '(() => { window.__game.player.pos.set(50, 0, 0); window.__game.player.yaw = Math.PI / 2; window.__game.player.pitch = 0.02; window.__game.step(0.016); return true; })()');
           await new Promise(r => setTimeout(r, 300));
           await shot(win, 'game-swiat-strefa1.png');
+          // widok na hałdę Halda_S1_0 (strefa 1): skany Poly Haven (CC0) na hałdzie — 22.12.2026
+          const haldaWynik = await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; const hx = 49.11, hz = -15.0; let ok = false, px = 46, pz = 4;' +
+            ' for (let d = 4.6; d >= 3.4 && !ok; d -= 0.4) for (let k = 0; k < 24 && !ok; k++) {' +
+            '   const a = k * Math.PI / 12; const x = hx + Math.cos(a) * d, z = hz + Math.sin(a) * d;' +
+            '   if (Math.hypot(x, z) < 46.5 || !g.czyWolneOdSwiatu(x, z, 0.5)) continue; px = x; pz = z; ok = true; }' +
+            ' g.player.pos.set(px, 0, pz); g.player.yaw = Math.atan2(-(hx - px), -(hz - pz));' +
+            ' g.player.pitch = -0.2; g.step(0.016);' +
+            ' return JSON.stringify({ ok, cel: [+px.toFixed(2), +pz.toFixed(2)], po: [+g.player.pos.x.toFixed(2), +g.player.pos.z.toFixed(2)], yaw: +g.player.yaw.toFixed(2) }); })()');
+          console.log('ZLOMOWNIA_SMOKE_HALDA ' + haldaWynik);
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-halda-s1.png');
+          // widok z bliska na stertę śmieci ze skanami Poly Haven (kosz/opony/worki — najbliższa bazie)
+          await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; if (!g.world.dekor || !g.world.dekor.length) return false;' +
+            ' const lista = g.world.dekor.filter(d => d.szt.some(s => s.plik === "ph-kosz-v1" || s.plik.indexOf("ph-opona") === 0));' +
+            ' if (!lista.length) return false;' +
+            ' const d = lista.reduce((a, b) => Math.hypot(b.x, b.z) < Math.hypot(a.x, a.z) ? b : a);' +
+            ' const a = Math.atan2(d.z, d.x); const px = d.x - Math.cos(a) * 2.0, pz = d.z - Math.sin(a) * 2.0;' +
+            ' g.player.pos.set(px, 0, pz); g.player.yaw = Math.atan2(-(d.x - px), -(d.z - pz));' +
+            ' g.player.pitch = -0.45; g.step(0.016); return true; })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-dekor.png');
           // test zanikania świata z postępem: 13/65 = 20% → strefa 4 znika, strefa 3 zaczyna znikać
           const fade = await win.webContents.executeJavaScript(
             '(() => { window.__game.S.broken = 13; window.__game.aktualizujSwiat();' +
