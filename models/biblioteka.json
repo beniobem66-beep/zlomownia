@@ -18,6 +18,7 @@
   "maszyny",
   "przedmioty",
   "stanowiska",
+  "postacie",
   "budynki",
   "poprawione-tekstury",
   "stare-wersje"
@@ -4810,6 +4811,77 @@
     "bledy": [],
     "galeria": "models-lab.html#id=wiezowiec-07&view=galeria"
    }
+  },
+  {
+   "id": "kop3r-robot",
+   "nazwa": "Robot gracza KOP-3R",
+   "kategoria": "postacie",
+   "opis": "Robot KOP-3R — postać gracza (widok z trzeciej osoby). Model Quaternius „Animated LowPoly Robot” (CC0), 14 animacji: idle, walking, running, punch, jump, wave, dance i inne; 19 siatek, 3 materiały, ok. 1,5 m wysokości w grze. W grze: chód, bieg (Shift), uderzenie w złom (punch).",
+   "glb": "models/kop3r-robot.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/kop3r-robot.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [
+    "idle",
+    "walking",
+    "running",
+    "punch",
+    "jump",
+    "wave"
+   ],
+   "alias": [
+    "kop3r-robot",
+    "robot-gracza"
+   ],
+   "statystyki": {
+    "siatek": 14,
+    "trojkatow": 3238,
+    "materialow": 3,
+    "tekstur": 0,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 774340,
+    "materialy": [
+     "Main",
+     "Grey",
+     "Black"
+    ],
+    "sha256": "ccfece8d995f06cd7ca6147a1447811ce68e5b5e4ec07ff12239deca9716fe8c"
+   },
+   "zrzuty": {
+    "id": "kop3r-robot",
+    "nazwa": "Robot gracza KOP-3R",
+    "wersja": "v1",
+    "sha256": "ccfece8d995f06cd7ca6147a1447811ce68e5b5e4ec07ff12239deca9716fe8c",
+    "data": "2026-12-22 10:32",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/kop3r-robot/front.png",
+     "rear": "screenshots/kop3r-robot/rear.png",
+     "left": "screenshots/kop3r-robot/left.png",
+     "right": "screenshots/kop3r-robot/right.png",
+     "top": "screenshots/kop3r-robot/top.png",
+     "bottom": "screenshots/kop3r-robot/bottom.png",
+     "front-45": "screenshots/kop3r-robot/front-45.png",
+     "rear-45": "screenshots/kop3r-robot/rear-45.png",
+     "left-45": "screenshots/kop3r-robot/left-45.png",
+     "right-45": "screenshots/kop3r-robot/right-45.png",
+     "details": "screenshots/kop3r-robot/details.png",
+     "wireframe": "screenshots/kop3r-robot/wireframe.png",
+     "normals": "screenshots/kop3r-robot/normals.png",
+     "materials": "screenshots/kop3r-robot/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=kop3r-robot&view=galeria"
+   }
   }
  ],
  "kategorieNazwy": {
@@ -4822,6 +4894,7 @@
   "stanowiska": "stanowiska",
   "poprawione-tekstury": "poprawione tekstury (test)",
   "stare-wersje": "stare wersje",
-  "budynki": "budynki (wieżowce)"
+  "budynki": "budynki (wieżowce)",
+  "postacie": "postacie"
  }
 }

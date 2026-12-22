@@ -126,6 +126,7 @@ function startGame() {
             ' wiezowce: window.__game ? window.__game.WIEZOWCE.obiekty.length : -1,' +
             ' mechPostep: window.__game ? +window.__game.MECH.u.value.toFixed(2) : -1,' +
             ' mechTex: window.__game ? window.__game.MECH.teksturaZaladowana : null,' +
+            ' robot: window.__game ? { wczytany: window.__game.GRACZ.wczytany, klipy: Object.keys(window.__game.GRACZ.akcje), aktualna: window.__game.GRACZ.aktualna } : null,' +
             ' swiat: window.__game ? window.__game.SWIAT.grupy.map(g => g.cz.id + ":" + g.grupa.visible) : null,' +
             ' calls: window.__game ? window.__game.renderer.info.render.calls : -1,' +
             ' tris: window.__game ? window.__game.renderer.info.render.triangles : -1,' +
@@ -176,6 +177,28 @@ function startGame() {
             '   if (o.visible) { if (m) widoczneBudynki++; else widoczneInne++; } } }' +
             ' return JSON.stringify({ postep: +g.postepSprzatania().toFixed(2), uMech: +g.MECH.u.value.toFixed(2), mechMat, mechMatOp1, widoczneBudynki, widoczneInne, wiezowce: g.WIEZOWCE.obiekty.length }); })()');
           console.log('ZLOMOWNIA_SMOKE_MECH ' + mech);
+          // test animacji robota gracza: chód, bieg, uderzenie (zmiana klipu + pozycja robota)
+          const robot = await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; const out = {};' +
+            ' g.keys["KeyW"] = true; g.step(0.016); out.walking = g.GRACZ.aktualna; g.keys["ShiftLeft"] = true; g.step(0.016); out.running = g.GRACZ.aktualna;' +
+            ' g.keys["KeyW"] = false; g.keys["ShiftLeft"] = false; g.step(0.016); out.idle = g.GRACZ.aktualna;' +
+            ' g.doPunch(); out.punch = g.GRACZ.aktualna; g.step(0.016);' +
+            ' out.holder = [+g.GRACZ.holder.position.x.toFixed(1), +g.GRACZ.holder.position.z.toFixed(1)];' +
+            ' out.kamera = [+g.camera.position.x.toFixed(1), +g.camera.position.y.toFixed(1), +g.camera.position.z.toFixed(1)];' +
+            ' const bb = new THREE.Box3().setFromObject(g.GRACZ.holder); out.bb = [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z].map(v => +v.toFixed(2));' +
+            ' out.widoczny = g.GRACZ.model.visible; out.skala = +g.GRACZ.model.scale.x.toFixed(3); out.modelPos = [+g.GRACZ.model.position.x.toFixed(2), +g.GRACZ.model.position.y.toFixed(2), +g.GRACZ.model.position.z.toFixed(2)];' +
+            ' let il = 0, wid = 0, maty = []; g.GRACZ.model.traverse(o => { if (o.isMesh) { il++; if (o.visible) wid++; if (maty.length < 4) maty.push(o.material.type + ":" + (o.material.color ? o.material.color.getHexString() : "-") + ":k" + o.material.opacity + ":t" + o.material.transparent + ":side" + o.material.side); } });' +
+            ' out.meshe = il; out.mesheWidoczne = wid; out.maty = maty;' +
+            ' const pp = g.GRACZ.holder.position.clone(); pp.y = 0.8; pp.project(g.camera); out.ndc = [+pp.x.toFixed(2), +pp.y.toFixed(2), +pp.z.toFixed(2)];' +
+            ' g.GRACZ.mixer.update(0.5); const b2 = new THREE.Box3().setFromObject(g.GRACZ.holder); out.bbPoAnim = [b2.min.x, b2.min.y, b2.min.z, b2.max.x, b2.max.y, b2.max.z].map(v => +v.toFixed(2));' +
+            ' g.GRACZ.mixer.stopAllAction(); const b3 = new THREE.Box3().setFromObject(g.GRACZ.holder); out.bbBezAnim = [b3.min.x, b3.min.y, b3.min.z, b3.max.x, b3.max.y, b3.max.z].map(v => +v.toFixed(2));' +
+            ' g.GRACZ.model.traverse(o => { if (o.isMesh && out.przyklad == null) out.przyklad = { nazwa: o.name, rodzic: o.parent && o.parent.name, typ: o.type, matSw: !!o.material, widoczny: o.visible, geoAtrybuty: Object.keys(o.geometry.attributes), rysuj: o.drawRange ? o.drawRange.count : null, indeks: o.geometry.index ? o.geometry.index.count : null }; });' +
+            ' return JSON.stringify(out); })()');
+          console.log('ZLOMOWNIA_SMOKE_ROBOT ' + robot);
+          await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; g.player.pos.set(0, 0, 2.2); g.player.yaw = 0; g.player.pitch = 0; g.step(0.016); return true; })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-robot.png');
           // widok na zarośnięte mchem wieżowce za granicą mapy (100% postępu)
           await win.webContents.executeJavaScript(
             '(() => { const g = window.__game; const h = g.WIEZOWCE.obiekty[0]; const a = Math.atan2(h.position.z, h.position.x);' +

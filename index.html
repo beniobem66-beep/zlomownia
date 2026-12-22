@@ -1067,6 +1067,56 @@ function buildJunkWorld() {
     }
   })();
 }
+/* ════════════ GRACZ — ROBOT KOP-3R (Quaternius „Animated LowPoly Robot", CC0; 14 animacji) ════════════ */
+const GRACZ = { wczytany: false, gltf: null, model: null, holder: null, mixer: null, akcje: {}, aktualna: null, akcjaPop: null };
+function ustawAkcje(nazwa) {
+  if (!GRACZ.wczytany) return;
+  const a = GRACZ.akcje[nazwa];
+  if (!a || GRACZ.aktualna === nazwa) return;
+  if (GRACZ.akcjaPop) GRACZ.akcjaPop.fadeOut(0.15);
+  const jednorazowa = nazwa === 'punch';
+  a.reset(); a.setLoop(jednorazowa ? THREE.LoopOnce : THREE.LoopRepeat, jednorazowa ? 1 : Infinity);
+  a.clampWhenFinished = jednorazowa;
+  a.fadeIn(0.15).play();
+  GRACZ.akcjaPop = a; GRACZ.aktualna = nazwa;
+}
+function wczytajRobota() {
+  return new Promise(resolve => {
+    if (typeof THREE === 'undefined' || !THREE.GLTFLoader || !THREE.AnimationMixer) { resolve(); return; }
+    new THREE.GLTFLoader().load('models/kop3r-robot.glb', gltf => {
+      try {
+        const m = gltf.scene;
+        m.traverse(o => { if (o.isMesh || o.isSkinnedMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
+        m.updateMatrixWorld(true);
+        let box = new THREE.Box3().setFromObject(m);
+        const h = Math.max(0.01, box.max.y - box.min.y);
+        const s = 1.5 / h; // robot ma ok. 1,5 m wysokości
+        m.scale.setScalar(s);
+        m.updateMatrixWorld(true);
+        box = new THREE.Box3().setFromObject(m);
+        m.position.x -= (box.min.x + box.max.x) / 2;
+        m.position.z -= (box.min.z + box.max.z) / 2;
+        m.position.y -= box.min.y;
+        const holder = new THREE.Group();
+        holder.name = 'Gracz_KOP3R';
+        holder.position.set(player.pos.x, 0, player.pos.z);
+        holder.add(m);
+        scene.add(holder);
+        GRACZ.gltf = gltf; GRACZ.model = m; GRACZ.holder = holder;
+        GRACZ.mixer = new THREE.AnimationMixer(m);
+        for (const klip of gltf.animations) {
+          const nazwa = String(klip.name).split('|').pop().replace('Robot_', '').toLowerCase();
+          GRACZ.akcje[nazwa] = GRACZ.mixer.clipAction(klip);
+        }
+        GRACZ.wczytany = true;
+        armGroup.visible = false; // w widoku z trzeciej osoby ręka pierwszoplanowa jest ukryta
+        ustawAkcje('idle');
+      } catch (e) { console.warn('Nie przygotowano robota gracza:', e); }
+      resolve();
+    }, undefined, err => { console.warn('Nie wczytano robota gracza:', err); resolve(); });
+  });
+}
+
 /* — Hałdy złomu za granicą: model halda-v1 (podstawa) + kawałki zlom-v1 / odlamek-v1 na zboczu.
    Wszystko na InstancedMesh (jedno wywołanie rysowania na materiał modelu), bez kolizji. — */
 function zbudujHaldy() {
@@ -1450,7 +1500,7 @@ function aktualizujSwiat() {
 
 const modelStatusEl = document.getElementById('startBtn');
 if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = tr('⏳ Wczytywanie świata…', '⏳ Loading the world…'); }
-Promise.all([wczytajModeleGry(), wczytajSwiat()]).then(() => {
+Promise.all([wczytajModeleGry(), wczytajSwiat(), wczytajRobota()]).then(() => {
   buildJunkWorld();
   zbudujHaldy();
   zbudujWiezowce();
@@ -1601,6 +1651,7 @@ function doPunch() {
   if (punchCooldown > 0 || state !== 'play' || paused) return;
   punchCooldown = punchCd();
   punchAnim = 1;
+  if (GRACZ.wczytany) ustawAkcje('punch'); // animacja uderzenia ramieniem
   AudioSys.init();
   const reach = punchReach();
   const target = getAimedJunk(reach);
@@ -1934,15 +1985,29 @@ function updatePlayer(dt) {
     toast(tr('📍 Wchodzisz do strefy: ', '📍 Entering zone: ') + zoneName(ZONES[z - 1]), '', 2200);
   }
 
-  // ── kamera ──
+  // ── robot gracza: pozycja, obrót i animacja (idle / walk / run / punch) ──
+  if (GRACZ.wczytany) {
+    GRACZ.holder.position.set(player.pos.x, 0, player.pos.z);
+    GRACZ.holder.rotation.y = player.yaw + Math.PI;
+    let klip = 'idle';
+    if (punchAnim > 0.08) klip = 'punch';
+    else if (len > 0.01) klip = (keys['ShiftLeft'] || keys['ShiftRight']) ? 'running' : 'walking';
+    if (klip !== 'punch') ustawAkcje(klip);
+    GRACZ.mixer.update(dt);
+  }
+
+  // ── kamera: widok z trzeciej osoby za robotem ──
   const bob = Math.sin(player.bobT * 2) * 0.04;
+  const viewBack = 4.0, viewUp = 2.05;
+  const camX = player.pos.x + Math.sin(player.yaw) * viewBack;
+  const camZ = player.pos.z + Math.cos(player.yaw) * viewBack;
   camera.position.set(
-    player.pos.x + (shake > 0 ? (Math.random() - 0.5) * shake : 0),
-    player.eye + bob + (shake > 0 ? (Math.random() - 0.5) * shake : 0),
-    player.pos.z + (shake > 0 ? (Math.random() - 0.5) * shake : 0)
+    camX + (shake > 0 ? (Math.random() - 1.35) * shake * 2 : 0),
+    viewUp + bob + (shake > 0 ? (Math.random() - 0.5) * shake : 0),
+    camZ + (shake > 0 ? (Math.random() - 0.5) * shake : 0)
   );
   camera.rotation.y = player.yaw + (shake > 0 ? (Math.random() - 0.5) * shake * 0.25 : 0);
-  camera.rotation.x = player.pitch + (shake > 0 ? (Math.random() - 0.5) * shake * 0.25 : 0);
+  camera.rotation.x = player.pitch - 0.2 + (shake > 0 ? (Math.random() - 0.5) * shake * 0.25 : 0);
 
   // ── słońce i cienie podążają za graczem ──
   sunLight.position.set(player.pos.x - 30, 42, player.pos.z - 24);
@@ -2529,7 +2594,7 @@ window.__game = {
   lvl, punchDmg, bagCap, magnetR, pressCost, blockCoins, upCost, addJunk, spawnChunk, addTowerCube, dirtyHud,
   levelFromXp, xpMult, scrapMult, moveSpeed, punchReach, critChance,
   GAME_MODELS, MODEL_PROTOS, junkModelInfo, buildJunkWorld,
-  camera, scene, renderer, drawMinimap, SET, SWIAT, SWIAT_KOL, MECH, WIEZOWCE, aktualizujSwiat, postepSprzatania, wypchnijSwiat, czyWolneOdSwiatu,
+  camera, scene, renderer, drawMinimap, SET, SWIAT, SWIAT_KOL, MECH, WIEZOWCE, GRACZ, doPunch, aktualizujSwiat, postepSprzatania, wypchnijSwiat, czyWolneOdSwiatu,
   step(dt) { stepGame(dt || 0.016); renderer.render(scene, camera); },
 };
 </script>
