@@ -2120,7 +2120,8 @@ except Exception:
     pass
 
 
-# --- PORTALE NA NIEBIE I WYLATUJACE SMIECI (tylko na poczatku, klatki 1..78) ---
+# --- PORTALE NA NIEBIE I WYLATUJACE SMIECI (tylko na poczatku, klatki 1..76) ---
+# Znikaja razem z postepem: 0% (klatka 1) = pierwszy portal, 38% (klatka 76) = juz nic nie ma.
 # Na poczatku (deszcz, szare niebo) co chwile w innym miejscu nieba otwiera sie
 # portal i wylatuja z niego smieci. To tylko scena: smieci leca lukiem i znikaja
 # w powietrzu (nie spadaja na mape, nie zajmuja miejsca w _ZAJETE).
@@ -2276,11 +2277,11 @@ _SMIECI = (('ph-worek-v1', 3.4), ('ph-puszka-v1', 2.2), ('ph-kanister-v1', 2.8),
 
 for _pi, (_pn, _paz, _pr, _pz, _prom, _pf0, _pwar) in enumerate((
         ('Portal_0', 80, 125, 62, 10.5, 1, 0),
-        ('Portal_1', 122, 110, 76, 8.5, 10, 1),
-        ('Portal_2', 52, 140, 54, 12.0, 20, 0),
-        ('Portal_3', 158, 125, 66, 9.5, 30, 1),
-        ('Portal_4', 250, 135, 70, 11.0, 41, 0),
-        ('Portal_5', 320, 118, 58, 9.0, 52, 1))):
+        ('Portal_1', 122, 110, 76, 8.5, 8, 1),
+        ('Portal_2', 52, 140, 54, 12.0, 15, 0),
+        ('Portal_3', 158, 125, 66, 9.5, 22, 1),
+        ('Portal_4', 250, 135, 70, 11.0, 29, 0),
+        ('Portal_5', 320, 118, 58, 9.0, 36, 1))):
     _px = _pr * math.cos(math.radians(_paz))
     _py = _pr * math.sin(math.radians(_paz))
     _fz = _pf0 + 26
