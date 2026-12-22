@@ -4882,6 +4882,77 @@
     "bledy": [],
     "galeria": "models-lab.html#id=kop3r-robot&view=galeria"
    }
+  },
+  {
+   "id": "zlomiarz",
+   "nazwa": "Złomiarz",
+   "kategoria": "postacie",
+   "opis": "Złomiarz — postać gracza (widok z pierwszej osoby; patrząc w dół, widać ręce i nogi). Model Quaternius „Animated Human Low Poly” (OpenGameArt, CC0), 7 animacji: idle, walking, running, punch, jump, working, death; 1 siatka, 1 materiał z teksturą 32×32 (paleta), ok. 1,82 m wzrostu w grze. W grze: chód, bieg (Shift), uderzenie w złom (punch).",
+   "glb": "models/zlomiarz.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/zlomiarz.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [
+    "idle",
+    "walking",
+    "running",
+    "punch",
+    "jump",
+    "working",
+    "death"
+   ],
+   "alias": [
+    "zlomiarz",
+    "postac-gracza",
+    "gracz"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 1578,
+    "materialow": 1,
+    "tekstur": 1,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 761764,
+    "materialy": [
+     "Texture"
+    ],
+    "sha256": "e875cf6b6538b85d8d9ef3838723bb8e7ff9cb3b353282a08224c0715bcdc166"
+   },
+   "zrzuty": {
+    "id": "zlomiarz",
+    "nazwa": "Złomiarz",
+    "wersja": "v1",
+    "sha256": "e875cf6b6538b85d8d9ef3838723bb8e7ff9cb3b353282a08224c0715bcdc166",
+    "data": "2026-12-22 11:27",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/zlomiarz/front.png",
+     "rear": "screenshots/zlomiarz/rear.png",
+     "left": "screenshots/zlomiarz/left.png",
+     "right": "screenshots/zlomiarz/right.png",
+     "top": "screenshots/zlomiarz/top.png",
+     "bottom": "screenshots/zlomiarz/bottom.png",
+     "front-45": "screenshots/zlomiarz/front-45.png",
+     "rear-45": "screenshots/zlomiarz/rear-45.png",
+     "left-45": "screenshots/zlomiarz/left-45.png",
+     "right-45": "screenshots/zlomiarz/right-45.png",
+     "details": "screenshots/zlomiarz/details.png",
+     "wireframe": "screenshots/zlomiarz/wireframe.png",
+     "normals": "screenshots/zlomiarz/normals.png",
+     "materials": "screenshots/zlomiarz/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=zlomiarz&view=galeria"
+   }
   }
  ],
  "kategorieNazwy": {

@@ -1158,6 +1158,23 @@
       if (meta.skalaPodgladu && meta.skalaPodgladu !== 1) model.scale.setScalar(meta.skalaPodgladu);
       model.updateMatrixWorld(true);
       var box = new THREE.Box3().setFromObject(model);
+      // Three.js r128 liczy Box3 siatek szkieletowych (SkinnedMesh) z geometrii spoczynkowej i obraca ją z węzłem
+      // (np. model z Blendera z obróconym rootem). Granice sylwetki liczymy wtedy z kośćmi (boneTransform).
+      var maSzkielet = false;
+      model.traverse(function (o) { if (o.isSkinnedMesh) maSzkielet = true; });
+      if (maSzkielet) {
+        box.makeEmpty();
+        var _v = new THREE.Vector3();
+        model.traverse(function (o) {
+          if (o.isSkinnedMesh && o.skeleton) {
+            o.skeleton.update();
+            var pos = o.geometry.attributes.position;
+            for (var i = 0; i < pos.count; i++) { o.boneTransform(i, _v); _v.applyMatrix4(o.matrixWorld); box.expandByPoint(_v); }
+          } else if (o.isMesh) {
+            box.union(new THREE.Box3().setFromObject(o));
+          }
+        });
+      }
       var b = S.bbox;
       box.getCenter(b.center); box.getSize(b.size); b.min.copy(box.min); b.max.copy(box.max);
       b.minY = box.min.y;
