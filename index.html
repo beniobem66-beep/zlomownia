@@ -167,10 +167,10 @@
 <div id="hud">
   <div id="stats">
     <div class="chip" id="lvlChip">🤖 <span class="lvlBadge" id="hLvl">Lv 1</span><div class="bar" id="xpBar"><i id="hXpBar"></i></div></div>
-    <div class="chip">🪙 <span class="val" id="hCoins">0</span><span class="lbl">monet</span></div>
-    <div class="chip">🔩 <span class="val" id="hScrap">0/50</span><span class="lbl">złom</span><div class="bar"><i id="hScrapBar"></i></div></div>
-    <div class="chip">📦 <span class="val" id="hBlocks">0</span><span class="lbl">bloki</span> · 🗼 <span class="val" id="hTower">0</span></div>
-    <div class="chip" id="usbChip">🔌 <span>Masz pendrive! Zanieś go do terminala</span></div>
+    <div class="chip">🪙 <span class="val" id="hCoins">0</span><span class="lbl" id="lblCoins">monet</span></div>
+    <div class="chip">🔩 <span class="val" id="hScrap">0/50</span><span class="lbl" id="lblScrap">złom</span><div class="bar"><i id="hScrapBar"></i></div></div>
+    <div class="chip">📦 <span class="val" id="hBlocks">0</span><span class="lbl" id="lblBlocks">bloki</span> · 🗼 <span class="val" id="hTower">0</span></div>
+    <div class="chip" id="usbChip">🔌 <span id="usbChipTxt">Masz pendrive! Zanieś go do terminala</span></div>
   </div>
   <div id="minimapWrap">
     <canvas id="minimap" width="272" height="272"></canvas>
@@ -194,8 +194,8 @@
 <div class="screen show" id="startScreen">
   <div class="card">
     <h1>ZŁOMOWNIA</h1>
-    <div class="tagline">Jesteś samotnym robotem KOP-3R na wysypisku końca świata.<br>Rozbijaj śmieci, prasuj złom w bloki, buduj wieżę z odpadów,<br>zdobywaj <b>poziomy robota</b> i otwieraj kolejne <b>strefy wysypiska</b>.<br>Cel: <b>pendrive z zaginionym portfelem Bitcoin</b>.</div>
-    <div class="howto">
+    <div class="tagline" id="startTagline">Jesteś samotnym robotem KOP-3R na wysypisku końca świata.<br>Rozbijaj śmieci, prasuj złom w bloki, buduj wieżę z odpadów,<br>zdobywaj <b>poziomy robota</b> i otwieraj kolejne <b>strefy wysypiska</b>.<br>Cel: <b>pendrive z zaginionym portfelem Bitcoin</b>.</div>
+    <div class="howto" id="startHowto">
       <kbd>W A S D</kbd><span>ruch (Shift — bieg)</span>
       <kbd>MYSZ</kbd><span>rozglądanie się</span>
       <kbd>LPM</kbd><span>cios pięścią w złom</span>
@@ -208,8 +208,8 @@
 
 <div class="screen" id="pauseScreen">
   <div class="card">
-    <h1 style="font-size:26px">PAUZA</h1>
-    <div class="tagline">Robot czeka grzecznie wśród śmieci.</div>
+    <h1 style="font-size:26px" id="pauseTitle">PAUZA</h1>
+    <div class="tagline" id="pauseTag">Robot czeka grzecznie wśród śmieci.</div>
     <button class="bigBtn" id="resumeBtn">▶ WRACAM DO GRY</button>
   </div>
 </div>
@@ -229,9 +229,9 @@
 
 <div class="screen" id="winScreen">
   <div class="card winCard">
-    <h1 style="font-size:26px">🔌 PORTFEL ODNALEZIONY!</h1>
+    <h1 style="font-size:26px" id="winTitle">🔌 PORTFEL ODNALEZIONY!</h1>
     <div class="btc">0,427 BTC</div>
-    <div class="btcSub">Pendrive z portfelem wyglądał na zgnieciony, ale klucze przetrwały.<br>KOP-3R jest z siebie bardzo dumny.</div>
+    <div class="btcSub" id="winBtcSub">Pendrive z portfelem wyglądał na zgnieciony, ale klucze przetrwały.<br>KOP-3R jest z siebie bardzo dumny.</div>
     <div class="winStats" id="winStats"></div>
     <button class="bigBtn" id="winContinue">GRAJ DALEJ</button>
   </div>
@@ -247,6 +247,19 @@ if (typeof THREE === 'undefined') {
   throw new Error('THREE missing');
 }
 
+/* ════════════════════════ USTAWIENIA Z LAUNCHERA ════════════════════════ */
+// Wartości domyślne = dotychczasowy wygląd gry. Ustawienia pochodzą z okna launchera (electron/preload.cjs).
+const SET = {
+  language: 'pl', fullscreen: true, resolution: 'native', quality: 'high', renderScale: 100,
+  fpsLimit: 0, fov: 75, brightness: 100, volume: 100, muted: false, sensitivity: 1,
+};
+try {
+  const appSet = (window.zlomownia && window.zlomownia.getSettingsSync) ? window.zlomownia.getSettingsSync() : null;
+  if (appSet && typeof appSet === 'object') Object.assign(SET, appSet);
+} catch (e) {}
+const IS_EN = () => SET.language === 'en';
+function tr(pl, en) { return IS_EN() ? en : pl; }
+
 /* ════════════════════════ POZIOMY I STREFY ════════════════════════ */
 const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const XP_LEVELS = [0, 40, 100, 190, 310, 470, 680]; // próg XP dla Lv 1..7
@@ -257,19 +270,25 @@ function levelFromXp(xp) {
   return l;
 }
 const ZONES = [
-  { id: 1, name: 'Płytkie złomowisko', rMin: 0,  rMax: 32 },
-  { id: 2, name: 'Stare osiedle',      rMin: 32, rMax: 52 },
-  { id: 3, name: 'Strefa wojskowa',    rMin: 52, rMax: 72 },
-  { id: 4, name: 'Głębiny',            rMin: 72, rMax: 90 },
+  { id: 1, name: 'Płytkie złomowisko', en: 'Shallow junkyard', rMin: 0,  rMax: 32 },
+  { id: 2, name: 'Stare osiedle',      en: 'Old housing estate', rMin: 32, rMax: 52 },
+  { id: 3, name: 'Strefa wojskowa',    en: 'Military zone', rMin: 52, rMax: 72 },
+  { id: 4, name: 'Głębiny',            en: 'The Depths', rMin: 72, rMax: 90 },
 ];
 const WORLD_R = 90; // granica mapy — dalej tylko tło (góry śmieci, niebo)
 const FENCES_DEF = [
-  { r: 32, level: 3, name: 'Stare osiedle' },
-  { r: 52, level: 5, name: 'Strefa wojskowa' },
-  { r: 72, level: 7, name: 'Głębiny' },
+  { r: 32, level: 3, name: 'Stare osiedle', en: 'Old housing estate' },
+  { r: 52, level: 5, name: 'Strefa wojskowa', en: 'Military zone' },
+  { r: 72, level: 7, name: 'Głębiny', en: 'The Depths' },
 ];
 const TIER_UNLOCK = { 1: 1, 2: 3, 3: 5, 4: 7 };
 const TIER_NAMES = { 1: 'Poziom I', 2: 'Poziom II', 3: 'Poziom III', 4: 'Poziom IV' };
+const TIER_NAMES_EN = { 1: 'Tier I', 2: 'Tier II', 3: 'Tier III', 4: 'Tier IV' };
+function junkName(def) { return IS_EN() && def.en ? def.en : def.name; }
+function zoneName(z) { return IS_EN() && z.en ? z.en : z.name; }
+function tierName(i) { return IS_EN() ? TIER_NAMES_EN[i] : TIER_NAMES[i]; }
+function upName(u) { return IS_EN() && u.en ? u.en : u.name; }
+function upDesc(u) { return IS_EN() && u.descEn ? u.descEn : u.desc; }
 
 /* ════════════════════════ STAN GRY ════════════════════════ */
 const S = {
@@ -279,25 +298,25 @@ const S = {
 };
 const UPGRADES = [
   // — Poziom I (od Lv 1) —
-  { id:'punch',  tier:1, icon:'👊', name:'Siła pięści',     desc:'+1 obrażeń na cios',                    base:25,  growth:1.75, max:8 },
-  { id:'bag',    tier:1, icon:'🎒', name:'Plecak',          desc:'+25 miejsca na złom',                   base:35,  growth:1.8,  max:10 },
-  { id:'magnet', tier:1, icon:'🧲', name:'Magnes',          desc:'+0,6 m zasięgu zbierania złomu',        base:40,  growth:1.9,  max:8  },
-  { id:'speed',  tier:1, icon:'🥊', name:'Szybkie ciosy',   desc:'ciosy są o 15% szybsze',                base:55,  growth:1.9,  max:6  },
-  { id:'press',  tier:1, icon:'🏭', name:'Sprawna prasa',   desc:'mniej złomu na blok (10 → 7 → 5 → 3)',  base:70,  growth:3,    max:3  },
-  { id:'block',  tier:1, icon:'📦', name:'Ciężki blok',     desc:'+50% monet za każdy blok na wieży',     base:90,  growth:2.2,  max:6  },
+  { id:'punch',  tier:1, icon:'👊', name:'Siła pięści',     en:'Punch power',      desc:'+1 obrażeń na cios',                    descEn:'+1 damage per punch',                    base:25,  growth:1.75, max:8 },
+  { id:'bag',    tier:1, icon:'🎒', name:'Plecak',          en:'Backpack',         desc:'+25 miejsca na złom',                   descEn:'+25 scrap capacity',                     base:35,  growth:1.8,  max:10 },
+  { id:'magnet', tier:1, icon:'🧲', name:'Magnes',          en:'Magnet',           desc:'+0,6 m zasięgu zbierania złomu',        descEn:'+0.6 m scrap pickup range',              base:40,  growth:1.9,  max:8  },
+  { id:'speed',  tier:1, icon:'🥊', name:'Szybkie ciosy',   en:'Fast punches',     desc:'ciosy są o 15% szybsze',                descEn:'punches are 15% faster',                 base:55,  growth:1.9,  max:6  },
+  { id:'press',  tier:1, icon:'🏭', name:'Sprawna prasa',   en:'Efficient press',  desc:'mniej złomu na blok (10 → 7 → 5 → 3)',  descEn:'less scrap per block (10 → 7 → 5 → 3)',  base:70,  growth:3,    max:3  },
+  { id:'block',  tier:1, icon:'📦', name:'Ciężki blok',     en:'Heavy block',      desc:'+50% monet za każdy blok na wieży',     descEn:'+50% coins for each tower block',        base:90,  growth:2.2,  max:6  },
   // — Poziom II (od Lv 3) —
-  { id:'xp',     tier:2, icon:'📓', name:'Notatnik KOP-3R', desc:'+25% zdobywanego doświadczenia (XP)',   base:150, growth:2.1,  max:4  },
-  { id:'reach',  tier:2, icon:'🦾', name:'Dłuższe ramię',   desc:'+0,5 m zasięgu ciosu',                  base:180, growth:2,    max:4  },
-  { id:'boots',  tier:2, icon:'🥾', name:'Rakietowe buty',  desc:'+15% szybkości chodzenia',              base:200, growth:2,    max:4  },
-  { id:'drone',  tier:2, icon:'🛸', name:'Dron zbieracz',   desc:'lata po złom i przynosi go do plecaka',  base:260, growth:2.3,  max:4  },
-  { id:'wave',   tier:2, icon:'💥', name:'Fala uderzeniowa',desc:'cios rani też pobliski złom (50%)',     base:300, growth:2.2,  max:3  },
+  { id:'xp',     tier:2, icon:'📓', name:'Notatnik KOP-3R', en:'KOP-3R notebook',  desc:'+25% zdobywanego doświadczenia (XP)',   descEn:'+25% experience gained (XP)',            base:150, growth:2.1,  max:4  },
+  { id:'reach',  tier:2, icon:'🦾', name:'Dłuższe ramię',   en:'Longer arm',       desc:'+0,5 m zasięgu ciosu',                  descEn:'+0.5 m punch reach',                     base:180, growth:2,    max:4  },
+  { id:'boots',  tier:2, icon:'🥾', name:'Rakietowe buty',  en:'Rocket boots',     desc:'+15% szybkości chodzenia',              descEn:'+15% walking speed',                     base:200, growth:2,    max:4  },
+  { id:'drone',  tier:2, icon:'🛸', name:'Dron zbieracz',   en:'Collector drone',  desc:'lata po złom i przynosi go do plecaka',  descEn:'flies to scrap and brings it to your backpack', base:260, growth:2.3, max:4 },
+  { id:'wave',   tier:2, icon:'💥', name:'Fala uderzeniowa',en:'Shockwave',        desc:'cios rani też pobliski złom (50%)',     descEn:'punch also damages nearby scrap (50%)',  base:300, growth:2.2,  max:3  },
   // — Poziom III (od Lv 5) —
-  { id:'value',  tier:3, icon:'♻️', name:'Sortownia',       desc:'+20% złomu z każdego kawałka',          base:450, growth:2.3,  max:4  },
-  { id:'plasma', tier:3, icon:'🔥', name:'Palnik plazmowy', desc:'+25% obrażeń ciosu',                    base:520, growth:2.4,  max:4  },
-  { id:'droneAtk',tier:3,icon:'⚡', name:'Bojowe drony',    desc:'drony same atakują złom (szybciej z poz.)', base:700, growth:2.5, max:3 },
+  { id:'value',  tier:3, icon:'♻️', name:'Sortownia',       en:'Sorting plant',    desc:'+20% złomu z każdego kawałka',          descEn:'+20% scrap from every piece',            base:450, growth:2.3,  max:4  },
+  { id:'plasma', tier:3, icon:'🔥', name:'Palnik plazmowy', en:'Plasma torch',     desc:'+25% obrażeń ciosu',                    descEn:'+25% punch damage',                      base:520, growth:2.4,  max:4  },
+  { id:'droneAtk',tier:3,icon:'⚡', name:'Bojowe drony',    en:'Combat drones',    desc:'drony same atakują złom (szybciej z poz.)', descEn:'drones attack scrap on their own (faster with upgrades)', base:700, growth:2.5, max:3 },
   // — Poziom IV (od Lv 7) —
-  { id:'greed',  tier:4, icon:'💰', name:'Chciwość',        desc:'+25% monet z każdego bloku',            base:900, growth:2.4,  max:4  },
-  { id:'crit',   tier:4, icon:'🎯', name:'Nadciąg',         desc:'12% szansy na cios ×5 (mocniejszy z poz.)', base:1200, growth:2.5, max:3 },
+  { id:'greed',  tier:4, icon:'💰', name:'Chciwość',        en:'Greed',            desc:'+25% monet z każdego bloku',            descEn:'+25% coins from every block',            base:900, growth:2.4,  max:4  },
+  { id:'crit',   tier:4, icon:'🎯', name:'Nadciąg',         en:'Overdrive',        desc:'12% szansy na cios ×5 (mocniejszy z poz.)', descEn:'12% chance for a ×5 punch (stronger with upgrades)', base:1200, growth:2.5, max:3 },
 ];
 const lvl    = id => S.up[id] || 0;
 const upCost = u => Math.round(u.base * Math.pow(u.growth, lvl(u.id)));
@@ -316,7 +335,7 @@ const moveSpeed = () => 5.0 * (1 + 0.15 * lvl('boots'));
 
 /* ════════════════════════ DŹWIĘK ════════════════════════ */
 const AudioSys = {
-  ctx: null, muted: false, noiseBuf: null,
+  ctx: null, muted: false, noiseBuf: null, volume: 1,
   init() {
     if (this.ctx) return;
     try {
@@ -334,7 +353,7 @@ const AudioSys = {
       const o = this.ctx.createOscillator(), g = this.ctx.createGain();
       o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
       if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t + dur);
-      g.gain.setValueAtTime(vol || 0.12, t);
+      g.gain.setValueAtTime((vol || 0.12) * this.volume, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       o.connect(g); g.connect(this.ctx.destination);
       o.start(t); o.stop(t + dur + 0.02);
@@ -347,13 +366,15 @@ const AudioSys = {
       const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
       const f = this.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = freq || 900; f.Q.value = q || 1;
       const g = this.ctx.createGain();
-      g.gain.setValueAtTime(vol || 0.2, t);
+      g.gain.setValueAtTime((vol || 0.2) * this.volume, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       src.connect(f); f.connect(g); g.connect(this.ctx.destination);
       src.start(t); src.stop(t + dur);
     } catch (e) {}
   },
 };
+AudioSys.volume = Math.max(0, Math.min(1, (SET.volume === undefined ? 100 : +SET.volume) / 100));
+AudioSys.muted = !!SET.muted;
 const sfx = {
   punch() { AudioSys.tone(150, 0.09, 'triangle', 0.2, 60); AudioSys.noise(0.07, 0.14, 700); },
   clang() { AudioSys.tone(220 + Math.random() * 80, 0.1, 'square', 0.07, 140); },
@@ -484,6 +505,19 @@ const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.08, 4
 camera.rotation.order = 'YXZ';
 scene.add(camera);
 
+/* ════════════════════════ USTAWIENIA: GRAFIKA I OBRAZ ════════════════════════ */
+function applyGraphics() {
+  const cap = SET.quality === 'low' ? 0.75 : (SET.quality === 'medium' ? 1 : 2);
+  const scale = Math.max(0.5, Math.min(1.5, (SET.renderScale === undefined ? 100 : +SET.renderScale) / 100));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, cap) * scale);
+  renderer.shadowMap.enabled = SET.quality !== 'low';
+  renderer.toneMappingExposure = 1.12;
+  camera.fov = Math.max(60, Math.min(100, +SET.fov || 75));
+  camera.updateProjectionMatrix();
+  renderer.domElement.style.filter = (+SET.brightness && +SET.brightness !== 100) ? 'brightness(' + (+SET.brightness / 100) + ')' : '';
+}
+applyGraphics();
+
 // Niebo — gradient o zmierzchu
 (() => {
   const skyMat = new THREE.ShaderMaterial({
@@ -588,7 +622,7 @@ function cyl(rt, rb, h, seg, material, x, y, z, parent, rotX, rotZ) {
 
 /* ════════════════════════ TYPY ZŁOMU ════════════════════════ */
 const JUNK_DEFS = {
-  tv: { name: 'Telewizor', hp: 3, scrap: 5, xp: 4, r: 0.7, tier: 1,
+  tv: { name: 'Telewizor', en: 'Television', hp: 3, scrap: 5, xp: 4, r: 0.7, tier: 1,
     build(g) {
       box(1.05, 0.72, 0.5, M.dark, 0, 0.42, 0, g);
       box(0.88, 0.56, 0.04, M.screenGlow, 0, 0.44, 0.26, g);
@@ -597,7 +631,7 @@ const JUNK_DEFS = {
       box(0.04, 0.42, 0.04, M.metal, -0.4, 0.88, 0, g).rotation.z = -0.3;
       box(0.6, 0.07, 0.4, M.black, 0, 0.04, 0, g);
     } },
-  pralka: { name: 'Pralka', hp: 5, scrap: 8, xp: 7, r: 0.75, tier: 1,
+  pralka: { name: 'Pralka', en: 'Washing machine', hp: 5, scrap: 8, xp: 7, r: 0.75, tier: 1,
     build(g) {
       box(0.85, 0.95, 0.75, M.white, 0, 0.475, 0, g);
       cyl(0.24, 0.24, 0.05, 14, M.dark, 0, 0.42, 0.39, g, Math.PI / 2, 0);
@@ -607,7 +641,7 @@ const JUNK_DEFS = {
       box(0.09, 0.09, 0.05, M.red, 0.33, 0.84, 0.39, g);
       box(0.78, 0.06, 0.68, M.dark, 0, 0.03, 0, g);
     } },
-  lodowka: { name: 'Lodówka', hp: 6, scrap: 10, xp: 9, r: 0.75, tier: 1,
+  lodowka: { name: 'Lodówka', en: 'Fridge', hp: 6, scrap: 10, xp: 9, r: 0.75, tier: 1,
     build(g) {
       box(0.85, 1.75, 0.75, M.cream, 0, 0.875, 0, g);
       box(0.85, 0.05, 0.78, M.metal, 0, 1.12, 0, g);
@@ -617,7 +651,7 @@ const JUNK_DEFS = {
       box(0.1, 0.14, 0.03, M.yellow, -0.32, 1.2, 0.39, g);
       box(0.6, 0.06, 0.4, M.dark, 0, 1.78, 0, g);
     } },
-  kuchenka: { name: 'Kuchenka', hp: 5, scrap: 7, xp: 6, r: 0.7, tier: 1,
+  kuchenka: { name: 'Kuchenka', en: 'Stove', hp: 5, scrap: 7, xp: 6, r: 0.7, tier: 1,
     build(g) {
       box(0.8, 0.9, 0.7, M.white, 0, 0.45, 0, g);
       box(0.72, 0.05, 0.62, M.black, 0, 0.92, 0, g);
@@ -628,14 +662,14 @@ const JUNK_DEFS = {
       box(0.7, 0.05, 0.05, M.metal, 0, 0.68, 0.38, g);
       box(0.1, 0.1, 0.04, M.red, -0.3, 0.84, 0.37, g);
     } },
-  beczka: { name: 'Beczka', hp: 4, scrap: 6, xp: 5, r: 0.55, tier: 1,
+  beczka: { name: 'Beczka', en: 'Barrel', hp: 4, scrap: 6, xp: 5, r: 0.55, tier: 1,
     build(g) {
       cyl(0.4, 0.4, 0.95, 12, M.rust, 0, 0.475, 0, g);
       cyl(0.43, 0.43, 0.07, 12, M.metal, 0, 0.25, 0, g);
       cyl(0.43, 0.43, 0.07, 12, M.metal, 0, 0.7, 0, g);
       cyl(0.34, 0.34, 0.03, 12, M.dark, 0, 0.96, 0, g);
     } },
-  skrzynia: { name: 'Skrzynia', hp: 4, scrap: 5, xp: 5, r: 0.65, tier: 1,
+  skrzynia: { name: 'Skrzynia', en: 'Chest', hp: 4, scrap: 5, xp: 5, r: 0.65, tier: 1,
     build(g) {
       box(0.95, 0.8, 0.95, M.brown, 0, 0.4, 0, g);
       box(1.0, 0.1, 1.0, M.rust, 0, 0.78, 0, g);
@@ -644,7 +678,7 @@ const JUNK_DEFS = {
       box(0.12, 0.9, 0.12, M.metal, -0.46, 0.42, 0.46, g);
       box(0.14, 0.16, 0.06, M.yellow, 0, 0.62, 0.5, g);
     } },
-  komputer: { name: 'Stary komputer', hp: 6, scrap: 12, xp: 12, r: 0.75, tier: 2,
+  komputer: { name: 'Stary komputer', en: 'Old computer', hp: 6, scrap: 12, xp: 12, r: 0.75, tier: 2,
     build(g) {
       box(0.95, 0.72, 0.6, M.cream, 0, 0.86, -0.06, g);
       box(0.78, 0.56, 0.04, M.screenGlow, 0, 0.88, 0.25, g);
@@ -654,7 +688,7 @@ const JUNK_DEFS = {
       box(0.05, 0.12, 0.02, M.dark, 0.82, 0.6, 0.18, g);
       box(0.06, 0.06, 0.26, M.glass, 0.45, 0.08, 0.45, g);
     } },
-  transformator: { name: 'Transformator', hp: 14, scrap: 34, xp: 14, r: 0.95, tier: 2,
+  transformator: { name: 'Transformator', en: 'Transformer', hp: 14, scrap: 34, xp: 14, r: 0.95, tier: 2,
     build(g) {
       box(1.2, 1.45, 0.95, TEXMAT.gray, 0, 0.75, 0, g);
       box(1.26, 0.1, 1.0, TEXMAT.rust, 0, 1.5, 0, g);
@@ -666,7 +700,7 @@ const JUNK_DEFS = {
       box(0.34, 0.34, 0.04, M.yellow, 0, 0.75, -0.5, g);
       box(0.1, 0.28, 0.1, M.dark, 0, 0.75, -0.52, g).rotation.z = 0.6;
     } },
-  auto: { name: 'Wrak auta', hp: 12, scrap: 26, xp: 20, r: 1.5, tier: 2,
+  auto: { name: 'Wrak auta', en: 'Car wreck', hp: 12, scrap: 26, xp: 20, r: 1.5, tier: 2,
     build(g) {
       const body = TEXMAT.rust;
       box(2.3, 0.62, 1.25, body, 0, 0.74, 0, g);
@@ -682,7 +716,7 @@ const JUNK_DEFS = {
       }
       box(0.3, 0.2, 1.2, M.dark, -1.17, 0.6, 0, g);
     } },
-  czolg: { name: 'Czołg', hp: 22, scrap: 50, xp: 34, r: 1.7, tier: 3,
+  czolg: { name: 'Czołg', en: 'Tank', hp: 22, scrap: 50, xp: 34, r: 1.7, tier: 3,
     build(g) {
       const body = TEXMAT.green;
       box(2.7, 0.7, 1.5, body, 0, 0.8, 0, g);
@@ -696,7 +730,7 @@ const JUNK_DEFS = {
       box(0.5, 0.16, 0.2, M.metal, -1.1, 1.05, 0.45, g);
       box(0.06, 0.25, 0.5, M.red, 0.9, 1.52, -0.52, g);
     } },
-  kontener: { name: 'Kontener', hp: 34, scrap: 90, xp: 55, r: 2.3, tier: 4,
+  kontener: { name: 'Kontener', en: 'Container', hp: 34, scrap: 90, xp: 55, r: 2.3, tier: 4,
     build(g) {
       const c = containerMats[Math.floor(Math.random() * containerMats.length)];
       box(3.6, 2.1, 1.9, c, 0, 1.1, 0, g);
@@ -707,7 +741,7 @@ const JUNK_DEFS = {
       for (const sx of [-1.74, 1.74]) for (const sz of [-0.9, 0.9]) box(0.16, 0.16, 0.16, M.yellow, sx, 2.12, sz, g);
       box(3.5, 0.2, 1.8, M.dark, 0, 0.1, 0, g);
     } },
-  reaktor: { name: 'Rdzeń reaktora', hp: 46, scrap: 140, xp: 70, r: 1.6, tier: 4,
+  reaktor: { name: 'Rdzeń reaktora', en: 'Reactor core', hp: 46, scrap: 140, xp: 70, r: 1.6, tier: 4,
     build(g) {
       cyl(1.25, 1.35, 0.5, 14, M.dark, 0, 0.25, 0, g);
       cyl(0.82, 0.82, 1.8, 14, M.metal, 0, 1.35, 0, g);
@@ -1011,10 +1045,10 @@ function buildJunkWorld() {
   })();
 }
 const modelStatusEl = document.getElementById('startBtn');
-if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = '⏳ Wczytywanie modeli…'; }
+if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = tr('⏳ Wczytywanie modeli…', '⏳ Loading models…'); }
 wczytajModeleGry().then(() => {
   buildJunkWorld();
-  if (modelStatusEl) { modelStatusEl.disabled = false; modelStatusEl.textContent = '▶ ZAGRAJ'; }
+  if (modelStatusEl) { modelStatusEl.disabled = false; modelStatusEl.textContent = tr('▶ ZAGRAJ', '▶ PLAY'); }
   if (typeof drawMinimap === 'function' && typeof mmT !== 'undefined') { mmT = 0; drawMinimap(); }
 });
 
@@ -1107,16 +1141,16 @@ function addXp(base) {
 function onLevelUp(l) {
   sfx.levelup();
   AudioSys.init();
-  let msg = '🤖 POZIOM ' + l + '!';
+  let msg = tr('🤖 POZIOM ', '🤖 LEVEL ') + l + '!';
   const unlocks = [];
-  for (const t in TIER_UNLOCK) if (TIER_UNLOCK[t] === l) unlocks.push('nowe ulepszenia: ' + TIER_NAMES[t]);
+  for (const t in TIER_UNLOCK) if (TIER_UNLOCK[t] === l) unlocks.push(tr('nowe ulepszenia: ', 'new upgrades: ') + tierName(t));
   let openedZone = null;
   for (const f of world.fences) {
-    if (!f.unlocked && f.level <= l) { unlockFence(f); openedZone = f.name; }
+    if (!f.unlocked && f.level <= l) { unlockFence(f); openedZone = zoneName(f); }
   }
   if (unlocks.length) msg += ' ' + unlocks.join(', ');
   toast(msg, 'lvl', 4200);
-  if (openedZone) toast('🚧 Ogrodzenie opada — otwarto strefę: ' + openedZone + '!', 'gold', 4500);
+  if (openedZone) toast(tr('🚧 Ogrodzenie opada — otwarto strefę: ', '🚧 The fence falls — zone opened: ') + openedZone + '!', 'gold', 4500);
   dirtyHud();
 }
 function unlockFence(f) {
@@ -1219,7 +1253,7 @@ function breakJunk(j) {
     usbGroup.position.set(j.x, 0.9, j.z);
     scene.add(usbGroup);
     world.drops.push({ mesh: usbGroup, kind: 'usb', t: 0, baseY: 0.9 });
-    toast('🔌 Coś błysnęło wśród odłamków… To pendrive! Podnieś go.', 'gold', 4200);
+    toast(tr('🔌 Coś błysnęło wśród odłamków… To pendrive! Podnieś go.', '🔌 Something flashed among the debris… It is the flash drive! Pick it up.'), 'gold', 4200);
   }
   addXp(j.xp);
   flavorOnBreak(j);
@@ -1227,21 +1261,21 @@ function breakJunk(j) {
 }
 
 function flavorOnBreak(j) {
-  if (S.broken === 1) toast('KOP-3R: „Pierwszy złom rozbity. Całkiem nieźle jak na robota po przejściach.”');
-  else if (S.broken === 6) toast('KOP-3R: „Ludzie zostawili po sobie tylko śmieci. I całe szczęście — mam robotę.”');
-  else if (S.broken === 18) toast('KOP-3R: „Czuję się jak Wall-E, tylko przystojniejszy.”');
-  else if (S.broken === 45) toast('KOP-3R: „Za ogrodzeniem mają lepszy złom. Trzeba tylko zdobyć poziomy.”');
-  else if (S.broken === 90) toast('KOP-3R: „Ktoś tu kiedyś mieszkał. Teraz mieszka tu tylko złom.”');
-  else if (S.broken === 150) toast('KOP-3R: „Jeszcze trochę i to wysypisko będzie lśnić. No, prawie.”');
+  if (S.broken === 1) toast(tr('KOP-3R: „Pierwszy złom rozbity. Całkiem nieźle jak na robota po przejściach.”', 'KOP-3R: “First scrap smashed. Not bad for a battered robot.”'));
+  else if (S.broken === 6) toast(tr('KOP-3R: „Ludzie zostawili po sobie tylko śmieci. I całe szczęście — mam robotę.”', 'KOP-3R: “People left nothing behind but trash. Lucky me — I have a job.”'));
+  else if (S.broken === 18) toast(tr('KOP-3R: „Czuję się jak Wall-E, tylko przystojniejszy.”', 'KOP-3R: “I feel like Wall-E, only better looking.”'));
+  else if (S.broken === 45) toast(tr('KOP-3R: „Za ogrodzeniem mają lepszy złom. Trzeba tylko zdobyć poziomy.”', 'KOP-3R: “They have better scrap beyond the fence. Just need to earn the levels.”'));
+  else if (S.broken === 90) toast(tr('KOP-3R: „Ktoś tu kiedyś mieszkał. Teraz mieszka tu tylko złom.”', 'KOP-3R: “Someone used to live here. Now only scrap lives here.”'));
+  else if (S.broken === 150) toast(tr('KOP-3R: „Jeszcze trochę i to wysypisko będzie lśnić. No, prawie.”', 'KOP-3R: “A little more and this junkyard will shine. Well, almost.”'));
 }
 
 /* — interakcje E — */
 function nearestMachine(maxDist) {
   const px = player.pos.x, pz = player.pos.z;
   const list = [
-    { id: 'press', name: 'Prasa', pos: BASE.press, label: 'Prasuj złom w bloki' },
-    { id: 'tower', name: 'Wieża', pos: BASE.tower, label: 'Ułóż bloki na wieży' },
-    { id: 'terminal', name: 'Terminal', pos: BASE.terminal, label: S.hasUsb && !S.usbDelivered ? 'Sprawdź pendrive!' : 'Otwórz sklep z ulepszeniami' },
+    { id: 'press', name: tr('Prasa', 'Press'), pos: BASE.press, label: tr('Prasuj złom w bloki', 'Press scrap into blocks') },
+    { id: 'tower', name: tr('Wieża', 'Tower'), pos: BASE.tower, label: tr('Ułóż bloki na wieży', 'Stack blocks on the tower') },
+    { id: 'terminal', name: 'Terminal', pos: BASE.terminal, label: S.hasUsb && !S.usbDelivered ? tr('Sprawdź pendrive!', 'Check the flash drive!') : tr('Otwórz sklep z ulepszeniami', 'Open the upgrade shop') },
   ];
   let best = null, bd = maxDist;
   for (const m of list) {
@@ -1265,7 +1299,7 @@ function usePress() {
   const n = Math.floor(S.scrap / C);
   if (n < 1) {
     sfx.deny();
-    toast(S.scrap > 0 ? `Za mało złomu — potrzeba ${C} na jeden blok (masz ${S.scrap}).` : 'Plecak pusty. Rozbij coś i przynieś złom.');
+    toast(S.scrap > 0 ? tr(`Za mało złomu — potrzeba ${C} na jeden blok (masz ${S.scrap}).`, `Not enough scrap — you need ${C} for one block (you have ${S.scrap}).`) : tr('Plecak pusty. Rozbij coś i przynieś złom.', 'Backpack empty. Smash something and bring scrap.'));
     return;
   }
   S.scrap -= n * C;
@@ -1273,7 +1307,7 @@ function usePress() {
   pressAnim = 1;
   sfx.press();
   AudioSys.init();
-  toast(`🏭 Prasa: +${n} ${n === 1 ? 'blok' : 'bloki'}. Zanieś je na wieżę!`, 'good');
+  toast(tr(`🏭 Prasa: +${n} ${n === 1 ? 'blok' : 'bloki'}. Zanieś je na wieżę!`, `🏭 Press: +${n} ${n === 1 ? 'block' : 'blocks'}. Take them to the tower!`), 'good');
   addXp(n * 3);
   dirtyHud();
 }
@@ -1281,7 +1315,7 @@ function usePress() {
 function useTower() {
   if (S.blocks < 1) {
     sfx.deny();
-    toast('Nie masz przy sobie bloków. Najpierw sprasuj złom w prasie.');
+    toast(tr('Nie masz przy sobie bloków. Najpierw sprasuj złom w prasie.', 'You have no blocks with you. Press some scrap at the press first.'));
     return;
   }
   const n = S.blocks;
@@ -1294,8 +1328,14 @@ function useTower() {
   shake = Math.max(shake, 0.09);
   sfx.stack();
   AudioSys.init();
-  toast(`🗼 Wieża +${n} · 🪙 +${gain} monet`, 'good');
-  const milestones = { 1: 'KOP-3R: „Pierwszy blok na wieży. Fundament cywilizacji ze śmieci.”', 10: 'KOP-3R: „Wieża rośnie. Z góry widać całe wysypisko.”', 25: 'KOP-3R: „25 bloków! Ludzie by to nazwali „instalacją artystyczną”.”', 50: 'KOP-3R: „Pół setki. Chyba zacznę wierzyć w siebie.”', 100: 'KOP-3R: „Sto bloków. Może ktoś kiedyś nazwie to górą.”' };
+  toast(tr(`🗼 Wieża +${n} · 🪙 +${gain} monet`, `🗼 Tower +${n} · 🪙 +${gain} coins`), 'good');
+  const milestones = {
+    1: tr('KOP-3R: „Pierwszy blok na wieży. Fundament cywilizacji ze śmieci.”', 'KOP-3R: “First block on the tower. A foundation of civilization made of trash.”'),
+    10: tr('KOP-3R: „Wieża rośnie. Z góry widać całe wysypisko.”', 'KOP-3R: “The tower is growing. You can see the whole junkyard from up there.”'),
+    25: tr('KOP-3R: „25 bloków! Ludzie by to nazwali „instalacją artystyczną”.”', 'KOP-3R: “25 blocks! People would call that an ‘art installation’.”'),
+    50: tr('KOP-3R: „Pół setki. Chyba zacznę wierzyć w siebie.”', 'KOP-3R: “Fifty. I might start believing in myself.”'),
+    100: tr('KOP-3R: „Sto bloków. Może ktoś kiedyś nazwie to górą.”', 'KOP-3R: “One hundred blocks. Maybe someone will call it a mountain someday.”'),
+  };
   for (const k in milestones) {
     const kv = +k;
     if (startH < kv && S.tower >= kv) { toast(milestones[k]); break; }
@@ -1339,16 +1379,16 @@ function renderShop() {
   el('shopLvl').textContent = S.level;
   const nextNeed = S.level < MAX_LEVEL ? ' Do Lv ' + (S.level + 1) + ' brakuje ' + Math.max(0, XP_LEVELS[S.level] - S.xp) + ' XP.' : '';
   el('shopGoal').innerHTML = S.usbDelivered
-    ? '✅ Portfel odnaleziony. Możesz dalej powiększać wieżę i mieć najczystsze wysypisko na świecie.'
-    : '🎯 <b>Cel:</b> znajdź pendrive z portfelem Bitcoin. Komputer ze <b>złotym słupem światła</b> stoi w strefie <b>Strefa wojskowa</b> (od Lv 5). Rozbij go, podnieś pendrive i wróć tutaj.';
+    ? tr('✅ Portfel odnaleziony. Możesz dalej powiększać wieżę i mieć najczystsze wysypisko na świecie.', '✅ Wallet found. You can keep growing the tower and have the cleanest junkyard in the world.')
+    : tr('🎯 <b>Cel:</b> znajdź pendrive z portfelem Bitcoin. Komputer ze <b>złotym słupem światła</b> stoi w strefie <b>Strefa wojskowa</b> (od Lv 5). Rozbij go, podnieś pendrive i wróć tutaj.', '🎯 <b>Goal:</b> find the flash drive with the Bitcoin wallet. The computer with the <b>golden beam of light</b> stands in the <b>Military zone</b> (from Lv 5). Smash it, pick up the flash drive and come back here.');
   el('usbCheckBtn').classList.toggle('on', S.hasUsb && !S.usbDelivered);
   const list = el('upList');
   let html = '';
   for (const tier of [1, 2, 3, 4]) {
     const req = TIER_UNLOCK[tier];
     const locked = S.level < req;
-    html += '<div class="tierHead' + (locked ? ' locked' : '') + '">' + (locked ? '🔒 ' : '') + TIER_NAMES[tier] +
-      ' <small>' + (locked ? 'odblokujesz na poziomie ' + req : 'odblokowane') + '</small></div>';
+    html += '<div class="tierHead' + (locked ? ' locked' : '') + '">' + (locked ? '🔒 ' : '') + tierName(tier) +
+      ' <small>' + (locked ? tr('odblokujesz na poziomie ', 'unlocks at level ') + req : tr('odblokowane', 'unlocked')) + '</small></div>';
     for (const u of UPGRADES.filter(x => x.tier === tier)) {
       const l = lvl(u.id), maxed = l >= u.max, cost = upCost(u);
       let pips = '';
@@ -1357,8 +1397,8 @@ function renderShop() {
       const cls = 'upRow' + (maxed || locked ? ' maxed' : '') + (canBuy ? ' canAfford' : '');
       const btnTxt = locked ? '🔒 Lv ' + req : (maxed ? 'MAX' : '🪙 ' + cost);
       html += '<div class="' + cls + '"><div class="uIcon">' + u.icon + '</div>' +
-        '<div class="uInfo"><div class="uName">' + u.name + ' <span style="color:var(--dim);font-weight:600;font-size:11px">' + (maxed ? 'MAX' : 'poz. ' + l) + '</span></div>' +
-        '<div class="uDesc">' + u.desc + '</div><div class="uPips">' + pips + '</div></div>' +
+        '<div class="uInfo"><div class="uName">' + upName(u) + ' <span style="color:var(--dim);font-weight:600;font-size:11px">' + (maxed ? 'MAX' : tr('poz. ', 'lvl ') + l) + '</span></div>' +
+        '<div class="uDesc">' + upDesc(u) + '</div><div class="uPips">' + pips + '</div></div>' +
         '<button class="uBuy" data-id="' + u.id + '" ' + (canBuy ? '' : 'disabled') + '>' + btnTxt + '</button></div>';
     }
   }
@@ -1370,7 +1410,7 @@ function buyUpgrade(id) {
   if (!u) return;
   const l = lvl(id);
   if (l >= u.max) return;
-  if (S.level < TIER_UNLOCK[u.tier]) { sfx.deny(); toast('🔒 To ulepszenie odblokujesz na poziomie ' + TIER_UNLOCK[u.tier] + '.'); return; }
+  if (S.level < TIER_UNLOCK[u.tier]) { sfx.deny(); toast(tr('🔒 To ulepszenie odblokujesz na poziomie ', '🔒 You unlock this upgrade at level ') + TIER_UNLOCK[u.tier] + '.'); return; }
   const cost = upCost(u);
   if (S.coins < cost) { sfx.deny(); return; }
   S.coins -= cost;
@@ -1378,7 +1418,7 @@ function buyUpgrade(id) {
   AudioSys.init();
   sfx.buy();
   if (id === 'drone') addDrone();
-  toast('⚡ Ulepszono: ' + u.name + (id === 'drone' ? ' — nowy dron dołącza do ekipy!' : ''), 'good', 2200);
+  toast(tr('⚡ Ulepszono: ', '⚡ Upgraded: ') + upName(u) + (id === 'drone' ? tr(' — nowy dron dołącza do ekipy!', ' — a new drone joins the crew!') : ''), 'good', 2200);
   renderShop();
   dirtyHud();
 }
@@ -1393,12 +1433,12 @@ function winGame() {
   const secs = Math.floor((Date.now() - S.startTime) / 1000);
   const mm = String(Math.floor(secs / 60)).padStart(2, '0'), ss = String(secs % 60).padStart(2, '0');
   el('winStats').innerHTML =
-    '<div class="winStat"><div class="v">Lv ' + S.level + '</div><div class="k">poziom robota</div></div>' +
-    '<div class="winStat"><div class="v">' + S.broken + '</div><div class="k">rozbitych śmieci</div></div>' +
-    '<div class="winStat"><div class="v">' + S.tower + '</div><div class="k">bloków na wieży</div></div>' +
-    '<div class="winStat"><div class="v">' + S.coins + '</div><div class="k">monet</div></div>' +
-    '<div class="winStat"><div class="v">' + mm + ':' + ss + '</div><div class="k">czas gry</div></div>' +
-    '<div class="winStat"><div class="v">Lv ' + S.level + '</div><div class="k">KOP-3R dumny</div></div>';
+    '<div class="winStat"><div class="v">Lv ' + S.level + '</div><div class="k">' + tr('poziom robota', 'robot level') + '</div></div>' +
+    '<div class="winStat"><div class="v">' + S.broken + '</div><div class="k">' + tr('rozbitych śmieci', 'trash smashed') + '</div></div>' +
+    '<div class="winStat"><div class="v">' + S.tower + '</div><div class="k">' + tr('bloków na wieży', 'tower blocks') + '</div></div>' +
+    '<div class="winStat"><div class="v">' + S.coins + '</div><div class="k">' + tr('monet', 'coins') + '</div></div>' +
+    '<div class="winStat"><div class="v">' + mm + ':' + ss + '</div><div class="k">' + tr('czas gry', 'play time') + '</div></div>' +
+    '<div class="winStat"><div class="v">Lv ' + S.level + '</div><div class="k">' + tr('KOP-3R dumny', 'KOP-3R proud') + '</div></div>';
   el('winScreen').classList.add('show');
   dirtyHud();
 }
@@ -1481,8 +1521,8 @@ function updatePlayer(dt) {
   for (const zn of ZONES) if (pr >= zn.rMin) z = zn.id;
   if (z !== currentZone) {
     currentZone = z;
-    el('zoneName').textContent = '📍 ' + ZONES[z - 1].name;
-    toast('📍 Wchodzisz do strefy: ' + ZONES[z - 1].name, '', 2200);
+    el('zoneName').textContent = '📍 ' + zoneName(ZONES[z - 1]);
+    toast(tr('📍 Wchodzisz do strefy: ', '📍 Entering zone: ') + zoneName(ZONES[z - 1]), '', 2200);
   }
 
   // ── kamera ──
@@ -1576,7 +1616,7 @@ function updateDrops(dt) {
         S.hasUsb = true;
         sfx.usb();
         el('usbChip').classList.add('on');
-        toast('🔌 Pendrive w plecaku! Zanieś go do terminala przy bazie.', 'gold', 4500);
+        toast(tr('🔌 Pendrive w plecaku! Zanieś go do terminala przy bazie.', '🔌 Flash drive in your backpack! Take it to the terminal at the base.'), 'gold', 4500);
         dirtyHud();
       }
     }
@@ -1827,7 +1867,7 @@ function updateHud() {
   const ti = el('targetInfo');
   if (aimed) {
     ti.style.display = 'block';
-    ti.textContent = aimed.def.name + ' · ' + Math.max(0, aimed.hp) + '/' + aimed.maxHp + ' HP · 🔩 ' + aimed.scrap + ' · ✨ ' + aimed.xp + ' XP';
+    ti.textContent = junkName(aimed.def) + ' · ' + Math.max(0, aimed.hp) + '/' + aimed.maxHp + ' HP · 🔩 ' + aimed.scrap + ' · ✨ ' + aimed.xp + ' XP';
     ti.style.color = aimed.hp <= punchDmg() ? 'var(--green)' : 'var(--txt)';
   } else ti.style.display = 'none';
 
@@ -1886,8 +1926,8 @@ el('startBtn').addEventListener('click', () => {
   if (!TOUCH) requestLock();
 });
 el('startNote').textContent = TOUCH
-  ? 'Sterowanie dotykowe: lewy drążek — ruch · prawa strona — rozglądanie · przyciski 👊 i E.'
-  : 'Kliknij, aby przejąć mysz. Esc zwalnia kursor.';
+  ? tr('Sterowanie dotykowe: lewy drążek — ruch · prawa strona — rozglądanie · przyciski 👊 i E.', 'Touch controls: left stick — move · right side — look · buttons 👊 and E.')
+  : tr('Kliknij, aby przejąć mysz. Esc zwalnia kursor.', 'Click to capture the mouse. Esc releases the cursor.');
 el('resumeBtn').addEventListener('click', () => { state = 'play'; showOverlays(); if (!TOUCH) requestLock(); });
 el('shopClose').addEventListener('click', closeShop);
 el('usbCheckBtn').addEventListener('click', () => { closeShop(); winGame(); });
@@ -1895,6 +1935,7 @@ el('winContinue').addEventListener('click', closeWin);
 el('muteBtn').addEventListener('click', () => {
   AudioSys.muted = !AudioSys.muted;
   el('muteBtn').textContent = AudioSys.muted ? '🔇' : '🔊';
+  if (window.zlomownia && window.zlomownia.saveSettings) { try { window.zlomownia.saveSettings({ muted: AudioSys.muted }); } catch (e) {} }
 });
 
 addEventListener('keydown', e => {
@@ -1912,8 +1953,8 @@ addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 addEventListener('mousemove', e => {
   if (state !== 'play') return;
   if (document.pointerLockElement === canvas) {
-    player.yaw -= e.movementX * 0.0023;
-    player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - e.movementY * 0.0023));
+    player.yaw -= e.movementX * 0.0023 * (SET.sensitivity || 1);
+    player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - e.movementY * 0.0023 * (SET.sensitivity || 1)));
   }
 });
 
@@ -1930,8 +1971,8 @@ addEventListener('mousemove', e => {
     const dx = e.clientX - lookLastX, dy = e.clientY - lookLastY;
     lookLastX = e.clientX; lookLastY = e.clientY;
     if (e.buttons & 1) {
-      player.yaw -= dx * 0.004;
-      player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - dy * 0.004));
+      player.yaw -= dx * 0.004 * (SET.sensitivity || 1);
+      player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - dy * 0.004 * (SET.sensitivity || 1)));
     }
   }
 });
@@ -1961,8 +2002,8 @@ addEventListener('pointermove', e => {
   } else if (e.pointerId === lookId) {
     const dx = e.clientX - lookLastX, dy = e.clientY - lookLastY;
     lookLastX = e.clientX; lookLastY = e.clientY;
-    player.yaw -= dx * 0.0042;
-    player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - dy * 0.0042));
+    player.yaw -= dx * 0.0042 * (SET.sensitivity || 1);
+    player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - dy * 0.0042 * (SET.sensitivity || 1)));
   }
 });
 function endPointer(e) {
@@ -1979,7 +2020,7 @@ function positionJoyKnob(dx, dy) {
 
 if (TOUCH) {
   el('touchUI').classList.add('on');
-  el('hintBar').textContent = 'Lewy drążek — ruch · prawa strona — rozglądanie · 👊 cios · E użyj';
+  el('hintBar').textContent = tr('Lewy drążek — ruch · prawa strona — rozglądanie · 👊 cios · E użyj', 'Left stick — move · right side — look · 👊 punch · E use');
   el('btnPunch').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); doPunch(); });
   el('btnUse').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); interact(); });
   ['btnPunch', 'btnUse'].forEach(id => el(id).addEventListener('click', e => { e.preventDefault(); }));
@@ -2020,13 +2061,51 @@ function stepGame(dt) {
     camera.rotation.x = player.pitch;
   }
 }
+let lastFrameT = 0;
 function tick() {
   requestAnimationFrame(tick);
+  const lim = +SET.fpsLimit || 0;
+  if (lim > 0) {
+    const now = performance.now();
+    if (now - lastFrameT < 1000 / lim - 0.5) return;
+    lastFrameT = now;
+  }
   const dt = Math.min(0.05, clock.getDelta());
   stepGame(dt);
   renderer.render(scene, camera);
 }
 
+/* ════════════════════════ JĘZYK GRY (pl / en) ════════════════════════ */
+function applyGameLanguage() {
+  document.title = tr('ZŁOMOWNIA — pierwszoosobowa gra o złomie i zaginionym Bitcoinie', 'ZŁOMOWNIA — a first-person game about scrap and a lost Bitcoin');
+  el('lblCoins').textContent = tr('monet', 'coins');
+  el('lblScrap').textContent = tr('złom', 'scrap');
+  el('lblBlocks').textContent = tr('bloki', 'blocks');
+  el('usbChipTxt').textContent = tr('Masz pendrive! Zanieś go do terminala', 'You have the flash drive! Take it to the terminal');
+  el('hintBar').textContent = TOUCH
+    ? tr('Lewy drążek — ruch · prawa strona — rozglądanie · 👊 cios · E użyj', 'Left stick — move · right side — look · 👊 punch · E use')
+    : tr('WASD — ruch · MYSZ — rozglądanie · LPM — cios · E — użyj · Shift — bieg', 'WASD — move · MOUSE — look · LMB — punch · E — use · Shift — sprint');
+  el('zoneName').textContent = '📍 ' + zoneName(ZONES[0]);
+  el('startTagline').innerHTML = tr(
+    'Jesteś samotnym robotem KOP-3R na wysypisku końca świata.<br>Rozbijaj śmieci, prasuj złom w bloki, buduj wieżę z odpadów,<br>zdobywaj <b>poziomy robota</b> i otwieraj kolejne <b>strefy wysypiska</b>.<br>Cel: <b>pendrive z zaginionym portfelem Bitcoin</b>.',
+    'You are KOP-3R, a lonely robot in the junkyard at the end of the world.<br>Smash the trash, press scrap into blocks, build a tower of waste,<br>gain <b>robot levels</b> and open more <b>junkyard zones</b>.<br>Goal: <b>the flash drive with the lost Bitcoin wallet</b>.');
+  el('startHowto').innerHTML = IS_EN()
+    ? '<kbd>W A S D</kbd><span>move (Shift — sprint)</span><kbd>MOUSE</kbd><span>look around</span><kbd>LMB</kbd><span>punch the scrap</span><kbd>E</kbd><span>use: press, tower, terminal</span>'
+    : '<kbd>W A S D</kbd><span>ruch (Shift — bieg)</span><kbd>MYSZ</kbd><span>rozglądanie się</span><kbd>LPM</kbd><span>cios pięścią w złom</span><kbd>E</kbd><span>użyj: prasa, wieża, terminal</span>';
+  if (!el('startBtn').disabled) el('startBtn').textContent = tr('▶ ZAGRAJ', '▶ PLAY');
+  el('pauseTitle').textContent = tr('PAUZA', 'PAUSED');
+  el('pauseTag').textContent = tr('Robot czeka grzecznie wśród śmieci.', 'The robot waits patiently among the trash.');
+  el('resumeBtn').textContent = tr('▶ WRACAM DO GRY', '▶ RESUME');
+  el('usbCheckBtn').textContent = tr('🔌 Sprawdź pendrive na terminalu', '🔌 Check the flash drive at the terminal');
+  el('shopClose').textContent = tr('Zamknij (E / Esc)', 'Close (E / Esc)');
+  el('winTitle').textContent = tr('🔌 PORTFEL ODNALEZIONY!', '🔌 WALLET FOUND!');
+  el('winBtcSub').innerHTML = tr(
+    'Pendrive z portfelem wyglądał na zgnieciony, ale klucze przetrwały.<br>KOP-3R jest z siebie bardzo dumny.',
+    'The flash drive looked crushed, but the keys survived.<br>KOP-3R is very proud of itself.');
+  el('winContinue').textContent = tr('GRAJ DALEJ', 'KEEP PLAYING');
+  el('muteBtn').textContent = AudioSys.muted ? '🔇' : '🔊';
+}
+applyGameLanguage();
 showOverlays();
 drawMinimap();
 tick();
@@ -2040,7 +2119,7 @@ window.__game = {
   lvl, punchDmg, bagCap, magnetR, pressCost, blockCoins, upCost, addJunk, spawnChunk, addTowerCube, dirtyHud,
   levelFromXp, xpMult, scrapMult, moveSpeed, punchReach, critChance,
   GAME_MODELS, MODEL_PROTOS, junkModelInfo, buildJunkWorld,
-  camera, scene, renderer, drawMinimap,
+  camera, scene, renderer, drawMinimap, SET,
   step(dt) { stepGame(dt || 0.016); renderer.render(scene, camera); },
 };
 </script>

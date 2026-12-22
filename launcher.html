@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZŁOMOWNIA — launcher</title>
+<style>
+  :root {
+    --bg:#0b0f14; --panel:rgba(20,16,12,.9); --line:rgba(255,255,255,.12);
+    --txt:#f3ede2; --dim:rgba(243,237,226,.55); --yellow:#ffc531; --orange:#ff7a2f;
+    --green:#7fe07f; --red:#ff5f4f;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--txt);
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif; user-select:none; -webkit-user-select:none; }
+  #bg { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  #shade { position:fixed; inset:0; pointer-events:none;
+    background:linear-gradient(90deg, rgba(6,4,3,.82) 0%, rgba(6,4,3,.55) 34%, rgba(6,4,3,.06) 62%, rgba(6,4,3,0) 100%); }
+  #panel { position:fixed; left:0; top:0; bottom:0; width:min(470px, 96vw); padding:26px 22px 20px;
+    display:flex; flex-direction:column; gap:14px; overflow-y:auto; z-index:5;
+    background:linear-gradient(180deg, rgba(16,12,9,.72), rgba(16,12,9,.86)); backdrop-filter:blur(7px);
+    border-right:1px solid var(--line); box-shadow:12px 0 50px rgba(0,0,0,.45); }
+  #panel::-webkit-scrollbar { width:8px; }
+  #panel::-webkit-scrollbar-thumb { background:rgba(255,255,255,.16); border-radius:99px; }
+  .logo { font-size:42px; font-weight:900; letter-spacing:.02em; color:var(--yellow); line-height:1;
+    text-shadow:0 3px 0 rgba(0,0,0,.55), 0 0 30px rgba(255,197,49,.28); }
+  .tagline { font-size:13px; color:var(--dim); margin-top:7px; line-height:1.45; }
+  .actions { display:flex; flex-direction:column; gap:9px; }
+  .btn { width:100%; padding:13px 14px; border:none; border-radius:13px; cursor:pointer; font-size:15px; font-weight:900;
+    letter-spacing:.02em; font-family:inherit; transition:transform .1s, filter .15s; }
+  .btn:active:not(:disabled) { transform:translateY(2px); }
+  .btn.play { font-size:18px; padding:16px 14px; color:#231703; background:linear-gradient(180deg,#ffd35c,#ff9d2e);
+    box-shadow:0 5px 0 #a85f0c, 0 12px 26px rgba(0,0,0,.45); }
+  .btn.play:active { box-shadow:0 2px 0 #a85f0c; }
+  .btn.ghost { color:var(--txt); background:rgba(255,255,255,.07); border:1px solid var(--line); }
+  .btn.ghost:hover:not(:disabled) { background:rgba(255,255,255,.12); }
+  .btn.ghost.quit:hover { border-color:rgba(255,95,79,.6); color:#ffb3aa; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .hint { font-size:11px; color:var(--dim); line-height:1.4; margin-top:-4px; }
+  .card { background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:16px; padding:14px 14px 10px; }
+  .card h2 { font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.12em; color:var(--yellow); margin-bottom:8px; }
+  .sec { font-size:10.5px; font-weight:900; text-transform:uppercase; letter-spacing:.12em; color:var(--dim);
+    margin:12px 2px 5px; }
+  .sec:first-child { margin-top:2px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0; min-height:36px; }
+  .row > label { font-size:13px; font-weight:600; color:var(--txt); flex:1; }
+  .ctl { flex-shrink:0; display:flex; align-items:center; gap:7px; }
+  .toggle { width:44px; height:24px; border-radius:99px; border:1px solid var(--line); background:rgba(255,255,255,.1);
+    position:relative; cursor:pointer; transition:background .15s; }
+  .toggle i { position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#d8d2c6;
+    transition:left .15s, background .15s; }
+  .toggle.on { background:rgba(255,197,49,.35); border-color:rgba(255,197,49,.7); }
+  .toggle.on i { left:22px; background:var(--yellow); }
+  .segmented { background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:10px; padding:2px; }
+  .seg { border:none; background:transparent; color:var(--dim); font-family:inherit; font-weight:800; font-size:12px;
+    padding:6px 12px; border-radius:8px; cursor:pointer; }
+  .seg.on { background:linear-gradient(180deg,#ffd35c,#ff9d2e); color:#231703; }
+  .sel { background:#221b14; color:var(--txt); border:1px solid var(--line); border-radius:9px; padding:7px 9px;
+    font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; outline:none; max-width:170px; }
+  .sliderWrap { display:flex; align-items:center; gap:8px; }
+  input[type=range] { -webkit-appearance:none; width:118px; height:4px; border-radius:99px; background:rgba(255,255,255,.16); outline:none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:15px; height:15px; border-radius:50%;
+    background:var(--yellow); border:2px solid #231703; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.45); }
+  .val { font-size:12px; font-weight:800; color:var(--yellow); min-width:44px; text-align:right; }
+  .saved { font-size:11px; color:var(--green); text-align:right; min-height:14px; opacity:0; transition:opacity .25s; margin-top:4px; }
+  .saved.on { opacity:1; }
+  #loading { position:fixed; inset:0; z-index:30; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; background:radial-gradient(circle at 50% 40%, rgba(30,22,16,.94), rgba(6,4,3,.98)); backdrop-filter:blur(6px);
+    opacity:0; pointer-events:none; transition:opacity .25s; }
+  #loading.on { opacity:1; pointer-events:auto; }
+  .ldr { width:46px; height:46px; border-radius:50%; border:4px solid rgba(255,197,49,.2); border-top-color:var(--yellow);
+    animation:spin .9s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  #loadingTxt { font-size:20px; font-weight:900; color:var(--yellow); letter-spacing:.02em; }
+  #loadingSub { font-size:13px; color:var(--dim); }
+  #credit { font-size:10.5px; color:rgba(243,237,226,.35); text-align:center; margin-top:auto; padding-top:4px; }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="shade"></div>
+
+<main id="panel">
+  <header>
+    <div class="logo">ZŁOMOWNIA</div>
+    <div class="tagline" id="tagline"></div>
+  </header>
+
+  <div class="actions">
+    <button class="btn play" id="playBtn" type="button"></button>
+    <div class="row2">
+      <button class="btn ghost" id="loadBtn" type="button" disabled></button>
+      <button class="btn ghost quit" id="quitBtn" type="button"></button>
+    </div>
+    <div class="hint" id="loadHint"></div>
+  </div>
+
+  <section class="card">
+    <h2 id="settingsTitle"></h2>
+    <div id="settingsList"></div>
+    <div class="saved" id="savedMsg"></div>
+  </section>
+
+  <div id="credit">ZŁOMOWNIA · wersja 0.1.0</div>
+</main>
+
+<div id="loading">
+  <div class="ldr"></div>
+  <div id="loadingTxt"></div>
+  <div id="loadingSub"></div>
+</div>
+
+<script src="./lib/three.min.js"></script>
+<script src="./lib/GLTFLoader.js"></script>
+<script>
+'use strict';
+
+/* ════════════════════════ TEKSTY PL / EN ════════════════════════ */
+const STR = {
+  pl: {
+    tagline: 'Ustaw grę po swojemu i ruszaj na złomowisko.',
+    start: '▶ Start gry',
+    load: 'Wczytaj grę',
+    loadHint: 'Wczytywanie zapisu pojawi się, gdy gra dostanie system zapisów.',
+    quit: 'Wyjdź z gry',
+    settingsTitle: 'Ustawienia gry',
+    secLang: 'Język', language: 'Język',
+    secScreen: 'Ekran', fullscreen: 'Pełny ekran', resolution: 'Rozdzielczość (tryb okna)', resolutionNative: 'Natywna (ekran)',
+    secGraphics: 'Grafika', quality: 'Jakość grafiki', qualityLow: 'Niska', qualityMedium: 'Średnia', qualityHigh: 'Wysoka',
+    renderScale: 'Skala renderowania', fpsLimit: 'Limit klatek', fpsUnlimited: 'Bez limitu',
+    fov: 'Pole widzenia (FOV)', brightness: 'Jasność',
+    secSound: 'Dźwięk', volume: 'Głośność', muted: 'Wycisz dźwięk',
+    secControls: 'Sterowanie', sensitivity: 'Czułość myszy',
+    saved: 'Zapisano ustawienia',
+    loading: 'Wczytywanie gry…', loadingSub: 'Przygotowuję złomowisko i modele. Chwilka.',
+  },
+  en: {
+    tagline: 'Set up the game your way and head out to the junkyard.',
+    start: '▶ Start game',
+    load: 'Load game',
+    loadHint: 'Loading a save will appear when the game gets a save system.',
+    quit: 'Quit game',
+    settingsTitle: 'Game settings',
+    secLang: 'Language', language: 'Language',
+    secScreen: 'Screen', fullscreen: 'Fullscreen', resolution: 'Resolution (windowed mode)', resolutionNative: 'Native (desktop)',
+    secGraphics: 'Graphics', quality: 'Graphics quality', qualityLow: 'Low', qualityMedium: 'Medium', qualityHigh: 'High',
+    renderScale: 'Render scale', fpsLimit: 'Frame limit', fpsUnlimited: 'Unlimited',
+    fov: 'Field of view (FOV)', brightness: 'Brightness',
+    secSound: 'Sound', volume: 'Volume', muted: 'Mute sound',
+    secControls: 'Controls', sensitivity: 'Mouse sensitivity',
+    saved: 'Settings saved',
+    loading: 'Loading game…', loadingSub: 'Preparing the junkyard and models. One moment.',
+  },
+};
+const FALLBACK = {
+  language: 'pl', fullscreen: true, resolution: 'native', quality: 'high', renderScale: 100,
+  fpsLimit: 0, fov: 75, brightness: 100, volume: 100, muted: false, sensitivity: 1,
+};
+
+const bridge = window.zlomownia || null;
+let settings = Object.assign({}, FALLBACK);
+let savedTimer = null, saveDebounce = null, pendingPatch = {};
+
+const el = id => document.getElementById(id);
+function L() { return STR[settings.language] || STR.pl; }
+
+/* ════════════════════════ USTAWIENIA: interfejs ════════════════════════ */
+const SCHEMA = [
+  { type: 'section', key: 'secLang' },
+  { type: 'segmented', key: 'language', label: 'language', options: [['pl', 'Polski'], ['en', 'English']] },
+  { type: 'section', key: 'secScreen' },
+  { type: 'toggle', key: 'fullscreen', label: 'fullscreen' },
+  { type: 'select', key: 'resolution', label: 'resolution', options: [['native', '@resolutionNative'], ['1920x1080', '1920 × 1080'], ['1600x900', '1600 × 900'], ['1366x768', '1366 × 768'], ['1280x720', '1280 × 720']] },
+  { type: 'section', key: 'secGraphics' },
+  { type: 'select', key: 'quality', label: 'quality', options: [['low', '@qualityLow'], ['medium', '@qualityMedium'], ['high', '@qualityHigh']] },
+  { type: 'slider', key: 'renderScale', label: 'renderScale', min: 50, max: 150, step: 5, unit: '%' },
+  { type: 'select', key: 'fpsLimit', label: 'fpsLimit', numeric: true, options: [['0', '@fpsUnlimited'], ['30', '30 FPS'], ['60', '60 FPS'], ['120', '120 FPS'], ['144', '144 FPS']] },
+  { type: 'slider', key: 'fov', label: 'fov', min: 60, max: 100, step: 1, unit: '°' },
+  { type: 'slider', key: 'brightness', label: 'brightness', min: 70, max: 130, step: 1, unit: '%' },
+  { type: 'section', key: 'secSound' },
+  { type: 'slider', key: 'volume', label: 'volume', min: 0, max: 100, step: 1, unit: '%' },
+  { type: 'toggle', key: 'muted', label: 'muted' },
+  { type: 'section', key: 'secControls' },
+  { type: 'slider', key: 'sensitivity', label: 'sensitivity', min: 0.5, max: 2, step: 0.05, unit: '×' },
+];
+
+function fmtVal(f, v) {
+  if (f.key === 'sensitivity') return (+v).toFixed(2) + '×';
+  return Math.round(+v) + (f.unit || '');
+}
+
+function flashSaved() {
+  const s = el('savedMsg');
+  s.textContent = L().saved;
+  s.classList.add('on');
+  clearTimeout(savedTimer);
+  savedTimer = setTimeout(() => s.classList.remove('on'), 1400);
+}
+
+function applyLocal(patch) {
+  Object.assign(settings, patch);
+  if (bridge) {
+    pendingPatch = Object.assign(pendingPatch, patch);
+    clearTimeout(saveDebounce);
+    saveDebounce = setTimeout(async () => {
+      const send = pendingPatch; pendingPatch = {};
+      try {
+        const s = await bridge.saveSettings(send);
+        if (s) settings = Object.assign(settings, s);
+        flashSaved();
+      } catch (e) { console.warn('Nie zapisano ustawień:', e); }
+    }, 140);
+  } else {
+    flashSaved(); // podgląd w zwykłej przeglądarce — bez pliku
+  }
+}
+
+function commit(patch) {
+  applyLocal(patch);
+  applyLang();
+  renderSettings();
+}
+
+function applyLang() {
+  const t = L();
+  document.documentElement.lang = settings.language;
+  document.title = 'ZŁOMOWNIA — ' + (settings.language === 'en' ? 'launcher' : 'launcher');
+  el('tagline').textContent = t.tagline;
+  el('playBtn').textContent = t.start;
+  el('loadBtn').textContent = t.load;
+  el('loadBtn').title = t.loadHint;
+  el('loadHint').textContent = t.loadHint;
+  el('quitBtn').textContent = t.quit;
+  el('settingsTitle').textContent = t.settingsTitle;
+  el('loadingTxt').textContent = t.loading;
+  el('loadingSub').textContent = t.loadingSub;
+}
+
+function renderSettings() {
+  const t = L();
+  const box = el('settingsList');
+  box.innerHTML = '';
+  for (const f of SCHEMA) {
+    if (f.type === 'section') {
+      const h = document.createElement('div'); h.className = 'sec'; h.textContent = t[f.key];
+      box.appendChild(h);
+      continue;
+    }
+    const row = document.createElement('div'); row.className = 'row';
+    const lab = document.createElement('label'); lab.textContent = t[f.label];
+    row.appendChild(lab);
+    const ctl = document.createElement('div'); ctl.className = 'ctl';
+
+    if (f.type === 'toggle') {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'toggle' + (settings[f.key] ? ' on' : '');
+      b.setAttribute('aria-pressed', String(!!settings[f.key]));
+      b.innerHTML = '<i></i>';
+      b.addEventListener('click', () => commit({ [f.key]: !settings[f.key] }));
+      ctl.appendChild(b);
+    } else if (f.type === 'segmented') {
+      ctl.classList.add('segmented');
+      for (const [val, txt] of f.options) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seg' + (String(settings[f.key]) === String(val) ? ' on' : '');
+        b.textContent = txt;
+        b.addEventListener('click', () => commit({ [f.key]: val }));
+        ctl.appendChild(b);
+      }
+    } else if (f.type === 'select') {
+      const sel = document.createElement('select');
+      sel.className = 'sel';
+      for (const [val, txtKey] of f.options) {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = txtKey.charAt(0) === '@' ? t[txtKey.slice(1)] : txtKey;
+        if (String(settings[f.key]) === String(val)) o.selected = true;
+        sel.appendChild(o);
+      }
+      sel.addEventListener('change', () => commit({ [f.key]: f.numeric ? +sel.value : sel.value }));
+      ctl.appendChild(sel);
+    } else if (f.type === 'slider') {
+      const wrap = document.createElement('div'); wrap.className = 'sliderWrap';
+      const inp = document.createElement('input');
+      inp.type = 'range'; inp.min = f.min; inp.max = f.max; inp.step = f.step; inp.value = settings[f.key];
+      const val = document.createElement('span'); val.className = 'val'; val.textContent = fmtVal(f, settings[f.key]);
+      inp.addEventListener('input', () => {
+        const v = +inp.value;
+        val.textContent = fmtVal(f, v);
+        settings[f.key] = v;
+        applyLocal({ [f.key]: v });
+      });
+      wrap.appendChild(inp); wrap.appendChild(val);
+      ctl.appendChild(wrap);
+    }
+    row.appendChild(ctl);
+    box.appendChild(row);
+  }
+}
+
+/* ════════════════════════ PRZYCISKI ════════════════════════ */
+el('playBtn').addEventListener('click', () => {
+  el('loading').classList.add('on');
+  if (bridge) {
+    // najpierw zapisz zaległe zmiany, potem uruchom grę
+    const send = pendingPatch; pendingPatch = {};
+    clearTimeout(saveDebounce);
+    const go = () => bridge.startGame();
+    if (Object.keys(send).length) bridge.saveSettings(send).then(go, go);
+    else go();
+  } else {
+    setTimeout(() => el('loading').classList.remove('on'), 900);
+  }
+});
+el('quitBtn').addEventListener('click', () => {
+  if (bridge) bridge.quit();
+  else el('loading').classList.remove('on');
+});
+if (bridge) bridge.onGameClosed(() => { el('loading').classList.remove('on'); });
+
+(async function initSettings() {
+  if (bridge) {
+    try { settings = Object.assign({}, FALLBACK, await bridge.getSettings()); } catch (e) {}
+    bridge.onSettings((s) => {
+      settings = Object.assign({}, FALLBACK, s);
+      applyLang();
+      renderSettings();
+    });
+  }
+  applyLang();
+  renderSettings();
+})();
+
+/* ════════════════════════ ŻYWE TŁO: scena gry z portalami i śmieciami ════════════════════════ */
+(function liveBackground() {
+  if (typeof THREE === 'undefined' || !THREE.WebGLRenderer) return;
+  const canvas = el('bg');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x3a2a2c, 26, 165);
+
+  const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 520);
+  camera.rotation.order = 'YXZ';
+  camera.position.set(0, 1.7, 0);
+
+  // Niebo — gradient jak w grze (zmierzch, deszczowe chmury)
+  const skyMat = new THREE.ShaderMaterial({
+    uniforms: {
+      top: { value: new THREE.Color('#0a0f22') },
+      mid: { value: new THREE.Color('#3a2a44') },
+      bot: { value: new THREE.Color('#d07a3c') },
+    },
+    vertexShader: 'varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec3 vPos; uniform vec3 top; uniform vec3 mid; uniform vec3 bot;' +
+      'void main(){ float h = normalize(vPos).y; vec3 c = mix(bot, mid, smoothstep(0.0, 0.15, h));' +
+      'c = mix(c, top, smoothstep(0.09, 0.5, h)); gl_FragColor = vec4(c, 1.0); }',
+    side: THREE.BackSide, depthWrite: false, fog: false,
+  });
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(400, 24, 12), skyMat));
+  const sun = new THREE.Mesh(new THREE.CircleGeometry(19, 28), new THREE.MeshBasicMaterial({ color: 0xffb668, fog: false }));
+  sun.position.set(-120, 26, -280); sun.lookAt(0, 2, 0); scene.add(sun);
+
+  // Światła — jak w grze
+  scene.add(new THREE.HemisphereLight(0x9fb4d8, 0x4a3626, 0.82));
+  const sunLight = new THREE.DirectionalLight(0xffb377, 1.25);
+  sunLight.position.set(-30, 42, -24);
+  scene.add(sunLight);
+  const fillLight = new THREE.DirectionalLight(0x8899cc, 0.3);
+  fillLight.position.set(30, 22, 40);
+  scene.add(fillLight);
+
+  // Ziemia — żwir jak w grze
+  function gravelTex() {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#5d5142'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 2800; i++) {
+      const sz = Math.random() * 3 + 1, v = Math.random();
+      g.fillStyle = v < 0.5 ? 'rgba(28,20,14,' + (Math.random() * 0.35) + ')' : 'rgba(175,150,115,' + (Math.random() * 0.25) + ')';
+      g.fillRect(Math.random() * 256, Math.random() * 256, sz, sz);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.repeat.set(48, 48);
+    return t;
+  }
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(520, 520),
+    new THREE.MeshStandardMaterial({ map: gravelTex(), color: 0x9a8a76, roughness: 1, metalness: 0 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  scene.add(ground);
+
+  // Hałdy złomu na horyzoncie (ciemne bryły)
+  const heapMats = [0x3a2a22, 0x4a3226, 0x2c2622, 0x46342a, 0x54443a].map(c =>
+    new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0.05 }));
+  const boxMats = [0x6b3a22, 0x4f5a66, 0x7a6a55, 0x3d4a3a, 0x8a6a2a].map(c =>
+    new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, metalness: 0.25 }));
+  let seed = 12345;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let i = 0; i < 40; i++) {
+    const a = rnd() * Math.PI * 2;
+    const r = 17 + rnd() * 78;
+    const rad = 2.6 + rnd() * 4.6;
+    const h = rad * (0.35 + rnd() * 0.35);
+    const heap = new THREE.Mesh(new THREE.SphereGeometry(rad, 12, 8), heapMats[i % heapMats.length]);
+    heap.scale.y = h / rad;
+    heap.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+    heap.rotation.y = rnd() * 6.28;
+    scene.add(heap);
+    const pieces = 3 + ((rnd() * 4) | 0);
+    for (let k = 0; k < pieces; k++) {
+      const w = 0.5 + rnd() * 1.3, hh = 0.4 + rnd() * 1.0, d = 0.5 + rnd() * 1.3;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, hh, d), boxMats[(i + k) % boxMats.length]);
+      const pa = rnd() * Math.PI * 2, pr = rnd() * rad * 0.7;
+      m.position.set(heap.position.x + Math.cos(pa) * pr, h * 0.72 + rnd() * 0.4, heap.position.z + Math.sin(pa) * pr);
+      m.rotation.set((rnd() - 0.5) * 0.8, rnd() * 6.28, (rnd() - 0.5) * 0.8);
+      scene.add(m);
+    }
+  }
+
+  // Tekstury portali (Kenney, CC0)
+  const texLoader = new THREE.TextureLoader();
+  function loadTex(file) {
+    const t = texLoader.load('swiat/tekstury/' + file);
+    t.encoding = THREE.sRGBEncoding;
+    return t;
+  }
+  const texSwirl = loadTex('portal-wir.png');
+  const texRing = [loadTex('portal-piercien.png'), loadTex('portal-piercien2.png')];
+  function portalMat(tex, r, g, b) {
+    return new THREE.MeshBasicMaterial({
+      map: tex, color: new THREE.Color(r, g, b), transparent: true, opacity: 1,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false,
+    });
+  }
+
+  // Portale — kołyszą się w niebie jak w świecie z Blendera (otwarcie, wirowanie, zamknięcie)
+  const portals = [];
+  for (let i = 0; i < 6; i++) {
+    const grp = new THREE.Group();
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), portalMat(texSwirl, 0.10, 0.035, 0.015));
+    const swirl = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), portalMat(texSwirl, 1.0, 0.42, 0.08));
+    const ring = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), portalMat(texRing[0], 1.0, 0.24, 0.04));
+    grp.add(back); grp.add(swirl); grp.add(ring);
+    grp.visible = false;
+    scene.add(grp);
+    portals.push({
+      grp, back, swirl, ring, state: 'closed', t: 0, next: 0.4 + i * 1.9, size: 8, variant: 0,
+      spawnT: 0, spawned: 0,
+    });
+  }
+  function positionPortal(p) {
+    const az = (-55 + rnd() * 155) * Math.PI / 180;   // przód sceny, szeroko
+    const r = 52 + rnd() * 24;
+    const h = 36 + rnd() * 24;
+    p.grp.position.set(Math.sin(az) * r, h, -Math.cos(az) * r);
+    p.grp.lookAt(0, 2, 0);
+    const size = 7.5 + rnd() * 3.2;
+    p.size = size;
+    p.swirl.scale.set(size, size, size);
+    p.back.scale.set(size * 0.98, size * 0.98, size * 0.98);
+    p.ring.scale.set(size * 1.2, size * 1.2, size * 1.2);
+    p.variant = (rnd() * 2) | 0;
+    p.ring.material = portalMat(texRing[p.variant], 1.0, p.variant ? 0.30 : 0.24, 0.04);
+    p.swirl.rotation.z = rnd() * 6.28;
+    p.ring.rotation.z = rnd() * 6.28;
+  }
+
+  // Śmieci — modele Poly Haven (CC0) jak w świecie z Blendera
+  const TRASH = [
+    ['ph-worek-v1', 3.4], ['ph-puszka-v1', 2.2], ['ph-kanister-v1', 2.8], ['ph-puszka-oleju-v1', 2.4],
+    ['ph-butla-v1', 2.8], ['ph-kosz-v1', 3.2], ['ph-opona-v1', 3.4], ['ph-felga-1-v1', 2.6],
+  ];
+  const protos = [];
+  if (THREE.GLTFLoader) {
+    const gl = new THREE.GLTFLoader();
+    TRASH.forEach(([file, cel], idx) => {
+      gl.load('models/' + file + '.glb', (gltf) => {
+        const obj = gltf.scene;
+        const box = new THREE.Box3().setFromObject(obj);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        obj.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+        protos[idx] = { obj, center, maxDim, cel };
+      }, undefined, () => {});
+    });
+  }
+  const trash = [];
+  const tmpV = new THREE.Vector3();
+  function spawnTrash(p) {
+    const ready = protos.filter(Boolean);
+    if (!ready.length) return;
+    const proto = ready[(rnd() * ready.length) | 0];
+    const scale = (proto.cel * (0.95 + rnd() * 0.45)) / proto.maxDim;
+    const grp = new THREE.Group();
+    const inner = proto.obj.clone(true);
+    inner.position.copy(proto.center).multiplyScalar(-scale);
+    inner.scale.setScalar(scale);
+    grp.add(inner);
+    const pos = tmpV.copy(p.grp.position);
+    grp.position.set(pos.x + (rnd() - 0.5) * 3.5, pos.y + (rnd() - 0.5) * 3.5, pos.z + (rnd() - 0.5) * 3.5);
+    grp.rotation.set(rnd() * 6.28, rnd() * 6.28, rnd() * 6.28);
+    scene.add(grp);
+    // lot w stronę mapy (środek) z łukiem, jak w Blenderze — śmieć znika w powietrzu
+    const dir = new THREE.Vector3(-grp.position.x, 0, -grp.position.z);
+    const dLen = dir.length() || 1; dir.multiplyScalar(1 / dLen);
+    const side = new THREE.Vector3(-dir.z, 0, dir.x);
+    const speed = 15 + rnd() * 9;
+    const vel = dir.multiplyScalar(speed).add(side.multiplyScalar((rnd() - 0.5) * 9));
+    vel.y = 1 + rnd() * 4;
+    trash.push({
+      grp, inner, scale, vel,
+      spin: new THREE.Vector3((rnd() - 0.5) * 4.4, (rnd() - 0.5) * 4.4, (rnd() - 0.5) * 4.4),
+      t: 0, life: 1.05 + rnd() * 0.55,
+    });
+  }
+
+  // Deszcz (kreski) — nastrój jak w klatce 1 świata
+  const RAIN_N = 800;
+  const rainPos = new Float32Array(RAIN_N * 6);
+  const rainDrops = [];
+  for (let i = 0; i < RAIN_N; i++) {
+    const x = (Math.random() - 0.5) * 52, y = Math.random() * 28, z = (Math.random() - 0.5) * 52;
+    rainDrops.push({ x, y, z, v: 13 + Math.random() * 6 });
+  }
+  const rainGeo = new THREE.BufferGeometry();
+  rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+  const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({
+    color: 0x9fb0c4, transparent: true, opacity: 0.2, depthWrite: false, fog: false,
+  }));
+  rain.frustumCulled = false;
+  scene.add(rain);
+  function updateRain(dt) {
+    for (let i = 0; i < RAIN_N; i++) {
+      const d = rainDrops[i];
+      d.y -= d.v * dt;
+      if (d.y < 0) { d.y += 28; d.x = (Math.random() - 0.5) * 52; d.z = (Math.random() - 0.5) * 52; }
+      const o = i * 6;
+      rainPos[o] = d.x; rainPos[o + 1] = d.y; rainPos[o + 2] = d.z;
+      rainPos[o + 3] = d.x - 0.06; rainPos[o + 4] = d.y + 0.62; rainPos[o + 5] = d.z;
+    }
+    rainGeo.attributes.position.needsUpdate = true;
+  }
+
+  const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const clock = new THREE.Clock();
+
+  function update(dt, time) {
+    // kamera: stoi na ziemi i powoli rozgląda się po niebie
+    camera.position.y = 1.7 + Math.sin(time * 0.5) * 0.03;
+    camera.rotation.y = Math.sin(time * 0.065) * 0.42 - 0.02;
+    camera.rotation.x = 0.17 + Math.sin(time * 0.1) * 0.015;
+
+    for (const p of portals) {
+      p.t += dt;
+      if (p.state === 'closed') {
+        p.grp.visible = false;
+        if (p.t >= p.next) {
+          positionPortal(p);
+          p.grp.visible = true;
+          p.state = 'opening'; p.t = 0; p.spawnT = 0.4; p.spawned = 0;
+        }
+        continue;
+      }
+      p.swirl.rotation.z += dt * 2.2;
+      p.ring.rotation.z -= dt * 0.9;
+      let s = 0;
+      if (p.state === 'opening') {
+        s = smooth(p.t / 0.6);
+        if (p.t >= 0.6) { p.state = 'open'; p.t = 0; }
+      } else if (p.state === 'open') {
+        s = 1;
+        p.spawnT -= dt;
+        if (p.spawnT <= 0 && p.spawned < 11) {
+          spawnTrash(p);
+          p.spawned++;
+          p.spawnT = 0.28 + rnd() * 0.22;
+        }
+        if (p.t >= 5.2) { p.state = 'closing'; p.t = 0; }
+      } else if (p.state === 'closing') {
+        s = 1 - smooth(p.t / 1.3);
+        if (p.t >= 1.3) { p.state = 'closed'; p.t = 0; p.next = 2.2 + rnd() * 4.2; p.grp.visible = false; s = 0; }
+      }
+      p.grp.scale.set(Math.max(0.001, s * 0.85), Math.max(0.001, s * 1.12), Math.max(0.001, s));
+    }
+
+    for (let i = trash.length - 1; i >= 0; i--) {
+      const tr = trash[i];
+      tr.t += dt;
+      tr.vel.y -= 12 * dt;
+      tr.grp.position.addScaledVector(tr.vel, dt);
+      tr.grp.rotation.x += tr.spin.x * dt;
+      tr.grp.rotation.y += tr.spin.y * dt;
+      tr.grp.rotation.z += tr.spin.z * dt;
+      const k = Math.min(1, tr.t / 0.18) * Math.min(1, Math.max(0, (tr.life - tr.t) / 0.32));
+      tr.inner.scale.setScalar(tr.scale * Math.max(0.001, k));
+      if (tr.t >= tr.life) {
+        scene.remove(tr.grp);
+        trash.splice(i, 1);
+      }
+    }
+    updateRain(dt);
+  }
+
+  function frame() {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, clock.getDelta());
+    update(dt, clock.elapsedTime);
+    renderer.render(scene, camera);
+  }
+
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  frame();
+  window.__launcherInfo = () => ({
+    protos: protos.filter(Boolean).length, portals: portals.length,
+    activePortals: portals.filter(p => p.state !== 'closed').length, trash: trash.length,
+  });
+})();
+window.__launcherState = () => ({ settings: Object.assign({}, settings), bridge: !!bridge });
+</script>
+</body>
+</html>

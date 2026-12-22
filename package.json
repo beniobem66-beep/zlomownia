@@ -14,8 +14,14 @@
     "productName": "ZŁOMOWNIA",
     "files": [
       "electron/main.cjs",
+      "electron/preload.cjs",
+      "electron/settings.cjs",
+      "launcher.html",
       "index.html",
-      "lib/three.min.js"
+      "lib/three.min.js",
+      "lib/GLTFLoader.js",
+      "models/*.glb",
+      "swiat/tekstury/portal-*.png"
     ],
     "win": {
       "target": "portable"
