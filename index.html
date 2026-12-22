@@ -269,17 +269,18 @@ function levelFromXp(xp) {
   for (let i = 0; i < XP_LEVELS.length; i++) if (xp >= XP_LEVELS[i]) l = i + 1;
   return l;
 }
+// Strefy i ogrodzenia = świat z Blendera (baza r 45, strefy 45/70/95/120/150).
 const ZONES = [
-  { id: 1, name: 'Płytkie złomowisko', en: 'Shallow junkyard', rMin: 0,  rMax: 32 },
-  { id: 2, name: 'Stare osiedle',      en: 'Old housing estate', rMin: 32, rMax: 52 },
-  { id: 3, name: 'Strefa wojskowa',    en: 'Military zone', rMin: 52, rMax: 72 },
-  { id: 4, name: 'Głębiny',            en: 'The Depths', rMin: 72, rMax: 90 },
+  { id: 1, name: 'Płytkie złomowisko', en: 'Shallow junkyard', rMin: 0,  rMax: 70 },
+  { id: 2, name: 'Stare osiedle',      en: 'Old housing estate', rMin: 70, rMax: 95 },
+  { id: 3, name: 'Strefa wojskowa',    en: 'Military zone', rMin: 95, rMax: 120 },
+  { id: 4, name: 'Głębiny',            en: 'The Depths', rMin: 120, rMax: 150 },
 ];
-const WORLD_R = 90; // granica mapy — dalej tylko tło (góry śmieci, niebo)
+const WORLD_R = 150; // granica mapy — dalej tylko tło (góry śmieci, niebo)
 const FENCES_DEF = [
-  { r: 32, level: 3, name: 'Stare osiedle', en: 'Old housing estate' },
-  { r: 52, level: 5, name: 'Strefa wojskowa', en: 'Military zone' },
-  { r: 72, level: 7, name: 'Głębiny', en: 'The Depths' },
+  { r: 70, level: 3, name: 'Stare osiedle', en: 'Old housing estate' },
+  { r: 95, level: 5, name: 'Strefa wojskowa', en: 'Military zone' },
+  { r: 120, level: 7, name: 'Głębiny', en: 'The Depths' },
 ];
 const TIER_UNLOCK = { 1: 1, 2: 3, 3: 5, 4: 7 };
 const TIER_NAMES = { 1: 'Poziom I', 2: 'Poziom II', 3: 'Poziom III', 4: 'Poziom IV' };
@@ -574,9 +575,10 @@ const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(520, 520),
   new THREE.MeshStandardMaterial({ map: groundTex, color: 0x9a8a76, roughness: 1, metalness: 0 })
 );
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.05; // podłoga zapasowa pod ziemią świata z Blendera (y = 0)
+  ground.receiveShadow = true;
+  scene.add(ground);
 
 /* ════════════════════════ MATERIAŁY / POMOCNIKI ════════════════════════ */
 function mat(color, rough, metal) {
@@ -846,7 +848,10 @@ addFireBarrel(6.4, -6.6);
 const fenceTexture = fenceTex(); fenceTexture.repeat.set(10, 1);
 const fenceMatBase = new THREE.MeshStandardMaterial({ map: fenceTexture, side: THREE.DoubleSide, roughness: 0.75, metalness: 0.45, transparent: true, opacity: 1 });
 for (const fd of FENCES_DEF) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(fd.r, fd.r, 3.6, 80, 1, true), fenceMatBase.clone());
+  const tex = fenceTexture.clone(); tex.needsUpdate = true;
+  tex.repeat.set(Math.round(fd.r * 10 / 32), 1); // tyle samo oczek na metr co dawniej
+  const fmat = fenceMatBase.clone(); fmat.map = tex;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(fd.r, fd.r, 3.6, 96, 1, true), fmat);
   m.position.y = 1.8;
   m.castShadow = false;
   scene.add(m);
@@ -859,7 +864,7 @@ for (const fd of FENCES_DEF) {
   const hillGeo = new THREE.DodecahedronGeometry(1, 1);
   for (let i = 0; i < 26; i++) {
     const a = (i / 26) * Math.PI * 2 + (Math.random() - 0.5) * 0.16;
-    const rr = 103 + Math.random() * 22;
+    const rr = 168 + Math.random() * 26;
     const s = 9 + Math.random() * 13;
     const m = new THREE.Mesh(hillGeo, hillMats[i % hillMats.length]);
     m.position.set(Math.cos(a) * rr, s * 0.32 - 1, Math.sin(a) * rr);
@@ -869,7 +874,7 @@ for (const fd of FENCES_DEF) {
   }
   // pojedyncze wielkie wraki na horyzoncie
   for (let i = 0; i < 8; i++) {
-    const a = Math.random() * Math.PI * 2, rr = 98 + Math.random() * 8;
+    const a = Math.random() * Math.PI * 2, rr = 160 + Math.random() * 9;
     const h = 5 + Math.random() * 7;
     const m = box(2 + Math.random() * 4, h, 2 + Math.random() * 3, hillMats[(i + 1) % 4], Math.cos(a) * rr, h / 2, Math.sin(a) * rr, scene);
     m.castShadow = false; m.rotation.y = Math.random() * 3; m.rotation.z = (Math.random() - 0.5) * 0.3;
@@ -1023,18 +1028,18 @@ function scatter(count, rMin, rMax, types) {
 function buildJunkWorld() {
   if (world.junk.length) return;
   // Strefa 1 — Płytkie złomowisko (start)
-  scatter(20, 8.5, 30, ['tv', 'tv', 'pralka', 'kuchenka', 'beczka', 'skrzynia', 'lodowka', 'pralka', 'auto']);
+  scatter(20, 8.5, 66, ['tv', 'tv', 'pralka', 'kuchenka', 'beczka', 'skrzynia', 'lodowka', 'pralka', 'auto']);
   // Strefa 2 — Stare osiedle (Lv 3)
-  scatter(17, 34, 50, ['pralka', 'lodowka', 'auto', 'auto', 'komputer', 'transformator', 'beczka', 'skrzynia', 'transformator']);
+  scatter(17, 72, 93, ['pralka', 'lodowka', 'auto', 'auto', 'komputer', 'transformator', 'beczka', 'skrzynia', 'transformator']);
   // Strefa 3 — Strefa wojskowa (Lv 5)
-  scatter(15, 54, 70, ['auto', 'czolg', 'czolg', 'transformator', 'komputer', 'kontener', 'reaktor', 'auto', 'czolg']);
+  scatter(15, 97, 118, ['auto', 'czolg', 'czolg', 'transformator', 'komputer', 'kontener', 'reaktor', 'auto', 'czolg']);
   // Strefa 4 — Głębiny (Lv 7)
-  scatter(12, 74, 88, ['kontener', 'kontener', 'reaktor', 'reaktor', 'czolg', 'transformator']);
+  scatter(12, 122, 146, ['kontener', 'kontener', 'reaktor', 'reaktor', 'czolg', 'transformator']);
   // Specjalny komputer z pendrive'em — w Strefie wojskowej, ze złotym słupem
   (() => {
     let tries = 0;
     while (tries++ < 900) {
-      const a = Math.random() * Math.PI * 2, r = 57 + Math.random() * 11;
+      const a = Math.random() * Math.PI * 2, r = 98 + Math.random() * 17;
       const x = Math.cos(a) * r, z = Math.sin(a) * r;
       let ok = true;
       for (const j of world.junk) if (Math.hypot(x - j.x, z - j.z) < 0.75 + j.r + 1.4) { ok = false; break; }
@@ -1044,10 +1049,184 @@ function buildJunkWorld() {
     }
   })();
 }
+/* ════════════════════════ ŚWIAT Z BLENDERA (strefy GLTF) ════════════════════════ */
+// Pięć części mapy wyeksportowanych z swiat/swiat.blend (klatka 200 — pełny świat):
+// baza (r 45) i strefy 1–4 (45–70, 70–95, 95–120, 120–150). Każda część jest scalona
+// wg materiału (osobny obiekt na materiał), tekstury w swiat/glb/tekstury.
+// Części znikają z postępem gry (udział zniszczonego złomu): najpierw strefa 4, na końcu baza.
+const SWIAT_CZESCI = [
+  { id: 'strefa4', plik: 'swiat/glb/swiat-strefa4.gltf', od: 0.00, do: 0.20 },
+  { id: 'strefa3', plik: 'swiat/glb/swiat-strefa3.gltf', od: 0.20, do: 0.40 },
+  { id: 'strefa2', plik: 'swiat/glb/swiat-strefa2.gltf', od: 0.40, do: 0.60 },
+  { id: 'strefa1', plik: 'swiat/glb/swiat-strefa1.gltf', od: 0.60, do: 0.80 },
+  { id: 'baza',    plik: 'swiat/glb/swiat-baza.gltf',    od: 0.80, do: 1.00 },
+];
+const SWIAT = { grupy: [], wczytane: 0, wszystkie: SWIAT_CZESCI.length, brak: [], instancje: 0, siatki: 0, obiekty: 0, scalone: 0, czas: 0 };
+// Skleja siatki (pojedyncze obiekty tego samego materiału) w jedną geometrię z transformacjami.
+function scalGeometrie(lista) {
+  let vCount = 0, iCount = 0;
+  const czesci = [];
+  for (const it of lista) {
+    const g = it.geo, pos = g.attributes.position;
+    if (!pos) continue;
+    const ind = g.index ? g.index.array : null;
+    const n = ind ? ind.length : pos.count;
+    czesci.push({ g, it, n, pos });
+    vCount += pos.count; iCount += n;
+  }
+  const posArr = new Float32Array(vCount * 3);
+  const norArr = new Float32Array(vCount * 3);
+  const uvArr = new Float32Array(vCount * 2);
+  const idxArr = vCount > 65535 ? new Uint32Array(iCount) : new Uint16Array(iCount);
+  let vOff = 0, iOff = 0;
+  const v = new THREE.Vector3(), nm = new THREE.Matrix3();
+  for (const c of czesci) {
+    const g = c.g, m = c.it.mac;
+    const nor = g.attributes.normal, uv = g.attributes.uv;
+    nm.getNormalMatrix(m);
+    for (let i = 0; i < c.pos.count; i++) {
+      v.fromBufferAttribute(c.pos, i).applyMatrix4(m);
+      const o3 = (vOff + i) * 3;
+      posArr[o3] = v.x; posArr[o3 + 1] = v.y; posArr[o3 + 2] = v.z;
+      if (nor) { v.fromBufferAttribute(nor, i).applyMatrix3(nm); if (v.lengthSq() > 0) v.normalize(); else v.set(0, 1, 0); }
+      else v.set(0, 1, 0);
+      norArr[o3] = v.x; norArr[o3 + 1] = v.y; norArr[o3 + 2] = v.z;
+      const o2 = (vOff + i) * 2;
+      if (uv) { uvArr[o2] = uv.getX(i); uvArr[o2 + 1] = uv.getY(i); }
+    }
+    const ind = g.index ? g.index.array : null;
+    if (ind) { for (let i = 0; i < ind.length; i++) idxArr[iOff + i] = ind[i] + vOff; }
+    else { for (let i = 0; i < c.pos.count; i++) idxArr[iOff + i] = i + vOff; }
+    vOff += c.pos.count; iOff += c.n;
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(norArr, 3));
+  out.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+  out.setIndex(new THREE.BufferAttribute(idxArr, 1));
+  out.computeBoundingSphere();
+  return out;
+}
+function sygnaturaGeo(geo, mat) {
+  const pos = geo.attributes.position;
+  if (!pos) return null;
+  const a = pos.array;
+  let h = 2166136261;
+  for (let i = 0; i < a.length; i++) { h ^= (a[i] * 4096) | 0; h = Math.imul(h, 16777619); }
+  const ind = geo.index ? geo.index.array : null;
+  if (ind) { h ^= ind.length; h = Math.imul(h, 16777619); for (let i = 0; i < ind.length; i += 3) { h ^= ind[i]; h = Math.imul(h, 16777619); } }
+  const uv = geo.attributes.uv;
+  let nu = 2166136261;
+  if (uv) { const u = uv.array; for (let i = 0; i < u.length; i++) { nu ^= (u[i] * 4096) | 0; nu = Math.imul(nu, 16777619); } }
+  return mat.uuid + '|' + a.length + '|' + (ind ? ind.length : 0) + '|' + h + '|' + nu + '|' + (uv ? 1 : 0);
+}
+function wczytajSwiat() {
+  return new Promise(resolve => {
+    if (typeof THREE === 'undefined' || !THREE.GLTFLoader) { resolve(); return; }
+    const loader = new THREE.GLTFLoader();
+    let zostalo = SWIAT_CZESCI.length;
+    const done = () => { if (--zostalo === 0) resolve(); };
+    SWIAT_CZESCI.forEach(cz => {
+      loader.load(cz.plik, gltf => {
+        const root = gltf.scene;
+        root.updateMatrixWorld(true);
+        const grupa = new THREE.Group();
+        grupa.name = 'Swiat_' + cz.id;
+        const maty = [];
+        const mapa = new Map();
+        const klon = (m) => {
+          if (!mapa.has(m)) {
+            const k = m.clone();
+            k.transparent = false; k.opacity = 1; k.depthWrite = true;
+            mapa.set(m, k); maty.push(k);
+          }
+          return mapa.get(m);
+        };
+        // 1) Powtórzone modele (ta sama geometria i materiał) → InstancedMesh (1 wywołanie rysowania).
+        // 2) Pojedyncze obiekty tego samego materiału → jedna scalona siatka (1 wywołanie rysowania).
+        const grupy = new Map();
+        root.traverse(o => {
+          if (!o.isMesh || o.isSkinnedMesh) return;
+          const mat = Array.isArray(o.material) ? o.material[0] : o.material;
+          if (!mat || !o.geometry.attributes.position) return;
+          const key = sygnaturaGeo(o.geometry, mat);
+          let g = grupy.get(key);
+          if (!g) { g = { geo: o.geometry, mat, macierze: [] }; grupy.set(key, g); }
+          g.macierze.push(o.matrixWorld.clone());
+        });
+        let instancje = 0, obiekty = 0, scalone = 0;
+        const pojedyncze = new Map();
+        grupy.forEach(g => {
+          obiekty += g.macierze.length;
+          if (g.macierze.length > 1) {
+            const k = klon(g.mat);
+            const im = new THREE.InstancedMesh(g.geo, k, g.macierze.length);
+            for (let i = 0; i < g.macierze.length; i++) im.setMatrixAt(i, g.macierze[i]);
+            im.instanceMatrix.needsUpdate = true;
+            im.castShadow = false; im.receiveShadow = false; im.frustumCulled = false;
+            grupa.add(im);
+            instancje++;
+          } else {
+            let l = pojedyncze.get(g.mat);
+            if (!l) { l = []; pojedyncze.set(g.mat, l); }
+            l.push({ geo: g.geo, mac: g.macierze[0] });
+            scalone++;
+          }
+        });
+        pojedyncze.forEach((lista, mat) => {
+          const m = new THREE.Mesh(scalGeometrie(lista), klon(mat));
+          m.castShadow = false; m.receiveShadow = false;
+          grupa.add(m);
+        });
+        scene.add(grupa);
+        SWIAT.instancje += instancje;
+        SWIAT.siatki += grupy.size;
+        SWIAT.obiekty += obiekty;
+        SWIAT.scalone += scalone;
+        SWIAT.grupy.push({ cz, grupa, maty, widoczna: true, ostatnia: 1 });
+        SWIAT.wczytane++;
+        done();
+      }, undefined, err => {
+        console.warn('Nie wczytano świata:', cz.plik, err);
+        SWIAT.brak.push(cz.id);
+        done();
+      });
+    });
+  });
+}
+let swiatPostep = -1;
+function postepSprzatania() {
+  return Math.max(0, Math.min(1, S.broken / Math.max(1, world.junk.length)));
+}
+function aktualizujSwiat() {
+  if (!SWIAT.grupy.length) return;
+  const p = postepSprzatania();
+  if (Math.abs(p - swiatPostep) < 0.0004) return;
+  swiatPostep = p;
+  for (const g of SWIAT.grupy) {
+    const t = (p - g.cz.od) / (g.cz.do - g.cz.od);
+    const op = 1 - Math.max(0, Math.min(1, t));
+    if (Math.abs(op - g.ostatnia) < 0.002) continue;
+    g.ostatnia = op;
+    if (op <= 0.002) {
+      if (g.widoczna) { g.grupa.visible = false; g.widoczna = false; }
+      continue;
+    }
+    if (!g.widoczna) { g.grupa.visible = true; g.widoczna = true; }
+    const pr = op < 0.998;
+    for (const m of g.maty) {
+      if (m.transparent !== pr) { m.transparent = pr; m.depthWrite = !pr; m.needsUpdate = true; }
+      m.opacity = op;
+    }
+  }
+}
+
 const modelStatusEl = document.getElementById('startBtn');
-if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = tr('⏳ Wczytywanie modeli…', '⏳ Loading models…'); }
-wczytajModeleGry().then(() => {
+if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = tr('⏳ Wczytywanie świata…', '⏳ Loading the world…'); }
+Promise.all([wczytajModeleGry(), wczytajSwiat()]).then(() => {
   buildJunkWorld();
+  aktualizujSwiat();
+  SWIAT.czas = Math.round(performance.now());
   if (modelStatusEl) { modelStatusEl.disabled = false; modelStatusEl.textContent = tr('▶ ZAGRAJ', '▶ PLAY'); }
   if (typeof drawMinimap === 'function' && typeof mmT !== 'undefined') { mmT = 0; drawMinimap(); }
 });
@@ -2072,6 +2251,7 @@ function tick() {
   }
   const dt = Math.min(0.05, clock.getDelta());
   stepGame(dt);
+  aktualizujSwiat();
   renderer.render(scene, camera);
 }
 
@@ -2119,7 +2299,7 @@ window.__game = {
   lvl, punchDmg, bagCap, magnetR, pressCost, blockCoins, upCost, addJunk, spawnChunk, addTowerCube, dirtyHud,
   levelFromXp, xpMult, scrapMult, moveSpeed, punchReach, critChance,
   GAME_MODELS, MODEL_PROTOS, junkModelInfo, buildJunkWorld,
-  camera, scene, renderer, drawMinimap, SET,
+  camera, scene, renderer, drawMinimap, SET, SWIAT, aktualizujSwiat, postepSprzatania,
   step(dt) { stepGame(dt || 0.016); renderer.render(scene, camera); },
 };
 </script>

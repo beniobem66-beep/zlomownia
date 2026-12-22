@@ -92,28 +92,72 @@ function startGame() {
     if (s.fullscreen) win.setFullScreen(true);
     if (launcherWin && !launcherWin.isDestroyed()) launcherWin.hide();
     if (SMOKE) {
-      setTimeout(async () => {
+      const waitLoad = async () => {
+        const t0 = Date.now();
+        while (Date.now() - t0 < 90000) {
+          try {
+            const ready = await win.webContents.executeJavaScript(
+              '!!(window.__game && !document.getElementById("startBtn").disabled)');
+            if (ready) return true;
+          } catch (e) {}
+          await new Promise(r => setTimeout(r, 400));
+        }
+        return false;
+      };
+      waitLoad().then(async (ok) => {
         try {
+          console.log('ZLOMOWNIA_SMOKE_LOADED ' + ok);
           const info = await win.webContents.executeJavaScript(
             'JSON.stringify({ set: window.__game && window.__game.SET, state: window.__game && window.__game.state,' +
             ' junk: window.__game ? window.__game.world.junk.length : -1,' +
             ' models: window.__game ? Object.keys(window.__game.MODEL_PROTOS).length : -1,' +
+            ' swiatWczytane: window.__game ? window.__game.SWIAT.wczytane : -1,' +
+            ' swiatBrak: window.__game ? window.__game.SWIAT.brak : null,' +
+            ' swiatInstancje: window.__game ? window.__game.SWIAT.instancje : -1,' +
+            ' swiatSiatki: window.__game ? window.__game.SWIAT.siatki : -1,' +
+            ' swiatObiekty: window.__game ? window.__game.SWIAT.obiekty : -1,' +
+            ' swiatScalone: window.__game ? window.__game.SWIAT.scalone : -1,' +
+            ' swiatCzas: window.__game ? window.__game.SWIAT.czas : -1,' +
+            ' swiat: window.__game ? window.__game.SWIAT.grupy.map(g => g.cz.id + ":" + g.grupa.visible) : null,' +
+            ' calls: window.__game ? window.__game.renderer.info.render.calls : -1,' +
+            ' tris: window.__game ? window.__game.renderer.info.render.triangles : -1,' +
             ' fov: window.__game ? Math.round(window.__game.camera.fov) : -1,' +
             ' pr: window.__game ? window.__game.renderer.getPixelRatio() : -1,' +
             ' shadows: window.__game ? window.__game.renderer.shadowMap.enabled : null,' +
             ' filter: window.__game ? window.__game.renderer.domElement.style.filter : "",' +
             ' tag: document.getElementById("startTagline").textContent.slice(0, 26),' +
-            ' play: document.getElementById("startBtn").textContent,' +
-            ' win: document.getElementById("winTitle").textContent,' +
-            ' pause: document.getElementById("pauseTitle").textContent,' +
-            ' hint: document.getElementById("hintBar").textContent.slice(0, 22) })');
+            ' play: document.getElementById("startBtn").textContent })');
           console.log('ZLOMOWNIA_SMOKE_GAME ' + info);
-          await shot(win, 'game-en.png');
+          const fps = await win.webContents.executeJavaScript(
+            'new Promise(res => { let n = 0; const t0 = performance.now();' +
+            ' function f() { n++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else res(Math.round(n / 2)); }' +
+            ' requestAnimationFrame(f); })');
+          console.log('ZLOMOWNIA_SMOKE_FPS ' + fps);
+          // widok gry bez nakładki startowej (obrót w różne strony, żeby zobaczyć świat)
+          await win.webContents.executeJavaScript(
+            '(() => { window.__game.state = "play"; window.__game.player.yaw = 0; window.__game.player.pitch = 0.05; window.__game.step(0.016); return true; })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-swiat-przod.png');
+          await win.webContents.executeJavaScript(
+            '(() => { window.__game.player.yaw = Math.PI; window.__game.player.pitch = 0.02; window.__game.step(0.016); return true; })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-swiat-tyl.png');
+          await win.webContents.executeJavaScript(
+            '(() => { window.__game.player.pos.set(50, 0, 0); window.__game.player.yaw = Math.PI / 2; window.__game.player.pitch = 0.02; window.__game.step(0.016); return true; })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-swiat-strefa1.png');
+          // test zanikania świata z postępem: 13/65 = 20% → strefa 4 znika, strefa 3 zaczyna znikać
+          const fade = await win.webContents.executeJavaScript(
+            '(() => { window.__game.S.broken = 13; window.__game.aktualizujSwiat();' +
+            ' return JSON.stringify(window.__game.SWIAT.grupy.map(g => g.cz.id + ":" + g.grupa.visible + ":" + g.ostatnia.toFixed(2))); })()');
+          console.log('ZLOMOWNIA_SMOKE_FADE ' + fade);
+          await new Promise(r => setTimeout(r, 400));
+          await shot(win, 'game-swiat-20.png');
         } catch (e) { console.log('ZLOMOWNIA_SMOKE_GAME_ERR ' + e.message); }
         console.log('ZLOMOWNIA_ELECTRON_OK');
         try { fs.unlinkSync(settings.settingsFile()); } catch (e) {}
         setTimeout(() => app.quit(), 300);
-      }, 2500);
+      });
     }
   });
   win.on('closed', () => {

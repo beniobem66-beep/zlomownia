@@ -21,7 +21,10 @@
       "lib/three.min.js",
       "lib/GLTFLoader.js",
       "models/*.glb",
-      "swiat/tekstury/portal-*.png"
+      "swiat/tekstury/portal-*.png",
+      "swiat/glb/*.gltf",
+      "swiat/glb/*.bin",
+      "swiat/glb/tekstury/*"
     ],
     "win": {
       "target": "portable"
