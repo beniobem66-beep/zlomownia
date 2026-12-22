@@ -11,7 +11,7 @@ Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia
 - **Świat w Blenderze (`swiat/zadanie.py`)**: system unikania kolizji zrobiony (22.12.2026); ostatnia przebudowa bez okna: `OK`, 15 272 obiekty, `kolizje: 0`.
 - **Porządek w plikach**: stare pliki (asteroid-miner, TV, stare zrzuty, stare modele, komunikat) są w `archiwum/` (commit `03b6e27`). `models/` ma tylko modele bieżące; `models/stare/` już nie istnieje.
 - **Czego NIE robić**: nie ruszać telewizora AV-2 (wzorzec), nie robić Części 9G (otwieranie pralki/lodówki — pominięte), nie dodawać interakcji do `dron`/`ramie-kop3r`, nie podłączać nic do `index.html` bez „pracuj”, nie używać starych ścieżek (`models/stare/`, `asteroid-miner.html` w katalogu głównym, `tv-3d.html` w katalogu głównym), **nie commitować `swiat/render_test.py`** (zmieniony przez drugi czat, niezacommitowany).
-- **Otwarte / do decyzji**: ocena wizualna i statusy 10 propsów z mapy (obecnie OCZEKUJE NA AUDYT), 14 modeli ze statusem DROBNE POPRAWKI (zalecenia w `AUDYT-WIZUALNY.md`), `PLAN.md` i `WIZJA-SWIATA.md` to pomysły (bez „pracuj” nie realizować).
+- **Otwarte / do decyzji**: ocena wizualna i statusy 10 propsów z mapy (obecnie OCZEKUJE NA AUDYT), 14 modeli ze statusem DROBNE POPRAWKI (zalecenia w `AUDYT-WIZUALNY.md`), `PLAN.md` i `WIZJA-SWIATA.md` to pomysły (bez „pracuj” nie realizować). **Świat w Blenderze ma listę zmian od użytkownika (22.12.2026) — patrz „Świat w Blenderze — przegląd i zmiany do zrobienia” poniżej; nie zrobione.**
 
 Historia zamkniętych części: **Część 5 — ZAMKNIĘTA (2026-12-20)**. **Część 9H — ZAMKNIĘTA (2026-12-20)**: modele interaktywne to tylko `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive` — żadnych więcej (dron i ramię bez interakcji). **Część 9G — pominięta decyzją użytkownika** (bez otwierania pralki ani lodówki). Zrobione 9D (miniatury), 9K (pamięć GPU), 9L (test 38/38), 9I (modele w grze). **Projekt zamknięty (2026-12-20)**: płomienie `plonaca-beczka` (materiał PBR + animacja w labie) i **Część 10 — raport końcowy** (`RAPORT-KONCOWY.md`, `raport-koncowy.html`).
 Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, po każdej zmianie uzupełniać `AUDYT-WIZUALNY.md` (sekcja 8 — dziennik), potem generować strony HTML i dopiero na końcu zrzuty kontrolne.
@@ -71,6 +71,16 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - **Auto w świecie (2026-12-21, wieczór)**: po podmianie modelu `auto-v1` przebudowano mapę w otwartym Blenderze (watcher `swiat/sterowanie.py`, `swiat/log.txt`: OK, 15 272 obiekty, `swiat/swiat.blend` 62,2 MB). Sprawdzone w pliku: 9 obiektów `Auto_*` (Auto_0–3, Auto_S2_0–2, Auto_S3_0–1), każdy z 34 siatkami i nowymi materiałami `M7_*` (`M7_undercoat`, `M7_tire`, `M7_carPaint`).
 - **Świat — unikanie kolizji przy rozmieszczaniu (22.12.2026)**: w `swiat/zadanie.py` system zajmowania miejsca (`_ZAJETE`, `_wymiary` — promienie i wysokości modeli, `_styk` — sprawdzanie okręgów z marginesem 0,22 m i przedziałów Z, `zajmij` — spiralne przesuwanie kandydata). Korzystają z niego `wstaw_model`, `paleta`, `stos_opon`, `szpula`, `stos_kontenerow`; miejsca stosów `Kontenery_A`/`Kontenery_B` w strefie 1 są rezerwowane przed losowaniem strefy (`stos_kontenerow` pomija własną rezerwację przez `pomij`). W logu świata jest licznik `kolizje`. Wynik przebudowy (Blender bez okna): `OK`, 15 272 obiekty, `kolizje: 0`; niezależne sprawdzenie bbox w `swiat/swiat.blend`: 0 kolizji (wcześniej m.in. pralka w kontenerze, auto w beczce i lodówce).
 
+## Świat w Blenderze — przegląd i zmiany do zrobienia (22.12.2026)
+- **Przegląd (22.12.2026)**: otwarto `swiat/swiat.blend` w Blenderze 5.3.1 (bez okna) i obejrzano 12 zrzutów podglądowych: cała mapa (z boku, z góry), baza (2 widoki), strefy 1–4 (po 2 widoki). Zrzuty były tylko tymczasowe (katalog tymczasowy systemu), nie ma ich w repo. Uwagi z oględzin: układ i porządek dobre (baza w środku, 4 pierścienie, ogrodzenia między strefami, 0 kolizji); **środek bazy to pusty płaski plac 38 m** (budynki tylko na obrzeżu: magazyn, warsztat, garaż, wiata pieca, punkt obsługi); **strefy rzadkie** — dużo pustej ziemi, przedmioty leżą pojedynczo i równo rozrzucone (obiekty z nazwami: S1 585, S2 865, S3 673, S4 945); **strefy mało się różnią** (S1 i S2 podobne; S3 wojskowa ma czołgi i wieże, ale z dalsza prawie ich nie widać, brak bunkrów/posterunków); **ogrodzenia stref** to wysokie, jasne pasy dookoła pierścieni (z góry jak grube białe ściany).
+- **Polecenia użytkownika (22.12.2026, do zrobienia w `swiat/zadanie.py` — NIE zrobione)**:
+  1. **Lampy muszą dawać światło** — teraz lampy tylko wyglądają (brak świateł w scenie).
+  2. **Więcej szczegółów do wszystkich bloków (budynków)** — mają być bardziej realistyczne.
+  3. **Domy/budynki: ubytki** — uszkodzenia ścian, brakujące fragmenty, ślady zniszczenia.
+  4. **Więcej poligonów w większości bloków** — zaokrąglenia mają być naprawdę zaokrąglone (teraz kanciaste).
+  5. **Hałdy złomu wyglądają jak piach ze śmieciami, a nie jak kupki złomu** — przerobić na bardziej złomowe (widoczne elementy złomu, nie gładkie bryły).
+  6. Z przeglądu (do decyzji): zapełnić środek bazy, zagęścić strefy 2–3, układać przedmioty w skupiska, dodać strefie 3 bunkry/posterunki/bariery, zmniejszyć lub obniżyć ogrodzenia między strefami.
+
 ## Pomysły (rozmowy 20.12.2026 — do ustalenia, NIE realizować bez polecenia)
 - **`WIZJA-SWIATA.md`** — pełna wizja świata użytkownika (15 rozdziałów): stylizowany realizm, 4 strefy z własną tożsamością, baza jako osada przemysłowa, sterty z warstwami, krajobraz za mapą w 3 planach, cykl dnia i nocy, pogoda, oczyszczanie stref 0–100% z zapisem, spójność modeli, wydajność r128, etapami bez przebudowy od zera. Status: pomysł; nic nie realizowane; bez „pracuj” nie ruszać `index.html`.
 - **`PLAN.md`** — „10 mln złomu” (osobna rozmowa, do decyzji) oraz „menu, ustawienia, zapis” (standard gry PC, każde ustawienie musi działać; bez wyboru języka — gra po polsku).
@@ -78,7 +88,8 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - FPS do zmierzenia na zwykłym sprzęcie przed decyzją o liczbie obiektów w tle.
 
 ## Następne kroki (kolejność, stan 22.12.2026)
-- **Brak otwartych zadań obowiązkowych** — wszystkie części zadania zrobione (5, 9A–9M z wyjątkiem pominiętej 9G, 10). Porządek w plikach i świat w Blenderze z 21–22.12.2026 też zrobione.
+- **Świat w Blenderze — zmiany od użytkownika (22.12.2026) czekają na wykonanie**: lampy mają dawać światło; więcej szczegółów we wszystkich budynkach; ubytki w domach/budynkach; więcej poligonów w większości bloków (prawdziwe zaokrąglenia); hałdy złomu mają wyglądać jak złom, a nie piach ze śmieciami (szczegóły wyżej).
+- **Brak innych otwartych zadań obowiązkowych** — wszystkie części zadania zrobione (5, 9A–9M z wyjątkiem pominiętej 9G, 10). Porządek w plikach i świat w Blenderze z 21–22.12.2026 też zrobione.
 - Do decyzji: ocena wizualna 10 propsów z mapy świata (status OCZEKUJE NA AUDYT) i 14 modeli z DROBNE POPRAWKI — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 813 plików, 58 modeli, miniatury odświeżone).
 - `swiat/render_test.py` ma niezacommitowane zmiany drugiego czatu — nie commituj ich.
 - Opcjonalnie (do decyzji): zamiana bazowej prasy i terminala w grze na nowe modele `prasa`/`terminal` oraz zmniejszenie liczby siatek złomu (obecnie 2821 — głównie telewizor 141 siatek); gra działa bez błędów.
@@ -163,6 +174,7 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Część 10 (raport końcowy) — na koniec projektu.
 
 ## Ostatnie commity (stan 22.12.2026)
+- `Świat: przegląd w Blenderze + lista zmian od użytkownika (STAN-PRAC, dziennik)` — dokumentacja
 - `03b6e27` — porządek w plikach: `archiwum/` na stare grafiki, stare modele, strony TV i asteroid-minera; manifest, README, `.gitignore`
 - `142930d` — świat: unikanie kolizji przy rozmieszczaniu obiektów (`zajmij`/`_styk`, rezerwacja stosów kontenerów)
 - `593ce0c` — Pralka Whirlpool FreshCare 8 kg + 4 wersje ze złomu (manifest 58 modeli)
