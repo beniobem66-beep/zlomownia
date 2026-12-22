@@ -933,7 +933,7 @@ function zbudujDekorSkany() {
         im.setMatrixAt(i, dummy.matrix);
       });
       im.instanceMatrix.needsUpdate = true;
-      im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
+      im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
       scene.add(im);
       wywolan++; sztuk += lista.length;
     });
