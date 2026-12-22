@@ -8,6 +8,7 @@ const settings = require('./settings.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const SMOKE = process.env.ZLOMOWNIA_SMOKE === '1';
 const SHOT_DIR = process.env.ZLOMOWNIA_SMOKE_SHOT || '';
+const SMOKE_DEFAULT = process.env.ZLOMOWNIA_SMOKE_DOMYSLNE === '1'; // test na domyślnych ustawieniach gry (wysoka jakość)
 
 async function shot(win, name) {
   if (!SHOT_DIR) return;
@@ -118,6 +119,9 @@ function startGame() {
             ' swiatObiekty: window.__game ? window.__game.SWIAT.obiekty : -1,' +
             ' swiatScalone: window.__game ? window.__game.SWIAT.scalone : -1,' +
             ' swiatCzas: window.__game ? window.__game.SWIAT.czas : -1,' +
+            ' swiatKolizje: window.__game ? window.__game.SWIAT_KOL.ile : -1,' +
+            ' junkSiatkiPrzed: window.__game ? window.__game.junkModelInfo.siatkiPrzed : -1,' +
+            ' junkSiatkiPo: window.__game ? window.__game.junkModelInfo.siatkiPo : -1,' +
             ' swiat: window.__game ? window.__game.SWIAT.grupy.map(g => g.cz.id + ":" + g.grupa.visible) : null,' +
             ' calls: window.__game ? window.__game.renderer.info.render.calls : -1,' +
             ' tris: window.__game ? window.__game.renderer.info.render.triangles : -1,' +
@@ -133,6 +137,13 @@ function startGame() {
             ' function f() { n++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else res(Math.round(n / 2)); }' +
             ' requestAnimationFrame(f); })');
           console.log('ZLOMOWNIA_SMOKE_FPS ' + fps);
+          // test kolizji: wstaw gracza w środek pierwszego kolidora i sprawdź, czy krok go wypycha
+          const kol = await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; const pr = d => { const s = g.SWIAT_KOL; for (const a of s.komorki.values()) for (const c of a) { if (c.zona.widoczna && c.minY < 1 && c.maxY > 1.4 && c.maxX - c.minX < 8 && c.maxZ - c.minZ < 8) return c; } return null; };' +
+            ' const c = pr(); if (!c) return "brak"; g.state = "play"; g.player.pos.set((c.minX + c.maxX) / 2, 0, (c.minZ + c.maxZ) / 2); g.step(0.016);' +
+            ' const inBox = g.player.pos.x > c.minX && g.player.pos.x < c.maxX && g.player.pos.z > c.minZ && g.player.pos.z < c.maxZ;' +
+            ' return JSON.stringify({ wypchniety: !inBox, x: +g.player.pos.x.toFixed(1), z: +g.player.pos.z.toFixed(1) }); })()');
+          console.log('ZLOMOWNIA_SMOKE_KOLIZJA ' + kol);
           // widok gry bez nakładki startowej (obrót w różne strony, żeby zobaczyć świat)
           await win.webContents.executeJavaScript(
             '(() => { window.__game.state = "play"; window.__game.player.yaw = 0; window.__game.player.pitch = 0.05; window.__game.step(0.016); return true; })()');
@@ -226,21 +237,23 @@ if (!gotLock) {
               ' lang: document.getElementById("settingsList").textContent.includes("Język") })');
             console.log('ZLOMOWNIA_SMOKE_LAUNCHER ' + info);
             await shot(win, 'launcher-pl.png');
-            // klik w przycisk języka (prawdziwa ścieżka UI), potem reszta ustawień
-            await win.webContents.executeJavaScript(
-              '(() => { const b = [...document.querySelectorAll(".seg")].find(x => x.textContent === "English"); b.click(); return true; })()');
-            await new Promise(r => setTimeout(r, 500));
-            const en = await win.webContents.executeJavaScript(
-              'JSON.stringify({ play: document.getElementById("playBtn").textContent,' +
-              ' seg: (document.querySelector(".seg.on") || {}).textContent,' +
-              ' file: window.__launcherState ? window.__launcherState().settings.language : null })');
-            console.log('ZLOMOWNIA_SMOKE_LAUNCHER_EN ' + en);
-            await shot(win, 'launcher-en.png');
-            const saved = await win.webContents.executeJavaScript(
-              'window.zlomownia.saveSettings({ fullscreen:false, quality:"low", renderScale:75,' +
-              ' fpsLimit:60, fov:90, brightness:110, volume:50, muted:true, sensitivity:1.5 })' +
-              '.then(s => JSON.stringify(s))');
-            console.log('ZLOMOWNIA_SMOKE_SAVE ' + saved);
+            if (!SMOKE_DEFAULT) {
+              // klik w przycisk języka (prawdziwa ścieżka UI), potem reszta ustawień
+              await win.webContents.executeJavaScript(
+                '(() => { const b = [...document.querySelectorAll(".seg")].find(x => x.textContent === "English"); b.click(); return true; })()');
+              await new Promise(r => setTimeout(r, 500));
+              const en = await win.webContents.executeJavaScript(
+                'JSON.stringify({ play: document.getElementById("playBtn").textContent,' +
+                ' seg: (document.querySelector(".seg.on") || {}).textContent,' +
+                ' file: window.__launcherState ? window.__launcherState().settings.language : null })');
+              console.log('ZLOMOWNIA_SMOKE_LAUNCHER_EN ' + en);
+              await shot(win, 'launcher-en.png');
+              const saved = await win.webContents.executeJavaScript(
+                'window.zlomownia.saveSettings({ fullscreen:false, quality:"low", renderScale:75,' +
+                ' fpsLimit:60, fov:90, brightness:110, volume:50, muted:true, sensitivity:1.5 })' +
+                '.then(s => JSON.stringify(s))');
+              console.log('ZLOMOWNIA_SMOKE_SAVE ' + saved);
+            }
           } catch (e) { console.log('ZLOMOWNIA_SMOKE_LAUNCHER_ERR ' + e.message); }
           startGame();
         }, 2500);
