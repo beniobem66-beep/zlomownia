@@ -760,7 +760,7 @@ const JUNK_DEFS = {
 };
 
 /* ════════════════════════ BUDOWA ŚWIATA ════════════════════════ */
-const world = { junk: [], junkMeshes: [], chunks: [], debris: [], drones: [], towerCubes: [], drops: [], fences: [], smoke: [], fires: [] };
+const world = { junk: [], junkMeshes: [], chunks: [], debris: [], drones: [], towerCubes: [], drops: [], fences: [], smoke: [], fires: [], haldy: [], haldyInfo: { heaps: 0, halda: 0, zlom: 0, odlamek: 0 } };
 const junkGroup = new THREE.Group(); scene.add(junkGroup);
 const BASE = {
   press: new THREE.Vector3(-3.0, 0, -2.2),
@@ -858,26 +858,16 @@ for (const fd of FENCES_DEF) {
   world.fences.push({ r: fd.r, level: fd.level, name: fd.name, mesh: m, unlocked: false, fading: 0 });
 }
 
-/* — Góry śmieci na granicy świata (tylko tło, bez kolizji) — */
+/* — Hałdy złomu za granicą świata (tylko tło, bez kolizji) —
+   Dane hałd tworzone tutaj, a modele (halda-v1 + kawałki złomu jako instancje) buduje
+   zbudujHaldy() po wczytaniu modeli GLB. */
 (() => {
-  const hillMats = [mat(0x3b3028, 1, 0.05), mat(0x4a3a2c, 1, 0.05), mat(0x35302c, 1, 0.1), mat(0x523a26, 1, 0.05)];
-  const hillGeo = new THREE.DodecahedronGeometry(1, 1);
   for (let i = 0; i < 26; i++) {
     const a = (i / 26) * Math.PI * 2 + (Math.random() - 0.5) * 0.16;
-    const rr = 168 + Math.random() * 26;
-    const s = 9 + Math.random() * 13;
-    const m = new THREE.Mesh(hillGeo, hillMats[i % hillMats.length]);
-    m.position.set(Math.cos(a) * rr, s * 0.32 - 1, Math.sin(a) * rr);
-    m.scale.set(s * (1 + Math.random() * 0.6), s * (0.7 + Math.random() * 0.5), s * (1 + Math.random() * 0.6));
-    m.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
-    scene.add(m);
-  }
-  // pojedyncze wielkie wraki na horyzoncie
-  for (let i = 0; i < 8; i++) {
-    const a = Math.random() * Math.PI * 2, rr = 160 + Math.random() * 9;
-    const h = 5 + Math.random() * 7;
-    const m = box(2 + Math.random() * 4, h, 2 + Math.random() * 3, hillMats[(i + 1) % 4], Math.cos(a) * rr, h / 2, Math.sin(a) * rr, scene);
-    m.castShadow = false; m.rotation.y = Math.random() * 3; m.rotation.z = (Math.random() - 0.5) * 0.3;
+    const rr = 177 + Math.random() * 20;
+    const sxz = 4.0 + Math.random() * 2.4; // szerokość hałdy: ok. 26–42 m
+    const sy = 9.5 + Math.random() * 6.0;   // wysokość: ok. 8,5–14 m (widać nad ogrodzeniem 150)
+    world.haldy.push({ x: Math.cos(a) * rr, z: Math.sin(a) * rr, a, rr, sxz, sy, obrot: Math.random() * Math.PI * 2 });
   }
 })();
 
@@ -964,6 +954,7 @@ function wczytajModeleGry() {
     if (typeof THREE === 'undefined' || !THREE.GLTFLoader) { resolve(); return; }
     const pliki = [];
     for (const k in GAME_MODELS) for (const f of GAME_MODELS[k]) if (!pliki.includes(f)) pliki.push(f);
+    for (const f of ['halda-v1', 'zlom-v1', 'odlamek-v1']) if (!pliki.includes(f)) pliki.push(f); // modele hałd za granicą
     junkModelInfo.wszystkie = pliki.length;
     let zostalo = pliki.length;
     let koniec = false;
@@ -1075,6 +1066,60 @@ function buildJunkWorld() {
     }
   })();
 }
+/* — Hałdy złomu za granicą: model halda-v1 (podstawa) + kawałki zlom-v1 / odlamek-v1 na zboczu.
+   Wszystko na InstancedMesh (jedno wywołanie rysowania na materiał modelu), bez kolizji. — */
+function zbudujHaldy() {
+  if (world.haldyZbudowane || !world.haldy.length) return;
+  const protos = [['halda-v1', 'halda'], ['zlom-v1', 'zlom'], ['odlamek-v1', 'odlamek']].filter(p => MODEL_PROTOS[p[0]]);
+  if (!protos.length) return;
+  world.haldyZbudowane = true;
+  const mac = new THREE.Matrix4(), kw = new THREE.Quaternion(), eul = new THREE.Euler(), poz = new THREE.Vector3(), sk = new THREE.Vector3();
+  const ruchy = { halda: [], zlom: [], odlamek: [] };
+  for (const h of world.haldy) {
+    // podstawa hałdy (halda-v1 ma ok. 6,5 m szerokości i 0,9 m wysokości w skali 1)
+    ruchy.halda.push({ x: h.x, y: -0.1 * h.sy, z: h.z, ry: h.obrot, rx: 0, rz: 0, sxz: h.sxz, sy: h.sy });
+    // kawałki złomu rozrzucone po zboczu (gęściej i wyżej przy wierzchołku)
+    const ile = Math.round(h.sxz * 4.5);
+    for (let i = 0; i < ile; i++) {
+      const a2 = Math.random() * Math.PI * 2;
+      const rr = Math.sqrt(Math.random()) * 2.85 * h.sxz;
+      const k = Math.min(1, rr / (3.25 * h.sxz));
+      const y = 0.86 * h.sy * Math.cos(k * Math.PI * 0.5) + 0.12;
+      const m = Math.random() < 0.85 ? 'zlom' : 'odlamek'; // zlom-v1 jest lżejszy (288 trójkątów), odlamek tylko jako uzupełnienie
+      ruchy[m].push({
+        x: h.x + Math.cos(a2) * rr, y, z: h.z + Math.sin(a2) * rr,
+        ry: Math.random() * Math.PI * 2, rx: (Math.random() - 0.5) * 1.2, rz: (Math.random() - 0.5) * 1.2,
+        sxz: (1.8 + Math.random() * 2.2) * (0.85 + h.sxz * 0.1), sy: 0,
+      });
+      const r = ruchy[m][ruchy[m].length - 1]; r.sy = r.sxz;
+    }
+  }
+  for (const [plik, nazwa] of protos) {
+    const lista = ruchy[nazwa];
+    if (!lista.length) continue;
+    const proto = MODEL_PROTOS[plik];
+    world.haldyInfo[nazwa] = lista.length;
+    proto.traverse(o => {
+      if (!o.isMesh) return;
+      const im = new THREE.InstancedMesh(o.geometry, o.material, lista.length);
+      for (let i = 0; i < lista.length; i++) {
+        const r = lista[i];
+        eul.set(r.rx || 0, r.ry, r.rz || 0);
+        kw.setFromEuler(eul);
+        poz.set(r.x, r.y, r.z);
+        if (r.sy) sk.set(r.sxz, r.sy, r.sxz); else sk.set(r.sxz, r.sxz, r.sxz);
+        mac.compose(poz, kw, sk);
+        im.setMatrixAt(i, mac);
+      }
+      im.instanceMatrix.needsUpdate = true;
+      im.castShadow = false; im.receiveShadow = false;
+      im.frustumCulled = false;
+      scene.add(im);
+    });
+  }
+  world.haldyInfo.heaps = world.haldy.length;
+}
+
 /* ════════════════════════ ŚWIAT Z BLENDERA (strefy GLTF) ════════════════════════ */
 // Pięć części mapy wyeksportowanych z swiat/swiat.blend (klatka 200 — pełny świat):
 // baza (r 45) i strefy 1–4 (45–70, 70–95, 95–120, 120–150). Każda część jest scalona
@@ -1328,6 +1373,7 @@ const modelStatusEl = document.getElementById('startBtn');
 if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = tr('⏳ Wczytywanie świata…', '⏳ Loading the world…'); }
 Promise.all([wczytajModeleGry(), wczytajSwiat()]).then(() => {
   buildJunkWorld();
+  zbudujHaldy();
   aktualizujSwiat();
   SWIAT.czas = Math.round(performance.now());
   if (modelStatusEl) { modelStatusEl.disabled = false; modelStatusEl.textContent = tr('▶ ZAGRAJ', '▶ PLAY'); }

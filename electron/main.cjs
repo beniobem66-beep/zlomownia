@@ -122,6 +122,7 @@ function startGame() {
             ' swiatKolizje: window.__game ? window.__game.SWIAT_KOL.ile : -1,' +
             ' junkSiatkiPrzed: window.__game ? window.__game.junkModelInfo.siatkiPrzed : -1,' +
             ' junkSiatkiPo: window.__game ? window.__game.junkModelInfo.siatkiPo : -1,' +
+            ' haldy: window.__game ? window.__game.world.haldyInfo : null,' +
             ' swiat: window.__game ? window.__game.SWIAT.grupy.map(g => g.cz.id + ":" + g.grupa.visible) : null,' +
             ' calls: window.__game ? window.__game.renderer.info.render.calls : -1,' +
             ' tris: window.__game ? window.__game.renderer.info.render.triangles : -1,' +
@@ -162,6 +163,23 @@ function startGame() {
             '(() => { window.__game.S.broken = 13; window.__game.aktualizujSwiat();' +
             ' return JSON.stringify(window.__game.SWIAT.grupy.map(g => g.cz.id + ":" + g.grupa.visible + ":" + g.ostatnia.toFixed(2))); })()');
           console.log('ZLOMOWNIA_SMOKE_FADE ' + fade);
+          // widok na hałdę złomu za granicą mapy (gracz przy granicy, patrzy na zewnątrz)
+          await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; const h = g.world.haldy.slice().sort((a,b) => Math.abs(a.z) - Math.abs(b.z))[0];' +
+            ' const a = Math.atan2(h.z, h.x); let ok = false;' +
+            ' for (let r = 146; r >= 90 && !ok; r -= 1.5) { const x = Math.cos(a) * r, z = Math.sin(a) * r;' +
+            '   if (g.czyWolneOdSwiatu(x, z, 1.0) && Math.abs(r % 0) === 0) { g.player.pos.set(x, 0, z); ok = true; } }' +
+            ' g.player.eye = 9; g.player.yaw = Math.atan2(-Math.cos(a), -Math.sin(a)); g.player.pitch = 0.02; g.step(0.016);' +
+            ' const out = { r: +Math.hypot(g.player.pos.x, g.player.pos.z).toFixed(0), ok }; g.player.eye = 1.7; return JSON.stringify(out); })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-haldy.png');
+          // te same hałdy z placu bazy (środek mapy)
+          await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; const h = g.world.haldy.slice().sort((a,b) => Math.abs(a.z) - Math.abs(b.z))[0];' +
+            ' const a = Math.atan2(h.z, h.x); g.player.pos.set(0, 0, 2.2);' +
+            ' g.player.yaw = Math.atan2(-Math.cos(a), -Math.sin(a)); g.player.pitch = 0.05; g.step(0.016); return true; })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-haldy-baza.png');
           await new Promise(r => setTimeout(r, 400));
           await shot(win, 'game-swiat-20.png');
         } catch (e) { console.log('ZLOMOWNIA_SMOKE_GAME_ERR ' + e.message); }
