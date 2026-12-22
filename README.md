@@ -88,9 +88,10 @@ są w katalogu `archiwum/` (opis: `archiwum/README.md`). Gra i laboratorium ich 
 
 - `index.html` to działająca gra. Od 2026-12-20 (Część 9I) ładuje 15 modeli GLB
   z `models/` jako wygląd złomu; logika i awaryjne modele zostają w `JUNK_DEFS`.
-- Biblioteka: **58 modeli** w `models/biblioteka.json` (46 bieżących GLB w `models/`
-  + 12 starych w `archiwum/modele/`), **813 zrzutów kontrolnych** w `screenshots/`
-  (58 modeli, wszystkie aktualne). Laboratorium: `models-lab.html`.
+- Biblioteka: **69 modeli** w `models/biblioteka.json` (46 bieżących GLB w `models/`
+  + 11 testowych `ph-*` z prawdziwymi teksturami (Poly Haven, CC0) + 12 starych w `archiwum/modele/`),
+  **967 zrzutów kontrolnych** w `screenshots/` (69 modeli, wszystkie aktualne). Laboratorium: `models-lab.html`.
+  Kategorie w labie: typy modeli, „poprawione tekstury (test)” oraz osobno „stare wersje”.
 - `katalog.html?set=nowe` ma 36 modeli (26 pierwotnych + opony, pralki Whirlpool).
   10 propsów z mapy świata ma źródło w `swiat/zadanie.py` (status: OCZEKUJE NA AUDYT).
 - Świat w Blenderze: `swiat/zadanie.py` (mapa, system unikania kolizji z 22.12.2026),

@@ -1235,7 +1235,8 @@
     var list = $('#list'); list.innerHTML = '';
     arr.forEach(function (m) {
       var el = document.createElement('div'); el.className = 'card'; el.setAttribute('data-id', m.id);
-      el.innerHTML = '<img loading="lazy" src="' + ESC(m.mini) + '?v=' + encodeURIComponent((m.statystyki && m.statystyki.sha256) ? m.statystyki.sha256.slice(0, 12) : S.manifest.aktualizacja) + '" alt=""><div class="t"><b>' + ESC(m.nazwa) + '</b><span>' + ESC(m.kategoria) + ' • ' + ESC(m.wersja) + ' • ' + (m.statystyki ? (m.statystyki.trojkatow / 1000).toFixed(1) + ' tys. trójkątów' : '') + '</span><span class="badge b-' + ESC(m.status) + '">' + ESC(S.manifest.statusy[m.status] || m.status) + '</span></div>';
+      var kNazwa = (S.manifest.kategorieNazwy || {})[m.kategoria] || m.kategoria;
+      el.innerHTML = '<img loading="lazy" src="' + ESC(m.mini) + '?v=' + encodeURIComponent((m.statystyki && m.statystyki.sha256) ? m.statystyki.sha256.slice(0, 12) : S.manifest.aktualizacja) + '" alt=""><div class="t"><b>' + ESC(m.nazwa) + '</b><span>' + ESC(kNazwa) + ' • ' + ESC(m.wersja) + ' • ' + (m.statystyki ? (m.statystyki.trojkatow / 1000).toFixed(1) + ' tys. trójkątów' : '') + '</span><span class="badge b-' + ESC(m.status) + '">' + ESC(S.manifest.statusy[m.status] || m.status) + '</span></div>';
       el.addEventListener('click', function () { loadModel(m); });
       list.appendChild(el);
     });
@@ -1326,7 +1327,7 @@
   function boot(man) {
     S.manifest = man;
     var cat = $('#f-cat'), st = $('#f-status');
-    cat.innerHTML = '<option value="">Wszystkie kategorie</option>' + man.kategorie.map(function (c) { return '<option value="' + ESC(c) + '">' + ESC(c) + '</option>'; }).join('');
+    cat.innerHTML = '<option value="">Wszystkie kategorie</option>' + man.kategorie.map(function (c) { return '<option value="' + ESC(c) + '">' + ESC((man.kategorieNazwy || {})[c] || c) + '</option>'; }).join('');
     st.innerHTML = '<option value="">Wszystkie statusy</option>' + Object.keys(man.statusy).map(function (k) { return '<option value="' + ESC(k) + '">' + ESC(man.statusy[k]) + '</option>'; }).join('');
     bindUI();
     updateLight();

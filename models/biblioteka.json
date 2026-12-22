@@ -1,6 +1,6 @@
 {
  "wersja": 1,
- "aktualizacja": "2026-12-21",
+ "aktualizacja": "2026-12-22",
  "zrodlo": "models/biblioteka.json — jedyny centralny manifest laboratorium 3D ZŁOMOWNIA",
  "statusy": {
   "zatwierdzony": "ZATWIERDZONY",
@@ -18,6 +18,7 @@
   "maszyny",
   "przedmioty",
   "stanowiska",
+  "poprawione-tekstury",
   "stare-wersje"
  ],
  "modele": [
@@ -3713,6 +3714,669 @@
     "bledy": [],
     "galeria": "models-lab.html#id=pralka-whirlpool-zlom-4&view=galeria"
    }
+  },
+  {
+   "id": "ph-opona",
+   "nazwa": "Opona złomowa (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Opona z felgą, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-opona-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-opona-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 2880,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2377652,
+    "materialy": [
+     "old_tyre"
+    ],
+    "sha256": "cc0b08951c79732bdb55729659024a878940fa1d80f6ad98aa16e378f29eeb1d"
+   },
+   "zrzuty": {
+    "id": "ph-opona",
+    "nazwa": "Opona złomowa (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "cc0b08951c79732bdb55729659024a878940fa1d80f6ad98aa16e378f29eeb1d",
+    "data": "2026-12-22 06:36",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-opona/front.png",
+     "rear": "screenshots/ph-opona/rear.png",
+     "left": "screenshots/ph-opona/left.png",
+     "right": "screenshots/ph-opona/right.png",
+     "top": "screenshots/ph-opona/top.png",
+     "bottom": "screenshots/ph-opona/bottom.png",
+     "front-45": "screenshots/ph-opona/front-45.png",
+     "rear-45": "screenshots/ph-opona/rear-45.png",
+     "left-45": "screenshots/ph-opona/left-45.png",
+     "right-45": "screenshots/ph-opona/right-45.png",
+     "details": "screenshots/ph-opona/details.png",
+     "wireframe": "screenshots/ph-opona/wireframe.png",
+     "normals": "screenshots/ph-opona/normals.png",
+     "materials": "screenshots/ph-opona/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-opona&view=galeria"
+   },
+   "zrodlo": "Poly Haven: old_tyre (CC0)"
+  },
+  {
+   "id": "ph-felga-1",
+   "nazwa": "Felga zardzewiała 1 (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Zardzewiała felga z otworami, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-felga-1-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-felga-1-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 16440,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2688004,
+    "materialy": [
+     "rusted_wheel_rim_01"
+    ],
+    "sha256": "d000cec98ab108dcf2e4126e280d4de789c09399f3eebd008bf562de7a377f0e"
+   },
+   "zrzuty": {
+    "id": "ph-felga-1",
+    "nazwa": "Felga zardzewiała 1 (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "d000cec98ab108dcf2e4126e280d4de789c09399f3eebd008bf562de7a377f0e",
+    "data": "2026-12-22 06:36",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-felga-1/front.png",
+     "rear": "screenshots/ph-felga-1/rear.png",
+     "left": "screenshots/ph-felga-1/left.png",
+     "right": "screenshots/ph-felga-1/right.png",
+     "top": "screenshots/ph-felga-1/top.png",
+     "bottom": "screenshots/ph-felga-1/bottom.png",
+     "front-45": "screenshots/ph-felga-1/front-45.png",
+     "rear-45": "screenshots/ph-felga-1/rear-45.png",
+     "left-45": "screenshots/ph-felga-1/left-45.png",
+     "right-45": "screenshots/ph-felga-1/right-45.png",
+     "details": "screenshots/ph-felga-1/details.png",
+     "wireframe": "screenshots/ph-felga-1/wireframe.png",
+     "normals": "screenshots/ph-felga-1/normals.png",
+     "materials": "screenshots/ph-felga-1/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-felga-1&view=galeria"
+   },
+   "zrodlo": "Poly Haven: rusted_wheel_rim_01 (CC0)"
+  },
+  {
+   "id": "ph-felga-2",
+   "nazwa": "Felga zardzewiała 2 (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Zardzewiała felga w innym wariancie, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-felga-2-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-felga-2-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 15256,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2682976,
+    "materialy": [
+     "rusted_wheel_rim_02"
+    ],
+    "sha256": "365d9c23a1e2b485fc154eda38c08e4942cf62633402fc9076b24c06af32dc4d"
+   },
+   "zrzuty": {
+    "id": "ph-felga-2",
+    "nazwa": "Felga zardzewiała 2 (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "365d9c23a1e2b485fc154eda38c08e4942cf62633402fc9076b24c06af32dc4d",
+    "data": "2026-12-22 06:37",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-felga-2/front.png",
+     "rear": "screenshots/ph-felga-2/rear.png",
+     "left": "screenshots/ph-felga-2/left.png",
+     "right": "screenshots/ph-felga-2/right.png",
+     "top": "screenshots/ph-felga-2/top.png",
+     "bottom": "screenshots/ph-felga-2/bottom.png",
+     "front-45": "screenshots/ph-felga-2/front-45.png",
+     "rear-45": "screenshots/ph-felga-2/rear-45.png",
+     "left-45": "screenshots/ph-felga-2/left-45.png",
+     "right-45": "screenshots/ph-felga-2/right-45.png",
+     "details": "screenshots/ph-felga-2/details.png",
+     "wireframe": "screenshots/ph-felga-2/wireframe.png",
+     "normals": "screenshots/ph-felga-2/normals.png",
+     "materials": "screenshots/ph-felga-2/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-felga-2&view=galeria"
+   },
+   "zrodlo": "Poly Haven: rusted_wheel_rim_02 (CC0)"
+  },
+  {
+   "id": "ph-worek",
+   "nazwa": "Worek na śmieci (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Czarny worek na śmieci, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-worek-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-worek-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 4482,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 1827188,
+    "materialy": [
+     "trashbag"
+    ],
+    "sha256": "09ced7ae7099625898e8723870a82b96ced63db8b9671212f0c37744f42a1bd9"
+   },
+   "zrzuty": {
+    "id": "ph-worek",
+    "nazwa": "Worek na śmieci (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "09ced7ae7099625898e8723870a82b96ced63db8b9671212f0c37744f42a1bd9",
+    "data": "2026-12-22 06:37",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-worek/front.png",
+     "rear": "screenshots/ph-worek/rear.png",
+     "left": "screenshots/ph-worek/left.png",
+     "right": "screenshots/ph-worek/right.png",
+     "top": "screenshots/ph-worek/top.png",
+     "bottom": "screenshots/ph-worek/bottom.png",
+     "front-45": "screenshots/ph-worek/front-45.png",
+     "rear-45": "screenshots/ph-worek/rear-45.png",
+     "left-45": "screenshots/ph-worek/left-45.png",
+     "right-45": "screenshots/ph-worek/right-45.png",
+     "details": "screenshots/ph-worek/details.png",
+     "wireframe": "screenshots/ph-worek/wireframe.png",
+     "normals": "screenshots/ph-worek/normals.png",
+     "materials": "screenshots/ph-worek/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-worek&view=galeria"
+   },
+   "zrodlo": "Poly Haven: trashbag (CC0)"
+  },
+  {
+   "id": "ph-puszka",
+   "nazwa": "Puszka zardzewiała (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Stara puszka z rdzą, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-puszka-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-puszka-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 3520,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2112716,
+    "materialy": [
+     "can_rusted"
+    ],
+    "sha256": "de217117dfbaba0870cac733595895b837fd840a00e476d64a63920b54f91d30"
+   },
+   "zrzuty": {
+    "id": "ph-puszka",
+    "nazwa": "Puszka zardzewiała (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "de217117dfbaba0870cac733595895b837fd840a00e476d64a63920b54f91d30",
+    "data": "2026-12-22 06:37",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-puszka/front.png",
+     "rear": "screenshots/ph-puszka/rear.png",
+     "left": "screenshots/ph-puszka/left.png",
+     "right": "screenshots/ph-puszka/right.png",
+     "top": "screenshots/ph-puszka/top.png",
+     "bottom": "screenshots/ph-puszka/bottom.png",
+     "front-45": "screenshots/ph-puszka/front-45.png",
+     "rear-45": "screenshots/ph-puszka/rear-45.png",
+     "left-45": "screenshots/ph-puszka/left-45.png",
+     "right-45": "screenshots/ph-puszka/right-45.png",
+     "details": "screenshots/ph-puszka/details.png",
+     "wireframe": "screenshots/ph-puszka/wireframe.png",
+     "normals": "screenshots/ph-puszka/normals.png",
+     "materials": "screenshots/ph-puszka/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-puszka&view=galeria"
+   },
+   "zrodlo": "Poly Haven: can_rusted (CC0)"
+  },
+  {
+   "id": "ph-auto-przykryte",
+   "nazwa": "Auto pod plandeką (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Auto przykryte brezentem, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-auto-przykryte-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-auto-przykryte-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 5,
+    "trojkatow": 12592,
+    "materialow": 2,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2371088,
+    "materialy": [
+     "covered_car.001",
+     "covered_car"
+    ],
+    "sha256": "b0a0cfca67e247b05997127f217910a7e6a8ebb9ca44643b44373d6d841f1af7"
+   },
+   "zrzuty": {
+    "id": "ph-auto-przykryte",
+    "nazwa": "Auto pod plandeką (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "b0a0cfca67e247b05997127f217910a7e6a8ebb9ca44643b44373d6d841f1af7",
+    "data": "2026-12-22 06:37",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-auto-przykryte/front.png",
+     "rear": "screenshots/ph-auto-przykryte/rear.png",
+     "left": "screenshots/ph-auto-przykryte/left.png",
+     "right": "screenshots/ph-auto-przykryte/right.png",
+     "top": "screenshots/ph-auto-przykryte/top.png",
+     "bottom": "screenshots/ph-auto-przykryte/bottom.png",
+     "front-45": "screenshots/ph-auto-przykryte/front-45.png",
+     "rear-45": "screenshots/ph-auto-przykryte/rear-45.png",
+     "left-45": "screenshots/ph-auto-przykryte/left-45.png",
+     "right-45": "screenshots/ph-auto-przykryte/right-45.png",
+     "details": "screenshots/ph-auto-przykryte/details.png",
+     "wireframe": "screenshots/ph-auto-przykryte/wireframe.png",
+     "normals": "screenshots/ph-auto-przykryte/normals.png",
+     "materials": "screenshots/ph-auto-przykryte/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-auto-przykryte&view=galeria"
+   },
+   "zrodlo": "Poly Haven: covered_car (CC0)"
+  },
+  {
+   "id": "ph-bariera-betonowa",
+   "nazwa": "Bariera betonowa (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Bariera drogowa z betonu, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-bariera-betonowa-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-bariera-betonowa-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 60928,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 3975384,
+    "materialy": [
+     "concrete_road_barrier"
+    ],
+    "sha256": "3cea7c3d78c464b79021bb32aa6ba0c815cfff067056af6bbd4a12962015f408"
+   },
+   "zrzuty": {
+    "id": "ph-bariera-betonowa",
+    "nazwa": "Bariera betonowa (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "3cea7c3d78c464b79021bb32aa6ba0c815cfff067056af6bbd4a12962015f408",
+    "data": "2026-12-22 06:37",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-bariera-betonowa/front.png",
+     "rear": "screenshots/ph-bariera-betonowa/rear.png",
+     "left": "screenshots/ph-bariera-betonowa/left.png",
+     "right": "screenshots/ph-bariera-betonowa/right.png",
+     "top": "screenshots/ph-bariera-betonowa/top.png",
+     "bottom": "screenshots/ph-bariera-betonowa/bottom.png",
+     "front-45": "screenshots/ph-bariera-betonowa/front-45.png",
+     "rear-45": "screenshots/ph-bariera-betonowa/rear-45.png",
+     "left-45": "screenshots/ph-bariera-betonowa/left-45.png",
+     "right-45": "screenshots/ph-bariera-betonowa/right-45.png",
+     "details": "screenshots/ph-bariera-betonowa/details.png",
+     "wireframe": "screenshots/ph-bariera-betonowa/wireframe.png",
+     "normals": "screenshots/ph-bariera-betonowa/normals.png",
+     "materials": "screenshots/ph-bariera-betonowa/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-bariera-betonowa&view=galeria"
+   },
+   "zrodlo": "Poly Haven: concrete_road_barrier (CC0)"
+  },
+  {
+   "id": "ph-kosz",
+   "nazwa": "Kosz metalowy (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Metalowy kosz na śmieci z rdzą, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-kosz-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-kosz-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 8,
+    "trojkatow": 13960,
+    "materialow": 3,
+    "tekstur": 6,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 4999468,
+    "materialy": [
+     "metal_trash_can",
+     "metal_trash_can_rust",
+     "metal_trash_can_rust.001"
+    ],
+    "sha256": "fcbb843a003744826b7afdba7cbb0d3dcb7500948620b015e77cf09e11b086ee"
+   },
+   "zrzuty": {
+    "id": "ph-kosz",
+    "nazwa": "Kosz metalowy (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "fcbb843a003744826b7afdba7cbb0d3dcb7500948620b015e77cf09e11b086ee",
+    "data": "2026-12-22 06:37",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-kosz/front.png",
+     "rear": "screenshots/ph-kosz/rear.png",
+     "left": "screenshots/ph-kosz/left.png",
+     "right": "screenshots/ph-kosz/right.png",
+     "top": "screenshots/ph-kosz/top.png",
+     "bottom": "screenshots/ph-kosz/bottom.png",
+     "front-45": "screenshots/ph-kosz/front-45.png",
+     "rear-45": "screenshots/ph-kosz/rear-45.png",
+     "left-45": "screenshots/ph-kosz/left-45.png",
+     "right-45": "screenshots/ph-kosz/right-45.png",
+     "details": "screenshots/ph-kosz/details.png",
+     "wireframe": "screenshots/ph-kosz/wireframe.png",
+     "normals": "screenshots/ph-kosz/normals.png",
+     "materials": "screenshots/ph-kosz/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-kosz&view=galeria"
+   },
+   "zrodlo": "Poly Haven: metal_trash_can (CC0)"
+  },
+  {
+   "id": "ph-kanister",
+   "nazwa": "Kanister metalowy (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Metalowy kanister na paliwo, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-kanister-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-kanister-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 20022,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 3046724,
+    "materialy": [
+     "metal_jerrycan"
+    ],
+    "sha256": "a9d37e00da6ea2b34690396cbe60aa17fad7276772d0fc4acb1274e4bfb894ac"
+   },
+   "zrzuty": {
+    "id": "ph-kanister",
+    "nazwa": "Kanister metalowy (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "a9d37e00da6ea2b34690396cbe60aa17fad7276772d0fc4acb1274e4bfb894ac",
+    "data": "2026-12-22 06:37",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-kanister/front.png",
+     "rear": "screenshots/ph-kanister/rear.png",
+     "left": "screenshots/ph-kanister/left.png",
+     "right": "screenshots/ph-kanister/right.png",
+     "top": "screenshots/ph-kanister/top.png",
+     "bottom": "screenshots/ph-kanister/bottom.png",
+     "front-45": "screenshots/ph-kanister/front-45.png",
+     "rear-45": "screenshots/ph-kanister/rear-45.png",
+     "left-45": "screenshots/ph-kanister/left-45.png",
+     "right-45": "screenshots/ph-kanister/right-45.png",
+     "details": "screenshots/ph-kanister/details.png",
+     "wireframe": "screenshots/ph-kanister/wireframe.png",
+     "normals": "screenshots/ph-kanister/normals.png",
+     "materials": "screenshots/ph-kanister/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-kanister&view=galeria"
+   },
+   "zrodlo": "Poly Haven: metal_jerrycan (CC0)"
+  },
+  {
+   "id": "ph-puszka-oleju",
+   "nazwa": "Puszka po oleju (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Stara puszka po oleju, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-puszka-oleju-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-puszka-oleju-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 2,
+    "trojkatow": 2834,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2087132,
+    "materialy": [
+     "oil_tin"
+    ],
+    "sha256": "a9259590ae8d037e290946b3d27f50ca73c0b0bba5acf41fa515b8e88be61df4"
+   },
+   "zrzuty": {
+    "id": "ph-puszka-oleju",
+    "nazwa": "Puszka po oleju (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "a9259590ae8d037e290946b3d27f50ca73c0b0bba5acf41fa515b8e88be61df4",
+    "data": "2026-12-22 06:38",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-puszka-oleju/front.png",
+     "rear": "screenshots/ph-puszka-oleju/rear.png",
+     "left": "screenshots/ph-puszka-oleju/left.png",
+     "right": "screenshots/ph-puszka-oleju/right.png",
+     "top": "screenshots/ph-puszka-oleju/top.png",
+     "bottom": "screenshots/ph-puszka-oleju/bottom.png",
+     "front-45": "screenshots/ph-puszka-oleju/front-45.png",
+     "rear-45": "screenshots/ph-puszka-oleju/rear-45.png",
+     "left-45": "screenshots/ph-puszka-oleju/left-45.png",
+     "right-45": "screenshots/ph-puszka-oleju/right-45.png",
+     "details": "screenshots/ph-puszka-oleju/details.png",
+     "wireframe": "screenshots/ph-puszka-oleju/wireframe.png",
+     "normals": "screenshots/ph-puszka-oleju/normals.png",
+     "materials": "screenshots/ph-puszka-oleju/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-puszka-oleju&view=galeria"
+   },
+   "zrodlo": "Poly Haven: oil_tin (CC0)"
+  },
+  {
+   "id": "ph-butla",
+   "nazwa": "Butla z gazem (Poly Haven)",
+   "kategoria": "poprawione-tekstury",
+   "opis": "Czerwona butla z gazem, skan 3D (Poly Haven, CC0, 1k PBR). Model testowy z prawdziwymi teksturami PBR (Poly Haven, CC0, 1k): skan 3D w skali 1:1. Do porównania z modelami generowanymi kodem.",
+   "glb": "models/ph-butla-v1.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/ph-butla-v1.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 5238,
+    "materialow": 1,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 2226028,
+    "materialy": [
+     "propane_tank"
+    ],
+    "sha256": "7234800ca61d5e02b42bfa851af85ee8249ca77170ee106dff51097c7e357c01"
+   },
+   "zrzuty": {
+    "id": "ph-butla",
+    "nazwa": "Butla z gazem (Poly Haven)",
+    "wersja": "v1",
+    "sha256": "7234800ca61d5e02b42bfa851af85ee8249ca77170ee106dff51097c7e357c01",
+    "data": "2026-12-22 06:38",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/ph-butla/front.png",
+     "rear": "screenshots/ph-butla/rear.png",
+     "left": "screenshots/ph-butla/left.png",
+     "right": "screenshots/ph-butla/right.png",
+     "top": "screenshots/ph-butla/top.png",
+     "bottom": "screenshots/ph-butla/bottom.png",
+     "front-45": "screenshots/ph-butla/front-45.png",
+     "rear-45": "screenshots/ph-butla/rear-45.png",
+     "left-45": "screenshots/ph-butla/left-45.png",
+     "right-45": "screenshots/ph-butla/right-45.png",
+     "details": "screenshots/ph-butla/details.png",
+     "wireframe": "screenshots/ph-butla/wireframe.png",
+     "normals": "screenshots/ph-butla/normals.png",
+     "materials": "screenshots/ph-butla/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=ph-butla&view=galeria"
+   },
+   "zrodlo": "Poly Haven: propane_tank (CC0)"
   }
- ]
+ ],
+ "kategorieNazwy": {
+  "elektronika": "elektronika",
+  "AGD": "AGD",
+  "pojazdy": "pojazdy",
+  "kontenery": "kontenery",
+  "maszyny": "maszyny",
+  "przedmioty": "przedmioty",
+  "stanowiska": "stanowiska",
+  "poprawione-tekstury": "poprawione tekstury (test)",
+  "stare-wersje": "stare wersje"
+ }
 }

@@ -1,12 +1,12 @@
 {
- "data": "2026-12-22 05:13",
+ "data": "2026-12-22 06:38",
  "serwer": "http://127.0.0.1:8138/models-lab.html",
  "modele": [
   {
    "id": "telewizor",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 728,
+   "czas_ms": 706,
    "meshes": 141,
    "size": [
     0.837,
@@ -34,7 +34,7 @@
    "id": "pralka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 674,
+   "czas_ms": 683,
    "meshes": 41,
    "size": [
     0.719,
@@ -57,7 +57,7 @@
    "id": "lodowka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 588,
+   "czas_ms": 684,
    "meshes": 34,
    "size": [
     0.605,
@@ -80,7 +80,7 @@
    "id": "kuchenka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 642,
+   "czas_ms": 650,
    "meshes": 43,
    "size": [
     0.6,
@@ -103,7 +103,7 @@
    "id": "beczka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 658,
+   "czas_ms": 647,
    "meshes": 8,
    "size": [
     0.62,
@@ -126,7 +126,7 @@
    "id": "skrzynia",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 668,
+   "czas_ms": 662,
    "meshes": 27,
    "size": [
     0.824,
@@ -152,7 +152,7 @@
    "id": "komputer",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 795,
+   "czas_ms": 765,
    "meshes": 28,
    "size": [
     0.509,
@@ -184,7 +184,7 @@
    "id": "transformator",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 780,
+   "czas_ms": 675,
    "meshes": 37,
    "size": [
     1.57,
@@ -207,7 +207,7 @@
    "id": "auto",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 844,
+   "czas_ms": 832,
    "meshes": 34,
    "size": [
     4.556,
@@ -230,7 +230,7 @@
    "id": "czolg",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 862,
+   "czas_ms": 899,
    "meshes": 14,
    "size": [
     5.799,
@@ -253,7 +253,7 @@
    "id": "kontener-rdzawy",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 719,
+   "czas_ms": 715,
    "meshes": 71,
    "size": [
     6.13,
@@ -276,7 +276,7 @@
    "id": "kontener-niebieski",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 670,
+   "czas_ms": 695,
    "meshes": 71,
    "size": [
     6.13,
@@ -299,7 +299,7 @@
    "id": "kontener-zielony",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 677,
+   "czas_ms": 704,
    "meshes": 71,
    "size": [
     6.13,
@@ -322,7 +322,7 @@
    "id": "kontener-zolty",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 693,
+   "czas_ms": 690,
    "meshes": 71,
    "size": [
     6.13,
@@ -345,7 +345,7 @@
    "id": "reaktor",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 695,
+   "czas_ms": 685,
    "meshes": 25,
    "size": [
     1.56,
@@ -368,7 +368,7 @@
    "id": "prasa",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 581,
+   "czas_ms": 579,
    "meshes": 70,
    "size": [
     1.74,
@@ -393,7 +393,7 @@
    "id": "wieza",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 684,
+   "czas_ms": 662,
    "meshes": 17,
    "size": [
     1.5,
@@ -416,7 +416,7 @@
    "id": "terminal",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 646,
+   "czas_ms": 696,
    "meshes": 55,
    "size": [
     0.92,
@@ -444,7 +444,7 @@
    "id": "plonaca-beczka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 591,
+   "czas_ms": 585,
    "meshes": 44,
    "size": [
     0.708,
@@ -470,7 +470,7 @@
    "id": "dron",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 683,
+   "czas_ms": 709,
    "meshes": 14,
    "size": [
     1.368,
@@ -493,7 +493,7 @@
    "id": "ramie-kop3r",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 667,
+   "czas_ms": 631,
    "meshes": 25,
    "size": [
     1.966,
@@ -516,7 +516,7 @@
    "id": "blok-wiezy",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 621,
+   "czas_ms": 622,
    "meshes": 8,
    "size": [
     0.7,
@@ -539,7 +539,7 @@
    "id": "zlom",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 669,
+   "czas_ms": 689,
    "meshes": 15,
    "size": [
     0.782,
@@ -562,7 +562,7 @@
    "id": "odlamek",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 605,
+   "czas_ms": 649,
    "meshes": 8,
    "size": [
     0.792,
@@ -585,7 +585,7 @@
    "id": "pendrive",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 685,
+   "czas_ms": 628,
    "meshes": 16,
    "size": [
     0.164,
@@ -610,7 +610,7 @@
    "id": "stanowisko-komputer",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 716,
+   "czas_ms": 740,
    "meshes": 36,
    "size": [
     1.995,
@@ -665,7 +665,7 @@
    "id": "stary-pralka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 457,
+   "czas_ms": 464,
    "meshes": 7,
    "size": [
     0.85,
@@ -688,7 +688,7 @@
    "id": "stary-lodowka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 460,
+   "czas_ms": 458,
    "meshes": 7,
    "size": [
     0.85,
@@ -711,7 +711,7 @@
    "id": "stary-kuchenka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 457,
+   "czas_ms": 460,
    "meshes": 8,
    "size": [
     0.8,
@@ -734,7 +734,7 @@
    "id": "stary-beczka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 458,
+   "czas_ms": 463,
    "meshes": 4,
    "size": [
     0.86,
@@ -757,7 +757,7 @@
    "id": "stary-skrzynia",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 465,
+   "czas_ms": 463,
    "meshes": 6,
    "size": [
     1.04,
@@ -780,7 +780,7 @@
    "id": "stary-komputer",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 458,
+   "czas_ms": 459,
    "meshes": 7,
    "size": [
     1.455,
@@ -803,7 +803,7 @@
    "id": "stary-transformator",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 636,
+   "czas_ms": 632,
    "meshes": 13,
    "size": [
     1.26,
@@ -826,7 +826,7 @@
    "id": "stary-auto",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 641,
+   "czas_ms": 638,
    "meshes": 16,
    "size": [
     2.5,
@@ -849,7 +849,7 @@
    "id": "stary-czolg",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 669,
+   "czas_ms": 644,
    "meshes": 17,
    "size": [
     3.775,
@@ -872,7 +872,7 @@
    "id": "stary-kontenery",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 637,
+   "czas_ms": 633,
    "meshes": 32,
    "size": [
     2.598,
@@ -895,7 +895,7 @@
    "id": "stary-reaktor",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 683,
+   "czas_ms": 672,
    "meshes": 11,
    "size": [
     2.632,
@@ -918,7 +918,7 @@
    "id": "opona",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 646,
+   "czas_ms": 654,
    "meshes": 7,
    "size": [
     1.239,
@@ -941,7 +941,7 @@
    "id": "stos-opon",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 772,
+   "czas_ms": 758,
    "meshes": 21,
    "size": [
     1.38,
@@ -964,7 +964,7 @@
    "id": "paleta",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 887,
+   "czas_ms": 873,
    "meshes": 18,
    "size": [
     2.239,
@@ -987,7 +987,7 @@
    "id": "lampa",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 687,
+   "czas_ms": 677,
    "meshes": 8,
    "size": [
     1.44,
@@ -1010,7 +1010,7 @@
    "id": "slupek",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 617,
+   "czas_ms": 627,
    "meshes": 4,
    "size": [
     0.552,
@@ -1033,7 +1033,7 @@
    "id": "bariera",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 629,
+   "czas_ms": 650,
    "meshes": 3,
    "size": [
     2.829,
@@ -1056,7 +1056,7 @@
    "id": "szpula",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 631,
+   "czas_ms": 632,
    "meshes": 6,
    "size": [
     2.117,
@@ -1079,7 +1079,7 @@
    "id": "krzak",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 777,
+   "czas_ms": 781,
    "meshes": 1,
    "size": [
     4.987,
@@ -1102,7 +1102,7 @@
    "id": "halda",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 584,
+   "czas_ms": 637,
    "meshes": 10,
    "size": [
     6.491,
@@ -1125,7 +1125,7 @@
    "id": "plot-stary",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 671,
+   "czas_ms": 660,
    "meshes": 11,
    "size": [
     0.744,
@@ -1148,7 +1148,7 @@
    "id": "opona-widlowa",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 620,
+   "czas_ms": 640,
    "meshes": 4,
    "size": [
     0.737,
@@ -1171,7 +1171,7 @@
    "id": "opona-widlowa-zlom-1",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 712,
+   "czas_ms": 707,
    "meshes": 5,
    "size": [
     0.739,
@@ -1194,7 +1194,7 @@
    "id": "opona-widlowa-zlom-2",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 697,
+   "czas_ms": 714,
    "meshes": 4,
    "size": [
     0.739,
@@ -1217,7 +1217,7 @@
    "id": "opona-widlowa-zlom-3",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 695,
+   "czas_ms": 697,
    "meshes": 4,
    "size": [
     0.703,
@@ -1240,7 +1240,7 @@
    "id": "opona-widlowa-zlom-4",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 715,
+   "czas_ms": 712,
    "meshes": 4,
    "size": [
     0.737,
@@ -1286,7 +1286,7 @@
    "id": "pralka-whirlpool-zlom-1",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 698,
+   "czas_ms": 714,
    "meshes": 17,
    "size": [
     0.96,
@@ -1309,7 +1309,7 @@
    "id": "pralka-whirlpool-zlom-2",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 722,
+   "czas_ms": 592,
    "meshes": 17,
    "size": [
     0.96,
@@ -1332,7 +1332,7 @@
    "id": "pralka-whirlpool-zlom-3",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 704,
+   "czas_ms": 703,
    "meshes": 17,
    "size": [
     1.049,
@@ -1355,7 +1355,7 @@
    "id": "pralka-whirlpool-zlom-4",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 580,
+   "czas_ms": 591,
    "meshes": 18,
    "size": [
     0.96,
@@ -1373,12 +1373,265 @@
    "infoRows": 0,
    "bledy_strony": [],
    "bledy_sieci": []
+  },
+  {
+   "id": "ph-opona",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 688,
+   "meshes": 1,
+   "size": [
+    0.6,
+    0.6,
+    0.165
+   ],
+   "R": 0.3,
+   "btns": [],
+   "mem": {
+    "geometries": 4,
+    "textures": 4,
+    "calls": 3,
+    "triangles": 2952
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-felga-1",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 723,
+   "meshes": 1,
+   "size": [
+    0.431,
+    0.442,
+    0.155
+   ],
+   "R": 0.221,
+   "btns": [],
+   "mem": {
+    "geometries": 4,
+    "textures": 4,
+    "calls": 3,
+    "triangles": 16512
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-felga-2",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 824,
+   "meshes": 1,
+   "size": [
+    0.355,
+    0.352,
+    0.131
+   ],
+   "R": 0.177,
+   "btns": [],
+   "mem": {
+    "geometries": 4,
+    "textures": 4,
+    "calls": 3,
+    "triangles": 15328
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-worek",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 809,
+   "meshes": 1,
+   "size": [
+    0.528,
+    0.575,
+    0.463
+   ],
+   "R": 0.287,
+   "btns": [],
+   "mem": {
+    "geometries": 4,
+    "textures": 4,
+    "calls": 3,
+    "triangles": 4554
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-puszka",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 707,
+   "meshes": 1,
+   "size": [
+    0.125,
+    0.151,
+    0.125
+   ],
+   "R": 0.076,
+   "btns": [],
+   "mem": {
+    "geometries": 4,
+    "textures": 4,
+    "calls": 3,
+    "triangles": 3592
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-auto-przykryte",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 786,
+   "meshes": 5,
+   "size": [
+    1.789,
+    1.411,
+    4.38
+   ],
+   "R": 2.19,
+   "btns": [],
+   "mem": {
+    "geometries": 8,
+    "textures": 7,
+    "calls": 7,
+    "triangles": 12664
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-bariera-betonowa",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 581,
+   "meshes": 1,
+   "size": [
+    1.545,
+    0.831,
+    0.639
+   ],
+   "R": 0.773,
+   "btns": [],
+   "mem": {
+    "geometries": 4,
+    "textures": 4,
+    "calls": 3,
+    "triangles": 61000
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-kosz",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 606,
+   "meshes": 8,
+   "size": [
+    1.847,
+    0.906,
+    0.556
+   ],
+   "R": 0.923,
+   "btns": [],
+   "mem": {
+    "geometries": 11,
+    "textures": 10,
+    "calls": 10,
+    "triangles": 14032
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-kanister",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 761,
+   "meshes": 1,
+   "size": [
+    0.35,
+    0.455,
+    0.172
+   ],
+   "R": 0.228,
+   "btns": [],
+   "mem": {
+    "geometries": 4,
+    "textures": 4,
+    "calls": 3,
+    "triangles": 20094
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-puszka-oleju",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 762,
+   "meshes": 2,
+   "size": [
+    0.115,
+    0.205,
+    0.154
+   ],
+   "R": 0.103,
+   "btns": [],
+   "mem": {
+    "geometries": 5,
+    "textures": 4,
+    "calls": 4,
+    "triangles": 2906
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "ph-butla",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 592,
+   "meshes": 1,
+   "size": [
+    0.337,
+    0.554,
+    0.337
+   ],
+   "R": 0.277,
+   "btns": [],
+   "mem": {
+    "geometries": 4,
+    "textures": 4,
+    "calls": 3,
+    "triangles": 5310
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
   }
  ],
  "bledy": [],
  "podsumowanie": {
-  "modeli": 58,
-  "ok": 58,
+  "modeli": 69,
+  "ok": 69,
   "bledy": 0,
   "interaktywne": [
    "skrzynia",
