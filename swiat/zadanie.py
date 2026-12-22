@@ -227,6 +227,9 @@ M_PRALKA = mat('Pralka', (0.78, 0.78, 0.76), rough=0.45)
 M_LODOWKA = mat('Lodowka', (0.82, 0.80, 0.74), rough=0.4)
 M_TV = mat('TV', (0.14, 0.12, 0.10), rough=0.5)
 M_KRZAK = mat_tex('Krzak', 'swiat-kora.jpg', rough=0.95, podglad=(0.28, 0.20, 0.12))
+M_LISCIE = mat('Liscie', (0.17, 0.36, 0.11), rough=0.85)
+M_TRAWA = mat('Trawa', (0.19, 0.37, 0.10), rough=0.95)
+M_TRAWA2 = mat('Trawa_mloda', (0.29, 0.45, 0.13), rough=0.95)
 M_WRAK1 = mat('Wrak_rdzawy', (0.35, 0.18, 0.12), rough=0.9, metal=0.2)
 M_WRAK2 = mat('Wrak_niebieski', (0.25, 0.30, 0.32), rough=0.8, metal=0.3)
 M_HALDA = mat_tex('Halda', 'swiat-ziemia.jpg', rough=0.95, podglad=(0.27, 0.23, 0.19))
@@ -866,6 +869,7 @@ def krzak(nazwa, x, y, z0, kat=0.0, skala=1.0):
     e = nowy_kat(nazwa, x, y, z0, kat)
     verts = []
     faces = []
+    liscie_pkt = []
     # krotki, wygiety pien
     pien = [(0.0, 0.0, 0.0), (0.006, 0.002, 0.08), (0.014, 0.006, 0.17),
             (0.022, 0.008, 0.26), (0.026, 0.006, 0.35), (0.024, 0.003, 0.43)]
@@ -883,6 +887,8 @@ def krzak(nazwa, x, y, z0, kat=0.0, skala=1.0):
         pts = krzywa(p0, p1, p2, 6)
         rad = [0.036 * (1.0 - 0.84 * k / 5) + 0.004 for k in range(6)]
         _rurka_do(verts, faces, pts, rad, seg=8)
+        for kk in (2, 3, 4, 5):
+            liscie_pkt.append(pts[kk])
         # galezie boczne: kazda zaczyna sie na galezi (w jej srodku), wiec ja dotyka
         for m in range(rnd.randint(2, 3)):
             k = rnd.randint(2, 4)
@@ -896,6 +902,8 @@ def krzak(nazwa, x, y, z0, kat=0.0, skala=1.0):
             tp = krzywa(r0, r1, r2, 5)
             trad = [0.018 * (1.0 - 0.82 * kk / 4) + 0.003 for kk in range(5)]
             _rurka_do(verts, faces, tp, trad, seg=6)
+            for kk in (2, 3, 4):
+                liscie_pkt.append(tp[kk])
             if rnd.random() < 0.5:
                 # drobna witka na koncu galezi bocznej
                 kk2 = rnd.randint(2, 3)
@@ -907,7 +915,38 @@ def krzak(nazwa, x, y, z0, kat=0.0, skala=1.0):
                 w1 = (q2[0] + 0.4 * L2 * ux2, q2[1] + 0.4 * L2 * uy2, q2[2] + 0.30 * L2)
                 w2 = (q2[0] + 0.85 * L2 * ux2, q2[1] + 0.85 * L2 * uy2, q2[2] + 0.50 * L2)
                 _rurka_do(verts, faces, krzywa(w0, w1, w2, 4), [0.010, 0.007, 0.005, 0.003], seg=5)
+                liscie_pkt.append(w2)
     dodaj(e, wygladz(nowy('Krzak_galezie', verts, faces, M_KRZAK), 65.0))
+    # liscie — zielone, wyrastaja z czasem (klatki 28..155 zaleznie od strefy)
+    _lr = random.Random(sum(ord(ch) for ch in nazwa) + 77)
+    _lv = []
+    _lf = []
+    for (_lx, _ly, _lz) in liscie_pkt:
+        for _k in range(2):
+            dl = _lr.uniform(0.10, 0.20)
+            sz = _lr.uniform(0.055, 0.10)
+            ax, ay, az = _lr.uniform(-1, 1), _lr.uniform(-1, 1), _lr.uniform(-0.4, 1.0)
+            ln = math.sqrt(ax * ax + ay * ay + az * az) or 1.0
+            ax, ay, az = ax / ln, ay / ln, az / ln
+            ux, uy, uz = (ay, -ax, 0.0) if abs(az) < 0.9 else (1.0, 0.0, 0.0)
+            un = math.sqrt(ux * ux + uy * uy + uz * uz) or 1.0
+            ux, uy, uz = ux / un, uy / un, uz / un
+            ox = _lx + _lr.uniform(-0.04, 0.04)
+            oy = _ly + _lr.uniform(-0.04, 0.04)
+            oz = _lz + _lr.uniform(-0.03, 0.03)
+            _s = len(_lv)
+            _lv.append((ox, oy, oz))
+            _lv.append((ox + ax * dl * 0.45 + ux * sz, oy + ay * dl * 0.45 + uy * sz, oz + az * dl * 0.45 + uz * sz))
+            _lv.append((ox + ax * dl, oy + ay * dl, oz + az * dl))
+            _lv.append((ox + ax * dl * 0.45 - ux * sz, oy + ay * dl * 0.45 - uy * sz, oz + az * dl * 0.45 - uz * sz))
+            _lf.append((_s, _s + 1, _s + 2, _s + 3))
+    _liscie = nowy('Krzak_liscie', _lv, _lf, M_LISCIE)
+    _liscie.parent = e
+    _kl = {'Krzak_S1': (28, 105), 'Krzak_S2': (45, 122), 'Krzak_S3': (62, 138), 'Krzak_S4': (80, 155)}.get(nazwa[:8], (25, 100))
+    _liscie.scale = (0.001, 0.001, 0.001)
+    _liscie.keyframe_insert('scale', frame=_kl[0])
+    _liscie.scale = (1.0, 1.0, 1.0)
+    _liscie.keyframe_insert('scale', frame=_kl[1])
     uv_wszystkie(e, 0.45)
     e.scale = (skala, skala, skala)
     return e
@@ -1717,6 +1756,376 @@ sun = bpy.data.objects.new('Slonce', sun_d)
 bpy.context.collection.objects.link(sun)
 sun.rotation_euler = (math.radians(50), math.radians(10), math.radians(35))
 
+# ================= TEREN, POGODA I ROSLINNOSC (klatki 1..200) =================
+# Klatka 1: deszcz, kaluze, szare niebo, gola ziemia, nagie krzaki, male drzewka.
+# Klatka 200: slonce, blekitne niebo, trawa, zielone krzaki, duze drzewa, suche kaluze.
+_rnd_e = random.Random(77123)
+
+
+def _kula(v, f, cx, cy, cz, rx, ry, rz, seg=8, piers=4):
+    s0 = len(v)
+    v.append((cx, cy, cz + rz))
+    for j in range(1, piers):
+        el = math.pi * j / piers
+        z = cz + rz * math.cos(el)
+        rr_ = math.sin(el)
+        for k in range(seg):
+            aa = 2 * math.pi * k / seg
+            v.append((cx + rx * rr_ * math.cos(aa), cy + ry * rr_ * math.sin(aa), z))
+    v.append((cx, cy, cz - rz))
+    top = s0
+    bot = len(v) - 1
+    for k in range(seg):
+        k2 = (k + 1) % seg
+        f.append((top, s0 + 1 + k, s0 + 1 + k2))
+    for j in range(piers - 2):
+        r0 = s0 + 1 + j * seg
+        r1 = r0 + seg
+        for k in range(seg):
+            k2 = (k + 1) % seg
+            f.append((r0 + k, r1 + k, r1 + k2, r0 + k2))
+    rl = s0 + 1 + (piers - 2) * seg
+    for k in range(seg):
+        k2 = (k + 1) % seg
+        f.append((bot, rl + k2, rl + k))
+
+
+def animuj_mat(m, klatki, emisja=False):
+    b = m.node_tree.nodes.get('Principled BSDF')
+    for fr, kol in klatki:
+        b.inputs['Base Color'].default_value = (*kol, 1.0)
+        b.inputs['Base Color'].keyframe_insert('default_value', frame=fr)
+        if emisja:
+            b.inputs['Emission Color'].default_value = (*kol, 1.0)
+            b.inputs['Emission Color'].keyframe_insert('default_value', frame=fr)
+    m.diffuse_color = (*klatki[-1][1], 1.0)
+
+
+# grunt: mokry i szary na deszczu -> zielony i zyzny pod sloncem
+_grunt = {
+    'Ziemia': ((0.14, 0.12, 0.10), (0.17, 0.26, 0.10)),
+    'Baza': ((0.30, 0.34, 0.24), (0.29, 0.47, 0.19)),
+    'Strefa 1 Plytkie zlomowisko': ((0.27, 0.23, 0.18), (0.30, 0.42, 0.19)),
+    'Strefa 2 Stare osiedle': ((0.23, 0.25, 0.19), (0.27, 0.42, 0.19)),
+    'Strefa 3 Strefa wojskowa': ((0.20, 0.23, 0.17), (0.25, 0.40, 0.19)),
+    'Strefa 4 Glebiny': ((0.15, 0.17, 0.18), (0.21, 0.34, 0.17)),
+}
+for _mn, (_k1, _k2) in _grunt.items():
+    _m = bpy.data.materials.get(_mn)
+    if _m is None:
+        continue
+    animuj_mat(_m, [(1, _k1), (40, _k1), (120, tuple(a * 0.45 + b * 0.55 for a, b in zip(_k1, _k2))), (195, _k2)])
+
+
+# --- pomocniki: wolne miejsce ---
+def wolne_e(x, y, marg=0.4):
+    for (_n, px, py, pr, pz0, pz1) in _ZAJETE:
+        if (x - px) ** 2 + (y - py) ** 2 < (pr + marg) ** 2:
+            return False
+    return True
+
+
+_BUILD_CYRK = [(0, 27, 7.5), (-28, 15, 9.5), (-20, -30, 8.5), (21, 20, 11.5), (22, -14, 6.5)]
+
+
+def wolne_baza(x, y):
+    for (bx, by, br) in _BUILD_CYRK:
+        if (x - bx) ** 2 + (y - by) ** 2 < br * br:
+            return False
+    return True
+
+
+_PLOTY_R = (45, 70, 95, 120, 150)
+
+
+# --- DRZEWA (rosna z czasem: male drzewko -> duze drzewo) ---
+def drzewo(nazwa, x, y, z0, kat, skala, f0, f1):
+    e = nowy_kat(nazwa, x, y, z0, kat)
+    H = _rnd_e.uniform(2.1, 3.0)
+    verts = []
+    faces = []
+    _rurka_do(verts, faces, krzywa((0, 0, 0), (0.08, 0.02, H * 0.5), (0.04, 0.0, H), 7),
+              [0.20 * (1 - 0.62 * k / 6) + 0.02 for k in range(7)], seg=10)
+    for i in range(5):
+        a = 2 * math.pi * i / 5 + _rnd_e.uniform(-0.3, 0.3)
+        zb = H * _rnd_e.uniform(0.55, 0.9)
+        L = _rnd_e.uniform(0.9, 1.5)
+        cx, cy = math.cos(a), math.sin(a)
+        p0 = (0.0, 0.0, zb)
+        p1 = (0.45 * L * cx, 0.45 * L * cy, zb + 0.35 * L)
+        p2 = (0.95 * L * cx, 0.95 * L * cy, zb + _rnd_e.uniform(0.45, 0.75) * L)
+        _rurka_do(verts, faces, krzywa(p0, p1, p2, 5), [0.10 * (1 - 0.78 * k / 4) + 0.01 for k in range(5)], seg=7)
+    pie = wygladz(nowy(nazwa + '_pien', verts, faces, M_KRZAK), 65.0)
+    pie.parent = e
+    # korona — klomby lisci
+    kv = []
+    kf = []
+    for i in range(26):
+        a = _rnd_e.uniform(0, 2 * math.pi)
+        rad = _rnd_e.uniform(0.1, 1.45)
+        zz = H + _rnd_e.uniform(-0.7, 1.2)
+        rr_ = _rnd_e.uniform(0.38, 0.62)
+        _kula(kv, kf, rad * math.cos(a), rad * math.sin(a), zz, rr_ * 1.15, rr_ * 1.15, rr_ * 0.85, seg=7, piers=4)
+    kor = wygladz(nowy(nazwa + '_korona', kv, kf, M_LISCIE), 80.0)
+    kor.parent = e
+    e.scale = (0.14 * skala, 0.14 * skala, 0.14 * skala)
+    e.keyframe_insert('scale', frame=f0)
+    e.scale = (skala, skala, skala)
+    e.keyframe_insert('scale', frame=f1)
+    kor.scale = (0.01, 0.01, 0.01)
+    kor.keyframe_insert('scale', frame=f0 + 25)
+    kor.scale = (1.0, 1.0, 1.0)
+    kor.keyframe_insert('scale', frame=f1 + 15)
+    kor.scale = (1.0, 1.0, 1.0)
+    _ZAJETE.append((nazwa, x, y, 1.5 * skala, z0, z0 + H * skala))
+    return e
+
+
+for (_dn, _r0, _r1, _z0, _ile, _f0a, _f0b) in (
+        ('Drzewo_B', 26, 43, 0.75, 7, 25, 55),
+        ('Drzewo_S1', 48, 68, 0.15, 10, 42, 78),
+        ('Drzewo_S2', 72, 93, 0.30, 12, 58, 94),
+        ('Drzewo_S3', 97, 118, 0.45, 11, 74, 110),
+        ('Drzewo_S4', 122, 148, 0.60, 12, 90, 126)):
+    _post = 0
+    _k = 0
+    while _k < _ile and _post < 400:
+        _post += 1
+        _x, _y = losuj_xy(_r0, _r1)
+        _rad = math.hypot(_x, _y)
+        if not wolne_e(_x, _y, 2.8):
+            continue
+        if _z0 == 0.75 and not wolne_baza(_x, _y):
+            continue
+        if any(abs(_rad - _fr) < 1.6 for _fr in _PLOTY_R):
+            continue
+        _sk = _rnd_e.uniform(0.85, 1.25)
+        _f0 = _rnd_e.uniform(_f0a, _f0b)
+        drzewo('%s_%d' % (_dn, _k), _x, _y, _z0, _rnd_e.uniform(0, 360), _sk, _f0, _f0 + _rnd_e.uniform(75, 95))
+        _k += 1
+
+
+# --- TRAWA (kepki zdziebel, wyrastaja falami od bazy na zewnatrz) ---
+def grupa_trawy(nazwa, r0, r1, z0, ile, material, seed):
+    rr = random.Random(seed)
+    v = []
+    f = []
+    zrobione = 0
+    proby = 0
+    while zrobione < ile and proby < ile * 14:
+        proby += 1
+        _a = rr.uniform(0, 2 * math.pi)
+        _rad = math.sqrt(rr.uniform(r0 * r0, r1 * r1))
+        x, y = _rad * math.cos(_a), _rad * math.sin(_a)
+        if not wolne_e(x, y, 0.4):
+            continue
+        if z0 == 0.75 and not wolne_baza(x, y):
+            continue
+        if any(abs(_rad - fr) < 1.0 for fr in _PLOTY_R):
+            continue
+        zrobione += 1
+        for _ in range(rr.randint(4, 7)):
+            bx = x + rr.uniform(-0.16, 0.16)
+            by = y + rr.uniform(-0.16, 0.16)
+            h = rr.uniform(0.16, 0.42)
+            a1 = rr.uniform(0, 2 * math.pi)
+            w = rr.uniform(0.04, 0.075)
+            lean = rr.uniform(0.05, 0.20)
+            dx, dy = math.cos(a1) * lean, math.sin(a1) * lean
+            px, py = -math.sin(a1) * w, math.cos(a1) * w
+            s = len(v)
+            v.append((bx - px, by - py, z0 - 0.02))
+            v.append((bx + px, by + py, z0 - 0.02))
+            v.append((bx + dx, by + dy, z0 + h))
+            f.append((s, s + 1, s + 2))
+    return nowy(nazwa, v, f, material)
+
+
+for (_gn, _r0, _r1, _z0, _ile, _bat, _fs, _fe, _sd) in (
+        ('Trawa_Baza', 24, 43.5, 0.75, 880, 8, 20, 45, 5001),
+        ('Trawa_S1', 47, 68.5, 0.15, 760, 8, 30, 60, 5002),
+        ('Trawa_S2', 71.5, 93.5, 0.30, 840, 8, 48, 78, 5003),
+        ('Trawa_S3', 96.5, 118.5, 0.45, 665, 7, 65, 95, 5004),
+        ('Trawa_S4', 121.5, 148.5, 0.60, 560, 7, 85, 115, 5005)):
+    _rr_g = random.Random(_sd)
+    _na_partie = _ile // _bat + 1
+    for _b in range(_bat):
+        _mat_g = M_TRAWA if _b % 2 == 0 else M_TRAWA2
+        _ob_g = grupa_trawy('%s_%d' % (_gn, _b), _r0, _r1, _z0, _na_partie, _mat_g, _sd * 100 + _b)
+        _fg0 = _rr_g.uniform(_fs, _fe)
+        _ob_g.scale = (1.0, 1.0, 0.001)
+        _ob_g.keyframe_insert('scale', frame=_fg0)
+        _ob_g.scale = (1.0, 1.0, 1.0)
+        _ob_g.keyframe_insert('scale', frame=_fg0 + 55)
+
+
+# --- KALUZE (sa na deszczu, wysychaja gdy wychodzi slonce) ---
+M_KALUZA = mat('Kaluza', (0.10, 0.14, 0.18), rough=0.04, metal=0.15)
+_bk = M_KALUZA.node_tree.nodes.get('Principled BSDF')
+_bk.inputs['Emission Color'].default_value = (0.17, 0.23, 0.31, 1.0)
+_bk.inputs['Emission Strength'].default_value = 0.35
+
+
+def kaluza(nazwa, x, y, z, rx, ry, seed, f_dry0, f_dry1):
+    rr = random.Random(seed)
+    n = 22
+    v = []
+    f = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        wob = 1.0 + 0.16 * math.sin(3 * a + seed) + 0.09 * math.sin(5 * a + seed * 2)
+        v.append((rx * wob * math.cos(a), ry * wob * math.sin(a), 0.0))
+    f.append(tuple(range(n)))
+    ob = nowy(nazwa, v, f, M_KALUZA)
+    ob.location = (x, y, z)
+    ob.scale = (1.0, 1.0, 1.0)
+    ob.keyframe_insert('scale', frame=1)
+    ob.keyframe_insert('scale', frame=f_dry0)
+    ob.scale = (0.01, 0.01, 1.0)
+    ob.keyframe_insert('scale', frame=f_dry1)
+    return ob
+
+
+for _i, (_kr, _kk, _rx, _ry, _kz) in enumerate((
+        (31, 20, 2.6, 1.4, 0.757), (35, 110, 2.0, 1.2, 0.757),
+        (30, 215, 2.8, 1.6, 0.757), (38, 300, 1.8, 1.1, 0.757),
+        (53, 40, 3.0, 1.7, 0.157), (58, 130, 2.4, 1.3, 0.157),
+        (63, 220, 3.2, 1.8, 0.157), (55, 310, 2.2, 1.2, 0.157),
+        (78, 60, 3.2, 1.8, 0.307), (85, 170, 2.6, 1.5, 0.307),
+        (80, 270, 3.5, 2.0, 0.307),
+        (104, 85, 3.4, 1.9, 0.457), (110, 210, 2.8, 1.6, 0.457),
+        (101, 330, 3.0, 1.7, 0.457),
+        (130, 30, 3.6, 2.0, 0.607), (138, 150, 3.0, 1.7, 0.607))):
+    _kx, _ky = _kr * math.cos(math.radians(_kk)), _kr * math.sin(math.radians(_kk))
+    _f0 = _rnd_e.uniform(60, 85)
+    kaluza('Kaluza_%d' % _i, _kx, _ky, _kz, _rx, _ry, 300 + _i, _f0, _f0 + _rnd_e.uniform(45, 70))
+
+
+# --- DESZCZ (klatki 1..44; potem znika) ---
+_m_deszcz = mat('Deszcz', (0.74, 0.82, 0.92), rough=0.1)
+_bd = _m_deszcz.node_tree.nodes.get('Principled BSDF')
+_bd.inputs['Emission Color'].default_value = (0.74, 0.82, 0.92, 1.0)
+_bd.inputs['Emission Strength'].default_value = 1.2
+_rr_d = random.Random(9981)
+_dv = []
+_df = []
+for _i in range(650):
+    _a = _rr_d.uniform(0, 2 * math.pi)
+    _rad = math.sqrt(_rr_d.uniform(0, 150 * 150))
+    _x, _y = _rad * math.cos(_a), _rad * math.sin(_a)
+    _z = _rr_d.uniform(-14.0, 28.0)
+    _dl = _rr_d.uniform(0.8, 1.5)
+    _ang = _rr_d.uniform(0, math.pi)
+    for _q in range(2):
+        _aa = _ang + _q * math.pi / 2
+        _wx, _wy = math.cos(_aa) * 0.02, math.sin(_aa) * 0.02
+        _s = len(_dv)
+        _dv += [(_x - _wx, _y - _wy, _z), (_x + _wx, _y + _wy, _z),
+                (_x + _wx, _y + _wy, _z + _dl), (_x - _wx, _y - _wy, _z + _dl)]
+        _df.append((_s, _s + 1, _s + 2, _s + 3))
+_deszcz = nowy('Deszcz', _dv, _df, _m_deszcz)
+_deszcz.location = (0.0, 0.0, 10.0)
+_deszcz.keyframe_insert('location', frame=1)
+_deszcz.location = (0.0, 0.0, -16.0)
+_deszcz.keyframe_insert('location', frame=44)
+_deszcz.keyframe_insert('scale', frame=42)
+_deszcz.scale = (0.001, 0.001, 0.001)
+_deszcz.keyframe_insert('scale', frame=46)
+
+try:
+    _deszcz.visible_shadow = False
+except Exception:
+    pass
+
+
+# --- CHMURY (zostaja na poczatku, potem sie rozwiewaja) ---
+_m_chmura = mat('Chmura', (0.58, 0.61, 0.65), rough=1.0)
+_bc = _m_chmura.node_tree.nodes.get('Principled BSDF')
+_bc.inputs['Emission Color'].default_value = (0.50, 0.53, 0.57, 1.0)
+_bc.inputs['Emission Strength'].default_value = 0.35
+_rr_c = random.Random(4411)
+for _i in range(12):
+    _a = _rr_c.uniform(0, 2 * math.pi)
+    _rad = _rr_c.uniform(70, 230)
+    _cx, _cy, _cz = _rad * math.cos(_a), _rad * math.sin(_a), _rr_c.uniform(50, 80)
+    _cv = []
+    _cf = []
+    for _j in range(_rr_c.randint(4, 6)):
+        _kula(_cv, _cf, _rr_c.uniform(-9, 9), _rr_c.uniform(-4, 4), _rr_c.uniform(-1, 1),
+              _rr_c.uniform(4, 8), _rr_c.uniform(3, 5.5), _rr_c.uniform(1.4, 2.6), seg=8, piers=4)
+    _ob_c = wygladz(nowy('Chmura_%d' % _i, _cv, _cf, _m_chmura), 80.0)
+    _ob_c.location = (_cx, _cy, _cz)
+    _f_zan = 95 + _i * 5
+    _ob_c.scale = (1.0, 1.0, 1.0)
+    _ob_c.keyframe_insert('scale', frame=50 + _i * 4)
+    _ob_c.keyframe_insert('location', frame=50 + _i * 4)
+    _ob_c.location = (_cx + _rr_c.uniform(8, 20), _cy + _rr_c.uniform(-6, 6), _cz)
+    _ob_c.keyframe_insert('location', frame=_f_zan + 25)
+    _ob_c.scale = (0.01, 0.01, 0.01)
+    _ob_c.keyframe_insert('scale', frame=_f_zan + 25)
+    try:
+        _ob_c.visible_shadow = False
+    except Exception:
+        pass
+
+
+# --- NIEBO (kopula), SWIAT i SLONCE ---
+_nv = []
+_nf = []
+_kula(_nv, _nf, 0.0, 0.0, 0.0, 380.0, 380.0, 380.0, seg=32, piers=16)
+M_NIEBO = mat('Niebo', (0.22, 0.50, 0.92), rough=1.0)
+_bn = M_NIEBO.node_tree.nodes.get('Principled BSDF')
+_bn.inputs['Emission Strength'].default_value = 1.0
+animuj_mat(M_NIEBO, [(1, (0.20, 0.23, 0.27)), (55, (0.28, 0.33, 0.41)),
+                     (120, (0.25, 0.45, 0.78)), (200, (0.22, 0.50, 0.92))], emisja=True)
+_niebo = nowy('Niebo', _nv, _nf, M_NIEBO)
+try:
+    _niebo.visible_shadow = False
+except Exception:
+    pass
+
+_sw = bpy.data.worlds.new('Swiat')
+bpy.context.scene.world = _sw
+_sw.use_nodes = True
+_bg = _sw.node_tree.nodes.get('Background')
+if _bg is not None:
+    for _fr, _kol, _sil in ((1, (0.16, 0.19, 0.23), 0.55), (55, (0.24, 0.28, 0.35), 0.7),
+                            (120, (0.20, 0.34, 0.56), 0.9), (200, (0.18, 0.38, 0.68), 1.0)):
+        _bg.inputs['Color'].default_value = (*_kol, 1.0)
+        _bg.inputs['Color'].keyframe_insert('default_value', frame=_fr)
+        _bg.inputs['Strength'].default_value = _sil
+        _bg.inputs['Strength'].keyframe_insert('default_value', frame=_fr)
+
+for _fr, _en, _kol in ((1, 0.7, (0.72, 0.78, 0.88)), (55, 1.1, (0.86, 0.88, 0.86)),
+                       (125, 2.7, (0.98, 0.93, 0.82)), (200, 4.2, (1.0, 0.92, 0.76))):
+    sun_d.energy = _en
+    sun_d.keyframe_insert('energy', frame=_fr)
+    sun_d.color = _kol
+    sun_d.keyframe_insert('color', frame=_fr)
+
+_m_slon = mat('Slonce_tarcza', (1.0, 0.86, 0.55), rough=0.5)
+_bs = _m_slon.node_tree.nodes.get('Principled BSDF')
+_bs.inputs['Emission Color'].default_value = (1.0, 0.86, 0.55, 1.0)
+_bs.inputs['Emission Strength'].default_value = 0.0
+_bs.inputs['Emission Strength'].keyframe_insert('default_value', frame=1)
+_bs.inputs['Emission Strength'].keyframe_insert('default_value', frame=70)
+_bs.inputs['Emission Strength'].default_value = 7.0
+_bs.inputs['Emission Strength'].keyframe_insert('default_value', frame=140)
+_sv = []
+_sf = []
+_kula(_sv, _sf, 0.0, 0.0, 0.0, 7.5, 7.5, 7.5, seg=20, piers=10)
+_tarcza = nowy('Slonce_tarcza', _sv, _sf, _m_slon)
+_tarcza.location = (-55.0, 250.0, 74.0)
+_tarcza.scale = (0.01, 0.01, 0.01)
+_tarcza.keyframe_insert('scale', frame=1)
+_tarcza.keyframe_insert('scale', frame=70)
+_tarcza.scale = (1.0, 1.0, 1.0)
+_tarcza.keyframe_insert('scale', frame=140)
+try:
+    _tarcza.visible_shadow = False
+except Exception:
+    pass
+
 # ================= WIDOK =================
 for w in bpy.context.window_manager.windows:
     for a in w.screen.areas:
@@ -1842,7 +2251,7 @@ bpy.context.scene.frame_set(1)
 _duze = []
 for _ob in bpy.data.objects:
     if _ob.type == 'MESH' and max(_ob.dimensions) > 20:
-        if _ob.name not in ('Teren', 'Baza', 'Plac', 'Ulica', 'Granica mapy') and not _ob.name.startswith('Plot') and not _ob.name.startswith('Strefa'):
+        if _ob.name not in ('Teren', 'Baza', 'Plac', 'Ulica', 'Granica mapy', 'Niebo') and not _ob.name.startswith(('Plot', 'Strefa', 'Chmura', 'Deszcz')):
             _duze.append('%s(%s)' % (_ob.name, round(max(_ob.dimensions), 1)))
 _kol = []
 for _i in range(len(_ZAJETE)):
