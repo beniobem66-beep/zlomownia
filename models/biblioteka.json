@@ -4887,10 +4887,10 @@
    "id": "zlomiarz",
    "nazwa": "Złomiarz",
    "kategoria": "postacie",
-   "opis": "Złomiarz — postać gracza (widok z pierwszej osoby; patrząc w dół, widać ręce i nogi). Model Quaternius „Animated Human Low Poly” (OpenGameArt, CC0), 7 animacji: idle, walking, running, punch, jump, working, death; 1 siatka, 1 materiał z teksturą 32×32 (paleta), ok. 1,82 m wzrostu w grze. W grze: chód, bieg (Shift), uderzenie w złom (punch).",
+   "opis": "Złomiarz — postać gracza (widok z pierwszej osoby; patrząc w dół, widać ręce i nogi). Realistyczny mężczyzna w szarej koszulce, jeansach i brązowych butach: model „Man in T-Shirt and Jeans” (Grab3D, CC0 1.0; baza AI Meshy + obróbka w Blenderze), 1 siatka, 300 000 trójkątów, 1 materiał z 3 teksturami 2048 px (kolor, metaliczność/chropowatość, normalna), szkielet 24 kości, 7 animacji: Idle, Walk, Run, Punch, Jump, Working, Death (Walk i Run z pakietu, pozostałe przeniesione z poprzedniej wersji w Blenderze), ok. 1,82 m wzrostu w grze. W grze: chód, bieg (Shift), uderzenie w złom (punch).",
    "glb": "models/zlomiarz.glb",
    "wersja": "v1",
-   "zapasowy": null,
+   "zapasowy": "archiwum/modele/zlomiarz-lowpoly.glb",
    "mini": "models/mini/zlomiarz.png",
    "skalaPodgladu": 1,
    "status": "oczekuje",
@@ -4913,22 +4913,22 @@
    ],
    "statystyki": {
     "siatek": 1,
-    "trojkatow": 1578,
+    "trojkatow": 300000,
     "materialow": 1,
-    "tekstur": 1,
+    "tekstur": 3,
     "zewnetrzneTekstury": 0,
-    "bajtow": 761764,
+    "bajtow": 13937080,
     "materialy": [
-     "Texture"
+     "Zlomiarz_skora"
     ],
-    "sha256": "e875cf6b6538b85d8d9ef3838723bb8e7ff9cb3b353282a08224c0715bcdc166"
+    "sha256": "ab626482f4d1eb1ac5373b629c172252f016c428253b47f2a199dd35e25d0373"
    },
    "zrzuty": {
     "id": "zlomiarz",
     "nazwa": "Złomiarz",
     "wersja": "v1",
-    "sha256": "e875cf6b6538b85d8d9ef3838723bb8e7ff9cb3b353282a08224c0715bcdc166",
-    "data": "2026-12-22 11:27",
+    "sha256": "ab626482f4d1eb1ac5373b629c172252f016c428253b47f2a199dd35e25d0373",
+    "data": "2026-12-22 12:42",
     "status": "ok",
     "aktualne": true,
     "widoki": {
@@ -4952,6 +4952,68 @@
     },
     "bledy": [],
     "galeria": "models-lab.html#id=zlomiarz&view=galeria"
+   }
+  },
+  {
+   "id": "stary-zlomiarz",
+   "nazwa": "Złomiarz low poly (stara wersja)",
+   "kategoria": "stare-wersje",
+   "opis": "Złomiarz (stara wersja low poly) — poprzedni gracz z Quaternius „Animated Human Low Poly” (OpenGameArt, CC0): 1 siatka, 1578 trójkątów, tekstura 32×32, 7 animacji. Zastąpiony realistycznym modelem 22.12.2026; zostaje do porównania.",
+   "glb": "archiwum/modele/zlomiarz-lowpoly.glb",
+   "wersja": "stara",
+   "zapasowy": null,
+   "mini": "models/mini/stary-zlomiarz.png",
+   "skalaPodgladu": 1,
+   "status": "stara-wersja",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "alias": [
+    "stary-zlomiarz",
+    "zlomiarz-lowpoly"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 1578,
+    "materialow": 1,
+    "tekstur": 1,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 761764,
+    "materialy": [
+     "Texture"
+    ],
+    "sha256": "e875cf6b6538b85d8d9ef3838723bb8e7ff9cb3b353282a08224c0715bcdc166"
+   },
+   "zrzuty": {
+    "id": "stary-zlomiarz",
+    "nazwa": "Złomiarz low poly (stara wersja)",
+    "wersja": "stara",
+    "sha256": "e875cf6b6538b85d8d9ef3838723bb8e7ff9cb3b353282a08224c0715bcdc166",
+    "data": "2026-12-22 12:38",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/stary-zlomiarz/front.png",
+     "rear": "screenshots/stary-zlomiarz/rear.png",
+     "left": "screenshots/stary-zlomiarz/left.png",
+     "right": "screenshots/stary-zlomiarz/right.png",
+     "top": "screenshots/stary-zlomiarz/top.png",
+     "bottom": "screenshots/stary-zlomiarz/bottom.png",
+     "front-45": "screenshots/stary-zlomiarz/front-45.png",
+     "rear-45": "screenshots/stary-zlomiarz/rear-45.png",
+     "left-45": "screenshots/stary-zlomiarz/left-45.png",
+     "right-45": "screenshots/stary-zlomiarz/right-45.png",
+     "details": "screenshots/stary-zlomiarz/details.png",
+     "wireframe": "screenshots/stary-zlomiarz/wireframe.png",
+     "normals": "screenshots/stary-zlomiarz/normals.png",
+     "materials": "screenshots/stary-zlomiarz/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=stary-zlomiarz&view=galeria"
    }
   }
  ],
