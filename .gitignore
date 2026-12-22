@@ -28,3 +28,9 @@ bun.lockb.tmp
 # Elektron — wynik budowy aplikacji
 dist/
 release/
+
+# Świat w Blenderze — wyniki budowy (duże, odtwarzalne z swiat/zadanie.py)
+swiat/swiat.blend
+swiat/swiat.blend1
+swiat/log.txt
+swiat/shading.txt

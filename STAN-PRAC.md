@@ -3,6 +3,10 @@
 Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/). **Część 5 — ZAMKNIĘTA (2026-12-20)**. **Część 9H — ZAMKNIĘTA (2026-12-20)**: modele interaktywne to tylko `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive` — żadnych więcej (dron i ramię bez interakcji). **Część 9G — pominięta decyzją użytkownika** (bez otwierania pralki ani lodówki). Zrobione 9D (miniatury), 9K (pamięć GPU), 9L (test 38/38), 9I (modele w grze). **Projekt zamknięty (2026-12-20)**: płomienie `plonaca-beczka` (materiał PBR + animacja w labie) i **Część 10 — raport końcowy** (`RAPORT-KONCOWY.md`, `raport-koncowy.html`).
 Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, po każdej zmianie uzupełniać `AUDYT-WIZUALNY.md` (sekcja 8 — dziennik), potem generować strony HTML i dopiero na końcu zrzuty kontrolne.
 
+## Porządek w plikach (22.12.2026)
+- Powstał katalog `archiwum/` na pliki spoza gry (opis: `archiwum/README.md`): `asteroid-miner.html` (prototyp, osobny od gry), `modele/` (stare `junk-*.glb`, `telewizor-av1.glb`, `auto-v1-zapasowy.glb`), `tv/` (`tv-3d.html`, `tv-zrzuty.html`, zrzuty `tv-v4-*.png`, `tv-v5-*.png`), `katalog-zrzuty/` (`katalog-*.png`, `arkusz-nowe-v10.png`), `KOMUNIKAT-DO-DRUGIEGO-CZATU.md`. Ścieżki w `models/biblioteka.json` (`glb`, `zapasowy`) zaktualizowane; test laboratorium 58/58 OK. W `models/` zostały tylko modele bieżące i ich kopie zapasowe w archiwum; bieżące zrzuty są w `screenshots/`, miniatury w `models/mini/`.
+- `swiat/swiat.blend`, `swiat/swiat.blend1`, `swiat/log.txt`, `swiat/shading.txt` są w `.gitignore` (wyniki budowy, odtwarzalne z `swiat/zadanie.py`); usunięto starą kopię `swiat/swiat.blend1`. `dist/` (build Electrona, 269 MB) i `node_modules/` zostają lokalnie, są w `.gitignore`.
+
 ## Gdzie patrzeć
 - `AUDYT-WIZUALNY.md` — audyt wizualny (dwa statusy, zalecenia, sekcja 8 = dziennik zmian).
 - `AUDYT-CZESC2.md` — audyt techniczny A–E; `INWENTARYZACJA.md` — inwentaryzacja.

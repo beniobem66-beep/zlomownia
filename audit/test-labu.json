@@ -1,12 +1,12 @@
 {
- "data": "2026-12-21 20:12",
+ "data": "2026-12-22 05:13",
  "serwer": "http://127.0.0.1:8138/models-lab.html",
  "modele": [
   {
    "id": "telewizor",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 868,
+   "czas_ms": 728,
    "meshes": 141,
    "size": [
     0.837,
@@ -34,7 +34,7 @@
    "id": "pralka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 686,
+   "czas_ms": 674,
    "meshes": 41,
    "size": [
     0.719,
@@ -57,7 +57,7 @@
    "id": "lodowka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 722,
+   "czas_ms": 588,
    "meshes": 34,
    "size": [
     0.605,
@@ -80,7 +80,7 @@
    "id": "kuchenka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 681,
+   "czas_ms": 642,
    "meshes": 43,
    "size": [
     0.6,
@@ -103,7 +103,7 @@
    "id": "beczka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 691,
+   "czas_ms": 658,
    "meshes": 8,
    "size": [
     0.62,
@@ -126,7 +126,7 @@
    "id": "skrzynia",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 674,
+   "czas_ms": 668,
    "meshes": 27,
    "size": [
     0.824,
@@ -152,7 +152,7 @@
    "id": "komputer",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 823,
+   "czas_ms": 795,
    "meshes": 28,
    "size": [
     0.509,
@@ -184,7 +184,7 @@
    "id": "transformator",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 787,
+   "czas_ms": 780,
    "meshes": 37,
    "size": [
     1.57,
@@ -207,7 +207,7 @@
    "id": "auto",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 898,
+   "czas_ms": 844,
    "meshes": 34,
    "size": [
     4.556,
@@ -230,7 +230,7 @@
    "id": "czolg",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 583,
+   "czas_ms": 862,
    "meshes": 14,
    "size": [
     5.799,
@@ -253,7 +253,7 @@
    "id": "kontener-rdzawy",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 587,
+   "czas_ms": 719,
    "meshes": 71,
    "size": [
     6.13,
@@ -276,7 +276,7 @@
    "id": "kontener-niebieski",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 701,
+   "czas_ms": 670,
    "meshes": 71,
    "size": [
     6.13,
@@ -299,7 +299,7 @@
    "id": "kontener-zielony",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 717,
+   "czas_ms": 677,
    "meshes": 71,
    "size": [
     6.13,
@@ -322,7 +322,7 @@
    "id": "kontener-zolty",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 713,
+   "czas_ms": 693,
    "meshes": 71,
    "size": [
     6.13,
@@ -345,7 +345,7 @@
    "id": "reaktor",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 716,
+   "czas_ms": 695,
    "meshes": 25,
    "size": [
     1.56,
@@ -368,7 +368,7 @@
    "id": "prasa",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 735,
+   "czas_ms": 581,
    "meshes": 70,
    "size": [
     1.74,
@@ -393,7 +393,7 @@
    "id": "wieza",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 692,
+   "czas_ms": 684,
    "meshes": 17,
    "size": [
     1.5,
@@ -416,7 +416,7 @@
    "id": "terminal",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 709,
+   "czas_ms": 646,
    "meshes": 55,
    "size": [
     0.92,
@@ -444,7 +444,7 @@
    "id": "plonaca-beczka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 807,
+   "czas_ms": 591,
    "meshes": 44,
    "size": [
     0.708,
@@ -470,7 +470,7 @@
    "id": "dron",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 676,
+   "czas_ms": 683,
    "meshes": 14,
    "size": [
     1.368,
@@ -493,7 +493,7 @@
    "id": "ramie-kop3r",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 662,
+   "czas_ms": 667,
    "meshes": 25,
    "size": [
     1.966,
@@ -516,7 +516,7 @@
    "id": "blok-wiezy",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 667,
+   "czas_ms": 621,
    "meshes": 8,
    "size": [
     0.7,
@@ -539,7 +539,7 @@
    "id": "zlom",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 714,
+   "czas_ms": 669,
    "meshes": 15,
    "size": [
     0.782,
@@ -562,7 +562,7 @@
    "id": "odlamek",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 660,
+   "czas_ms": 605,
    "meshes": 8,
    "size": [
     0.792,
@@ -585,7 +585,7 @@
    "id": "pendrive",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 680,
+   "czas_ms": 685,
    "meshes": 16,
    "size": [
     0.164,
@@ -610,7 +610,7 @@
    "id": "stanowisko-komputer",
    "ok": true,
    "interaktywne": true,
-   "czas_ms": 773,
+   "czas_ms": 716,
    "meshes": 36,
    "size": [
     1.995,
@@ -642,7 +642,7 @@
    "id": "stary-telewizor",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 461,
+   "czas_ms": 459,
    "meshes": 6,
    "size": [
     1.05,
@@ -665,7 +665,7 @@
    "id": "stary-pralka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 460,
+   "czas_ms": 457,
    "meshes": 7,
    "size": [
     0.85,
@@ -711,7 +711,7 @@
    "id": "stary-kuchenka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 464,
+   "czas_ms": 457,
    "meshes": 8,
    "size": [
     0.8,
@@ -734,7 +734,7 @@
    "id": "stary-beczka",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 457,
+   "czas_ms": 458,
    "meshes": 4,
    "size": [
     0.86,
@@ -757,7 +757,7 @@
    "id": "stary-skrzynia",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 460,
+   "czas_ms": 465,
    "meshes": 6,
    "size": [
     1.04,
@@ -780,7 +780,7 @@
    "id": "stary-komputer",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 459,
+   "czas_ms": 458,
    "meshes": 7,
    "size": [
     1.455,
@@ -803,7 +803,7 @@
    "id": "stary-transformator",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 667,
+   "czas_ms": 636,
    "meshes": 13,
    "size": [
     1.26,
@@ -826,7 +826,7 @@
    "id": "stary-auto",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 670,
+   "czas_ms": 641,
    "meshes": 16,
    "size": [
     2.5,
@@ -849,7 +849,7 @@
    "id": "stary-czolg",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 687,
+   "czas_ms": 669,
    "meshes": 17,
    "size": [
     3.775,
@@ -872,7 +872,7 @@
    "id": "stary-kontenery",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 665,
+   "czas_ms": 637,
    "meshes": 32,
    "size": [
     2.598,
@@ -895,7 +895,7 @@
    "id": "stary-reaktor",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 711,
+   "czas_ms": 683,
    "meshes": 11,
    "size": [
     2.632,
@@ -918,7 +918,7 @@
    "id": "opona",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 666,
+   "czas_ms": 646,
    "meshes": 7,
    "size": [
     1.239,
@@ -941,7 +941,7 @@
    "id": "stos-opon",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 820,
+   "czas_ms": 772,
    "meshes": 21,
    "size": [
     1.38,
@@ -964,7 +964,7 @@
    "id": "paleta",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 583,
+   "czas_ms": 887,
    "meshes": 18,
    "size": [
     2.239,
@@ -987,7 +987,7 @@
    "id": "lampa",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 789,
+   "czas_ms": 687,
    "meshes": 8,
    "size": [
     1.44,
@@ -1010,7 +1010,7 @@
    "id": "slupek",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 622,
+   "czas_ms": 617,
    "meshes": 4,
    "size": [
     0.552,
@@ -1033,7 +1033,7 @@
    "id": "bariera",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 641,
+   "czas_ms": 629,
    "meshes": 3,
    "size": [
     2.829,
@@ -1056,7 +1056,7 @@
    "id": "szpula",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 660,
+   "czas_ms": 631,
    "meshes": 6,
    "size": [
     2.117,
@@ -1079,7 +1079,7 @@
    "id": "krzak",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 727,
+   "czas_ms": 777,
    "meshes": 1,
    "size": [
     4.987,
@@ -1102,7 +1102,7 @@
    "id": "halda",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 613,
+   "czas_ms": 584,
    "meshes": 10,
    "size": [
     6.491,
@@ -1125,7 +1125,7 @@
    "id": "plot-stary",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 684,
+   "czas_ms": 671,
    "meshes": 11,
    "size": [
     0.744,
@@ -1148,7 +1148,7 @@
    "id": "opona-widlowa",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 648,
+   "czas_ms": 620,
    "meshes": 4,
    "size": [
     0.737,
@@ -1171,7 +1171,7 @@
    "id": "opona-widlowa-zlom-1",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 778,
+   "czas_ms": 712,
    "meshes": 5,
    "size": [
     0.739,
@@ -1194,7 +1194,7 @@
    "id": "opona-widlowa-zlom-2",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 759,
+   "czas_ms": 697,
    "meshes": 4,
    "size": [
     0.739,
@@ -1217,7 +1217,7 @@
    "id": "opona-widlowa-zlom-3",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 773,
+   "czas_ms": 695,
    "meshes": 4,
    "size": [
     0.703,
@@ -1240,7 +1240,7 @@
    "id": "opona-widlowa-zlom-4",
    "ok": true,
    "interaktywne": false,
-   "czas_ms": 788,
+   "czas_ms": 715,
    "meshes": 4,
    "size": [
     0.737,
@@ -1258,12 +1258,127 @@
    "infoRows": 0,
    "bledy_strony": [],
    "bledy_sieci": []
+  },
+  {
+   "id": "pralka-whirlpool",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 721,
+   "meshes": 17,
+   "size": [
+    0.96,
+    1.39,
+    0.949
+   ],
+   "R": 0.695,
+   "btns": [],
+   "mem": {
+    "geometries": 20,
+    "textures": 6,
+    "calls": 19,
+    "triangles": 14292
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "pralka-whirlpool-zlom-1",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 698,
+   "meshes": 17,
+   "size": [
+    0.96,
+    1.39,
+    0.949
+   ],
+   "R": 0.695,
+   "btns": [],
+   "mem": {
+    "geometries": 20,
+    "textures": 6,
+    "calls": 19,
+    "triangles": 14292
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "pralka-whirlpool-zlom-2",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 722,
+   "meshes": 17,
+   "size": [
+    0.96,
+    1.39,
+    0.949
+   ],
+   "R": 0.695,
+   "btns": [],
+   "mem": {
+    "geometries": 20,
+    "textures": 6,
+    "calls": 19,
+    "triangles": 14292
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "pralka-whirlpool-zlom-3",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 704,
+   "meshes": 17,
+   "size": [
+    1.049,
+    0.862,
+    1.073
+   ],
+   "R": 0.537,
+   "btns": [],
+   "mem": {
+    "geometries": 20,
+    "textures": 6,
+    "calls": 19,
+    "triangles": 14292
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
+  },
+  {
+   "id": "pralka-whirlpool-zlom-4",
+   "ok": true,
+   "interaktywne": false,
+   "czas_ms": 580,
+   "meshes": 18,
+   "size": [
+    0.96,
+    1.39,
+    0.942
+   ],
+   "R": 0.695,
+   "btns": [],
+   "mem": {
+    "geometries": 21,
+    "textures": 7,
+    "calls": 20,
+    "triangles": 10192
+   },
+   "infoRows": 0,
+   "bledy_strony": [],
+   "bledy_sieci": []
   }
  ],
  "bledy": [],
  "podsumowanie": {
-  "modeli": 53,
-  "ok": 53,
+  "modeli": 58,
+  "ok": 58,
   "bledy": 0,
   "interaktywne": [
    "skrzynia",

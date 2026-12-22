@@ -49,16 +49,16 @@
 
 <div id="hint">
   <b>Obracanie:</b> lewy przycisk myszy • <b>Przybliżanie:</b> kółko myszy • <b>Przesuwanie:</b> prawy przycisk myszy lub Shift + lewy<br>
-  Plik modelu: <a href="models/telewizor-av2.glb" download>models/telewizor-av2.glb</a> (pobierz) •
-  <a href="models/telewizor-av2.glb" target="_blank">bezpośredni link</a> •
+  Plik modelu: <a href="../../models/telewizor-av2.glb" download>models/telewizor-av2.glb</a> (pobierz) •
+  <a href="../../models/telewizor-av2.glb" target="_blank">bezpośredni link</a> •
   <a href="tv-zrzuty.html">katalog zrzutów kontrolnych</a>
 </div>
 <div id="status">wczytywanie modelu…</div>
 <div id="err"></div>
 
-<script src="lib/three.min.js"></script>
-<script src="lib/OrbitControls.js"></script>
-<script src="lib/GLTFLoader.js"></script>
+<script src="../../lib/three.min.js"></script>
+<script src="../../lib/OrbitControls.js"></script>
+<script src="../../lib/GLTFLoader.js"></script>
 <script>
 (function () {
   'use strict';
@@ -166,7 +166,7 @@
   });
 
   var loader = new THREE.GLTFLoader();
-  loader.load('models/telewizor-av2.glb', function (gltf) {
+  loader.load('../../models/telewizor-av2.glb', function (gltf) {
     model = gltf.scene;
     model.updateMatrixWorld(true);
     var box = new THREE.Box3().setFromObject(model);

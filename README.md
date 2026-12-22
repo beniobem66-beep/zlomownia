@@ -42,30 +42,38 @@ dwuklik — reset, przyciski na dole: Reset, Auto-obrót, Człowiek 1,75 m,
 ```
 index.html            gra (Three.js, jeden plik)
 katalog.html          katalog i podgląd 3D wszystkich modeli (te same buildery co w grze)
-asteroid-miner.html   osobny plik: prototyp clickera „Asteroid Miner”
+models-lab.html       laboratorium 3D (podgląd, zrzuty kontrolne, interakcje, raporty)
 server.js             prosty serwer statyczny (Bun, 127.0.0.1:8137)
 PLAN.md               plan zmian i notatki z prac (ustalenia, co zrobione)
 lib/three.min.js      Three.js r128 (MIT)
 lib/GLTFLoader.js     loader GLB (Three.js r128, MIT)
 lib/OrbitControls.js  sterowanie kamerą (Three.js r128, MIT)
 lib/tex/              tekstury zdjęciowe CC0 (Poly Haven) + SOURCES.md (źródła, autorzy, licencje)
-tv-3d.html            interaktywny podgląd 3D telewizora CRT „AV-2” (model z models/telewizor-av2.glb)
-tv-zrzuty.html        katalog zrzutów kontrolnych telewizora AV-2 (widoki, siatka, światło)
-models/telewizor-av2.glb  telewizor CRT AV-2 wyeksportowany z katalogu (GLB 2.0, tekstury w środku)
-models/telewizor-av1.glb  poprzednia wersja telewizora (zachowana)
-*.png                 zrzuty modeli i arkusze zbiorcze (dokumentacja graficzna)
+models/*.glb          modele gry i laboratorium (GLB 2.0, tekstury w środku)
+models/mini/          miniatury biblioteki
+models/biblioteka.json  centralny manifest modeli
+screenshots/          bieżące zrzuty kontrolne modeli (screenshots/<id>/*.png)
+audit/                pomiary modeli (Blender, GLB) i wyniki testów
+archiwum/             stare wersje i pliki spoza gry (patrz archiwum/README.md)
+swiat/                świat w Blenderze: zadanie.py (mapa), swiat.blend, sterowanie.py
+tools/                narzędzia (eksport GLB, pomiary, raporty, testy)
+*.md, *.html          dokumentacja i strony raportów
 ```
+
+## Archiwum — stare pliki poza grą
+
+Stare wersje grafik, stare modele, strony starego podglądu telewizora i prototyp „Asteroid Miner”
+są w katalogu `archiwum/` (opis: `archiwum/README.md`). Gra i laboratorium ich nie używają.
 
 ## Telewizor CRT „AV-2” — podgląd 3D i zrzuty
 
-- podgląd 3D (online, GitHub Pages): <https://beniobem66-beep.github.io/zlomownia/tv-3d.html>
-- plik GLB (AV-2): <https://beniobem66-beep.github.io/zlomownia/models/telewizor-av2.glb>
-- poprzednia wersja (AV-1): <https://beniobem66-beep.github.io/zlomownia/models/telewizor-av1.glb>
-- zrzuty kontrolne: <https://beniobem66-beep.github.io/zlomownia/tv-zrzuty.html>
 - źródło modelu: `katalog.html`, `NEW_DEFS.tv` (ten sam builder tworzy telewizor w katalogu i plik GLB)
-
-Podgląd 3D: obrót (LPM), zoom (kółko), przesuwanie (PPM / Shift+LPM), widoki
-przód/tył/boki/góra/dół, wyłączanie oświetlenia i materiałów (tryb geometrii) oraz siatka.
+- model w laboratorium: `models-lab.html#id=telewizor`
+- plik GLB (AV-2): `models/telewizor-av2.glb`
+- archiwum (stary podgląd i zrzuty): `archiwum/tv/tv-3d.html`, `archiwum/tv/tv-zrzuty.html`
+- poprzednia wersja (AV-1): `archiwum/modele/telewizor-av1.glb`
+- podgląd 3D (archiwum, online): <https://beniobem66-beep.github.io/zlomownia/archiwum/tv/tv-3d.html>
+- zrzuty kontrolne (archiwum, online): <https://beniobem66-beep.github.io/zlomownia/archiwum/tv/tv-zrzuty.html>
 
 ## Zasoby i licencje
 
@@ -89,7 +97,7 @@ przód/tył/boki/góra/dół, wyłączanie oświetlenia i materiałów (tryb geo
 - **Publiczny adres:** <https://beniobem66-beep.github.io/zlomownia/models-lab.html>
 - lokalnie: <http://127.0.0.1:8137/models-lab.html>
 - **Centralny manifest:** `models/biblioteka.json` — jedyne miejsce rejestracji modeli (id, nazwa, kategoria, opis, ścieżka GLB, wersja, plik zapasowy, miniatura, statystyki, interakcje, wnętrze, status, w pracach).
-- **Pliki modeli:** `models/<id>-v<N>.glb` (aktualny), `models/mini/<id>.png` (miniatury), `models/stare/` (stare wersje JUNK_DEFS do porównania).
+- **Pliki modeli:** `models/<id>-v<N>.glb` (aktualny), `models/mini/<id>.png` (miniatury), `archiwum/modele/` (stare wersje JUNK_DEFS i kopie zapasowe do porównania).
 - Laboratorium: biblioteka z wyszukiwarką, kategoriami, statusami, miniaturami i sortowaniem; scena 3D z obrotem 360°, zoomem i przesuwaniem wokół środka bryły (bounding box); widoki przód/tył/boki/góra/dół/3-4; światło: pozycja X/Y/Z, odległość, intensywność, barwa, rodzaj (kierunkowe/reflektor/punktowe), otoczenie, drugie światło, cienie, wskaźnik światła, 9 gotowych ustawień; części: ukrywanie grup po materiale, siatka, podgląd normalnych, podłoga, pivot; interakcje: TV AV-2 (zasilanie, 3 kanały, jasność); informacje techniczne.
 - **Zrzuty kontrolne (stałe):** `screenshots/<id>/<widok>.png` (1280×960) dla 15 widoków (front, rear, left, right, top, bottom, *-45, details, wireframe, normals, materials, interior gdy model ma wnętrze); opis w polu `zrzuty` w `models/biblioteka.json` (wersja, sha256, data, status, widoki, aktualne); „Zdjęcia kontrolne” w laboratorium + linki `models-lab.html#id=<id>` i `#id=<id>&view=<widok|galeria>`; generowanie: lokalnie `bun tools/lab-save.mjs` (zapis do repo) albo w przeglądarce z eksportem ZIP; po zmianie GLB: `bun tools/update-manifest.mjs` oznacza stare zrzuty jako nieaktualne; kontrola Blendera: `tools/blender-check.py`.
 
