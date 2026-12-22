@@ -10,6 +10,7 @@ const DOCS = [
   ['AUDYT-CZESC2.md', 'audyt-czesc2.html', 'Audyt techniczny Części 2 (A–E)'],
   ['INWENTARYZACJA.md', 'inwentaryzacja.html', 'Inwentaryzacja modeli 3D'],
   ['RAPORT-KONCOWY.md', 'raport-koncowy.html', 'Końcowy raport laboratorium (Część 10)'],
+  ['PRZEGLAD-KODU.md', 'przeglad-kodu.html', 'Przegląd kodu linijka po linijce — plan'],
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -63,7 +64,7 @@ th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top;f
 for (const [src, dst, title] of DOCS) {
   const md = readFileSync(ROOT + src, 'utf8');
   const html = `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} — ZŁOMOWNIA</title><style>${CSS}</style></head><body>
-<nav><a href="audyt-wizualny.html">Audyt wizualny</a><a href="audyt-czesc2.html">Audyt techniczny</a><a href="inwentaryzacja.html">Inwentaryzacja</a><a href="raport-koncowy.html">Raport końcowy</a><a href="models-lab.html">Laboratorium 3D</a></nav>
+<nav><a href="audyt-wizualny.html">Audyt wizualny</a><a href="audyt-czesc2.html">Audyt techniczny</a><a href="inwentaryzacja.html">Inwentaryzacja</a><a href="raport-koncowy.html">Raport końcowy</a><a href="przeglad-kodu.html">Przegląd kodu</a><a href="models-lab.html">Laboratorium 3D</a></nav>
 ${conv(md)}</body></html>`;
   writeFileSync(ROOT + dst, html);
   console.log(dst, html.length, 'B');

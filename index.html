@@ -192,7 +192,7 @@
   <div id="targetInfo"></div>
   <div id="prompt"></div>
   <div id="toasts"></div>
-  <div id="hintBar">WASD — ruch · MYSZ — rozglądanie · LPM — cios · E — użyj · Shift — bieg</div>
+  <div id="hintBar">WASD — ruch · MYSZ — rozglądanie · LPM — cios · E — użyj · Shift — bieg · SPACJA — skok</div>
 </div>
 
 <div id="touchUI">
@@ -211,6 +211,7 @@
       <kbd>MYSZ</kbd><span>rozglądanie się</span>
       <kbd>LPM</kbd><span>cios pięścią w złom</span>
       <kbd>E</kbd><span>użyj: prasa, wieża, terminal</span>
+      <kbd>SPACJA</kbd><span>skok</span>
     </div>
     <button class="bigBtn" id="startBtn">▶ ZAGRAJ</button>
     <div class="smallNote" id="startNote">Kliknij, aby przejąć mysz. Esc zwalnia kursor.</div>
@@ -1591,7 +1592,14 @@ const player = {
   pos: new THREE.Vector3(0, 0, 2.2),
   yaw: 0, pitch: 0, // patrzy na bazę (w stronę -z)
   eye: 1.70, bobT: 0, radius: 0.55,
+  vy: 0, naZiemi: true, // skok: pionowa prędkość (m/s) i czy stopy są na ziemi (y = 0)
 };
+const SKOK_V = 5.6, GRAWITACJA = 16; // skok ok. 1 m, lot ok. 0,7 s
+function skok() {
+  if (state !== 'play' || paused || !player.naZiemi) return false;
+  player.vy = SKOK_V; player.naZiemi = false;
+  return true;
+}
 let state = 'start'; // start | play | pause | shop | win
 let paused = false;
 const keys = {};
@@ -2022,6 +2030,13 @@ function updatePlayer(dt) {
     player.bobT = 0;
   }
 
+  // ── skok: grawitacja i lądowanie (ziemia gry jest płaska, y = 0) ──
+  if (!player.naZiemi) {
+    player.vy -= GRAWITACJA * dt;
+    player.pos.y += player.vy * dt;
+    if (player.pos.y <= 0) { player.pos.y = 0; player.vy = 0; player.naZiemi = true; }
+  }
+
   // ── kolizje: złom (żywy) i maszyny ──
   const pushOut = (cx, cz, cr) => {
     const dx = player.pos.x - cx, dz = player.pos.z - cz;
@@ -2065,10 +2080,11 @@ function updatePlayer(dt) {
   // Ciało stoi 0,26 m za kamerą (kamera jest przed twarzą), żeby realistyczna głowa nie zasłaniała widoku.
   const bodyBack = 0.26;
   if (GRACZ.wczytany) {
-    GRACZ.holder.position.set(player.pos.x + Math.sin(player.yaw) * bodyBack, 0, player.pos.z + Math.cos(player.yaw) * bodyBack);
+    GRACZ.holder.position.set(player.pos.x + Math.sin(player.yaw) * bodyBack, player.pos.y, player.pos.z + Math.cos(player.yaw) * bodyBack);
     GRACZ.holder.rotation.y = player.yaw + Math.PI;
     let klip = 'idle';
     if (punchAnim > 0.08) klip = 'punch';
+    else if (!player.naZiemi && GRACZ.akcje.jump) klip = 'jump';
     else if (len > 0.01) klip = (keys['ShiftLeft'] || keys['ShiftRight']) ? 'running' : 'walking';
     if (klip !== 'punch') ustawAkcje(klip);
     GRACZ.mixer.update(dt);
@@ -2082,7 +2098,7 @@ function updatePlayer(dt) {
   const lookX = -Math.sin(player.yaw), lookZ = -Math.cos(player.yaw);
   camera.position.set(
     player.pos.x + lookX * viewFwd + (shake > 0 ? (Math.random() - 0.5) * shake : 0),
-    player.eye + bob + (shake > 0 ? (Math.random() - 0.5) * shake : 0),
+    player.eye + player.pos.y + bob + (shake > 0 ? (Math.random() - 0.5) * shake : 0),
     player.pos.z + lookZ * viewFwd + (shake > 0 ? (Math.random() - 0.5) * shake : 0)
   );
   camera.rotation.y = player.yaw + (shake > 0 ? (Math.random() - 0.5) * shake * 0.25 : 0);
@@ -2493,6 +2509,7 @@ el('muteBtn').addEventListener('click', () => {
 
 addEventListener('keydown', e => {
   keys[e.code] = true;
+  if (e.code === 'Space' && state === 'play' && !e.repeat) skok();
   if (e.code === 'KeyE') { if (state === 'shop') closeShop(); else if (state === 'play') interact(); }
   if (e.code === 'Escape') {
     if (state === 'shop') closeShop();
@@ -2610,7 +2627,7 @@ function stepGame(dt) {
     mmT -= dt;
     if (mmT <= 0) { mmT = 0.12; drawMinimap(); }
   } else {
-    camera.position.set(player.pos.x - Math.sin(player.yaw) * 0.03, player.eye + Math.sin(performance.now() / 1800) * 0.015, player.pos.z - Math.cos(player.yaw) * 0.03);
+    camera.position.set(player.pos.x - Math.sin(player.yaw) * 0.03, player.eye + player.pos.y + Math.sin(performance.now() / 1800) * 0.015, player.pos.z - Math.cos(player.yaw) * 0.03);
     camera.rotation.y = player.yaw;
     camera.rotation.x = player.pitch;
   }
@@ -2622,7 +2639,7 @@ function stanDebug() {
   const kl = Object.keys(keys).filter(k => keys[k]);
   return 'FPS ' + DBG.fps + ' · stan ' + state + ' · anim ' + (GRACZ.aktualna || '-') + (GRACZ.wczytany ? '' : ' (brak modelu)') +
     ' · rysowania ' + info.calls + ' · trójkąty ' + info.triangles + '\n' +
-    'gracz x ' + player.pos.x.toFixed(1) + ' z ' + player.pos.z.toFixed(1) + ' · yaw ' + player.yaw.toFixed(2) + ' · pitch ' + player.pitch.toFixed(2) +
+    'gracz x ' + player.pos.x.toFixed(1) + ' z ' + player.pos.z.toFixed(1) + ' · y ' + player.pos.y.toFixed(2) + ' · yaw ' + player.yaw.toFixed(2) + ' · pitch ' + player.pitch.toFixed(2) +
     ' · skala ' + (GRACZ.model ? GRACZ.model.scale.x.toFixed(3) : '-') + ' · błędy JS ' + DBG.bledy +
     ' · klawisze ' + (kl.length ? kl.join('+') : '-');
 }
@@ -2704,14 +2721,14 @@ function applyGameLanguage() {
   el('usbChipTxt').textContent = tr('Masz pendrive! Zanieś go do terminala', 'You have the flash drive! Take it to the terminal');
   el('hintBar').textContent = TOUCH
     ? tr('Lewy drążek — ruch · prawa strona — rozglądanie · 👊 cios · E użyj', 'Left stick — move · right side — look · 👊 punch · E use')
-    : tr('WASD — ruch · MYSZ — rozglądanie · LPM — cios · E — użyj · Shift — bieg', 'WASD — move · MOUSE — look · LMB — punch · E — use · Shift — sprint');
+    : tr('WASD — ruch · MYSZ — rozglądanie · LPM — cios · E — użyj · Shift — bieg · SPACJA — skok', 'WASD — move · MOUSE — look · LMB — punch · E — use · Shift — sprint · SPACE — jump');
   el('zoneName').textContent = '📍 ' + zoneName(ZONES[0]);
   el('startTagline').innerHTML = tr(
     'Jesteś samotnym złomiarzem na wysypisku końca świata.<br>Rozbijaj śmieci, prasuj złom w bloki, buduj wieżę z odpadów,<br>zdobywaj <b>poziomy złomiarza</b> i otwieraj kolejne <b>strefy wysypiska</b>.<br>Cel: <b>pendrive z zaginionym portfelem Bitcoin</b>.',
     'You are a lonely scrapper in the junkyard at the end of the world.<br>Smash the trash, press scrap into blocks, build a tower of waste,<br>gain <b>scrapper levels</b> and open more <b>junkyard zones</b>.<br>Goal: <b>the flash drive with the lost Bitcoin wallet</b>.');
   el('startHowto').innerHTML = IS_EN()
-    ? '<kbd>W A S D</kbd><span>move (Shift — sprint)</span><kbd>MOUSE</kbd><span>look around</span><kbd>LMB</kbd><span>punch the scrap</span><kbd>E</kbd><span>use: press, tower, terminal</span>'
-    : '<kbd>W A S D</kbd><span>ruch (Shift — bieg)</span><kbd>MYSZ</kbd><span>rozglądanie się</span><kbd>LPM</kbd><span>cios pięścią w złom</span><kbd>E</kbd><span>użyj: prasa, wieża, terminal</span>';
+    ? '<kbd>W A S D</kbd><span>move (Shift — sprint)</span><kbd>MOUSE</kbd><span>look around</span><kbd>LMB</kbd><span>punch the scrap</span><kbd>E</kbd><span>use: press, tower, terminal</span><kbd>SPACE</kbd><span>jump</span>'
+    : '<kbd>W A S D</kbd><span>ruch (Shift — bieg)</span><kbd>MYSZ</kbd><span>rozglądanie się</span><kbd>LPM</kbd><span>cios pięścią w złom</span><kbd>E</kbd><span>użyj: prasa, wieża, terminal</span><kbd>SPACJA</kbd><span>skok</span>';
   if (!el('startBtn').disabled) el('startBtn').textContent = tr('▶ ZAGRAJ', '▶ PLAY');
   el('pauseTitle').textContent = tr('PAUZA', 'PAUSED');
   el('pauseTag').textContent = tr('Złomiarz czeka grzecznie wśród śmieci.', 'The scrapper waits patiently among the trash.');
@@ -2734,7 +2751,7 @@ tick();
 window.__game = {
   S, world, player, BASE, UPGRADES, keys, ZONES, FENCES_DEF, XP_LEVELS, MAX_LEVEL,
   get state() { return state; }, set state(v) { state = v; showOverlays(); },
-  doPunch, interact, usePress, useTower, openTerminal, closeShop, buyUpgrade, closeWin,
+  doPunch, interact, usePress, useTower, openTerminal, closeShop, buyUpgrade, closeWin, skok,
   damageJunk, breakJunk, addDrone, winGame, getAimedJunk, nearestMachine, addXp, unlockFence,
   lvl, punchDmg, bagCap, magnetR, pressCost, blockCoins, upCost, addJunk, spawnChunk, addTowerCube, dirtyHud,
   levelFromXp, xpMult, scrapMult, moveSpeed, punchReach, critChance,
