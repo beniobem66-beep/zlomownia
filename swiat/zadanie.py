@@ -2120,6 +2120,188 @@ except Exception:
     pass
 
 
+# --- PORTALE NA NIEBIE I WYLATUJACE SMIECI (tylko na poczatku, klatki 1..78) ---
+# Na poczatku (deszcz, szare niebo) co chwile w innym miejscu nieba otwiera sie
+# portal i wylatuja z niego smieci. To tylko scena: smieci leca lukiem i znikaja
+# w powietrzu (nie spadaja na mape, nie zajmuja miejsca w _ZAJETE).
+# Grafika: darmowe tekstury "Particle Pack" (Kenney, CC0): portal-piercien.png,
+# portal-piercien2.png, portal-wir.png (opis w swiat/tekstury/SOURCES.md).
+# Smieci: modele Poly Haven (CC0, 1k PBR) z biblioteki models/ph-*.glb.
+
+def _mat_portal(nazwa, plik, kolor, sila):
+    m = mat(nazwa, (0.02, 0.02, 0.02), rough=1.0)
+    nt = m.node_tree
+    b = nt.nodes.get('Principled BSDF')
+    b.inputs['Base Color'].default_value = (0.0, 0.0, 0.0, 1.0)
+    b.inputs['Emission Strength'].default_value = sila
+    tc = nt.nodes.new('ShaderNodeTexCoord'); tc.location = (-900, 80)
+    tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = tekstura_sw(plik); tex.location = (-660, 80)
+    nt.links.new(tc.outputs['UV'], tex.inputs['Vector'])
+    mix = nt.nodes.new('ShaderNodeMixRGB'); mix.blend_type = 'MULTIPLY'; mix.location = (-360, 80)
+    mix.inputs['Fac'].default_value = 1.0
+    mix.inputs['Color2'].default_value = (*kolor, 1.0)
+    nt.links.new(tex.outputs['Color'], mix.inputs['Color1'])
+    nt.links.new(mix.outputs['Color'], b.inputs['Emission Color'])
+    nt.links.new(tex.outputs['Alpha'], b.inputs['Alpha'])
+    for _tryb in ('BLENDED', 'BLEND'):
+        try:
+            m.surface_render_method = _tryb
+            break
+        except Exception:
+            try:
+                m.blend_method = _tryb
+                break
+            except Exception:
+                pass
+    try:
+        m.use_backface_culling = False
+    except Exception:
+        pass
+    m.diffuse_color = (*kolor, 0.9)
+    return m
+
+
+M_PORTAL_WIR = _mat_portal('Portal_wir', 'portal-wir.png', (1.0, 0.42, 0.08), 3.0)
+M_PORTAL_PIERC = _mat_portal('Portal_piercien', 'portal-piercien.png', (1.0, 0.24, 0.04), 2.8)
+M_PORTAL_PIERC2 = _mat_portal('Portal_piercien2', 'portal-piercien2.png', (1.0, 0.30, 0.05), 2.8)
+M_PORTAL_TLO = _mat_portal('Portal_tlo', 'portal-wir.png', (0.10, 0.035, 0.015), 0.9)
+
+
+def _kwadrat_portal(nazwa, material):
+    ob = nowy(nazwa, [(-1.0, -1.0, 0.0), (1.0, -1.0, 0.0), (1.0, 1.0, 0.0), (-1.0, 1.0, 0.0)],
+              [(0, 1, 2, 3)], material)
+    uv = ob.data.uv_layers.new(name='UVMap')
+    _uvq = ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))
+    for _li, _lp in enumerate(ob.data.loops):
+        uv.data[_li].uv = _uvq[_lp.vertex_index]
+    try:
+        ob.visible_shadow = False
+    except Exception:
+        pass
+    return ob
+
+
+def portal(nazwa, x, y, z, promien, f0, f_zam, wariant=0):
+    e = bpy.data.objects.new(nazwa, None)
+    bpy.context.collection.objects.link(e)
+    e.location = (x, y, z)
+    # plaszczyzna portalu (+Z) patrzy w strone srodka mapy, lekko w dol
+    e.rotation_euler = Vector((-x, -y, -z * 0.35)).to_track_quat('Z', 'Y').to_euler()
+    wir = _kwadrat_portal(nazwa + '_wir', M_PORTAL_WIR)
+    wir.parent = e
+    wir.scale = (promien, promien, promien)
+    wir.rotation_euler = (0.0, 0.0, 0.0)
+    wir.keyframe_insert('rotation_euler', frame=f0)
+    wir.rotation_euler = (0.0, 0.0, 2 * math.pi)
+    wir.keyframe_insert('rotation_euler', frame=f_zam)
+    try:
+        for _fc in wir.animation_data.action.fcurves:
+            for _kp in _fc.keyframe_points:
+                _kp.interpolation = 'LINEAR'
+    except Exception:
+        pass
+    tlo = _kwadrat_portal(nazwa + '_tlo', M_PORTAL_TLO)
+    tlo.parent = e
+    tlo.scale = (promien * 0.98, promien * 0.98, promien * 0.98)
+    pier = _kwadrat_portal(nazwa + '_piercien', M_PORTAL_PIERC if wariant % 2 == 0 else M_PORTAL_PIERC2)
+    pier.parent = e
+    pier.scale = (promien * 1.2, promien * 1.2, promien * 1.2)
+    pier.rotation_euler = (0.0, 0.0, 0.0)
+    pier.keyframe_insert('rotation_euler', frame=f0)
+    pier.rotation_euler = (0.0, 0.0, -0.7 * math.pi)
+    pier.keyframe_insert('rotation_euler', frame=f_zam)
+    try:
+        for _fc in pier.animation_data.action.fcurves:
+            for _kp in _fc.keyframe_points:
+                _kp.interpolation = 'LINEAR'
+    except Exception:
+        pass
+    # otwarcie i zamkniecie portalu (owal: 0.85 w poziomie, 1.12 w pionie)
+    for _fr, _s in ((f0, 0.001), (f0 + 5, 1.0), (f_zam - 6, 1.0), (f_zam, 0.001)):
+        e.scale = (_s * 0.85, _s * 1.12, _s)
+        e.keyframe_insert('scale', frame=_fr)
+    e.scale = (0.001, 0.001, 0.001)
+    return e
+
+
+def _rozmiar_sm(plik):
+    mx = 0.0
+    for t in wczytaj_glb(plik):
+        for _a in range(3):
+            _d = max(c[_a] for c in t.bound_box) - min(c[_a] for c in t.bound_box)
+            mx = max(mx, _d)
+    return mx or 1.0
+
+
+def smiec(nazwa, plik, cel, x, y, z, f0, f_kon, vx, vy, vz, seed):
+    e = bpy.data.objects.new(nazwa, None)
+    bpy.context.collection.objects.link(e)
+    for t in wczytaj_glb(plik):
+        n = t.copy()
+        bpy.context.collection.objects.link(n)
+        n.parent = e
+        n.hide_render = False
+        try:
+            n.hide_set(False)
+        except Exception:
+            pass
+    rr = random.Random(seed)
+    skala = cel / _rozmiar_sm(plik)
+    r0 = (rr.uniform(0, 6.28), rr.uniform(0, 6.28), rr.uniform(0, 6.28))
+    kr = (rr.uniform(-2.2, 2.2), rr.uniform(-2.2, 2.2), rr.uniform(-2.2, 2.2))
+    e.scale = (0.001, 0.001, 0.001)
+    e.keyframe_insert('scale', frame=f0 - 1)
+    e.scale = (skala, skala, skala)
+    e.keyframe_insert('scale', frame=f0)
+    e.keyframe_insert('scale', frame=f_kon - 5)
+    e.scale = (0.001, 0.001, 0.001)
+    e.keyframe_insert('scale', frame=f_kon)
+    # lot: start w porcie, szybko w strone mapy, luk z grawitacja, znika w powietrzu
+    e.rotation_euler = r0
+    e.keyframe_insert('rotation_euler', frame=f0)
+    _fr = f0
+    while _fr < f_kon:
+        _fr = min(_fr + 3, f_kon)
+        _tt = (_fr - f0) / 24.0
+        e.location = (x + vx * _tt, y + vy * _tt, z + vz * _tt - 0.5 * 12.0 * _tt * _tt)
+        e.rotation_euler = (r0[0] + kr[0] * _tt, r0[1] + kr[1] * _tt, r0[2] + kr[2] * _tt)
+        e.keyframe_insert('location', frame=_fr)
+        e.keyframe_insert('rotation_euler', frame=_fr)
+    return e
+
+
+_SMIECI = (('ph-worek-v1', 3.4), ('ph-puszka-v1', 2.2), ('ph-kanister-v1', 2.8),
+           ('ph-puszka-oleju-v1', 2.4), ('ph-butla-v1', 2.8), ('ph-kosz-v1', 3.2),
+           ('ph-opona-v1', 3.4), ('ph-felga-1-v1', 2.6))
+
+for _pi, (_pn, _paz, _pr, _pz, _prom, _pf0, _pwar) in enumerate((
+        ('Portal_0', 80, 125, 62, 10.5, 1, 0),
+        ('Portal_1', 122, 110, 76, 8.5, 10, 1),
+        ('Portal_2', 52, 140, 54, 12.0, 20, 0),
+        ('Portal_3', 158, 125, 66, 9.5, 30, 1),
+        ('Portal_4', 250, 135, 70, 11.0, 41, 0),
+        ('Portal_5', 320, 118, 58, 9.0, 52, 1))):
+    _px = _pr * math.cos(math.radians(_paz))
+    _py = _pr * math.sin(math.radians(_paz))
+    _fz = _pf0 + 26
+    portal(_pn, _px, _py, _pz, _prom, _pf0, _fz, _pwar)
+    _rrp = random.Random(800 + _pi)
+    _kx, _ky = -_px / _pr, -_py / _pr   # poziomo w strone srodka mapy
+    for _si in range(7):
+        _plik, _cel = _SMIECI[(_pi * 3 + _si) % len(_SMIECI)]
+        _fs = _pf0 + 6 + _si * 2
+        _fk = _fs + _rrp.randint(16, 22)
+        _vp = _rrp.uniform(14, 24)
+        _vb = _rrp.uniform(-4.5, 4.5)
+        smiec('Smiec_%d_%d' % (_pi, _si), _plik, _cel * _rrp.uniform(0.85, 1.2),
+              _px + _rrp.uniform(-2.0, 2.0), _py + _rrp.uniform(-2.0, 2.0), _pz + _rrp.uniform(-2.0, 2.0),
+              _fs, _fk,
+              _kx * _vp - _ky * _vb + _rrp.uniform(-1.5, 1.5),
+              _ky * _vp + _kx * _vb + _rrp.uniform(-1.5, 1.5),
+              _rrp.uniform(1.0, 5.0),
+              9000 + _pi * 50 + _si)
+
+
 # --- CHMURY (zostaja na poczatku, potem sie rozwiewaja) ---
 _m_chmura = mat('Chmura', (0.58, 0.61, 0.65), rough=1.0)
 _bc = _m_chmura.node_tree.nodes.get('Principled BSDF')
@@ -2354,7 +2536,7 @@ bpy.context.scene.frame_set(1)
 _duze = []
 for _ob in bpy.data.objects:
     if _ob.type == 'MESH' and max(_ob.dimensions) > 20:
-        if _ob.name not in ('Teren', 'Baza', 'Plac', 'Ulica', 'Granica mapy', 'Niebo') and not _ob.name.startswith(('Plot', 'Strefa', 'Chmura', 'Deszcz')):
+        if _ob.name not in ('Teren', 'Baza', 'Plac', 'Ulica', 'Granica mapy', 'Niebo') and not _ob.name.startswith(('Plot', 'Strefa', 'Chmura', 'Deszcz', 'Portal')):
             _duze.append('%s(%s)' % (_ob.name, round(max(_ob.dimensions), 1)))
 _kol = []
 for _i in range(len(_ZAJETE)):

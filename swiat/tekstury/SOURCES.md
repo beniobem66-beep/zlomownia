@@ -12,3 +12,10 @@ Pliki są wczytywane przez `tekstura_sw(...)` w `swiat/zadanie.py` i pakowane do
 | `kaluza-chropowatosc.jpg` | „Wet Mud Puddles” — Roughness (1K JPG) | CC0 Materials — tamże | CC0 | `Kaluza` — chropowatość (czarne = gładka woda) |
 | `kaluza-normalna.jpg` | „Wet Mud Puddles” — Normal (GL) (1K JPG) | CC0 Materials — tamże | CC0 | `Kaluza` — wypukłości i fale (Normal Map) |
 | `niebo-pochmurne-1k.hdr` | „Overcast Soil” HDRI (1K HDR, 1024×512) | Poly Haven — https://polyhaven.com/a/overcast_soil (Sergej Majboroda) | CC0 | `Niebo` (kopuła) i świat `Swiat` — pochmurne niebo na początku, potem przejście w błękit |
+| `portal-piercien.png` | „Particle Pack” — `magic_02.png` (512×512, pierścień z runami, białe na przezroczystym) | Kenney — https://kenney.nl/assets/particle-pack (pobrane z https://opengameart.org/content/particle-pack-80-sprites) | CC0 | `Portal_*_piercien` — zewnętrzny pierścień portalu (kolor pomarańczowy w węźle Mix) |
+| `portal-piercien2.png` | „Particle Pack” — `magic_01.png` (512×512, pierścień 5-kątny) | Kenney — tamże | CC0 | `Portal_*_piercien` — drugi wariant pierścienia (co drugi portal) |
+| `portal-wir.png` | „Particle Pack” — `light_02.png` (512×512, wirujące światło) | Kenney — tamże | CC0 | `Portal_*_wir` — środek portalu (wir, obracany w klatkach 1–78) |
+
+Modele śmieci wylatujących z portali (`Smiec_*` w `swiat/zadanie.py`) to modele Poly Haven (CC0, 1k PBR)
+z biblioteki: `models/ph-worek-v1.glb`, `ph-puszka-v1.glb`, `ph-kanister-v1.glb`, `ph-puszka-oleju-v1.glb`,
+`ph-butla-v1.glb`, `ph-kosz-v1.glb`, `ph-opona-v1.glb`, `ph-felga-1-v1.glb` (źródła w `STAN-PRAC.md`, 22.12.2026).
