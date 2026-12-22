@@ -75,6 +75,9 @@ for _me in list(bpy.data.meshes):
 for _im in list(bpy.data.images):
     if _im.users == 0 and _im.name not in ('Render Result', 'Viewer Node'):
         bpy.data.images.remove(_im)
+for _tx in list(bpy.data.texts):
+    if _tx.name.startswith('postep_gry'):
+        bpy.data.texts.remove(_tx)
 
 
 def mat(nazwa, kolor, rough=0.9, metal=0.0):
@@ -95,6 +98,18 @@ def tekstura(plik):
     if plik in _TEKSTURY:
         return _TEKSTURY[plik]
     sc = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib', 'tex', plik))
+    img = bpy.data.images.load(sc)
+    img.name = plik
+    img.pack()
+    _TEKSTURY[plik] = img
+    return img
+
+
+def tekstura_sw(plik):
+    """Tekstura swiata z katalogu swiat/tekstury (CC0, patrz swiat/tekstury/SOURCES.md)."""
+    if plik in _TEKSTURY:
+        return _TEKSTURY[plik]
+    sc = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tekstury', plik))
     img = bpy.data.images.load(sc)
     img.name = plik
     img.pack()
@@ -1960,10 +1975,32 @@ for (_gn, _r0, _r1, _z0, _ile, _bat, _fs, _fe, _sd) in (
 
 
 # --- KALUZE (sa na deszczu, wysychaja gdy wychodzi slonce) ---
-M_KALUZA = mat('Kaluza', (0.10, 0.14, 0.18), rough=0.04, metal=0.15)
-_bk = M_KALUZA.node_tree.nodes.get('Principled BSDF')
-_bk.inputs['Emission Color'].default_value = (0.17, 0.23, 0.31, 1.0)
-_bk.inputs['Emission Strength'].default_value = 0.35
+# Material kaluzy: darmowa tekstura PBR "Wet Mud Puddles" (CC0 Materials):
+# dyfuzja (mokre bloto z kaluzami), chropowatosc (czarne = gladka woda), normalna.
+# Kolor jest przyciemniony i schlodzony (wezel Mix Multiply), zeby wygladal jak woda.
+M_KALUZA = mat('Kaluza', (0.10, 0.14, 0.18), rough=0.1, metal=0.0)
+_ntk = M_KALUZA.node_tree
+_bk = _ntk.nodes.get('Principled BSDF')
+_tk_d = _ntk.nodes.new('ShaderNodeTexImage'); _tk_d.image = tekstura_sw('kaluza-dyfuzja.jpg'); _tk_d.location = (-680, 260)
+_tk_r = _ntk.nodes.new('ShaderNodeTexImage'); _tk_r.image = tekstura_sw('kaluza-chropowatosc.jpg'); _tk_r.location = (-680, -40)
+_tk_n = _ntk.nodes.new('ShaderNodeTexImage'); _tk_n.image = tekstura_sw('kaluza-normalna.jpg'); _tk_n.location = (-680, -340)
+try:
+    _tk_r.image.colorspace_settings.name = 'Non-Color'
+    _tk_n.image.colorspace_settings.name = 'Non-Color'
+except Exception:
+    pass
+_tk_m = _ntk.nodes.new('ShaderNodeMixRGB'); _tk_m.blend_type = 'MULTIPLY'; _tk_m.location = (-340, 240)
+_tk_m.inputs['Fac'].default_value = 1.0
+_tk_m.inputs['Color2'].default_value = (0.42, 0.48, 0.56, 1.0)
+_ntk.links.new(_tk_d.outputs['Color'], _tk_m.inputs['Color1'])
+_ntk.links.new(_tk_m.outputs['Color'], _bk.inputs['Base Color'])
+_ntk.links.new(_tk_m.outputs['Color'], _bk.inputs['Emission Color'])
+_bk.inputs['Emission Strength'].default_value = 0.16
+_ntk.links.new(_tk_r.outputs['Color'], _bk.inputs['Roughness'])
+_tk_nm = _ntk.nodes.new('ShaderNodeNormalMap'); _tk_nm.location = (-340, -320)
+_tk_nm.inputs['Strength'].default_value = 0.7
+_ntk.links.new(_tk_n.outputs['Color'], _tk_nm.inputs['Color'])
+_ntk.links.new(_tk_nm.outputs['Normal'], _bk.inputs['Normal'])
 
 
 def kaluza(nazwa, x, y, z, rx, ry, seed, f_dry0, f_dry1):
@@ -1977,6 +2014,11 @@ def kaluza(nazwa, x, y, z, rx, ry, seed, f_dry0, f_dry1):
         v.append((rx * wob * math.cos(a), ry * wob * math.sin(a), 0.0))
     f.append(tuple(range(n)))
     ob = nowy(nazwa, v, f, M_KALUZA)
+    # UV: kaluza miesci cala teksture (0..1) z malym marginesem
+    _uvk = ob.data.uv_layers.new(name='UVMap')
+    for _li, _lp in enumerate(ob.data.loops):
+        _co = ob.data.vertices[_lp.vertex_index].co
+        _uvk.data[_li].uv = (0.5 + _co.x / (2.0 * rx) * 0.92, 0.5 + _co.y / (2.0 * ry) * 0.92)
     ob.location = (x, y, z)
     ob.scale = (1.0, 1.0, 1.0)
     ob.keyframe_insert('scale', frame=1)
@@ -2002,36 +2044,76 @@ for _i, (_kr, _kk, _rx, _ry, _kz) in enumerate((
 
 
 # --- DESZCZ (klatki 1..44; potem znika) ---
-_m_deszcz = mat('Deszcz', (0.74, 0.82, 0.92), rough=0.1)
-_bd = _m_deszcz.node_tree.nodes.get('Principled BSDF')
-_bd.inputs['Emission Color'].default_value = (0.74, 0.82, 0.92, 1.0)
-_bd.inputs['Emission Strength'].default_value = 1.2
+# Nakladka deszczu: darmowa tekstura "rain" (OpenGameArt, CC0) na 8 duzych
+# plaszczyznach dookola mapy. Tekstura przesuwa sie w dol (wezly), obiekt opada.
+_m_deszcz = mat('Deszcz', (0.80, 0.86, 0.94), rough=1.0)
+_m_deszcz.diffuse_color = (0.80, 0.86, 0.94, 0.5)
+_ntd = _m_deszcz.node_tree
+_bd = _ntd.nodes.get('Principled BSDF')
+_bd.inputs['Base Color'].default_value = (0.0, 0.0, 0.0, 1.0)
+_bd.inputs['Emission Strength'].default_value = 1.0
+_tc_d = _ntd.nodes.new('ShaderNodeTexCoord'); _tc_d.location = (-980, 120)
+_map_d = _ntd.nodes.new('ShaderNodeMapping'); _map_d.location = (-760, 120)
+_map_d.inputs['Scale'].default_value = (3.25, 5.0, 1.0)   # powtarzanie: kreski ~1 m
+_map_d.inputs['Location'].default_value = (0.0, 0.0, 0.0)
+_map_d.inputs['Location'].keyframe_insert('default_value', frame=1)
+_map_d.inputs['Location'].default_value = (0.0, 5.0, 0.0)
+_map_d.inputs['Location'].keyframe_insert('default_value', frame=44)
+_tex_d = _ntd.nodes.new('ShaderNodeTexImage'); _tex_d.image = tekstura_sw('deszcz-nalozka.png'); _tex_d.location = (-480, 120)
+_ntd.links.new(_tc_d.outputs['UV'], _map_d.inputs['Vector'])
+_ntd.links.new(_map_d.outputs['Vector'], _tex_d.inputs['Vector'])
+_ntd.links.new(_tex_d.outputs['Color'], _bd.inputs['Emission Color'])
+_ntd.links.new(_tex_d.outputs['Alpha'], _bd.inputs['Alpha'])
+for _tryb in ('BLENDED', 'BLEND'):
+    try:
+        _m_deszcz.surface_render_method = _tryb
+        break
+    except Exception:
+        try:
+            _m_deszcz.blend_method = _tryb
+            break
+        except Exception:
+            pass
+try:
+    _m_deszcz.use_backface_culling = False
+except Exception:
+    pass
+# linearne przesuwanie tekstury w dol (bez zwalniania na koncu)
+try:
+    for _fc in _ntd.animation_data.action.fcurves:
+        for _kp in _fc.keyframe_points:
+            _kp.interpolation = 'LINEAR'
+except Exception:
+    pass
+
 _rr_d = random.Random(9981)
 _dv = []
 _df = []
-for _i in range(650):
-    _a = _rr_d.uniform(0, 2 * math.pi)
-    _rad = math.sqrt(_rr_d.uniform(0, 150 * 150))
-    _x, _y = _rad * math.cos(_a), _rad * math.sin(_a)
-    _z = _rr_d.uniform(-14.0, 28.0)
-    _dl = _rr_d.uniform(0.8, 1.5)
-    _ang = _rr_d.uniform(0, math.pi)
-    for _q in range(2):
-        _aa = _ang + _q * math.pi / 2
-        _wx, _wy = math.cos(_aa) * 0.02, math.sin(_aa) * 0.02
-        _s = len(_dv)
-        _dv += [(_x - _wx, _y - _wy, _z), (_x + _wx, _y + _wy, _z),
-                (_x + _wx, _y + _wy, _z + _dl), (_x - _wx, _y - _wy, _z + _dl)]
-        _df.append((_s, _s + 1, _s + 2, _s + 3))
+for _i in range(8):
+    _a0 = 2 * math.pi * _i / 8 + 0.2
+    _cx, _cy = 52.0 * math.cos(_a0), 52.0 * math.sin(_a0)
+    _tx, _ty = -math.sin(_a0), math.cos(_a0)   # kierunek wzdluz plaszczyzny
+    _hw, _hh = 46.0, 85.0
+    _s = len(_dv)
+    for _u, _z in ((-1, -3.0), (1, -3.0), (1, _hh), (-1, _hh)):
+        _dv.append((_cx + _tx * _u * _hw, _cy + _ty * _u * _hw, _z))
+    _df.append((_s, _s + 1, _s + 2, _s + 3))
 _deszcz = nowy('Deszcz', _dv, _df, _m_deszcz)
+try:
+    _uvd = _deszcz.data.uv_layers.new(name='UVMap')
+    _uv_quad = ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))
+    for _li, _lp in enumerate(_deszcz.data.loops):
+        _uvd.data[_li].uv = _uv_quad[_lp.vertex_index % 4]
+except Exception:
+    pass
 _deszcz.location = (0.0, 0.0, 10.0)
 _deszcz.keyframe_insert('location', frame=1)
 _deszcz.location = (0.0, 0.0, -16.0)
 _deszcz.keyframe_insert('location', frame=44)
+_deszcz.scale = (1.0, 1.0, 1.0)
 _deszcz.keyframe_insert('scale', frame=42)
 _deszcz.scale = (0.001, 0.001, 0.001)
 _deszcz.keyframe_insert('scale', frame=46)
-
 try:
     _deszcz.visible_shadow = False
 except Exception:
@@ -2073,11 +2155,25 @@ for _i in range(12):
 _nv = []
 _nf = []
 _kula(_nv, _nf, 0.0, 0.0, 0.0, 380.0, 380.0, 380.0, seg=32, piers=16)
+# Niebo: darmowe HDRI "Overcast Soil" (Poly Haven, CC0) na poczatku (pochmurno,
+# deszczowo), potem plynnie przechodzi w blekit (wezel Mix: 1 = HDRI, 0 = blekit).
 M_NIEBO = mat('Niebo', (0.22, 0.50, 0.92), rough=1.0)
-_bn = M_NIEBO.node_tree.nodes.get('Principled BSDF')
+_ntn = M_NIEBO.node_tree
+_bn = _ntn.nodes.get('Principled BSDF')
+_bn.inputs['Base Color'].default_value = (0.0, 0.0, 0.0, 1.0)
+_bn.inputs['Roughness'].default_value = 1.0
 _bn.inputs['Emission Strength'].default_value = 1.0
-animuj_mat(M_NIEBO, [(1, (0.20, 0.23, 0.27)), (55, (0.28, 0.33, 0.41)),
-                     (120, (0.25, 0.45, 0.78)), (200, (0.22, 0.50, 0.92))], emisja=True)
+_tc_n = _ntn.nodes.new('ShaderNodeTexCoord'); _tc_n.location = (-900, 80)
+_env_n = _ntn.nodes.new('ShaderNodeTexEnvironment'); _env_n.location = (-680, 80)
+_env_n.image = tekstura_sw('niebo-pochmurne-1k.hdr')
+_ntn.links.new(_tc_n.outputs['Object'], _env_n.inputs['Vector'])
+_mix_n = _ntn.nodes.new('ShaderNodeMix'); _mix_n.data_type = 'RGBA'; _mix_n.location = (-380, 160)
+_mix_n.inputs[6].default_value = (0.22, 0.50, 0.92, 1.0)
+_ntn.links.new(_env_n.outputs['Color'], _mix_n.inputs[7])
+_ntn.links.new(_mix_n.outputs[2], _bn.inputs['Emission Color'])
+for _fr, _f in ((1, 1.0), (70, 1.0), (140, 0.0), (200, 0.0)):
+    _mix_n.inputs[0].default_value = _f
+    _mix_n.inputs[0].keyframe_insert('default_value', frame=_fr)
 _niebo = nowy('Niebo', _nv, _nf, M_NIEBO)
 try:
     _niebo.visible_shadow = False
@@ -2087,12 +2183,19 @@ except Exception:
 _sw = bpy.data.worlds.new('Swiat')
 bpy.context.scene.world = _sw
 _sw.use_nodes = True
-_bg = _sw.node_tree.nodes.get('Background')
+_ntw = _sw.node_tree
+_bg = _ntw.nodes.get('Background')
 if _bg is not None:
-    for _fr, _kol, _sil in ((1, (0.16, 0.19, 0.23), 0.55), (55, (0.24, 0.28, 0.35), 0.7),
-                            (120, (0.20, 0.34, 0.56), 0.9), (200, (0.18, 0.38, 0.68), 1.0)):
-        _bg.inputs['Color'].default_value = (*_kol, 1.0)
-        _bg.inputs['Color'].keyframe_insert('default_value', frame=_fr)
+    _env_w = _ntw.nodes.new('ShaderNodeTexEnvironment'); _env_w.location = (-680, 80)
+    _env_w.image = tekstura_sw('niebo-pochmurne-1k.hdr')
+    _mix_w = _ntw.nodes.new('ShaderNodeMix'); _mix_w.data_type = 'RGBA'; _mix_w.location = (-380, 160)
+    _mix_w.inputs[6].default_value = (0.18, 0.38, 0.68, 1.0)
+    _ntw.links.new(_env_w.outputs['Color'], _mix_w.inputs[7])
+    _ntw.links.new(_mix_w.outputs[2], _bg.inputs['Color'])
+    for _fr, _f in ((1, 1.0), (70, 1.0), (140, 0.0), (200, 0.0)):
+        _mix_w.inputs[0].default_value = _f
+        _mix_w.inputs[0].keyframe_insert('default_value', frame=_fr)
+    for _fr, _sil in ((1, 0.55), (55, 0.7), (120, 0.9), (200, 1.0)):
         _bg.inputs['Strength'].default_value = _sil
         _bg.inputs['Strength'].keyframe_insert('default_value', frame=_fr)
 
@@ -2264,6 +2367,69 @@ for _i in range(len(_ZAJETE)):
             continue
         if _a[3] < _b[5] - 0.15 and _b[3] < _a[5] - 0.15 and (_a[1] - _b[1]) ** 2 + (_a[2] - _b[2]) ** 2 < (_a[3] + _b[3] - 0.12) ** 2:
             _kol.append('%s<->%s' % (_a[0], _b[0]))
+# --- POSTEP GRY (0..100%) -> KLATKA (1..200) ---
+# Klatka 1 = 0% (deszcz, kaluze, szare niebo), klatka 200 = 100% (slonce, trawa,
+# zielone drzewa). Tekst "postep_gry.py" (Text Editor, zarejestrowany) dodaje
+# wlasciwosc sceny "postep_gry" i panel w panelu bocznym 3D (N) -> "ZLOMOWNIA".
+# Przyklad: scene.postep_gry = 40 -> klatka 81; z innego skryptu: ustaw_postep(40).
+_sc_postep = bpy.context.scene
+_sc_postep.timeline_markers.clear()
+for _mfr, _mnazwa in ((1, '0% - deszcz i kaluze'), (51, '25% - deszcz ustepuje'),
+                      (101, '50% - chmury znikaja, rosnie trawa'), (151, '75% - zielen i drzewa'),
+                      (200, '100% - slonce i blekit')):
+    _sc_postep.timeline_markers.new(_mnazwa, frame=_mfr)
+_txt_postep = bpy.data.texts.new('postep_gry.py')
+_txt_postep.write('''import bpy
+
+# ZLOMOWNIA: postep gry (0..100%) ustawia klatke animacji swiata (1..200).
+# 0% = klatka 1 (deszcz, kaluze, szare niebo), 100% = klatka 200 (slonce, trawa, zielone drzewa).
+# W Blenderze: panel boczny 3D (klawisz N) -> zakladka ZLOMOWNIA -> suwak.
+# Z innego skryptu: import postep_gry; postep_gry.ustaw_postep(40)
+
+def klatka_z_postepu(procent):
+    p = max(0.0, min(100.0, float(procent)))
+    return int(round(1 + p * 1.99))
+
+
+def _postep_update(self, context):
+    f = klatka_z_postepu(self.postep_gry)
+    if self.frame_current != f:
+        self.frame_set(f)
+
+
+def ustaw_postep(procent):
+    bpy.context.scene.postep_gry = float(procent)
+    return bpy.context.scene.frame_current
+
+try:
+    bpy.types.Scene.postep_gry = bpy.props.FloatProperty(
+        name='Postep gry (%)', min=0.0, max=100.0, default=0.0, precision=0,
+        update=_postep_update,
+        description='Postep w grze: 0 = deszcz i kaluze, 100 = slonce, trawa i zielone drzewa')
+except Exception:
+    pass
+
+
+try:
+    class ZLOMOWNIA_PT_postep(bpy.types.Panel):
+        bl_label = 'ZLOMOWNIA - postep gry'
+        bl_space_type = 'VIEW_3D'
+        bl_region_type = 'UI'
+        bl_category = 'ZLOMOWNIA'
+
+        def draw(self, context):
+            sc = context.scene
+            col = self.layout.column()
+            col.prop(sc, 'postep_gry', slider=True)
+            col.label(text='Klatka: %d z 200' % sc.frame_current)
+            col.label(text='0%% = deszcz, 100%% = slonce')
+
+    bpy.utils.register_class(ZLOMOWNIA_PT_postep)
+except Exception:
+    pass
+''')
+_txt_postep.use_module = True
+
 swiat_log = 'obiektow: %d | po animacji bramy otwarte: %d, deski w dol: %d | kolizje: %d %s | duze: %s' % (
     len(bpy.data.objects), len(_otwarte), len(_deski), len(_kol), ', '.join(_kol[:8]), ', '.join(_duze[:12]))
 _op = ''
