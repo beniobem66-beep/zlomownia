@@ -3,6 +3,60 @@ from mathutils import Matrix, Vector
 
 # 2026-12-21: przebudowa mapy po podmianie modelu auto-v1 (nowy wrak auta) w katalogu/laboratorium.
 
+# ===== unikanie kolizji przy rozmieszczaniu modeli (2026-12-21) =====
+_ZAJETE = []
+
+
+def _wymiary(klucz):
+    if klucz.startswith('kontener'):
+        return (3.40, 2.46)
+    return {
+        'auto-v1': (2.60, 1.58),
+        'pralka-v1': (0.40, 0.92),
+        'lodowka-v1': (0.42, 1.70),
+        'kuchenka-v1': (0.40, 0.92),
+        'komputer-v1': (0.34, 0.48),
+        'transformator-v1': (0.58, 1.35),
+        'telewizor-av2': (0.46, 0.55),
+        'beczka-v1': (0.38, 0.92),
+        'plonaca-beczka-v1': (0.42, 0.95),
+        'skrzynia-v1': (0.74, 0.85),
+        'paleta': (0.78, 0.20),
+        'stos-opon': (0.45, 1.15),
+        'opona-v1': (0.36, 0.24),
+        'szpula-v1': (0.62, 1.05),
+    }.get(klucz, (0.50, 0.90))
+
+
+def _styk(x, y, r, z0, z1, pomij=None):
+    for (_n, px, py, pr, pz0, pz1) in _ZAJETE:
+        if pomij and _n.startswith(pomij):
+            continue
+        if z1 <= pz0 + 0.15 or z0 >= pz1 - 0.15:
+            continue
+        if (x - px) ** 2 + (y - py) ** 2 < (r + pr + 0.22) ** 2:
+            return True
+    return False
+
+
+def zajmij(nazwa, klucz, x, y, z, skala=1.0, wymus=False, pomij=None):
+    r, h = _wymiary(klucz)
+    r *= skala
+    zz0 = z - 0.15
+    zz1 = z + h * skala
+    if not wymus and _styk(x, y, r, zz0, zz1, pomij):
+        krok = max(0.80, r * 0.55)
+        for i in range(1, 80):
+            a = i * 2.39996323
+            rad = krok * math.sqrt(i)
+            xx = x + rad * math.cos(a)
+            yy = y + rad * math.sin(a)
+            if not _styk(xx, yy, r, zz0, zz1, pomij):
+                x, y = xx, yy
+                break
+    _ZAJETE.append((nazwa, x, y, r, zz0, zz1))
+    return x, y
+
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 for m in list(bpy.data.materials):
@@ -598,7 +652,8 @@ def nowy_kat(nazwa, x, y, z0, kat=0.0):
     return e
 
 
-def paleta(nazwa, x, y, z0, kat=0.0):
+def paleta(nazwa, x, y, z0, kat=0.0, wolne=True):
+    x, y = zajmij(nazwa, 'paleta', x, y, z0, wymus=not wolne)
     e = nowy_kat(nazwa, x, y, z0, kat)
     for i in range(5):
         by = -0.40 + i * 0.2
@@ -660,6 +715,7 @@ def beczka_stalowa(nazwa, x, y, z0, kat=0.0, kolor=None, przewrocona=False):
 
 
 def szpula(nazwa, x, y, z0, kat=0.0, lezaca=False):
+    x, y = zajmij(nazwa, 'szpula-v1', x, y, z0)
     e = nowy_kat(nazwa, x, y, z0, kat)
     R = 0.62
     szer = 0.72
@@ -749,6 +805,7 @@ def lampa(nazwa, x, y, z0, kat=0.0, h=6.0):
 
 
 def stos_opon(nazwa, x, y, z0, n=4, kat=0.0, R=0.33, szer=0.20):
+    x, y = zajmij(nazwa, 'stos-opon', x, y, z0)
     e = nowy_kat(nazwa, x, y, z0, kat)
     for i in range(n):
         dx = rnd.uniform(-0.025, 0.025)
@@ -935,7 +992,8 @@ def wczytaj_glb(plik):
     return meshe
 
 
-def wstaw_model(nazwa, plik, x, y, z, kat=0.0, roll=0.0, pitch=0.0, skala=1.0):
+def wstaw_model(nazwa, plik, x, y, z, kat=0.0, roll=0.0, pitch=0.0, skala=1.0, wolne=True):
+    x, y = zajmij(nazwa, plik, x, y, z, skala, wymus=not wolne)
     e = bpy.data.objects.new(nazwa, None)
     bpy.context.collection.objects.link(e)
     e.location = (x, y, z)
@@ -1282,12 +1340,23 @@ def strefa_1():
 
 
 def stos_kontenerow(nazwa, x, y, kat, lista, z0=0.17):
+    x, y = zajmij(nazwa, 'kontener', x, y, z0, pomij=nazwa)
     a = math.radians(kat)
     for i, (dx, dy, poziom, plik, obr, roll) in enumerate(lista):
         wx = x + dx * math.cos(a) - dy * math.sin(a)
         wy = y + dx * math.sin(a) + dy * math.cos(a)
-        wstaw_model('%s_%d' % (nazwa, i), plik, wx, wy, z0 + poziom * 2.61, kat + obr, roll=math.radians(roll))
+        wstaw_model('%s_%d' % (nazwa, i), plik, wx, wy, z0 + poziom * 2.61, kat + obr, roll=math.radians(roll), wolne=False)
 
+
+# miejsca pod stosy kontenerow zarezerwowane przed losowaniem strefy 1 (kazdy kontener osobno, z obrotem stosu)
+for _kn, _kr, _kk, _ko, _off in (
+        ('Kontenery_A', 62, 70, 25, ((0, 0), (0, 2.52))),
+        ('Kontenery_B', 63, 250, 110, ((0, 0),))):
+    _cx, _cy = _kr * math.cos(math.radians(_kk)), _kr * math.sin(math.radians(_kk))
+    _ca = math.radians(_ko)
+    for _dx, _dy in _off:
+        zajmij(_kn, 'kontener', _cx + _dx * math.cos(_ca) - _dy * math.sin(_ca),
+               _cy + _dx * math.sin(_ca) + _dy * math.cos(_ca), 0.17, wymus=True)
 
 strefa_1()
 stos_kontenerow('Kontenery_A', 62 * math.cos(math.radians(70)), 62 * math.sin(math.radians(70)), 25,
@@ -1610,7 +1679,7 @@ for i, k in enumerate((248, 296)):
 
 # palety i skrzynie przy Punkcie obslugi (po prawej stronie budynku)
 paleta('Paleta_0', 6.4, 27.6, BZ, kat=12)
-paleta('Paleta_1', 6.4, 27.6, BZ + 0.14, kat=5)
+paleta('Paleta_1', 6.4, 27.6, BZ + 0.14, kat=5, wolne=False)
 skrzynia_drewniana('Skrzynia_0', 6.8, 30.2, BZ, kat=-8)
 skrzynia_drewniana('Skrzynia_1', 6.8, 30.2, BZ + 0.82, kat=4, L=1.0, Wd=0.7, H=0.6)
 # beczki i szpula kablowa po przeciwnej stronie placu
@@ -1775,8 +1844,19 @@ for _ob in bpy.data.objects:
     if _ob.type == 'MESH' and max(_ob.dimensions) > 20:
         if _ob.name not in ('Teren', 'Baza', 'Plac', 'Ulica', 'Granica mapy') and not _ob.name.startswith('Plot') and not _ob.name.startswith('Strefa'):
             _duze.append('%s(%s)' % (_ob.name, round(max(_ob.dimensions), 1)))
-swiat_log = 'obiektow: %d | po animacji bramy otwarte: %d, deski w dol: %d | duze: %s' % (
-    len(bpy.data.objects), len(_otwarte), len(_deski), ', '.join(_duze[:12]))
+_kol = []
+for _i in range(len(_ZAJETE)):
+    _a = _ZAJETE[_i]
+    for _j in range(_i + 1, len(_ZAJETE)):
+        _b = _ZAJETE[_j]
+        if _a[0].startswith('Kontenery') and _b[0].startswith('Kontenery'):
+            continue
+        if _a[0] in ('Paleta_0', 'Paleta_1') and _b[0] in ('Paleta_0', 'Paleta_1'):
+            continue
+        if _a[3] < _b[5] - 0.15 and _b[3] < _a[5] - 0.15 and (_a[1] - _b[1]) ** 2 + (_a[2] - _b[2]) ** 2 < (_a[3] + _b[3] - 0.12) ** 2:
+            _kol.append('%s<->%s' % (_a[0], _b[0]))
+swiat_log = 'obiektow: %d | po animacji bramy otwarte: %d, deski w dol: %d | kolizje: %d %s | duze: %s' % (
+    len(bpy.data.objects), len(_otwarte), len(_deski), len(_kol), ', '.join(_kol[:8]), ', '.join(_duze[:12]))
 _op = ''
 for _ww in bpy.context.window_manager.windows:
     for _aa in _ww.screen.areas:
