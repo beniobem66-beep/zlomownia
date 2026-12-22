@@ -614,7 +614,6 @@ const TEXMAT = {
   gray: new THREE.MeshStandardMaterial({ map: rustTex('#5f6772', 'rgba(20,12,8,0.45)', true), roughness: 0.8, metalness: 0.5 }),
   yellow: new THREE.MeshStandardMaterial({ map: rustTex('#c99524', 'rgba(40,22,6,0.45)', true), roughness: 0.7, metalness: 0.35 }),
 };
-const texRust = rustTex('#6b5a4a', 'rgba(20,12,6,0.5)', false);
 const containerMats = ['rust', 'blue', 'green', 'yellow'].map(k => TEXMAT[k]);
 
 function box(w, h, d, material, x, y, z, parent) {
@@ -749,7 +748,7 @@ const JUNK_DEFS = {
       const c = containerMats[Math.floor(Math.random() * containerMats.length)];
       box(3.6, 2.1, 1.9, c, 0, 1.1, 0, g);
       box(0.08, 1.9, 0.06, M.dark, 1.72, 1.1, 0, g);
-      box(0.08, 1.9, 0.06, M.dark, 1.82, 1.1, 0, g).position.x = 1.82;
+      box(0.08, 1.9, 0.06, M.dark, 1.82, 1.1, 0, g);
       box(0.06, 0.3, 0.06, M.metal, 1.78, 1.1, 0.34, g);
       box(0.06, 0.3, 0.06, M.metal, 1.78, 1.1, -0.34, g);
       for (const sx of [-1.74, 1.74]) for (const sz of [-0.9, 0.9]) box(0.16, 0.16, 0.16, M.yellow, sx, 2.12, sz, g);
@@ -1181,7 +1180,7 @@ function wczytajPostac() {
         GRACZ.mixer.update(0.2); // fadeIn (0,15 s) skończony — pełna poza Idle
         holder.updateMatrixWorld(true);
         const pom = pomiarSylwetki(m);
-        const s = 1.82 / Math.max(0.01, pom.max.y - pom.min.y); // złomiarz ma ok. 1,82 m wzrostu (kamera w głowie na 1,62 m)
+        const s = 1.82 / Math.max(0.01, pom.max.y - pom.min.y); // złomiarz ma ok. 1,82 m wzrostu (kamera w głowie na 1,70 m)
         m.scale.setScalar(s);
         m.position.set(-pom.glowa.x * s, -pom.min.y * s, -pom.glowa.z * s); // głowa nad środkiem gracza, stopy na ziemi
         holder.position.set(player.pos.x + Math.sin(player.yaw) * 0.26, 0, player.pos.z + Math.cos(player.yaw) * 0.26);
@@ -1297,12 +1296,12 @@ function zbudujWiezowce() {
   dost.forEach((f, i) => {
     const root = MODEL_PROTOS[f].clone(true);
     root.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(root);
-    const h = Math.max(1, box.max.y - box.min.y);
+    const bb = new THREE.Box3().setFromObject(root);
+    const h = Math.max(1, bb.max.y - bb.min.y);
     const skala = (40 + (i * 17) % 29) / h; // wysokość 40–68 m
     root.scale.setScalar(skala);
-    const cx = (box.min.x + box.max.x) / 2, cz = (box.min.z + box.max.z) / 2;
-    root.position.set(-cx * skala, -box.min.y * skala, -cz * skala);
+    const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
+    root.position.set(-cx * skala, -bb.min.y * skala, -cz * skala);
     root.traverse(o => {
       if (!o.isMesh) return;
       o.castShadow = false; o.receiveShadow = false;
@@ -2358,23 +2357,21 @@ function drawMinimap() {
     }
   }
   // ogrodzenia: zamknięte — pomarańczowe, otwarte — zielone
-  for (const z of ZONES) {
-    for (let i = 1; i < ZONES.length; i++) {
-      const zn = ZONES[i];
-      const fence = FENCES_DEF.find(f => Math.abs(f.r - zn.rMin) < 0.1);
-      if (!fence) continue;
-      const open = S.level >= fence.level;
-      g.strokeStyle = open ? 'rgba(127,224,127,0.4)' : 'rgba(255,140,50,0.75)';
-      g.setLineDash(open ? [4, 8] : [10, 7]);
-      g.lineWidth = open ? 2 : 4;
-      g.beginPath(); g.arc(cx, cy, zn.rMin * scale, 0, Math.PI * 2); g.stroke();
-      g.setLineDash([]);
-      if (!open) {
-        // kłódka przy granicy
-        const a = -Math.PI / 4;
-        g.fillStyle = '#ffb02e';
-        g.beginPath(); g.arc(cx + Math.cos(a) * zn.rMin * scale, cy + Math.sin(a) * zn.rMin * scale, 7, 0, Math.PI * 2); g.fill();
-      }
+  for (let i = 1; i < ZONES.length; i++) {
+    const zn = ZONES[i];
+    const fence = FENCES_DEF.find(f => Math.abs(f.r - zn.rMin) < 0.1);
+    if (!fence) continue;
+    const open = S.level >= fence.level;
+    g.strokeStyle = open ? 'rgba(127,224,127,0.4)' : 'rgba(255,140,50,0.75)';
+    g.setLineDash(open ? [4, 8] : [10, 7]);
+    g.lineWidth = open ? 2 : 4;
+    g.beginPath(); g.arc(cx, cy, zn.rMin * scale, 0, Math.PI * 2); g.stroke();
+    g.setLineDash([]);
+    if (!open) {
+      // kłódka przy granicy
+      const a = -Math.PI / 4;
+      g.fillStyle = '#ffb02e';
+      g.beginPath(); g.arc(cx + Math.cos(a) * zn.rMin * scale, cy + Math.sin(a) * zn.rMin * scale, 7, 0, Math.PI * 2); g.fill();
     }
   }
   // złom

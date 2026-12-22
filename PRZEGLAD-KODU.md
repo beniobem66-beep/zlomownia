@@ -14,7 +14,7 @@ Cel: przeczytać cały kod gry i launchera linia po linii (od linii 1 do końca 
 
 | Kolejność | Plik | Linii | Co to jest | Stan |
 |---|---|---|---|---|
-| 1 | `index.html` | 2765 | cała gra (HTML, CSS, skrypt Three.js r128) | do przeglądu |
+| 1 | `index.html` | 2765 | cała gra (HTML, CSS, skrypt Three.js r128) | **przejrzane 22.12.2026** (poprawki: 5, arkusz niżej) |
 | 2 | `electron/main.cjs` | 466 | launcher + gra: okna, ustawienia, monitor, polecenia, smoke | do przeglądu |
 | 3 | `electron/preload.cjs` | 32 | `window.zlomownia` dla stron | do przeglądu |
 | 4 | `electron/settings.cjs` | 67 | zapis/odczyt `ustawienia.json` | do przeglądu |
@@ -64,4 +64,21 @@ Cel: przeczytać cały kod gry i launchera linia po linii (od linii 1 do końca 
 
 | Plik | Linie | Uwaga | Waga | Status |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| index.html | 1122–1195 | Komentarz w `wczytajPostac()`: „kamera w głowie na 1,62 m” — nieprawda, `player.eye = 1.70` | styl | poprawione (komentarz) |
+| index.html | ~740 | `box(..., 1.82, 1.1, 0, g).position.x = 1.82;` — zbędne przypisanie (x już 1.82) | styl | poprawione (usunięte) |
+| index.html | 595–635 | `texRust` — zdefiniowane, nigdzie nieużywane | porządek | poprawione (usunięte) |
+| index.html | 1310–1322 | `zbudujWiezowce()`: lokalna zmienna `box` przesłania funkcję `box()` | styl/ryzyko | poprawione (zmieniona na `bb`) |
+| index.html | 2358–2380 | `drawMinimap()`: zewnętrzna pętla `for (const z of ZONES)` nieużywana — każde ogrodzenie rysowane 4× (wygląd ten sam) | błąd (wydajność) | poprawione (usunięta pętla) |
+| index.html | 1090–1100 | `losujModel()`: losuje z powtórzeniami — może nie trafić w dostępny wariant (np. kontener), choć istnieje | ryzyko (niskie) | do decyzji |
+| index.html | 2005–2020 | `updateMachines()`: dym z komina tworzy nową geometrię i materiał dla każdej cząstki; brak `dispose()` | wydajność | do decyzji |
+| index.html | 1899–1908 | `addTowerCube()`: nowy materiał `mat(...)` dla każdego bloku wieży | wydajność | do decyzji |
+| index.html | ~2200 | `updateDrones()` → `spawnDebris(..., 0x39e0c8)`: nowy materiał dla każdego odpadka z drona | wydajność | do decyzji |
+| index.html | 1519, 1526 | Świat z Blendera: wszystkie siatki `castShadow = false; receiveShadow = false` — budynki i hałdy nie rzucają ani nie odbierają cieni | wydajność/wygląd | do decyzji |
+| index.html | 2565–2590 | Dotyk: brak przycisku skoku (skok tylko z klawiatury — Spacja); podpowiedź dotykowa nie wspomina skoku | brak funkcji | do decyzji |
+| index.html | 1640–1650 | `spawnDebris(x, y, z, n, color)`: gdy `color` podane, każdy odpadek dostaje nowy materiał | wydajność | do decyzji |
+| index.html | 1838–1870 | `usePress()/useTower()/onLevelUp()`: `sfx...` przed `AudioSys.init()` — pierwszy dźwięk może zginąć, gdy kontekst nie istnieje (w praktyce init robi `startBtn`) | styl | zaakceptowane (bez zmian) |
+| index.html | 1–251 | `#errBox`, `#debugBox`, `#touchUI` — używane; na urządzeniach dotykowych `.howto` pokazuje klawisze | styl | zaakceptowane |
+
+## Postęp przeglądu
+
+- **2026-12-22: `index.html` linie 1–2765 — przeczytane w całości** (HTML/CSS 1–251, skrypt 254–2763). Poprawki bezpieczne: 5 (tabela wyżej). Po poprawkach: `node --check` OK, test smoke — patrz `AUDYT-WIZUALNY.md` §8. Następne pliki wg kolejności: `electron/main.cjs`.
