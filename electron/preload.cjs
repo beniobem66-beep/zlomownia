@@ -19,4 +19,14 @@ contextBridge.exposeInMainWorld('zlomownia', {
     ipcRenderer.on('gra:closed', fn);
     return () => ipcRenderer.removeListener('gra:closed', fn);
   },
+  // Monitor debugowania (logi na bieżąco w pliku, w launcherze i w grze pod F3)
+  log: (poziom, tekst) => ipcRenderer.send('debug:log', String(poziom || 'info'), String(tekst)),
+  getDebug: () => ipcRenderer.invoke('debug:get'),
+  debugOpen: () => ipcRenderer.send('debug:open'),
+  debugClear: () => ipcRenderer.send('debug:clear'),
+  onDebug: (cb) => {
+    const fn = (_e, wpis) => cb(wpis);
+    ipcRenderer.on('debug:line', fn);
+    return () => ipcRenderer.removeListener('debug:line', fn);
+  },
 });

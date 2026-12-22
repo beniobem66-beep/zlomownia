@@ -1,5 +1,5 @@
 // ZŁOMOWNIA — aplikacja Electron (launcher z ustawieniami → gra w pełnym ekranie)
-const { app, BrowserWindow, ipcMain, screen, protocol, net } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, protocol, net, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
@@ -17,11 +17,69 @@ async function shot(win, name) {
     fs.writeFileSync(path.join(SHOT_DIR, name), img.toPNG());
   } catch (e) { console.log('ZLOMOWNIA_SMOKE_SHOT_ERR ' + e.message); }
 }
-function watchConsole(win, tag) {
-  if (!SMOKE) return;
-  win.webContents.on('console-message', (_e, level, message) => {
-    if (level >= 2) console.log('ZLOMOWNIA_CONSOLE_' + tag + ' ' + message);
+// ── MONITOR DEBUGOWANIA ──────────────────────────────────────────────────────
+// Zbiera logi (błędy i ostrzeżenia JS z gry i launchera, zdarzenia okien, wpisy z gry przez
+// window.zlomownia.log), zapisuje je na bieżąco do pliku userData/logi/zlomownia.log i wysyła
+// do launchera oraz do gry (nakładka pod klawiszem F3).
+// Polecenia dla monitora: plik userData/logi/polecenie.js — kod JS wykonywany w oknie gry
+// (wynik wraca do logu jako [cmd] wynik: ...). Plik jest usuwany po wykonaniu.
+const DEBUG = { wpisy: [], max: 600, plik: null, katalog: null };
+function debugOtworzPlik() {
+  try {
+    DEBUG.katalog = path.join(app.getPath('userData'), 'logi');
+    fs.mkdirSync(DEBUG.katalog, { recursive: true });
+    DEBUG.plik = path.join(DEBUG.katalog, 'zlomownia.log');
+    fs.writeFileSync(DEBUG.plik, '');
+  } catch (e) { DEBUG.plik = null; DEBUG.katalog = null; }
+}
+function debugCzas(d) {
+  const p = (n, w) => String(n).padStart(w || 2, '0');
+  return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + '.' + p(d.getMilliseconds(), 3);
+}
+function debugLog(zrodlo, poziom, tekst) {
+  const wpis = { t: debugCzas(new Date()), z: String(zrodlo), p: String(poziom || 'info'), m: String(tekst === undefined ? '' : tekst).slice(0, 1500) };
+  if (wpis.z === 'stan') { for (let i = DEBUG.wpisy.length - 1; i >= 0; i--) if (DEBUG.wpisy[i].z === 'stan') DEBUG.wpisy.splice(i, 1); }
+  DEBUG.wpisy.push(wpis);
+  if (DEBUG.wpisy.length > DEBUG.max) DEBUG.wpisy.splice(0, DEBUG.wpisy.length - DEBUG.max);
+  if (DEBUG.plik) { try { fs.appendFileSync(DEBUG.plik, wpis.t + ' [' + wpis.z + '] ' + wpis.p + ' ' + wpis.m + '\n'); } catch (e) {} }
+  for (const w of [launcherWin, gameWin]) {
+    if (!w || w.isDestroyed()) continue;
+    if (w === gameWin && wpis.z === 'stan') continue;
+    try { w.webContents.send('debug:line', wpis); } catch (e) {}
+  }
+}
+function debugPodepnijOkno(win, tag) {
+  const zr = tag === 'GAME' ? 'gra' : 'launcher';
+  win.webContents.on('console-message', (_e, level, message, line, sourceId) => {
+    if (level >= 2 && SMOKE) console.log('ZLOMOWNIA_CONSOLE_' + tag + ' ' + message);
+    const poz = level >= 3 ? 'blad' : level === 2 ? 'ostrz' : 'info';
+    const plik = String(sourceId || '').split('?')[0].split('/').pop();
+    debugLog(zr, poz, message + (plik ? ' (' + plik + ':' + line + ')' : ''));
   });
+  win.webContents.on('did-fail-load', (_e, kod, opis, url) => debugLog(tag, 'blad', 'nie wczytano (' + kod + ' ' + opis + '): ' + url));
+  win.webContents.on('render-process-gone', (_e, d) => debugLog(tag, 'blad', 'proces okna zniknął: ' + (d && d.reason)));
+  win.webContents.on('preload-error', (_e, p, err) => debugLog(tag, 'blad', 'błąd preload: ' + p + ' ' + (err && err.message)));
+  win.webContents.on('unresponsive', () => debugLog(tag, 'ostrz', 'okno nie odpowiada'));
+  win.webContents.on('responsive', () => debugLog(tag, 'info', 'okno znowu odpowiada'));
+}
+let cmdZajete = false;
+function debugPolecenia() {
+  if (cmdZajete || !DEBUG.katalog) return;
+  const f = path.join(DEBUG.katalog, 'polecenie.js');
+  if (!fs.existsSync(f)) return;
+  cmdZajete = true;
+  let kod = '';
+  try { kod = fs.readFileSync(f, 'utf8').trim(); } catch (e) {}
+  try { fs.unlinkSync(f); } catch (e) {}
+  if (!kod) { cmdZajete = false; return; }
+  const okno = (gameWin && !gameWin.isDestroyed()) ? gameWin : (launcherWin && !launcherWin.isDestroyed() ? launcherWin : null);
+  if (!okno) { debugLog('cmd', 'blad', 'brak okna do wykonania polecenia'); cmdZajete = false; return; }
+  debugLog('cmd', 'info', 'wykonuję: ' + kod.slice(0, 300).replace(/\s+/g, ' '));
+  Promise.resolve().then(() => okno.webContents.executeJavaScript(kod, true)).then((wynik) => {
+    let txt;
+    try { txt = typeof wynik === 'string' ? wynik : JSON.stringify(wynik); } catch (e) { txt = String(wynik); }
+    debugLog('cmd', 'wynik', 'wynik: ' + txt);
+  }).catch((err) => debugLog('cmd', 'blad', 'błąd polecenia: ' + (err && err.message))).then(() => { cmdZajete = false; });
 }
 
 // Własny schemat app://zlomownia/... — dzięki niemu pobieranie modeli GLB i tekstur
@@ -58,7 +116,7 @@ function createLauncher() {
     webPreferences: { preload: preloadPath(), contextIsolation: true, nodeIntegration: false },
   });
   launcherWin = win;
-  watchConsole(win, 'LAUNCHER');
+  debugPodepnijOkno(win, 'LAUNCHER');
   win.loadURL('app://zlomownia/launcher.html');
   win.once('ready-to-show', () => win.show());
   win.on('closed', () => {
@@ -86,7 +144,8 @@ function startGame() {
     webPreferences: { preload: preloadPath(), contextIsolation: true, nodeIntegration: false },
   });
   gameWin = win;
-  watchConsole(win, 'GAME');
+  debugPodepnijOkno(win, 'GAME');
+  debugLog('app', 'info', 'gra startuje (pełny ekran: ' + !!s.fullscreen + ', jakość: ' + s.quality + ', okno ' + size.width + '×' + size.height + ')');
   win.loadURL('app://zlomownia/index.html');
   win.once('ready-to-show', () => {
     win.show();
@@ -108,6 +167,8 @@ function startGame() {
       waitLoad().then(async (ok) => {
         try {
           console.log('ZLOMOWNIA_SMOKE_LOADED ' + ok);
+          const dbgMost = await win.webContents.executeJavaScript('typeof window.zlomownia.log + "/" + typeof window.zlomownia.onDebug');
+          console.log('ZLOMOWNIA_SMOKE_DEBUG ' + JSON.stringify({ plik: !!DEBUG.plik, wpisy: DEBUG.wpisy.length, gra: dbgMost, katalog: DEBUG.katalog }));
           const info = await win.webContents.executeJavaScript(
             'JSON.stringify({ set: window.__game && window.__game.SET, state: window.__game && window.__game.state,' +
             ' junk: window.__game ? window.__game.world.junk.length : -1,' +
@@ -246,6 +307,18 @@ function startGame() {
           await shot(win, 'game-haldy-baza.png');
           await new Promise(r => setTimeout(r, 400));
           await shot(win, 'game-swiat-20.png');
+          // monitor debugowania: polecenie z pliku (userData/logi/polecenie.js) wykonane w grze,
+          // potem nakładka F3 ze stanem gry i logami (zrzut game-debug.png)
+          try {
+            const plikCmd = path.join(DEBUG.katalog, 'polecenie.js');
+            fs.writeFileSync(plikCmd, '(() => { const g = window.__game; return "stan=" + g.state + " klipy=" + Object.keys(g.GRACZ.akcje).length + " wszyscy=" + (g.GRACZ.wczytany ? "tak" : "nie"); })()');
+            await new Promise(r => setTimeout(r, 1200));
+            const cmdWynik = DEBUG.wpisy.filter(w => w.z === 'cmd').map(w => w.p + ' ' + w.m).pop() || 'brak';
+            console.log('ZLOMOWNIA_SMOKE_CMD ' + JSON.stringify({ wynik: cmdWynik, plikUsuniety: !fs.existsSync(plikCmd) }));
+          } catch (e) { console.log('ZLOMOWNIA_SMOKE_CMD_ERR ' + e.message); }
+          await win.webContents.executeJavaScript('(() => { window.__game.przelaczDebug(); return true; })()');
+          await new Promise(r => setTimeout(r, 1300));
+          await shot(win, 'game-debug.png');
         } catch (e) { console.log('ZLOMOWNIA_SMOKE_GAME_ERR ' + e.message); }
         console.log('ZLOMOWNIA_ELECTRON_OK');
         try { fs.unlinkSync(settings.settingsFile()); } catch (e) {}
@@ -256,6 +329,7 @@ function startGame() {
   win.on('closed', () => {
     gameWin = null;
     if (SMOKE) return;
+    debugLog('app', 'info', 'gra zamknięta — powrót do launchera');
     if (launcherWin && !launcherWin.isDestroyed()) {
       const s2 = settings.loadSettings();
       launcherWin.show();
@@ -275,6 +349,22 @@ ipcMain.handle('settings:save', (e, patch) => {
     launcherWin.webContents.send('settings:changed', s);
   }
   return s;
+});
+ipcMain.on('debug:log', (e, poziom, tekst) => {
+  const poz = String(poziom || 'info');
+  let zr = 'app';
+  if (gameWin && !gameWin.isDestroyed() && e.sender === gameWin.webContents) zr = poz === 'stan' ? 'stan' : 'gra';
+  else if (launcherWin && !launcherWin.isDestroyed() && e.sender === launcherWin.webContents) zr = 'launcher';
+  debugLog(zr, poz === 'stan' ? 'info' : poz, tekst);
+});
+ipcMain.handle('debug:get', () => ({ plik: DEBUG.plik, katalog: DEBUG.katalog, wpisy: DEBUG.wpisy.slice() }));
+ipcMain.on('debug:open', () => { if (DEBUG.plik) shell.showItemInFolder(DEBUG.plik); });
+ipcMain.on('debug:clear', () => {
+  DEBUG.wpisy.length = 0;
+  if (DEBUG.plik) { try { fs.writeFileSync(DEBUG.plik, ''); } catch (e) {} }
+  const wpis = { t: debugCzas(new Date()), z: 'app', p: 'info', m: '— log wyczyszczony —' };
+  DEBUG.wpisy.push(wpis);
+  for (const w of [launcherWin, gameWin]) if (w && !w.isDestroyed()) { try { w.webContents.send('debug:line', wpis); } catch (e) {} }
 });
 ipcMain.on('gra:start', () => startGame());
 ipcMain.on('aplikacja:wyjscie', () => {
@@ -305,6 +395,9 @@ if (!gotLock) {
         return new Response('Not found', { status: 404 });
       }
     });
+    debugOtworzPlik();
+    debugLog('app', 'info', 'start aplikacji — log: ' + (DEBUG.plik || 'brak pliku'));
+    setInterval(debugPolecenia, 250);
     const win = createLauncher();
     if (SMOKE) {
       const fail = setTimeout(() => { console.log('ZLOMOWNIA_ELECTRON_FAIL'); app.exit(1); }, 25000);
@@ -316,7 +409,10 @@ if (!gotLock) {
               'JSON.stringify({ info: window.__launcherInfo ? window.__launcherInfo() : null,' +
               ' rows: document.querySelectorAll("#settingsList .row").length,' +
               ' play: document.getElementById("playBtn").textContent,' +
-              ' lang: document.getElementById("settingsList").textContent.includes("Język") })');
+              ' lang: document.getElementById("settingsList").textContent.includes("Język"),' +
+              ' monitor: !!document.getElementById("debugCard"),' +
+              ' monitorWpisow: document.querySelectorAll("#dbgLog .ln").length,' +
+              ' monitorPlik: (document.getElementById("dbgFile") || {}).textContent || "" })');
             console.log('ZLOMOWNIA_SMOKE_LAUNCHER ' + info);
             await shot(win, 'launcher-pl.png');
             if (!SMOKE_DEFAULT) {

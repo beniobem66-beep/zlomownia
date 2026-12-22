@@ -159,10 +159,21 @@
     color:#fff; font-size:22px; font-weight:900; display:flex; align-items:center; justify-content:center; }
   #errBox { position:fixed; inset:0; z-index:99; display:none; align-items:center; justify-content:center; background:#14100c;
     color:#fff; font-size:15px; padding:30px; text-align:center; line-height:1.6; }
+  #debugBox { position:fixed; left:10px; bottom:46px; z-index:70; display:none; max-width:min(640px, 80vw); max-height:46vh; overflow:hidden;
+    background:rgba(8,10,14,.82); border:1px solid rgba(255,197,49,.4); border-radius:10px; padding:8px 10px;
+    font:11px/1.4 Consolas, 'Courier New', monospace; color:#cfe3cf; white-space:pre-wrap; word-break:break-word;
+    pointer-events:none; text-shadow:0 1px 1px rgba(0,0,0,.8); }
+  #debugBox.on { display:block; }
+  #debugBox b { color:#ffc531; }
+  #debugBox .blad { color:#ff8070; }
+  #debugBox .ostrz { color:#ffd35c; }
+  #debugBox .wynik { color:#7fe07f; }
+  #debugBox .info { color:#cfe3cf; }
 </style>
 </head>
 <body>
 <div id="errBox"></div>
+<div id="debugBox"></div>
 
 <div id="hud">
   <div id="stats">
@@ -2444,6 +2455,7 @@ addEventListener('keydown', e => {
     if (state === 'shop') closeShop();
     else if (state === 'win') closeWin();
   }
+  if (e.code === 'F3') { e.preventDefault(); przelaczDebug(); }
   if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
 });
 addEventListener('keyup', e => { keys[e.code] = false; });
@@ -2560,9 +2572,74 @@ function stepGame(dt) {
     camera.rotation.x = player.pitch;
   }
 }
+/* ════════════════════════ MONITOR DEBUGOWANIA (F3, w aplikacji Electron) ════════════════════════ */
+const DBG = { on: false, fps: 0, ramki: 0, t0: performance.now(), bledy: 0, wpisy: [] };
+function stanDebug() {
+  const info = renderer.info.render;
+  const kl = Object.keys(keys).filter(k => keys[k]);
+  return 'FPS ' + DBG.fps + ' · stan ' + state + ' · anim ' + (GRACZ.aktualna || '-') + (GRACZ.wczytany ? '' : ' (brak modelu)') +
+    ' · rysowania ' + info.calls + ' · trójkąty ' + info.triangles + '\n' +
+    'gracz x ' + player.pos.x.toFixed(1) + ' z ' + player.pos.z.toFixed(1) + ' · yaw ' + player.yaw.toFixed(2) + ' · pitch ' + player.pitch.toFixed(2) +
+    ' · skala ' + (GRACZ.model ? GRACZ.model.scale.x.toFixed(3) : '-') + ' · błędy JS ' + DBG.bledy +
+    ' · klawisze ' + (kl.length ? kl.join('+') : '-');
+}
+function rysujDebug() {
+  const box = el('debugBox');
+  if (!box || !DBG.on) return;
+  const esc = s => String(s).replace(/[&<>]/g, c => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'));
+  let h = '<b>MONITOR DEBUGOWANIA (F3)</b>\n' + esc(stanDebug());
+  if (DBG.wpisy.length) {
+    h += '\n─── logi ───';
+    for (const w of DBG.wpisy) h += '\n<span class="' + esc(w.p || 'info') + '">' + esc((w.t + ' [' + w.z + '] ' + w.m).slice(0, 260)) + '</span>';
+  }
+  if (box.innerHTML !== h) box.innerHTML = h;
+}
+function przelaczDebug() {
+  DBG.on = !DBG.on;
+  el('debugBox').classList.toggle('on', DBG.on);
+  rysujDebug();
+  if (window.zlomownia && window.zlomownia.log) window.zlomownia.log('info', 'monitor F3 ' + (DBG.on ? 'włączony' : 'wyłączony'));
+}
+(function initDebug() {
+  const br = window.zlomownia;
+  if (!br || !br.onDebug) return;
+  addEventListener('error', (e) => {
+    DBG.bledy++;
+    if (br.log) br.log('blad', 'błąd JS: ' + (e.message || e.error) + ' @ ' + String(e.filename || '').split('/').pop() + ':' + e.lineno);
+  });
+  addEventListener('unhandledrejection', (e) => {
+    DBG.bledy++;
+    const r = e.reason;
+    if (br.log) br.log('blad', 'obietnica odrzucona: ' + ((r && (r.stack || r.message)) || r));
+  });
+  br.onDebug((w) => {
+    if (!w || w.z === 'stan') return;
+    DBG.wpisy.push(w);
+    if (DBG.wpisy.length > 14) DBG.wpisy.shift();
+    rysujDebug();
+  });
+})();
+setInterval(() => {
+  const br = window.zlomownia;
+  rysujDebug();
+  if (!br || !br.log) return;
+  const info = renderer.info.render;
+  const kl = Object.keys(keys).filter(k => keys[k]);
+  br.log('stan', 'fps=' + DBG.fps + ' state=' + state + ' paused=' + paused +
+    ' pos=' + player.pos.x.toFixed(1) + ',' + player.pos.z.toFixed(1) + ' y=' + player.pos.y.toFixed(2) +
+    ' kam=' + camera.position.x.toFixed(1) + ',' + camera.position.y.toFixed(2) + ',' + camera.position.z.toFixed(1) +
+    ' yaw=' + player.yaw.toFixed(2) + ' pitch=' + player.pitch.toFixed(2) +
+    ' anim=' + (GRACZ.aktualna || '-') + ' wczytany=' + GRACZ.wczytany +
+    ' skala=' + (GRACZ.model ? GRACZ.model.scale.x.toFixed(3) : '-') +
+    ' calls=' + info.calls + ' tris=' + info.triangles + ' bledy=' + DBG.bledy +
+    ' klawisze=' + (kl.length ? kl.join('+') : '-'));
+}, 1000);
 let lastFrameT = 0;
 function tick() {
   requestAnimationFrame(tick);
+  DBG.ramki++;
+  const teraz = performance.now();
+  if (teraz - DBG.t0 >= 500) { DBG.fps = Math.round(DBG.ramki * 1000 / (teraz - DBG.t0)); DBG.ramki = 0; DBG.t0 = teraz; }
   const lim = +SET.fpsLimit || 0;
   if (lim > 0) {
     const now = performance.now();
@@ -2620,6 +2697,7 @@ window.__game = {
   levelFromXp, xpMult, scrapMult, moveSpeed, punchReach, critChance,
   GAME_MODELS, MODEL_PROTOS, junkModelInfo, buildJunkWorld,
   camera, scene, renderer, drawMinimap, SET, SWIAT, SWIAT_KOL, MECH, WIEZOWCE, GRACZ, doPunch, aktualizujSwiat, postepSprzatania, wypchnijSwiat, czyWolneOdSwiatu,
+  DBG, przelaczDebug, rysujDebug,
   step(dt) { stepGame(dt || 0.016); renderer.render(scene, camera); },
 };
 </script>

@@ -75,6 +75,20 @@
   #loadingTxt { font-size:20px; font-weight:900; color:var(--yellow); letter-spacing:.02em; }
   #loadingSub { font-size:13px; color:var(--dim); }
   #credit { font-size:10.5px; color:rgba(243,237,226,.35); text-align:center; margin-top:auto; padding-top:4px; }
+  .card.debug { padding-bottom:12px; }
+  .dbgTools { display:flex; gap:6px; margin-bottom:7px; }
+  .btn.mini { flex:1; padding:8px 6px; font-size:11.5px; font-weight:800; border-radius:9px; color:var(--txt);
+    background:rgba(255,255,255,.07); border:1px solid var(--line); letter-spacing:0; }
+  .btn.mini:hover { background:rgba(255,255,255,.12); }
+  .dbgFile { font-size:10.5px; color:var(--dim); margin-bottom:6px; word-break:break-all; }
+  .dbgLog { max-height:190px; overflow-y:auto; background:rgba(0,0,0,.32); border:1px solid var(--line); border-radius:9px;
+    padding:6px 8px; font:10.5px/1.4 Consolas, 'Courier New', monospace; color:#cfe3cf; white-space:pre-wrap; word-break:break-word; user-select:text; -webkit-user-select:text; }
+  .dbgLog:empty::before { content:attr(data-empty); color:var(--dim); white-space:normal; }
+  .dbgLog .ln.blad { color:#ff8070; }
+  .dbgLog .ln.ostrz { color:#ffd35c; }
+  .dbgLog .ln.wynik { color:#7fe07f; }
+  .dbgLog::-webkit-scrollbar { width:6px; }
+  .dbgLog::-webkit-scrollbar-thumb { background:rgba(255,255,255,.16); border-radius:99px; }
 </style>
 </head>
 <body>
@@ -95,6 +109,16 @@
     </div>
     <div class="hint" id="loadHint"></div>
   </div>
+
+  <section class="card debug" id="debugCard">
+    <h2 id="debugTitle"></h2>
+    <div class="dbgTools">
+      <button class="btn mini" id="dbgClear" type="button"></button>
+      <button class="btn mini" id="dbgOpen" type="button"></button>
+    </div>
+    <div class="dbgFile" id="dbgFile"></div>
+    <div class="dbgLog" id="dbgLog" data-empty=""></div>
+  </section>
 
   <section class="card">
     <h2 id="settingsTitle"></h2>
@@ -134,6 +158,8 @@ const STR = {
     secControls: 'Sterowanie', sensitivity: 'Czułość myszy',
     saved: 'Zapisano ustawienia',
     loading: 'Wczytywanie gry…', loadingSub: 'Przygotowuję złomowisko i modele. Chwilka.',
+    debugTitle: 'Monitor debugowania', debugClear: 'Wyczyść log', debugOpen: 'Otwórz plik logu',
+    debugEmpty: 'Brak wpisów. Uruchom grę i wróć — log z gry zostaje tutaj (w grze także pod klawiszem F3).',
   },
   en: {
     tagline: 'Set up the game your way and head out to the junkyard.',
@@ -151,6 +177,8 @@ const STR = {
     secControls: 'Controls', sensitivity: 'Mouse sensitivity',
     saved: 'Settings saved',
     loading: 'Loading game…', loadingSub: 'Preparing the junkyard and models. One moment.',
+    debugTitle: 'Debug monitor', debugClear: 'Clear log', debugOpen: 'Open log file',
+    debugEmpty: 'No entries. Start the game and come back — the log from the game is kept here (in game also under F3).',
   },
 };
 const FALLBACK = {
@@ -235,6 +263,10 @@ function applyLang() {
   el('settingsTitle').textContent = t.settingsTitle;
   el('loadingTxt').textContent = t.loading;
   el('loadingSub').textContent = t.loadingSub;
+  el('debugTitle').textContent = t.debugTitle;
+  el('dbgClear').textContent = t.debugClear;
+  el('dbgOpen').textContent = t.debugOpen;
+  el('dbgLog').dataset.empty = t.debugEmpty;
 }
 
 function renderSettings() {
@@ -634,6 +666,43 @@ if (bridge) bridge.onGameClosed(() => { el('loading').classList.remove('on'); })
     protos: protos.filter(Boolean).length, portals: portals.length,
     activePortals: portals.filter(p => p.state !== 'closed').length, trash: trash.length,
   });
+})();
+/* ════════════════════════ MONITOR DEBUGOWANIA ════════════════════════ */
+(function debugMonitor() {
+  const card = el('debugCard');
+  if (!bridge || !bridge.getDebug) { card.style.display = 'none'; return; }
+  const box = el('dbgLog');
+  const plikEl = el('dbgFile');
+  let wpisy = [];
+  function rysuj() {
+    box.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    for (const w of wpisy.slice(-160)) {
+      const d = document.createElement('div');
+      d.className = 'ln ' + (w.p || 'info');
+      d.textContent = w.t + ' [' + w.z + '] ' + w.m;
+      frag.appendChild(d);
+    }
+    box.appendChild(frag);
+    box.scrollTop = box.scrollHeight;
+  }
+  function dodaj(w) {
+    if (!w) return;
+    if (w.z === 'stan') wpisy = wpisy.filter(x => x.z !== 'stan');
+    wpisy.push(w);
+    if (wpisy.length > 300) wpisy.splice(0, wpisy.length - 300);
+    rysuj();
+  }
+  bridge.getDebug().then((d) => {
+    if (!d) return;
+    wpisy = d.wpisy || [];
+    plikEl.textContent = d.plik || '';
+    rysuj();
+  }).catch(() => {});
+  bridge.onDebug(dodaj);
+  el('dbgClear').addEventListener('click', () => { wpisy = []; box.innerHTML = ''; if (bridge.debugClear) bridge.debugClear(); });
+  el('dbgOpen').addEventListener('click', () => { if (bridge.debugOpen) bridge.debugOpen(); });
+  window.__launcherDebug = () => ({ wpisy: wpisy.length, plik: plikEl.textContent });
 })();
 window.__launcherState = () => ({ settings: Object.assign({}, settings), bridge: !!bridge });
 </script>
