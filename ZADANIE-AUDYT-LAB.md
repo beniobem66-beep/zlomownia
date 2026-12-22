@@ -2,6 +2,7 @@
 
 > Plik zadania zapisany 2026-12-20 (treść użytkownika). Oznaczenia: ✅ ZROBIONE / 🟡 CZĘŚCIOWO / ⬜ DO ZROBIENIA.
 > Stan na 2026-12-20, commit `5c3a38c` + poprawki po nim. Ten plik to zapis polecenia — nie jest raportem.
+> **Aktualne liczby (2026-12-22):** 58 modeli w manifeście (46 bieżących GLB + 12 starych), 813 zrzutów kontrolnych, test laboratorium 58/58 OK, gra ładuje 15 GLB. Liczby i statusy w treści poniżej pochodzą z 2026-12-20; aktualny stan: `STAN-PRAC.md`.
 
 ## GŁÓWNY CEL
 

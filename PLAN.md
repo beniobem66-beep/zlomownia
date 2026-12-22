@@ -2,6 +2,8 @@
 
 **Nie robimy nic z tego, dopóki użytkownik nie napisze „pracuj”.**
 
+> **Notka 2026-12-22:** wpisy poniżej są historyczne (stan 19–20.12.2026). Od tego czasu gra `index.html` ładuje 15 GLB z `models/` (Część 9I), powstało laboratorium i świat w Blenderze (`swiat/`). Aktualny stan prac: `STAN-PRAC.md`. Wpisy „index.html nadal nietknięty” dotyczą stanu sprzed 20.12.2026.
+
 ## Zmiany techniczne (ustalone)
 - Ogrodzenia stref — zostają, podobają się.
 - Śmieci w każdej strefie: znacznie więcej niż teraz, złom **skończony** (bez respawnu). Ilość tak dobrana, żeby przejście zajęło **20–40 h**.

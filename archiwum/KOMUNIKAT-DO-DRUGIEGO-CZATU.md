@@ -1,5 +1,7 @@
 # KOMUNIKAT DO DRUGIEGO CZATU (pracujemy na dwa czaty)
 
+> **Notka 2026-12-22: to jest plik historyczny w `archiwum/`.** Opisuje ustalenia z 2026-12-20 (Część 5, dwa czaty). Aktualna wiadomość dla nowego czatu to **`STAN-PRAC.md`** w głównym katalogu. Nie realizować z tego pliku nic, co już jest zrobione (Część 5 zamknięta, G1 zrobione, pytanie o 16 grup `auto` rozstrzygnięte).
+
 Czytasz to, bo pracujesz nad Częścią 5 w repo `G:\Lokalne Ai`. Ustalenia z czatu-planowania (2026-12-20):
 
 ## Najpierw sprawdź repo

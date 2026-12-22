@@ -1,6 +1,10 @@
 # ZŁOMOWNIA — końcowy raport laboratorium 3D (Część 10)
 
-Data: 2026-12-20. Laboratorium: **https://beniobem66-beep.github.io/zlomownia/models-lab.html** (po wdrożeniu odśwież stronę: `Ctrl+F5`).
+Data: 2026-12-20. 
+
+> **Notka 2026-12-22 (raport historyczny z 20.12.2026):** od tego czasu biblioteka ma 58 modeli (doszły opony widłowe, pralki Whirlpool i 10 propsów z mapy świata), 813 zrzutów kontrolnych, test laboratorium 58/58 OK, stare pliki są w `archiwum/`, a świat powstał w Blenderze (`swiat/zadanie.py`). Aktualny stan: `STAN-PRAC.md`.
+
+Laboratorium: **https://beniobem66-beep.github.io/zlomownia/models-lab.html** (po wdrożeniu odśwież stronę: `Ctrl+F5`).
 
 Raport opisuje stan po zamknięciu Części 5, 9H, 9D/K/L, 9I oraz po wykonaniu płomieni `plonaca-beczka` (materiał ognia + animacja w laboratorium). Źródła danych: `models/biblioteka.json` (manifest — jedyne źródło biblioteki), `audit/audyt-<id>.json`, `audit/glb-<id>.json`, `audit/test-labu.json`, `screenshots/<id>/*.png` (533 pliki), `AUDYT-WIZUALNY.md` §8.
 

@@ -1,6 +1,8 @@
 # AUDYT CZĘŚCI 2 — pełny audyt A–E wszystkich modeli 3D ZŁOMOWNI
 
-Data: 2026-12-21. Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`audit/audyt-<id>.json`, `audit/glb-<id>.json`, `audit/grupy-<id>.json`; skrypty `tools/blender-audyt.py`, `tools/blender-grupy.py`, `tools/blender-check.py`) i przegląd zrzutów kontrolnych `screenshots/<id>/*.png`. Inwentaryzacja: `INWENTARYZACJA.md`. Treść zadania i statusy: `ZADANIE-AUDYT-LAB.md`.
+Data: 2026-12-21. **Aktualizacja 2026-12-22:** tabela i liczby poniżej dotyczą 48 ocenionych modeli (stan 21.12.2026). Od tego czasu doszło 10 propsów z mapy świata (`opona`, `stos-opon`, `paleta`, `lampa`, `slupek`, `bariera`, `szpula`, `krzak`, `halda`, `plot-stary`) ze statusem **OCZEKUJE NA AUDYT** — manifest ma teraz 58 pozycji (46 bieżących GLB + 12 starych), zrzuty 813 plików, test laboratorium 58/58 OK. Aktualny stan: `STAN-PRAC.md`.
+
+Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`audit/audyt-<id>.json`, `audit/glb-<id>.json`, `audit/grupy-<id>.json`; skrypty `tools/blender-audyt.py`, `tools/blender-grupy.py`, `tools/blender-check.py`) i przegląd zrzutów kontrolnych `screenshots/<id>/*.png`. Inwentaryzacja: `INWENTARYZACJA.md`. Treść zadania i statusy: `ZADANIE-AUDYT-LAB.md`.
 
 ## Metoda i zakres
 
@@ -20,7 +22,7 @@ Data: 2026-12-21. Podstawa: `models/biblioteka.json`, pomiary Blendera 5.3.1 (`a
 | STARA WERSJA (archiwum) | 12 |
 | **Razem** | **48** |
 
-Wszystkie 38 GLB: 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0 brył z ujemną objętością. Niespójne zwroty ścianek: 0 (w `auto` naprawione 2026-12-20: było 64 — kapsle `loftMesh`). Zdublowane trójkąty: tylko `czolg` (96). Otwarte krawędzie: 14 modeli (głównie płaszczyzny 2-tri + radiatory, węże, koła, gąsienice, beczka).
+Wszystkie ocenione GLB (stan 2026-12-21): 0 zdegenerowanych trójkątów, 0 krawędzi >2 trójkątów, 0 brył z ujemną objętością. Niespójne zwroty ścianek: 0 (w `auto` naprawione 2026-12-20: było 64 — kapsle `loftMesh`). Zdublowane trójkąty: tylko `czolg` (96). Otwarte krawędzie: 14 modeli (głównie płaszczyzny 2-tri + radiatory, węże, koła, gąsienice, beczka).
 
 ### Postęp prac (Część 5, 2026-12-20)
 

@@ -1,6 +1,19 @@
-# STAN PRAC — ZŁOMOWNIA — krótki przekaźnik dla nowego czatu (2026-12-20)
+# STAN PRAC — ZŁOMOWNIA — przekaźnik dla nowego czatu (aktualizacja 2026-12-22)
 
-Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/). **Część 5 — ZAMKNIĘTA (2026-12-20)**. **Część 9H — ZAMKNIĘTA (2026-12-20)**: modele interaktywne to tylko `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive` — żadnych więcej (dron i ramię bez interakcji). **Część 9G — pominięta decyzją użytkownika** (bez otwierania pralki ani lodówki). Zrobione 9D (miniatury), 9K (pamięć GPU), 9L (test 38/38), 9I (modele w grze). **Projekt zamknięty (2026-12-20)**: płomienie `plonaca-beczka` (materiał PBR + animacja w labie) i **Część 10 — raport końcowy** (`RAPORT-KONCOWY.md`, `raport-koncowy.html`).
+Repo: `G:\Lokalne Ai` (GitHub Pages: https://beniobem66-beep.github.io/zlomownia/).
+
+## NAJPIERW PRZECZYTAJ — stan na 22.12.2026 (nie rób drugi raz tego, co zrobione)
+- **Biblioteka: 58 modeli w `models/biblioteka.json`** = 46 bieżących GLB w `models/` + 12 starych (`stary-*`, `archiwum/modele/junk-*.glb`). Statusy: **22 ZATWIERDZONY, 14 DROBNE POPRAWKI, 10 OCZEKUJE NA AUDYT** (10 propsów z mapy: `opona`, `stos-opon`, `paleta`, `lampa`, `slupek`, `bariera`, `szpula`, `krzak`, `halda`, `plot-stary`), 12 STARA WERSJA. Brakujących plików w manifeście: 0.
+- **Zrzuty kontrolne: 813 PNG w `screenshots/` (58 katalogów), wszystkie aktualne** (zgodne z sha256 GLB). Miniatury: 58 (`models/mini/`).
+- **Test laboratorium `tools/test-labu.mjs`: 58/58 OK, 0 błędów, 0 wycieku pamięci** (`audit/test-labu.json`, 2026-12-22 05:13).
+- **Gra `index.html`** ładuje 15 GLB (`GAME_MODELS`: telewizor-av2, pralka, lodowka, kuchenka, beczka, skrzynia, komputer, transformator, auto, czolg, 4 kontenery, reaktor) — Część 9I zrobiona. Logika `JUNK_DEFS` bez zmian, awaryjny powrót do modelu proceduralnego.
+- **`katalog.html`**: 36 modeli w `SETS.nowe` (26 pierwotnych + `opona-widlowa`, 4 `opona-widlowa-zlom-*`, `pralka-whirlpool`, 4 `pralka-whirlpool-zlom-*`). 10 propsów z mapy ma źródło w `swiat/zadanie.py` (nie w `katalog.html`).
+- **Świat w Blenderze (`swiat/zadanie.py`)**: system unikania kolizji zrobiony (22.12.2026); ostatnia przebudowa bez okna: `OK`, 15 272 obiekty, `kolizje: 0`.
+- **Porządek w plikach**: stare pliki (asteroid-miner, TV, stare zrzuty, stare modele, komunikat) są w `archiwum/` (commit `03b6e27`). `models/` ma tylko modele bieżące; `models/stare/` już nie istnieje.
+- **Czego NIE robić**: nie ruszać telewizora AV-2 (wzorzec), nie robić Części 9G (otwieranie pralki/lodówki — pominięte), nie dodawać interakcji do `dron`/`ramie-kop3r`, nie podłączać nic do `index.html` bez „pracuj”, nie używać starych ścieżek (`models/stare/`, `asteroid-miner.html` w katalogu głównym, `tv-3d.html` w katalogu głównym), **nie commitować `swiat/render_test.py`** (zmieniony przez drugi czat, niezacommitowany).
+- **Otwarte / do decyzji**: ocena wizualna i statusy 10 propsów z mapy (obecnie OCZEKUJE NA AUDYT), 14 modeli ze statusem DROBNE POPRAWKI (zalecenia w `AUDYT-WIZUALNY.md`), `PLAN.md` i `WIZJA-SWIATA.md` to pomysły (bez „pracuj” nie realizować).
+
+Historia zamkniętych części: **Część 5 — ZAMKNIĘTA (2026-12-20)**. **Część 9H — ZAMKNIĘTA (2026-12-20)**: modele interaktywne to tylko `komputer`, `terminal`, `stanowisko-komputer`, `prasa`, `skrzynia`, `pendrive` — żadnych więcej (dron i ramię bez interakcji). **Część 9G — pominięta decyzją użytkownika** (bez otwierania pralki ani lodówki). Zrobione 9D (miniatury), 9K (pamięć GPU), 9L (test 38/38), 9I (modele w grze). **Projekt zamknięty (2026-12-20)**: płomienie `plonaca-beczka` (materiał PBR + animacja w labie) i **Część 10 — raport końcowy** (`RAPORT-KONCOWY.md`, `raport-koncowy.html`).
 Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, po każdej zmianie uzupełniać `AUDYT-WIZUALNY.md` (sekcja 8 — dziennik), potem generować strony HTML i dopiero na końcu zrzuty kontrolne.
 
 ## Porządek w plikach (22.12.2026)
@@ -9,19 +22,20 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 
 ## Gdzie patrzeć
 - `AUDYT-WIZUALNY.md` — audyt wizualny (dwa statusy, zalecenia, sekcja 8 = dziennik zmian).
-- `AUDYT-CZESC2.md` — audyt techniczny A–E; `INWENTARYZACJA.md` — inwentaryzacja.
-- `models/biblioteka.json` — manifest 38 modeli (statystyki, sha256, zrzuty).
-- `audit/audyt-<id>.json`, `audit/glb-<id>.json` — pomiary.
+- `AUDYT-CZESC2.md` — audyt techniczny A–E; `INWENTARYZACJA.md` — inwentaryzacja (dokumenty historyczne z 20–21.12.2026, na górze mają notkę o aktualnym stanie).
+- `models/biblioteka.json` — manifest 58 modeli (statystyki, sha256, zrzuty).
+- `swiat/zadanie.py` — mapa świata w Blenderze; `swiat/POPRAWKI.md` — notatki do modeli świata (auto zrobione).
+- `audit/audyt-<id>.json`, `audit/glb-<id>.json`, `audit/grupy-<id>.json` — pomiary.
 
 ## Narzędzia
 - Eksport GLB: otwórz `http://127.0.0.1:8139/katalog.html?set=nowe` (serwer: prosty Bun serwer statyczny z POST `/__glb/<nazwa>` zapisującym do `models/`), w konsoli: wczytaj `lib/GLTFExporter.js` r128 (unpkg), zbuduj `new THREE.Group()`, wywołaj builder (np. `buildKomputerS(g)`, `buildDronR(g)`, `buildCzolgS(g)`), `ex.parse(g, cb, {binary:true,onlyVisible:false})`, wyślij `fetch('/__glb/plik.glb',{method:'POST',body:buf})`. Uwaga: `ex.parse(input, onDone, options)` — tylko 3 argumenty.
 - Pomiar: `"/g/blender/blender.exe" --background --factory-startup --python tools/blender-audyt.py -- models/<plik>.glb audit/audyt-<id>.json`.
 - Eksport hurtowy (zalecany): `bun tools/export-glb.mjs [id ...]` — headless Edge + CDP, wszystkie modele w jednej sesji; nazwy materiałów nadaje `nazwijMaterialy()` w `katalog.html`, scalanie — `mergeByMaterial()`.
 - Po eksporcie: `bun tools/update-manifest.mjs`, `bun tools/raport-audytu.mjs`, `bun tools/md-do-html.mjs`; `bun tools/glb-audyt.mjs [id ...]` odświeża `audit/glb-<id>.json`.
-- Zrzuty kontrolne: `bun tools/lab-save.mjs` (8138, w tle) + `bun tools/lab-zrzuty.mjs [id ...]` (headless Edge; bez argumentów = tylko nieaktualne). Stan: 533 pliki, 38 modeli, wszystkie aktualne.
+- Zrzuty kontrolne: `bun tools/lab-save.mjs` (8138, w tle) + `bun tools/lab-zrzuty.mjs [id ...]` (headless Edge; bez argumentów = tylko nieaktualne). Stan: 813 plików, 58 modeli, wszystkie aktualne.
 - Budżet: `"$FREEBUFF_BUN"` to Bun.
 
-## Zrobione (szczegóły w `AUDYT-WIZUALNY.md` §8)
+## Zrobione (historia 20.12.2026 — szczegóły w `AUDYT-WIZUALNY.md` §8)
 - `stanowisko-komputer`: tekstury (TXM), scalenie siatek wg materiału (267 → 36), grupy luźne 4 → 0 (1 grupa), 5,93 MB.
 - `dron`: tekstury, diody/soczewka PBR, scalenie (14 siatek), grupy luźne 3 → 0 (1 grupa), 0 otwartych krawędzi.
 - `czolg`: tekstury, scalenie (604 → 14 siatek), grupy luźne 38 → 0 (1 grupa), z-fighting 0.
@@ -34,9 +48,9 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - `transformator`: izolatory ceramiczne domknięte (otwarte 108 → 0).
 - `czolg`: otwory felg i obręcze opon domknięte (otwarte 1324 → 64: końce haków/koszyka reflektora i tablica).
 - `plonaca-beczka`: dno beczki i podszewka domknięte; płomienie **nie ruszane** (odłożone); wspólne materiały biblioteki, G1.
-- **Zrzuty kontrolne**: wygenerowano od nowa całą bibliotekę (533 pliki, 38 modeli) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; wszystkie zgodne z GLB (sha256).
+- **Zrzuty kontrolne**: wygenerowano od nowa całą bibliotekę (wtedy 533 pliki, 38 modeli) przez `tools/lab-zrzuty.mjs` + `tools/lab-save.mjs`; wszystkie zgodne z GLB (sha256). Teraz 813 plików, 58 modeli.
 - **Część 9H (interakcje w labie, 2026-12-20)**: `komputer` (ZŁOM OS 3.1, zakładki, pendrive), `terminal` (ZŁOM OS MENU/SKAN/LOG), `stanowisko-komputer` (ZŁOM OS 4.2, pendrive/hub), `prasa` (tłok `prasa_tlok`, start/stop, prędkość, ekran), `skrzynia` (uchylne **łukowe** wieko `skrzynia_wieko`, puste wnętrze), `pendrive` (rozpad na cząstki Ƶ). Sekcja Interakcje automatycznie się otwiera i przewija po wyborze modelu.
-- **Część 9D/K/L (2026-12-20)**: miniatury biblioteki odświeżone z aktualnych zrzutów (`tools/mini-odswiez.mjs`, 26 modeli); `window.__lab.memory`; `tools/test-labu.mjs` — 38/38 modeli OK, 0 błędów, brak wycieku pamięci (po powtórce 144/12); wynik `audit/test-labu.json`.
+- **Część 9D/K/L (2026-12-20)**: miniatury biblioteki odświeżone z aktualnych zrzutów (`tools/mini-odswiez.mjs`, 26 modeli); `window.__lab.memory`; `tools/test-labu.mjs` — 38/38 modeli OK (teraz 58/58), 0 błędów, brak wycieku pamięci (po powtórce 144/12); wynik `audit/test-labu.json`.
 - **Część 9I (modele w grze, 2026-12-20)**: `index.html` ładuje `lib/GLTFLoader.js` i 15 GLB z `models/` (12 typów złomu + 4 warianty kontenera); wszystkie 65 obiektów złomu w 4 strefach zbudowane z nowych modeli, logika `JUNK_DEFS` bez zmian, awaryjny powrót do modelu proceduralnego przy błędzie wczytania. Test headless: 65/65 obiektów z GLB, 15/15 plików wczytanych, 0 błędów, rozbicie skrzyni daje odpady; 2821 siatek, ~750 wywołań rysowania, ~205 tys. trójkątów w widoku startowym.
 - **Płomienie `plonaca-beczka` (2026-12-20, koniec projektu)**: płomienie jako PBR `plonaca_flame` (emisja + tekstura z kanałem alfa, jedna wspólna tekstura), żar jako PBR `plonaca_emberHot`/`plonaca_emberCore`; GLB 0 unlit (było 14), 5 obrazów (było 16), 2,09 MB (było 2,39 MB), 0 niespójnych zwrotów, 0 grup luźnych; laboratorium: animacja ognia (ogień WŁ/WY, animacja WŁ/WY, prędkość 30–200%; 12 płomieni, iskry, drgające światło) — sprawdzona headless, 0 błędów; zrzuty `plonaca-beczka` (15) odświeżone.
 - **Część 10 — końcowy raport laboratorium (2026-12-20)**: `RAPORT-KONCOWY.md` + `raport-koncowy.html` (tabela końcowa 26 modeli, opis interakcji demo vs gra, modele bez interakcji, archiwum, ograniczenia, publiczny link); linki w labie („📄 Raporty”) i w nawigacji stron.
@@ -63,9 +77,10 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - Aplikacja na komputer: Electron zrobiony (`package.json`, `electron/main.cjs`, skrót na pulpicie `ZLOMOWNIA.lnk`, `tools/skrot-pulpit.ps1`). Uruchomienie: `npm start` albo `dist/win-unpacked/ZŁOMOWNIA.exe` (`npm run build` — portable exe wymaga uprawnień administratora).
 - FPS do zmierzenia na zwykłym sprzęcie przed decyzją o liczbie obiektów w tle.
 
-## Następne kroki (kolejność)
-- **Brak otwartych zadań obowiązkowych** — wszystkie części zadania zrobione (5, 9A–9M z wyjątkiem pominiętej 9G, 10).
-- Ewentualne poprawki wizualne po obejrzeniu zrzutów — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 533 pliki, 38 modeli, miniatury odświeżone).
+## Następne kroki (kolejność, stan 22.12.2026)
+- **Brak otwartych zadań obowiązkowych** — wszystkie części zadania zrobione (5, 9A–9M z wyjątkiem pominiętej 9G, 10). Porządek w plikach i świat w Blenderze z 21–22.12.2026 też zrobione.
+- Do decyzji: ocena wizualna 10 propsów z mapy świata (status OCZEKUJE NA AUDYT) i 14 modeli z DROBNE POPRAWKI — zgłoś uwagi do konkretnych widoków/modeli (zrzuty są aktualne: 813 plików, 58 modeli, miniatury odświeżone).
+- `swiat/render_test.py` ma niezacommitowane zmiany drugiego czatu — nie commituj ich.
 - Opcjonalnie (do decyzji): zamiana bazowej prasy i terminala w grze na nowe modele `prasa`/`terminal` oraz zmniejszenie liczby siatek złomu (obecnie 2821 — głównie telewizor 141 siatek); gra działa bez błędów.
 - 9H zamknięta (tylko 6 modeli interaktywnych), 9G pominięta (bez pralki/lodówki), 9D/K/L i 9I zrobione.
 - Część 5 zamknięta: celowe otwarte powierzchnie (ekrany, dekal 2-trójkątne, taśmy szyb/ozdób, końce węży `pralka`, końce rur haków/koszyka `czolg` i `stanowisko-komputer`, otwarty wierzch beczki ognia) są opisane w `AUDYT-WIZUALNY.md` §8 i `AUDYT-CZESC2.md`.
@@ -82,13 +97,13 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 ## Pełny przewodnik — co robimy i jak (wszystko ustalone)
 
 ### 1. Zadanie i twarde zasady
-- Cel: doprowadzić bibliotekę ZŁOMOWNIA (26 modeli bieżących + 12 archiwalnych) do standardu **Części 5** (`ZADANIE-AUDYT-LAB.md`): dla każdego modelu Etap 1 analiza+geometria → 2 kontrola geometrii (Blender) → 3 materiały/tekstury → 4 kontrola → 5 eksport GLB+podgląd → 6 audyt końcowy. Pełna specyfikacja Części 1–13 jest w `ZADANIE-AUDYT-LAB.md`.
+- Cel: doprowadzić bibliotekę ZŁOMOWNIA (stan 20.12.2026: 26 modeli bieżących + 12 archiwalnych; teraz 58 w manifeście) do standardu **Części 5** (`ZADANIE-AUDYT-LAB.md`): dla każdego modelu Etap 1 analiza+geometria → 2 kontrola geometrii (Blender) → 3 materiały/tekstury → 4 kontrola → 5 eksport GLB+podgląd → 6 audyt końcowy. Pełna specyfikacja Części 1–13 jest w `ZADANIE-AUDYT-LAB.md`.
 - **Telewizora AV-2 nie ruszamy** (wzorzec jakości, wizualnie ZATWIERDZONY). **G1** (nadanie nazw materiałom w GLB, 37 modeli) — **na sam koniec**. Jeden model naraz, po każdej zmianie: eksport GLB → pomiar Blendera → manifest → wpis w `AUDYT-WIZUALNY.md` (§8) → `raport-audytu.mjs` → `md-do-html.mjs` → commit + push. Bez force push, bez usuwania plików, bez ruszania `index.html` (gra używa tylko JUNK_DEFS). Three.js r128.
 - Ocena musi być oparta na pomiarze (nie deklarować bez sprawdzenia). Naprawy tylko w kodzie źródłowym `katalog.html`. Nie oglądać/nie deklarować wyglądu, jeśli nie było zrzutu.
 
 ### 2. Gdzie co jest (mapa)
-- `katalog.html` — jedyne źródło geometrii 26 nowych modeli (`SETS.nowe`). Buildery: telewizor `NEW_DEFS.tv.build`, pralka `NEW_DEFS.pralka.build`, lodowka `NEW_DEFS.lodowka.build`, kuchenka `buildKuchenka`, beczka `buildBeczka`, skrzynia `buildSkrzynia`, komputer `buildKomputer(g,false)`, transformator `buildTransformator`, auto `buildAutoS`, czolg `buildCzolgS`, kontenery `makeContainerBuilder(kolor)`, reaktor `buildReaktor`, prasa `buildPrasaR`, wieza `buildWieza`, terminal `buildTerminalR`, plonaca-beczka `buildPlonacaBeczkaS`, dron `buildDronR`, ramie-kop3r `buildArm`, blok-wiezy `buildBlok`, zlom `buildZlomR`, odlamek `buildOdlamekR`, pendrive `buildPendriveS`, stanowisko `buildKomputerS` (+`buildHubS`). Inne zestawy: `junk` (stare), `maszyny` — nie ruszamy.
-- `models/<id>-v1.glb` — eksporty; `models/stare/junk-*` — archiwum.
+- `katalog.html` — źródło geometrii modeli z katalogu (`SETS.nowe`; stan 20.12.2026: 26 nowych, teraz 36). 10 propsów z mapy ma źródło w `swiat/zadanie.py`. Buildery: telewizor `NEW_DEFS.tv.build`, pralka `NEW_DEFS.pralka.build`, lodowka `NEW_DEFS.lodowka.build`, kuchenka `buildKuchenka`, beczka `buildBeczka`, skrzynia `buildSkrzynia`, komputer `buildKomputer(g,false)`, transformator `buildTransformator`, auto `buildAutoS`, czolg `buildCzolgS`, kontenery `makeContainerBuilder(kolor)`, reaktor `buildReaktor`, prasa `buildPrasaR`, wieza `buildWieza`, terminal `buildTerminalR`, plonaca-beczka `buildPlonacaBeczkaS`, dron `buildDronR`, ramie-kop3r `buildArm`, blok-wiezy `buildBlok`, zlom `buildZlomR`, odlamek `buildOdlamekR`, pendrive `buildPendriveS`, stanowisko `buildKomputerS` (+`buildHubS`). Inne zestawy: `junk` (stare), `maszyny` — nie ruszamy.
+- `models/<id>-v1.glb` — eksporty; `models/stare/` już nie istnieje (stare pliki są w `archiwum/modele/`).
 - Materiały: `TEXMAT` (rust/blue/green/gray/yellow/orange — `rustTex`), `M5`, `M6` (auto/czolg/dron), `M7` (auto, biurko), `photoTex` z `lib/tex/` (CC0), `plasticTex`, `signTex`, `keyboardTex`, itd.
 - Pomiary: `audit/audyt-<id>.json` (A–E, m.in. `A_otwarte_krawedzie`, `B_niespojne_zwroty`, `C_duplikaty_trojkatow`, `grupy_wiszace`, `wiszace`, `D_bez_uv`, `obrazy`, `trojkaty`, `wymiary`), `audit/glb-<id>.json` (materiały: `blend`, `unlit`, `doubleSided`, `braki_tekstur_materialow`).
 - Raporty: `AUDYT-WIZUALNY.md` (statusy techniczne+wizualne, zalecenia, §8 dziennik), `AUDYT-CZESC2.md`, `INWENTARYZACJA.md` + ich strony HTML. Lab: `models-lab.html`, `lib/lab-zrzuty.js`, `lib/lab-save.mjs` (serwer 8138 z zapisem zrzutów).
@@ -117,12 +132,13 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - `auto`: 16 grup dekoracyjnych — decyzja: łączyć; zrobione (1 grupa).
 - `plonaca-beczka`: płomienie — na sam koniec projektu (decyzja użytkownika: animacja ognia w labie) — nie ruszać do tego czasu.
 - Raport końcowy (Część 10) — na koniec projektu (decyzja użytkownika).
-- Zrzuty kontrolne robić po zmianach wizualnych (`bun tools/lab-save.mjs` + `bun tools/lab-zrzuty.mjs`); obecnie wszystkie 533 są aktualne.
+- Zrzuty kontrolne robić po zmianach wizualnych (`bun tools/lab-save.mjs` + `bun tools/lab-zrzuty.mjs`); obecnie wszystkie 813 (58 modeli) są aktualne.
 - Nie oglądać wyglądu, jeśli nie było zrzutu; nie pisać „wygląda dobrze” bez zrzutu. Modeli wizualnie nie zatwierdzono po zmianach Części 5 (obejrzano 1 zrzut).
-- `index.html` gry używa starych definicji JUNK_DEFS — nie zmieniać bez polecenia.
+- `index.html` gry: wygląd złomu z 15 GLB (`GAME_MODELS`), logika i awaryjne modele z `JUNK_DEFS` — nie zmieniać bez polecenia.
 - `files w repo`: `STAN-PRAC.md` (ten plik), `AUDYT-WIZUALNY.md`, `AUDYT-CZESC2.md`, `PLAN.md`, `ZADANIE-AUDYT-LAB.md`.
 
 ## Zasady dwóch czatów
+- `swiat/render_test.py` — plik drugiego czatu, zmiany niezacommitowane (stan 22.12.2026); nie commitować i nie nadpisywać.
 - **Nowy czat** = wykonanie (długie tury): kod, eksporty, pomiary, raporty. **Ten stary czat** = plan, decyzje, przegląd — bez edycji modeli.
 - Jedna zmiana = jeden czat naraz. Nie edytujcie równolegle tych samych plików (`katalog.html`, `models/`, `AUDYT-WIZUALNY.md`).
 - Na starcie: przeczytaj `STAN-PRAC.md` i `AUDYT-WIZUALNY.md` §8. Po zmianie: dopisz do dziennika, zaktualizuj ten plik, `git commit` + `git push`.
@@ -146,8 +162,17 @@ Zasady: **telewizora nie ruszać**, **G1 (nazwy materiałów) na sam koniec**, p
 - `plonaca-beczka`: płomienie **na sam koniec projektu** (decyzja użytkownika: animacja ognia w labie) — nie ruszane poza wspólnymi materiałami i G1.
 - Część 10 (raport końcowy) — na koniec projektu.
 
-## Ostatnie commity
-- Pralka Whirlpool FreshCare 8 kg + 4 wersje ze złomu (brudna, wgnieciona, zmiażdżona, rozbita): model z referencji, 5 GLB, audyty, zrzuty, manifest (58 modeli) — ten commit
+## Ostatnie commity (stan 22.12.2026)
+- `03b6e27` — porządek w plikach: `archiwum/` na stare grafiki, stare modele, strony TV i asteroid-minera; manifest, README, `.gitignore`
+- `142930d` — świat: unikanie kolizji przy rozmieszczaniu obiektów (`zajmij`/`_styk`, rezerwacja stosów kontenerów)
+- `593ce0c` — Pralka Whirlpool FreshCare 8 kg + 4 wersje ze złomu (manifest 58 modeli)
+- `19def4c` — świat: przebudowa mapy z nowym modelem auta (9 × `Auto_*` z `M7_*`)
+- `3e228b3` — lab: wersja w adresie GLB i miniatur z hashem SHA-256
+- `eb64752` — auto: przebudowa wizualna wraku
+- `109a21c`/`22b6f7a` — opony widłowe ze złomu (4 wersje) i opona widłowa 200/50-10
+- `353cb78`/`6fea9ce`/`1916a93` — propsy z mapy: tekstury, zaokrąglenie, dopracowanie
+- `74d1ead` — świat: strefa 4 (Głębiny)
+- Pralka Whirlpool FreshCare 8 kg + 4 wersje ze złomu (brudna, wgnieciona, zmiażdżona, rozbita): model z referencji, 5 GLB, audyty, zrzuty, manifest (58 modeli)
 - płomienie `plonaca-beczka` + Część 10 (raport końcowy)
 - `3ab0576` — Część 9I/9D: gra ładuje 15 GLB (65 obiektów złomu), miniatury, test labu 38/38, pamięć GPU (`da7a11d`)
 - `805339b` / `0c62474` — Część 9H: interakcje w labie (komputer, terminal, stanowisko-komputer, prasa, skrzynia, pendrive); tłok `prasa_tlok` i wieko `skrzynia_wieko` w GLB; zrzuty prasa/skrzynia odświeżone

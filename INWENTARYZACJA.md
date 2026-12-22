@@ -2,6 +2,8 @@
 
 Data: 2026-12-20. Stan: commit `17dda71` (po nim zmiany z tego etapu). Plików nie usuwano.
 
+> **Notka 2026-12-22 (dokument historyczny — część liczb jest nieaktualna):** od 20.12.2026 gra `index.html` ładuje 15 GLB z `models/` (Część 9I), stare modele są w `archiwum/modele/` (katalog `models/stare/` już nie istnieje), a manifest `models/biblioteka.json` ma **58 pozycji** (46 bieżących GLB + 12 starych), 813 zrzutów kontrolnych i test 58/58 OK. Aktualny stan prac: `STAN-PRAC.md`.
+
 ## 1. Formaty plików 3D
 
 | Format | Gdzie | Liczba |

@@ -16,7 +16,7 @@ bun server.js
 Serwer startuje na `http://127.0.0.1:8137/`:
 
 - gra: <http://127.0.0.1:8137/>
-- katalog modeli (podgląd 3D, 26 modeli): <http://127.0.0.1:8137/katalog.html?set=nowe>
+- katalog modeli (podgląd 3D, 36 modeli): <http://127.0.0.1:8137/katalog.html?set=nowe>
 - arkusz zbiorczy modeli: <http://127.0.0.1:8137/katalog.html?set=nowe&arkusz=1>
 
 Zamiast Buna można użyć np. `python -m http.server 8137` w katalogu projektu.
@@ -49,7 +49,7 @@ lib/three.min.js      Three.js r128 (MIT)
 lib/GLTFLoader.js     loader GLB (Three.js r128, MIT)
 lib/OrbitControls.js  sterowanie kamerą (Three.js r128, MIT)
 lib/tex/              tekstury zdjęciowe CC0 (Poly Haven) + SOURCES.md (źródła, autorzy, licencje)
-models/*.glb          modele gry i laboratorium (GLB 2.0, tekstury w środku)
+models/*.glb          bieżące modele gry, katalogu i laboratorium (GLB 2.0, tekstury w środku; 46 plików)
 models/mini/          miniatury biblioteki
 models/biblioteka.json  centralny manifest modeli
 screenshots/          bieżące zrzuty kontrolne modeli (screenshots/<id>/*.png)
@@ -86,9 +86,16 @@ są w katalogu `archiwum/` (opis: `archiwum/README.md`). Gra i laboratorium ich 
 
 ## Stan projektu
 
-- `index.html` to działająca gra (v2 grafik). Nowe, realistyczne modele (v4/v5)
-  powstają i są sprawdzane w `katalog.html?set=nowe`; przeniesienie ich do gry
-  i dalsze zmiany są opisane w `PLAN.md` (czekają na hasło „pracuj”).
+- `index.html` to działająca gra. Od 2026-12-20 (Część 9I) ładuje 15 modeli GLB
+  z `models/` jako wygląd złomu; logika i awaryjne modele zostają w `JUNK_DEFS`.
+- Biblioteka: **58 modeli** w `models/biblioteka.json` (46 bieżących GLB w `models/`
+  + 12 starych w `archiwum/modele/`), **813 zrzutów kontrolnych** w `screenshots/`
+  (58 modeli, wszystkie aktualne). Laboratorium: `models-lab.html`.
+- `katalog.html?set=nowe` ma 36 modeli (26 pierwotnych + opony, pralki Whirlpool).
+  10 propsów z mapy świata ma źródło w `swiat/zadanie.py` (status: OCZEKUJE NA AUDYT).
+- Świat w Blenderze: `swiat/zadanie.py` (mapa, system unikania kolizji z 22.12.2026),
+  wynik `swiat/swiat.blend` (przebudowa bez okna: 15 272 obiekty, 0 kolizji).
+- Pełny stan prac, zasady i następne kroki: `STAN-PRAC.md`.
 - Planowane wydanie na Steam: opakowanie w Electron/Tauri + Steamworks SDK
   (szczegóły w `PLAN.md`).
 
