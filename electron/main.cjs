@@ -123,6 +123,9 @@ function startGame() {
             ' junkSiatkiPrzed: window.__game ? window.__game.junkModelInfo.siatkiPrzed : -1,' +
             ' junkSiatkiPo: window.__game ? window.__game.junkModelInfo.siatkiPo : -1,' +
             ' haldy: window.__game ? window.__game.world.haldyInfo : null,' +
+            ' wiezowce: window.__game ? window.__game.WIEZOWCE.obiekty.length : -1,' +
+            ' mechPostep: window.__game ? +window.__game.MECH.u.value.toFixed(2) : -1,' +
+            ' mechTex: window.__game ? window.__game.MECH.teksturaZaladowana : null,' +
             ' swiat: window.__game ? window.__game.SWIAT.grupy.map(g => g.cz.id + ":" + g.grupa.visible) : null,' +
             ' calls: window.__game ? window.__game.renderer.info.render.calls : -1,' +
             ' tris: window.__game ? window.__game.renderer.info.render.triangles : -1,' +
@@ -163,6 +166,29 @@ function startGame() {
             '(() => { window.__game.S.broken = 13; window.__game.aktualizujSwiat();' +
             ' return JSON.stringify(window.__game.SWIAT.grupy.map(g => g.cz.id + ":" + g.grupa.visible + ":" + g.ostatnia.toFixed(2))); })()');
           console.log('ZLOMOWNIA_SMOKE_FADE ' + fade);
+          // mech na budynkach: po 100% postępu mech pełny, budynki (materiały z mchem) zostają widoczne, reszta świata schowana
+          const mech = await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; g.S.broken = 65; g.aktualizujSwiat();' +
+            ' let widoczneBudynki = 0, widoczneInne = 0, mechMat = 0, mechMatOp1 = 0;' +
+            ' for (const z of g.SWIAT.grupy) { for (const o of z.grupa.children) {' +
+            '   const m = o.material && o.material.userData && o.material.userData.mech;' +
+            '   if (m) { mechMat++; if (o.visible && o.material.opacity === 1) mechMatOp1++; }' +
+            '   if (o.visible) { if (m) widoczneBudynki++; else widoczneInne++; } } }' +
+            ' return JSON.stringify({ postep: +g.postepSprzatania().toFixed(2), uMech: +g.MECH.u.value.toFixed(2), mechMat, mechMatOp1, widoczneBudynki, widoczneInne, wiezowce: g.WIEZOWCE.obiekty.length }); })()');
+          console.log('ZLOMOWNIA_SMOKE_MECH ' + mech);
+          // widok na zarośnięte mchem wieżowce za granicą mapy (100% postępu)
+          await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; const h = g.WIEZOWCE.obiekty[0]; const a = Math.atan2(h.position.z, h.position.x);' +
+            ' g.player.pos.set(0, 0, 2.2); g.player.eye = 6;' +
+            ' g.player.yaw = Math.atan2(-Math.cos(a), -Math.sin(a)); g.player.pitch = 0.03; g.step(0.016);' +
+            ' g.player.eye = 1.7; return true; })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-mech-wiezowce.png');
+          // widok budynku bazy z mchem (100% postępu, patrzymy z placu)
+          await win.webContents.executeJavaScript(
+            '(() => { const g = window.__game; g.player.pos.set(0, 0, 2.2); g.player.yaw = 0; g.player.pitch = 0.03; g.step(0.016); return true; })()');
+          await new Promise(r => setTimeout(r, 300));
+          await shot(win, 'game-mech-baza.png');
           // widok na hałdę złomu za granicą mapy (gracz przy granicy, patrzy na zewnątrz)
           await win.webContents.executeJavaScript(
             '(() => { const g = window.__game; const h = g.world.haldy.slice().sort((a,b) => Math.abs(a.z) - Math.abs(b.z))[0];' +

@@ -955,6 +955,7 @@ function wczytajModeleGry() {
     const pliki = [];
     for (const k in GAME_MODELS) for (const f of GAME_MODELS[k]) if (!pliki.includes(f)) pliki.push(f);
     for (const f of ['halda-v1', 'zlom-v1', 'odlamek-v1']) if (!pliki.includes(f)) pliki.push(f); // modele hałd za granicą
+    for (const f of WIEZOWCE.lista) if (!pliki.includes(f)) pliki.push(f); // ruiny wieżowców za granicą
     junkModelInfo.wszystkie = pliki.length;
     let zostalo = pliki.length;
     let koniec = false;
@@ -1120,6 +1121,81 @@ function zbudujHaldy() {
   world.haldyInfo.heaps = world.haldy.length;
 }
 
+/* ════════════ MECH NA BUDYNKACH (rośnie z postępem sprzątania) ════════════
+   Materiały budynków świata i ruin wieżowców dostają w shaderze warstwę mchu (tekstura
+   swiat/tekstury/mech.jpg, ambientCG Moss001, CC0). Siła mchu = postęp sprzątania 0..1.
+   Budynki z mchem nie znikają z postępem — zostają i zachodzą mchem. */
+const MECH = { u: { value: 0 }, texU: { value: null }, tekstura: null, teksturaZaladowana: false };
+(() => {
+  const zap = new THREE.DataTexture(new Uint8Array([76, 107, 47, 255]), 1, 1, THREE.RGBAFormat);
+  zap.needsUpdate = true;
+  MECH.texU.value = zap;
+  new THREE.TextureLoader().load('swiat/tekstury/mech.jpg', tex => {
+    tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+    tex.encoding = THREE.sRGBEncoding;
+    MECH.tekstura = tex; MECH.teksturaZaladowana = true; MECH.texU.value = tex;
+  }, undefined, () => { console.warn('Nie wczytano tekstury mchu: swiat/tekstury/mech.jpg'); });
+})();
+// nazwy materiałów budynków świata z Blendera (małymi literami, bez sufiksu .001)
+const MECH_MATERIALY = ['cegla', 'dach', 'dach_tex', 'okno', 'drewno', 'drewno_jasne', 'drewno_jasne_tex', 'drewno_tex', 'drewno_stare_tex', 'blacha', 'komin', 'piec', 'brama', 'beton', 'beton_tex', 'pekniecie', 'plama'];
+function czyMechMaterial(mat) {
+  if (!mat) return false;
+  if (mat.userData && mat.userData.mech) return false;
+  const n = String(mat.name || '').toLowerCase().replace(/\.\d+$/, '');
+  return MECH_MATERIALY.indexOf(n) >= 0 || (mat.userData && mat.userData.mechWymuszony === true);
+}
+function mechKod(material) {
+  if (!material || (material.userData && material.userData.mechKod)) return;
+  if (!material.userData) material.userData = {};
+  material.userData.mechKod = true;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uMech = MECH.u;
+    shader.uniforms.uMechMap = MECH.texU;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vMechPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vec4 mechP = vec4(transformed, 1.0);\n #ifdef USE_INSTANCING\n mechP = instanceMatrix * mechP;\n #endif\n vMechPos = (modelMatrix * mechP).xyz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vMechPos;\nuniform float uMech;\nuniform sampler2D uMechMap;\nfloat mechSzum(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat mechMiesz(vec2 p) { return mechSzum(p) * 0.62 + mechSzum(p * 0.41 + 17.0) * 0.38; }')
+      .replace('#include <map_fragment>', '#include <map_fragment>\n if (uMech > 0.001) {\n  vec3 mp = vMechPos;\n  vec2 muv = vec2(mp.x + mp.z * 0.71, mp.y + mp.z * 0.37 + mp.x * 0.23) * 0.14;\n  float mn = mechMiesz(floor(muv * 9.0) + floor(muv * 23.0) * 0.37);\n  float mwys = 1.0 - clamp(mp.y / 12.0, 0.0, 1.0);\n  float mm = mn * 0.62 + mwys * 0.38;\n  float prog = uMech * 1.15;\n  float maska = smoothstep(1.04 - prog, 1.18 - prog, mm);\n  if (maska > 0.0) {\n   vec3 mc = texture2D(uMechMap, muv * 3.0).rgb;\n   diffuseColor.rgb = mix(diffuseColor.rgb, mc * 0.9, maska * 0.92);\n  }\n }');
+  };
+  material.needsUpdate = true;
+}
+// Ruiny wieżowców za granicą mapy (Majadroid „3D Apocalyptic Building / City”, CC0)
+const WIEZOWCE = { lista: ['wiezowiec-01', 'wiezowiec-02', 'wiezowiec-03', 'wiezowiec-04', 'wiezowiec-05', 'wiezowiec-06', 'wiezowiec-07'], obiekty: [], zbudowane: false };
+function zbudujWiezowce() {
+  if (WIEZOWCE.zbudowane) return;
+  const dost = WIEZOWCE.lista.filter(f => MODEL_PROTOS[f]);
+  if (!dost.length) return;
+  WIEZOWCE.zbudowane = true;
+  const krok = Math.PI * 2 / dost.length;
+  dost.forEach((f, i) => {
+    const root = MODEL_PROTOS[f].clone(true);
+    root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(root);
+    const h = Math.max(1, box.max.y - box.min.y);
+    const skala = (40 + (i * 17) % 29) / h; // wysokość 40–68 m
+    root.scale.setScalar(skala);
+    const cx = (box.min.x + box.max.x) / 2, cz = (box.min.z + box.max.z) / 2;
+    root.position.set(-cx * skala, -box.min.y * skala, -cz * skala);
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = false; o.receiveShadow = false;
+      if (!o.material.userData) o.material.userData = {};
+      o.material.userData.mech = true; // materiał budynku: mech rośnie, budynek zostaje
+      mechKod(o.material);
+    });
+    const holder = new THREE.Group();
+    holder.name = 'Wiezowiec_' + f;
+    const a = i * krok + 0.4 + (i % 2) * 0.16;
+    const rr = 196 + ((i * 13) % 34); // 196–230 m za granicą mapy
+    holder.position.set(Math.cos(a) * rr, 0, Math.sin(a) * rr);
+    holder.rotation.y = (i * 1.7) % (Math.PI * 2);
+    holder.add(root);
+    scene.add(holder);
+    WIEZOWCE.obiekty.push(holder);
+  });
+}
+
 /* ════════════════════════ ŚWIAT Z BLENDERA (strefy GLTF) ════════════════════════ */
 // Pięć części mapy wyeksportowanych z swiat/swiat.blend (klatka 200 — pełny świat):
 // baza (r 45) i strefy 1–4 (45–70, 70–95, 95–120, 120–150). Każda część jest scalona
@@ -1175,7 +1251,7 @@ function wypchnijSwiat(pos, r) {
     for (const c of arr) {
       if (widziane.has(c)) continue;
       widziane.add(c);
-      if (!c.zona.widoczna || c.zona.ostatnia < 0.5) continue;
+      if (!c.mech && (!c.zona.widoczna || c.zona.ostatnia < 0.5)) continue; // budynki (mech) zostają i nadal blokują
       const nx = pos.x < c.minX ? c.minX : (pos.x > c.maxX ? c.maxX : pos.x);
       const nz = pos.z < c.minZ ? c.minZ : (pos.z > c.maxZ ? c.maxZ : pos.z);
       const dx = pos.x - nx, dz = pos.z - nz;
@@ -1269,6 +1345,7 @@ function wczytajSwiat() {
           if (!mapa.has(m)) {
             const k = m.clone();
             k.transparent = false; k.opacity = 1; k.depthWrite = true;
+            if (czyMechMaterial(m)) { k.userData.mech = true; mechKod(k); } // budynek: mech + zostaje
             mapa.set(m, k); maty.push(k);
           }
           return mapa.get(m);
@@ -1291,7 +1368,7 @@ function wczytajSwiat() {
               const cx = (bbTmp.min.x + bbTmp.max.x) / 2, cz = (bbTmp.min.z + bbTmp.max.z) / 2;
               const rr = Math.hypot(cx, cz), pol = Math.max(sx, sz) / 2;
               if (Math.abs(rr - 45) > pol + 1.2 && rr - pol <= 140) {
-                kolizjeTutaj.push({ minX: bbTmp.min.x, maxX: bbTmp.max.x, minZ: bbTmp.min.z, maxZ: bbTmp.max.z, minY: bbTmp.min.y, maxY: bbTmp.max.y });
+                kolizjeTutaj.push({ minX: bbTmp.min.x, maxX: bbTmp.max.x, minZ: bbTmp.min.z, maxZ: bbTmp.max.z, minY: bbTmp.min.y, maxY: bbTmp.max.y, mech: czyMechMaterial(mat) });
               }
             }
           }
@@ -1347,25 +1424,27 @@ function postepSprzatania() {
   return Math.max(0, Math.min(1, S.broken / Math.max(1, world.junk.length)));
 }
 function aktualizujSwiat() {
-  if (!SWIAT.grupy.length) return;
   const p = postepSprzatania();
+  MECH.u.value = p; // mech na budynkach rośnie z postępem sprzątania
+  if (!SWIAT.grupy.length) return;
   if (Math.abs(p - swiatPostep) < 0.0004) return;
   swiatPostep = p;
   for (const g of SWIAT.grupy) {
     const t = (p - g.cz.od) / (g.cz.do - g.cz.od);
     const op = 1 - Math.max(0, Math.min(1, t));
-    if (Math.abs(op - g.ostatnia) < 0.002) continue;
+    const ukryj = op <= 0.002;
+    const zmiana = Math.abs(op - g.ostatnia) >= 0.002 || ukryj === g.widoczna;
+    if (!zmiana) continue;
     g.ostatnia = op;
-    if (op <= 0.002) {
-      if (g.widoczna) { g.grupa.visible = false; g.widoczna = false; }
-      continue;
-    }
-    if (!g.widoczna) { g.grupa.visible = true; g.widoczna = true; }
-    const pr = op < 0.998;
+    const pr = !ukryj && op < 0.998;
     for (const m of g.maty) {
+      if (m.userData.mech) { m.opacity = 1; continue; } // budynki z mchem zostają
       if (m.transparent !== pr) { m.transparent = pr; m.depthWrite = !pr; m.needsUpdate = true; }
       m.opacity = op;
     }
+    // przy znikaniu części chowamy tylko siatki bez mchu — budynki zostają widoczne
+    for (const o of g.grupa.children) o.visible = !ukryj || !!(o.material && o.material.userData && o.material.userData.mech);
+    g.widoczna = !ukryj;
   }
 }
 
@@ -1374,6 +1453,7 @@ if (modelStatusEl) { modelStatusEl.disabled = true; modelStatusEl.textContent = 
 Promise.all([wczytajModeleGry(), wczytajSwiat()]).then(() => {
   buildJunkWorld();
   zbudujHaldy();
+  zbudujWiezowce();
   aktualizujSwiat();
   SWIAT.czas = Math.round(performance.now());
   if (modelStatusEl) { modelStatusEl.disabled = false; modelStatusEl.textContent = tr('▶ ZAGRAJ', '▶ PLAY'); }
@@ -2449,7 +2529,7 @@ window.__game = {
   lvl, punchDmg, bagCap, magnetR, pressCost, blockCoins, upCost, addJunk, spawnChunk, addTowerCube, dirtyHud,
   levelFromXp, xpMult, scrapMult, moveSpeed, punchReach, critChance,
   GAME_MODELS, MODEL_PROTOS, junkModelInfo, buildJunkWorld,
-  camera, scene, renderer, drawMinimap, SET, SWIAT, SWIAT_KOL, aktualizujSwiat, postepSprzatania, wypchnijSwiat, czyWolneOdSwiatu,
+  camera, scene, renderer, drawMinimap, SET, SWIAT, SWIAT_KOL, MECH, WIEZOWCE, aktualizujSwiat, postepSprzatania, wypchnijSwiat, czyWolneOdSwiatu,
   step(dt) { stepGame(dt || 0.016); renderer.render(scene, camera); },
 };
 </script>

@@ -18,6 +18,7 @@
   "maszyny",
   "przedmioty",
   "stanowiska",
+  "budynki",
   "poprawione-tekstury",
   "stare-wersje"
  ],
@@ -4366,6 +4367,449 @@
     "galeria": "models-lab.html#id=ph-butla&view=galeria"
    },
    "zrodlo": "Poly Haven: propane_tank (CC0)"
+  },
+  {
+   "id": "wiezowiec-01",
+   "nazwa": "Ruina wieżowca 01",
+   "kategoria": "budynki",
+   "opis": "Zniszczony wieżowiec (50 × 50 × 86 m, ok. 13,7 tys. trójkątów): beton, fasada z oknami, rdzewiejące piętra. Model z pakietu Majadroid „3D Apocalyptic Building / City” (CC0), tekstury CC0 z cc0textures.com. W grze stoi za granicą mapy (196–230 m) i zachodzi mchem z postępem sprzątania.",
+   "glb": "models/wiezowiec-01.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/wiezowiec-01.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "alias": [
+    "wiezowiec-01"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 13703,
+    "materialow": 3,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 3330228,
+    "materialy": [
+     "Concrete",
+     "Fassade",
+     "Rusty"
+    ],
+    "sha256": "4e98884c206d1b5f599d58aecf23786d91d2b9d14bbf240383ed470f89c85532"
+   },
+   "zrzuty": {
+    "id": "wiezowiec-01",
+    "nazwa": "Ruina wieżowca 01",
+    "wersja": "v1",
+    "sha256": "4e98884c206d1b5f599d58aecf23786d91d2b9d14bbf240383ed470f89c85532",
+    "data": "2026-12-22 10:17",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/wiezowiec-01/front.png",
+     "rear": "screenshots/wiezowiec-01/rear.png",
+     "left": "screenshots/wiezowiec-01/left.png",
+     "right": "screenshots/wiezowiec-01/right.png",
+     "top": "screenshots/wiezowiec-01/top.png",
+     "bottom": "screenshots/wiezowiec-01/bottom.png",
+     "front-45": "screenshots/wiezowiec-01/front-45.png",
+     "rear-45": "screenshots/wiezowiec-01/rear-45.png",
+     "left-45": "screenshots/wiezowiec-01/left-45.png",
+     "right-45": "screenshots/wiezowiec-01/right-45.png",
+     "details": "screenshots/wiezowiec-01/details.png",
+     "wireframe": "screenshots/wiezowiec-01/wireframe.png",
+     "normals": "screenshots/wiezowiec-01/normals.png",
+     "materials": "screenshots/wiezowiec-01/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=wiezowiec-01&view=galeria"
+   }
+  },
+  {
+   "id": "wiezowiec-02",
+   "nazwa": "Ruina wieżowca 02",
+   "kategoria": "budynki",
+   "opis": "Zniszczony wieżowiec (52,7 × 75 × 86 m, ok. 17,6 tys. trójkątów), szersza podstawa, wyrwy w elewacji. W grze stoi za granicą mapy (196–230 m) i zachodzi mchem z postępem sprzątania.",
+   "glb": "models/wiezowiec-02.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/wiezowiec-02.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "alias": [
+    "wiezowiec-02"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 17581,
+    "materialow": 3,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 3598548,
+    "materialy": [
+     "Concrete",
+     "Fassade",
+     "Rusty"
+    ],
+    "sha256": "91b636aca8ea227a42290d90ab7ae41a62d492fff8c1f420ccbcc961ad9ade2c"
+   },
+   "zrzuty": {
+    "id": "wiezowiec-02",
+    "nazwa": "Ruina wieżowca 02",
+    "wersja": "v1",
+    "sha256": "91b636aca8ea227a42290d90ab7ae41a62d492fff8c1f420ccbcc961ad9ade2c",
+    "data": "2026-12-22 10:18",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/wiezowiec-02/front.png",
+     "rear": "screenshots/wiezowiec-02/rear.png",
+     "left": "screenshots/wiezowiec-02/left.png",
+     "right": "screenshots/wiezowiec-02/right.png",
+     "top": "screenshots/wiezowiec-02/top.png",
+     "bottom": "screenshots/wiezowiec-02/bottom.png",
+     "front-45": "screenshots/wiezowiec-02/front-45.png",
+     "rear-45": "screenshots/wiezowiec-02/rear-45.png",
+     "left-45": "screenshots/wiezowiec-02/left-45.png",
+     "right-45": "screenshots/wiezowiec-02/right-45.png",
+     "details": "screenshots/wiezowiec-02/details.png",
+     "wireframe": "screenshots/wiezowiec-02/wireframe.png",
+     "normals": "screenshots/wiezowiec-02/normals.png",
+     "materials": "screenshots/wiezowiec-02/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=wiezowiec-02&view=galeria"
+   }
+  },
+  {
+   "id": "wiezowiec-03",
+   "nazwa": "Ruina wieżowca 03",
+   "kategoria": "budynki",
+   "opis": "Zniszczony wieżowiec z dziurawą fasadą i bilbordem (52 × 50 × 66 m, ok. 45,2 tys. trójkątów). W grze stoi za granicą mapy (196–230 m) i zachodzi mchem z postępem sprzątania.",
+   "glb": "models/wiezowiec-03.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/wiezowiec-03.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "alias": [
+    "wiezowiec-03"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 45247,
+    "materialow": 4,
+    "tekstur": 4,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 6823716,
+    "materialy": [
+     "Concrete",
+     "Fassade",
+     "Rusty",
+     "Billboard"
+    ],
+    "sha256": "7ce82539d83519eafc44b82f9b387fceab8cd9c3a6cb5808b24659a5062bdd32"
+   },
+   "zrzuty": {
+    "id": "wiezowiec-03",
+    "nazwa": "Ruina wieżowca 03",
+    "wersja": "v1",
+    "sha256": "7ce82539d83519eafc44b82f9b387fceab8cd9c3a6cb5808b24659a5062bdd32",
+    "data": "2026-12-22 10:18",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/wiezowiec-03/front.png",
+     "rear": "screenshots/wiezowiec-03/rear.png",
+     "left": "screenshots/wiezowiec-03/left.png",
+     "right": "screenshots/wiezowiec-03/right.png",
+     "top": "screenshots/wiezowiec-03/top.png",
+     "bottom": "screenshots/wiezowiec-03/bottom.png",
+     "front-45": "screenshots/wiezowiec-03/front-45.png",
+     "rear-45": "screenshots/wiezowiec-03/rear-45.png",
+     "left-45": "screenshots/wiezowiec-03/left-45.png",
+     "right-45": "screenshots/wiezowiec-03/right-45.png",
+     "details": "screenshots/wiezowiec-03/details.png",
+     "wireframe": "screenshots/wiezowiec-03/wireframe.png",
+     "normals": "screenshots/wiezowiec-03/normals.png",
+     "materials": "screenshots/wiezowiec-03/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=wiezowiec-03&view=galeria"
+   }
+  },
+  {
+   "id": "wiezowiec-04",
+   "nazwa": "Ruina wieżowca 04",
+   "kategoria": "budynki",
+   "opis": "Zniszczony wieżowiec (42 × 40 × 58 m, ok. 41,8 tys. trójkątów) z betonem pokrytym mchem („Concrete mossy”). W grze stoi za granicą mapy (196–230 m) i zachodzi mchem z postępem sprzątania.",
+   "glb": "models/wiezowiec-04.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/wiezowiec-04.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "alias": [
+    "wiezowiec-04"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 41834,
+    "materialow": 3,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 6329252,
+    "materialy": [
+     "Concrete mossy",
+     "Fassade",
+     "Rusty"
+    ],
+    "sha256": "a006b6533759d9a0ba473a273214ed30b08a0082eca2d2e314e33de4a79d1d89"
+   },
+   "zrzuty": {
+    "id": "wiezowiec-04",
+    "nazwa": "Ruina wieżowca 04",
+    "wersja": "v1",
+    "sha256": "a006b6533759d9a0ba473a273214ed30b08a0082eca2d2e314e33de4a79d1d89",
+    "data": "2026-12-22 10:18",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/wiezowiec-04/front.png",
+     "rear": "screenshots/wiezowiec-04/rear.png",
+     "left": "screenshots/wiezowiec-04/left.png",
+     "right": "screenshots/wiezowiec-04/right.png",
+     "top": "screenshots/wiezowiec-04/top.png",
+     "bottom": "screenshots/wiezowiec-04/bottom.png",
+     "front-45": "screenshots/wiezowiec-04/front-45.png",
+     "rear-45": "screenshots/wiezowiec-04/rear-45.png",
+     "left-45": "screenshots/wiezowiec-04/left-45.png",
+     "right-45": "screenshots/wiezowiec-04/right-45.png",
+     "details": "screenshots/wiezowiec-04/details.png",
+     "wireframe": "screenshots/wiezowiec-04/wireframe.png",
+     "normals": "screenshots/wiezowiec-04/normals.png",
+     "materials": "screenshots/wiezowiec-04/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=wiezowiec-04&view=galeria"
+   }
+  },
+  {
+   "id": "wiezowiec-05",
+   "nazwa": "Ruina wieżowca 05",
+   "kategoria": "budynki",
+   "opis": "Zniszczony wieżowiec (51 × 52 × 72 m, ok. 12,9 tys. trójkątów) z betonem pokrytym mchem. W grze stoi za granicą mapy (196–230 m) i zachodzi mchem z postępem sprzątania.",
+   "glb": "models/wiezowiec-05.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/wiezowiec-05.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "alias": [
+    "wiezowiec-05"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 12856,
+    "materialow": 3,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 4317380,
+    "materialy": [
+     "Concrete mossy",
+     "Fassade",
+     "Rusty"
+    ],
+    "sha256": "00bed0f04ed7670ef324087dbfcfc5b620c42ad7917ad45c8fb34cf538998447"
+   },
+   "zrzuty": {
+    "id": "wiezowiec-05",
+    "nazwa": "Ruina wieżowca 05",
+    "wersja": "v1",
+    "sha256": "00bed0f04ed7670ef324087dbfcfc5b620c42ad7917ad45c8fb34cf538998447",
+    "data": "2026-12-22 10:18",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/wiezowiec-05/front.png",
+     "rear": "screenshots/wiezowiec-05/rear.png",
+     "left": "screenshots/wiezowiec-05/left.png",
+     "right": "screenshots/wiezowiec-05/right.png",
+     "top": "screenshots/wiezowiec-05/top.png",
+     "bottom": "screenshots/wiezowiec-05/bottom.png",
+     "front-45": "screenshots/wiezowiec-05/front-45.png",
+     "rear-45": "screenshots/wiezowiec-05/rear-45.png",
+     "left-45": "screenshots/wiezowiec-05/left-45.png",
+     "right-45": "screenshots/wiezowiec-05/right-45.png",
+     "details": "screenshots/wiezowiec-05/details.png",
+     "wireframe": "screenshots/wiezowiec-05/wireframe.png",
+     "normals": "screenshots/wiezowiec-05/normals.png",
+     "materials": "screenshots/wiezowiec-05/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=wiezowiec-05&view=galeria"
+   }
+  },
+  {
+   "id": "wiezowiec-06",
+   "nazwa": "Ruina wieżowca 06",
+   "kategoria": "budynki",
+   "opis": "Zniszczony wieżowiec z bilbordem (80 × 50 × 92 m, ok. 18,5 tys. trójkątów), beton skalisty. W grze stoi za granicą mapy (196–230 m) i zachodzi mchem z postępem sprzątania.",
+   "glb": "models/wiezowiec-06.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/wiezowiec-06.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "alias": [
+    "wiezowiec-06"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 18504,
+    "materialow": 4,
+    "tekstur": 4,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 5249904,
+    "materialy": [
+     "Concrete Rocky",
+     "Fassade",
+     "Rusty",
+     "Billboard"
+    ],
+    "sha256": "f1a44a19cd272394334f1c4a916e338e7e9468d50436fd83d50d43232ca93d67"
+   },
+   "zrzuty": {
+    "id": "wiezowiec-06",
+    "nazwa": "Ruina wieżowca 06",
+    "wersja": "v1",
+    "sha256": "f1a44a19cd272394334f1c4a916e338e7e9468d50436fd83d50d43232ca93d67",
+    "data": "2026-12-22 10:18",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/wiezowiec-06/front.png",
+     "rear": "screenshots/wiezowiec-06/rear.png",
+     "left": "screenshots/wiezowiec-06/left.png",
+     "right": "screenshots/wiezowiec-06/right.png",
+     "top": "screenshots/wiezowiec-06/top.png",
+     "bottom": "screenshots/wiezowiec-06/bottom.png",
+     "front-45": "screenshots/wiezowiec-06/front-45.png",
+     "rear-45": "screenshots/wiezowiec-06/rear-45.png",
+     "left-45": "screenshots/wiezowiec-06/left-45.png",
+     "right-45": "screenshots/wiezowiec-06/right-45.png",
+     "details": "screenshots/wiezowiec-06/details.png",
+     "wireframe": "screenshots/wiezowiec-06/wireframe.png",
+     "normals": "screenshots/wiezowiec-06/normals.png",
+     "materials": "screenshots/wiezowiec-06/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=wiezowiec-06&view=galeria"
+   }
+  },
+  {
+   "id": "wiezowiec-07",
+   "nazwa": "Ruina wieżowca 07",
+   "kategoria": "budynki",
+   "opis": "Najwyższa ruina wieżowca (50,7 × 62,5 × 129 m, ok. 9,8 tys. trójkątów). W grze stoi za granicą mapy (196–230 m) i zachodzi mchem z postępem sprzątania.",
+   "glb": "models/wiezowiec-07.glb",
+   "wersja": "v1",
+   "zapasowy": null,
+   "mini": "models/mini/wiezowiec-07.png",
+   "skalaPodgladu": 1,
+   "status": "oczekuje",
+   "wPracach": false,
+   "wnetrze": false,
+   "interakcje": [],
+   "animacje": [],
+   "alias": [
+    "wiezowiec-07"
+   ],
+   "statystyki": {
+    "siatek": 1,
+    "trojkatow": 9790,
+    "materialow": 3,
+    "tekstur": 3,
+    "zewnetrzneTekstury": 0,
+    "bajtow": 3066432,
+    "materialy": [
+     "Concrete",
+     "Fassade",
+     "Rusty"
+    ],
+    "sha256": "afeefbe97e6701c6fd33b745dbf7ace8619fddc00035257161505f61eb84c99b"
+   },
+   "zrzuty": {
+    "id": "wiezowiec-07",
+    "nazwa": "Ruina wieżowca 07",
+    "wersja": "v1",
+    "sha256": "afeefbe97e6701c6fd33b745dbf7ace8619fddc00035257161505f61eb84c99b",
+    "data": "2026-12-22 10:19",
+    "status": "ok",
+    "aktualne": true,
+    "widoki": {
+     "front": "screenshots/wiezowiec-07/front.png",
+     "rear": "screenshots/wiezowiec-07/rear.png",
+     "left": "screenshots/wiezowiec-07/left.png",
+     "right": "screenshots/wiezowiec-07/right.png",
+     "top": "screenshots/wiezowiec-07/top.png",
+     "bottom": "screenshots/wiezowiec-07/bottom.png",
+     "front-45": "screenshots/wiezowiec-07/front-45.png",
+     "rear-45": "screenshots/wiezowiec-07/rear-45.png",
+     "left-45": "screenshots/wiezowiec-07/left-45.png",
+     "right-45": "screenshots/wiezowiec-07/right-45.png",
+     "details": "screenshots/wiezowiec-07/details.png",
+     "wireframe": "screenshots/wiezowiec-07/wireframe.png",
+     "normals": "screenshots/wiezowiec-07/normals.png",
+     "materials": "screenshots/wiezowiec-07/materials.png"
+    },
+    "niedostepne": {
+     "interior": "model nie ma zaprojektowanego wnętrza"
+    },
+    "bledy": [],
+    "galeria": "models-lab.html#id=wiezowiec-07&view=galeria"
+   }
   }
  ],
  "kategorieNazwy": {
@@ -4377,6 +4821,7 @@
   "przedmioty": "przedmioty",
   "stanowiska": "stanowiska",
   "poprawione-tekstury": "poprawione tekstury (test)",
-  "stare-wersje": "stare wersje"
+  "stare-wersje": "stare wersje",
+  "budynki": "budynki (wieżowce)"
  }
 }

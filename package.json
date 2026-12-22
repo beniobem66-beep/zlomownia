@@ -22,6 +22,7 @@
       "lib/GLTFLoader.js",
       "models/*.glb",
       "swiat/tekstury/portal-*.png",
+      "swiat/tekstury/mech.jpg",
       "swiat/glb/*.gltf",
       "swiat/glb/*.bin",
       "swiat/glb/tekstury/*"
